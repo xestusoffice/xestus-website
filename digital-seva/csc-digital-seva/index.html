@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070c18">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>CSC Digital Seva Portal &amp; VLE Registration 2026: Direct Login, Apply &amp; Status Tracker | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="⚡ Direct portal links: digitalseva.csc.gov.in &amp; register.csc.gov.in. Complete official guide for CSC Digital Seva Connect login, new VLE registration 2026, TEC certificate exam, status check, and 100+ citizen services.">
+    <meta name="keywords" content="digitalseva.csc.gov.in, register.csc.gov.in, csc digital seva, csc login, csc vle registration 2026, tec certificate login, csc application status check, digital seva connect, সিএসসি ডিজিটাল সেবা, সিএসসি ভিএলই রেজিস্ট্রেশন">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/digital-seva/csc-digital-seva/">
+    <link rel="manifest" href="../../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xestus.in/digital-seva/csc-digital-seva/">
+    <meta property="og:title" content="CSC Digital Seva Portal (digitalseva.csc.gov.in) &amp; VLE Registration Hub">
+    <meta property="og:description" content="Official direct links and step-by-step roadmap for CSC Digital Seva login, new VLE application, TEC certificate, and service delivery.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSC Digital Seva &amp; VLE Registration 2026 | XESTUS">
+    <meta name="twitter:description" content="Direct links for digitalseva.csc.gov.in and register.csc.gov.in with comprehensive eligibility, TEC course, and status verification.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../tools/tools.min.css?v=4.8.1">
+
+    <style>
+        .csc-hero {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(59, 130, 246, 0.05) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.25);
+            padding: 48px 0 36px;
+        }
+        .csc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            margin-bottom: 16px;
+        }
+        .meta-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .content-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+        .step-box {
+            background: rgba(14, 165, 233, 0.05);
+            border-left: 4px solid #38bdf8;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border-radius: 0 10px 10px 0;
+        }
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 14.5px;
+        }
+        .action-btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+        }
+        .action-btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+        .action-btn-secondary {
+            background: rgba(30, 41, 59, 0.85);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .action-btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.9);
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "GovernmentService",
+        "name": "CSC Digital Seva Connect & VLE Registration",
+        "alternateName": ["CSC Digital Seva", "digitalseva.csc.gov.in", "register.csc.gov.in", "Common Services Centre", "সিএসসি ডিজিটাল সেবা"],
+        "serviceType": "Digital Governance & Citizen Delivery Hub",
+        "provider": {
+            "@type": "GovernmentOrganization",
+            "name": "CSC e-Governance Services India Limited & Ministry of Electronics and Information Technology (MeitY), Government of India",
+            "url": "https://digitalseva.csc.gov.in/"
+        },
+        "url": "https://digitalseva.csc.gov.in/",
+        "areaServed": {
+            "@type": "Country",
+            "name": "India"
+        },
+        "audience": {
+            "@type": "Audience",
+            "audienceType": "Village Level Entrepreneurs (VLE), Cyber Cafe Operators, Rural Citizens, Students"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Digital Seva", "item": "https://xestus.in/digital-seva/" },
+            { "@type": "ListItem", "position": 3, "name": "CSC Digital Seva Hub", "item": "https://xestus.in/digital-seva/csc-digital-seva/" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "CSC ডিজিটাল সেবা পোর্টালের অফিশিয়াল লগইন ওয়েবসাইট কোনটি?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "অফিশিয়াল ডিজিটাল সেবা কানেক্ট পোর্টালটি হলো digitalseva.csc.gov.in। এখানে ভিএলই-রা তাদের ১২ সংখ্যার CSC ID ও পাসওয়ার্ড দিয়ে সরাসরি লগইন করে বিভিন্ন সরকারি ও ব্যাংকিং পরিষেবা প্রদান করতে পারেন।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "নতুন CSC ID পাওয়ার জন্য রেজিস্ট্রেশন ওয়েবসাইট কোনটি?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "নতুন সিএসসি ভিএলই (VLE) রেজিস্ট্রেশনের অফিশিয়াল পোর্টাল হলো register.csc.gov.in। এখানে আবেদন করার জন্য প্রথমে Telecentre Entrepreneur Course (TEC) সার্টিফিকেট থাকা আবশ্যক।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "CSC VLE রেজিস্ট্রেশন ফি কত?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "সরকারি নিয়ম অনুযায়ী register.csc.gov.in পোর্টালে ভিএলই রেজিস্ট্রেশন সম্পূর্ণ বিনামূল্যে (100% Free)। তবে TEC কোর্সে রেজিস্ট্রেশন ও অনলাইন পরীক্ষার জন্য সরকার নির্ধারিত ফি প্রযোজ্য।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "CSC সেন্টার শুরু করতে কী কী হার্ডওয়্যার ডিভাইস প্রয়োজন হয়?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "কমপক্ষে একটি কম্পিউটার বা ল্যাপটপ (Windows 10/11), ব্রডব্যান্ড ইন্টারনেট, একটি প্রিন্টার/স্ক্যানার, আধার ই-কেওয়াইসি ও ব্যাংকিং লেনদেনের জন্য সরকার অনুমোদিত বায়োমেট্রিক ফিঙ্গারপ্রিন্ট স্ক্যানার (যেমন Mantra MFS100 বা Morpho MSO 1300 E3) এবং আইরিস স্ক্যানার।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "CSC আইডি পাওয়ার পর কী কী পরিষেবা প্রদান করা যায়?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "পিএম-কিসান ই-কেওয়াইসি, আয়ুষ্মান ভারত কার্ড প্রিন্টিং, ইউটিআই/এনএসডিএল প্যান কার্ড, ব্যাংকিং বিসি (CSP) এবং এইপিএস ক্যাশ উইথড্রয়াল, বিদ্যুতের বিল জমা, ফাস্ট্যাগ রিচার্জ এবং বিভিন্ন সরকারি পেনশন ও বীমা প্রকল্প।"
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body style="background: #070c18; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1200px; margin: 0 auto;">
+            <a href="../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS</span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../wb-govt-jobs/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">চাকরি ও স্কিম হাব</a>
+                <a href="../farmer-id/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">ফার্মার আইডি</a>
+                <a href="../../" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">হোম</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="csc-hero">
+        <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div class="csc-badge">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #38bdf8;"></span>
+                MeitY Govt of India — অফিশিয়াল কমন সার্ভিস সেন্টার গাইড
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.25; margin: 0 0 16px; color: #fff;">
+                CSC Digital Seva Portal &amp; VLE Registration 2026: অফিশিয়াল গাইড ও ডাইরেক্ট লগইন হাব
+            </h1>
+            <p style="font-size: 16px; color: #94a3b8; max-width: 860px; margin: 0 0 28px; line-height: 1.6;">
+                ভারত সরকারের ডিজিটাল সেবা কানেক্ট পোর্টাল (<code>digitalseva.csc.gov.in</code>) এবং নতুন ভিএলই রেজিস্ট্রেশন পোর্টাল (<code>register.csc.gov.in</code>)-এর সম্পূর্ণ নিয়ামাবলী। টিইসি (TEC) সার্টিফিকেট, আবেদন স্ট্যাটাস এবং ১০০+ নাগরিক পরিষেবার প্রামাণ্য নির্দেশিকা।
+            </p>
+
+            <!-- Quick Metadata Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px;">
+                <div class="meta-card">
+                    <div>
+                        <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">লগইন পোর্টাল</div>
+                        <div style="font-size: 17px; font-weight: 700; color: #38bdf8;">digitalseva.csc.gov.in</div>
+                        <div style="font-size: 12px; color: #64748b;">কানেক্ট ড্যাশবোর্ড সক্রিয়</div>
+                    </div>
+                </div>
+                <div class="meta-card">
+                    <div>
+                        <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">নতুন আবেদন পোর্টাল</div>
+                        <div style="font-size: 17px; font-weight: 700; color: #34d399;">register.csc.gov.in</div>
+                        <div style="font-size: 12px; color: #64748b;">অনলাইন ভিএলই রেজিস্ট্রেশন</div>
+                    </div>
+                </div>
+                <div class="meta-card">
+                    <div>
+                        <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">আবেদন ফি</div>
+                        <div style="font-size: 18px; font-weight: 700; color: #4ade80;">₹০ (সম্পূর্ণ ফ্রি)</div>
+                        <div style="font-size: 12px; color: #64748b;">দালালদের টাকা দেওয়া নিষেধ</div>
+                    </div>
+                </div>
+                <div class="meta-card">
+                    <div>
+                        <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">জাতীয় টোল-ফ্রি হেল্পলাইন</div>
+                        <div style="font-size: 18px; font-weight: 700; color: #c084fc;">14599 / 1800-121-3468</div>
+                        <div style="font-size: 12px; color: #64748b;">অফিশিয়াল MeitY সাপোর্ট ডেস্ক</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="max-width: 1100px; margin: 40px auto 60px; padding: 0 20px;">
+        
+        <!-- Action Buttons -->
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px;">
+            <a href="https://digitalseva.csc.gov.in" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-primary">
+                ⚡ CSC ডিজিটাল সেবা কানেক্ট লগইন (digitalseva.csc.gov.in) ↗
+            </a>
+            <a href="https://register.csc.gov.in" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-secondary">
+                📝 নতুন VLE রেজিস্ট্রেশন ও স্ট্যাটাস ট্র্যাক (register.csc.gov.in) ↗
+            </a>
+            <a href="https://www.telecentreengineer.in" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-secondary">
+                🎓 TEC সার্টিফিকেট পোর্টাল (telecentreengineer.in) ↗
+            </a>
+        </div>
+
+        <!-- Section 1: Introduction to CSC Ecosystem -->
+        <div class="content-card">
+            <h2 style="font-size: 1.5rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                <span style="color: #38bdf8;">●</span> CSC ডিজিটাল সেবা কী এবং এটি কীভাবে গ্রামীণ কর্মসংস্থান তৈরি করে?
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 14px;">
+                কমন সার্ভিস সেন্টার (CSC) হলো ভারত সরকারের ইলেকট্রনিক্স ও তথ্যপ্রযুক্তি মন্ত্রক (MeitY)-এর ন্যাশনাল ই-গভর্ন্যান্স প্ল্যান (NeGP)-এর আওতাধীন একটি ফ্ল্যাগশিপ প্রজেক্ট। এর মূল উদ্দেশ্য হলো ভারতের প্রত্যন্ত গ্রাম ও মফস্বলের প্রতিটি মানুষের দরজায় ডিজিটাল পরিষেবা পৌঁছে দেওয়া। একজন ভিলেজ লেভেল এন্ট্রাপ্রেনিউর (VLE) তার নিজস্ব দোকান বা সাইবার ক্যাফে থেকে কেন্দ্রীয় ও রাজ্য সরকারের ১০০টিরও বেশি সরকারি স্কিম ও ব্যাংকিং সেবা প্রদান করে প্রতি মাসে একটি সম্মানজনক জীবিকা উপার্জন করতে পারেন।
+            </p>
+            <div style="background: rgba(14, 165, 233, 0.08); border-left: 4px solid #38bdf8; padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 14.5px; color: #bae6fd;">
+                <strong>মূল সুবিধা:</strong> আপনি যদি একজন শিক্ষিত বেকার যুবক-যুবতী হন অথবা আপনার কোনো জেরক্স বা সাইবার ক্যাফের দোকান থাকে, তবে আপনি অফিশিয়াল সিএসসি পোর্টালে রেজিস্টার করে সরকারি এজেন্ট বা ব্যাংকিং বিজনেস করেসপন্ডেন্ট (CSP) হিসেবে স্বীকৃতি পেতে পারেন।
+            </div>
+        </div>
+
+        <!-- Section 2: Step-by-Step VLE Application Process -->
+        <div class="content-card">
+            <h2 style="font-size: 1.5rem; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <span style="color: #38bdf8;">●</span> ধাপে ধাপে নতুন সিএসসি ভিএলই (VLE) হওয়ার আবেদন পদ্ধতি
+            </h2>
+            
+            <div class="step-box">
+                <strong style="color: #38bdf8; font-size: 16px;">ধাপ ১: TEC কোর্সে এনরোলমেন্ট ও সার্টিফিকেট অর্জন</strong>
+                <p style="color: #94a3b8; margin: 6px 0 0; line-height: 1.7; font-size: 14.5px;">
+                    সিএসসি আইডি আবেদনের পূর্বশর্ত হলো টেলিসেন্টার এন্ট্রাপ্রেনিউর কোর্স (TEC)। <code>telecentreengineer.in</code> পোর্টালে গিয়ে প্রার্থীকে নিজের আধার ও মোবাইল নম্বর দিয়ে রেজিস্টার করতে হয়। এরপর ১০টি অনলাইন মডিউলের সংক্ষিপ্ত অ্যাসেসমেন্ট ও ফাইনাল অনলাইন পরীক্ষায় উত্তীর্ণ হয়ে তাৎক্ষণিকভাবে TEC সার্টিফিকেট ও সার্টিফিকেট নম্বর পাওয়া যায়।
+                </p>
+            </div>
+
+            <div class="step-box">
+                <strong style="color: #38bdf8; font-size: 16px;">ধাপ ২: register.csc.gov.in পোর্টালে অনলাইন ফর্ম ফিলাপ</strong>
+                <p style="color: #94a3b8; margin: 6px 0 0; line-height: 1.7; font-size: 14.5px;">
+                    অফিশিয়াল রেজিস্ট্রেশন পোর্টালে "Apply &gt; New Registration" মেনুতে গিয়ে অ্যাপ্লিকেশন টাইপ হিসেবে "CSC VLE" নির্বাচন করুন। সেখানে আপনার TEC সার্টিফিকেট নম্বর ও আধার লিঙ্কড মোবাইল নম্বর ইনপুট করে ওটিপি ভেরিফাই করুন।
+                </p>
+            </div>
+
+            <div class="step-box">
+                <strong style="color: #38bdf8; font-size: 16px;">ধাপ ৩: ব্যাংকিং তথ্য, কিয়স্ক ফটো ও জিও-ট্যাগিং আপলোড</strong>
+                <p style="color: #94a3b8; margin: 6px 0 0; line-height: 1.7; font-size: 14.5px;">
+                    আবেদনকারীর প্যান কার্ড (PAN), ক্যান্সেলড চেক বা পাসবুকের পরিষ্কার কপি আপলোড করুন। দোকানের ভেতরের ও বাইরের জিও-ট্যাগ ছবি (অক্ষাংশ ও দ্রাঘিমাংশ সমন্বিত ক্যামেরা দিয়ে তোলা) আপলোড করতে হবে।
+                </p>
+            </div>
+
+            <div class="step-box">
+                <strong style="color: #38bdf8; font-size: 16px;">ধাপ ৪: ডিস্ট্রিক্ট ম্যানেজার (DM) ফিজিক্যাল ভেরিফিকেশন ও আইডি সক্রিয়করণ</strong>
+                <p style="color: #94a3b8; margin: 6px 0 0; line-height: 1.7; font-size: 14.5px;">
+                    অনলাইন আবেদন সাবমিট করার পর অ্যাপ্লিকেশন রেফারেন্স নম্বর জেনারেট হবে। আপনার জেলার সিএসসি ডিস্ট্রিক্ট ম্যানেজার আপনার সেন্টারে গিয়ে ভেরিফাই করবেন। কাগজপত্র সঠিক থাকলে আপনার ইমেইলে ডিজিমেল (DigiMail) ও ১২ সংখ্যার ডিজিটাল সেবা সিএসসি আইডি পাঠিয়ে দেওয়া হবে।
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 3: Eligibility & Hardware Architecture -->
+        <div class="content-card">
+            <h2 style="font-size: 1.5rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                <span style="color: #38bdf8;">●</span> শিক্ষাগত যোগ্যতা ও প্রয়োজনীয় হার্ডওয়্যার স্পেসিফিকেশন
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                <div style="background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.25); border-radius: 12px; padding: 20px;">
+                    <strong style="color: #4ade80; font-size: 16px;">📋 আবেদনকারীর যোগ্যতা:</strong>
+                    <ul style="color: #cbd5e1; line-height: 1.8; margin-top: 10px; padding-left: 20px; font-size: 14px;">
+                        <li>বয়স ন্যূনতম ১৮ বছর হতে হবে।</li>
+                        <li>যেকোনো স্বীকৃত বোর্ড থেকে ন্যূনতম মাধ্যমিক (১০ম শ্রেণী) উত্তীর্ণ।</li>
+                        <li>কম্পিউটার ও ইন্টারনেটের মৌলিক জ্ঞান থাকা আবশ্যক।</li>
+                        <li>সচল ব্যাংক অ্যাকাউন্ট ও সক্রিয় আধার লিঙ্কড মোবাইল নম্বর।</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 20px;">
+                    <strong style="color: #38bdf8; font-size: 16px;">🖥️ সেন্টারের হার্ডওয়্যার পরিকাঠামো:</strong>
+                    <ul style="color: #cbd5e1; line-height: 1.8; margin-top: 10px; padding-left: 20px; font-size: 14px;">
+                        <li>কমপক্ষে ১টি পিসি বা ল্যাপটপ (4GB RAM, Windows 10/11)।</li>
+                        <li>সরকার অনুমোদিত বায়োমেট্রিক স্ক্যানার (Mantra MFS100 / Morpho)।</li>
+                        <li>আইরিস স্ক্যানার বা ওয়েব ক্যামেরা (e-KYC ছবির জন্য)।</li>
+                        <li>কালার বা লেজার প্রিন্টার সহ স্ক্যানার ও পাওয়ার ব্যাকআপ (UPS)।</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: 100+ Services Directory Matrix -->
+        <div class="content-card">
+            <h2 style="font-size: 1.5rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                <span style="color: #38bdf8;">●</span> ডিজিটাল সেবা পোর্টালের মূল ১০০+ সরকারি ও অর্থনৈতিক পরিষেবা
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 20px;">
+                লগইন করার পর ভিএলই-রা তাদের ড্যাশবোর্ড থেকে তাৎক্ষণিকভাবে নিচের মূল ক্যাটাগরির সার্ভিসগুলো সাধারণ নাগরিকদের প্রদান করতে পারেন:
+            </p>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; background: rgba(15, 23, 42, 0.4); border-radius: 8px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border-bottom: 1px solid rgba(14, 165, 233, 0.3);">
+                            <th style="padding: 12px 16px;">সার্ভিস ক্যাটাগরি</th>
+                            <th style="padding: 12px 16px;">জনপ্রিয় পরিষেবাসমূহ</th>
+                            <th style="padding: 12px 16px;">কমিশন ও সুবিধা</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #cbd5e1;">
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                            <td style="padding: 12px 16px; font-weight: 600; color: #fff;">সরকারি স্কিম (G2C)</td>
+                            <td style="padding: 12px 16px;">PM-KISAN e-KYC, আয়ুষ্মান ভারত কার্ড প্রিন্ট, ই-শ্রম কার্ড রেজিস্ট্রেশন, পিএম আবাস যোজনা।</td>
+                            <td style="padding: 12px 16px; color: #34d399;">প্রত্যক্ষ সরকারি কমিশন প্রতি ট্রানজাকশনে</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                            <td style="padding: 12px 16px; font-weight: 600; color: #fff;">ফাইন্যান্সিয়াল ও ব্যাংকিং (DigiPay)</td>
+                            <td style="padding: 12px 16px;">AePS আধার দিয়ে টাকা তোলা ও জমা, মিনি এটিএম, SBI/PNB/HDFC ব্যাংক মিত্র সিএসপি।</td>
+                            <td style="padding: 12px 16px; color: #34d399;">আকর্ষণীয় রিটেল কমিশন ও একাউন্ট ওপেনিং ইনসেন্টিভ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                            <td style="padding: 12px 16px; font-weight: 600; color: #fff;">পরিচয় ও নাগরিক নথিপত্র</td>
+                            <td style="padding: 12px 16px;">UTI / NSDL প্যান কার্ড আবেদন ও সংশোধন, পাসপোর্ট সেবা, ভোটার আইডি অ্যাপ্লিকেশন।</td>
+                            <td style="padding: 12px 16px; color: #34d399;">দ্রুত ও ত্রুটিহীন ডকুমেন্ট প্রসেসিং</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px 16px; font-weight: 600; color: #fff;">ইউটিলিটি ও বিল পেমেন্ট (BBPS)</td>
+                            <td style="padding: 12px 16px;">বিদ্যুৎ বিল (WBSEDCL), গ্যাস বিল, মোবাইল রিচার্জ, ফাস্ট্যাগ এবং মোটর বাইক/কার ইন্স্যুরেন্স।</td>
+                            <td style="padding: 12px 16px; color: #34d399;">তাত্ক্ষণিক রসিদ ও ক্যাশব্যাক সুবিধা</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 5: Anti-Fraud Public Advisory -->
+        <div class="content-card" style="border: 1px solid rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.03);">
+            <h2 style="font-size: 1.4rem; color: #f87171; margin-bottom: 14px; display: flex; align-items: center; gap: 10px;">
+                <span>⚠️</span> সিএসসি আইডি নিয়ে প্রতারণা থেকে সাবধান: নাগরিক সতর্কতা
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 10px; font-size: 14.5px;">
+                বর্তমানে ফেসবুক, হোয়াটসঅ্যাপ গ্রুপ এবং টেলিগ্রামে বহু ভুয়া চক্র "মাত্র ২,০০০ বা ৫,০০০ টাকায় সিএসসি আইডি পাইয়ে দেওয়া হবে" বলে প্রতারণার ফাঁদ পেতেছে। মনে রাখবেন:
+            </p>
+            <ul style="color: #cbd5e1; line-height: 1.8; padding-left: 20px; font-size: 14px; margin: 0;">
+                <li><strong>রেজিস্ট্রেশন ১০০% ফ্রি:</strong> <code>register.csc.gov.in</code> পোর্টালে ভিএলই আবেদনের জন্য সরকারকে কোনো গোপন ফি দিতে হয় না।</li>
+                <li><strong>আইডি কেনাবেচা সম্পূর্ণ বেআইনি:</strong> সিএসসি আইডি কোনোভাবেই ব্যক্তিভেদে হস্তান্তরযোগ্য নয়। কোনো দালালের প্ররোচনায় টাকা দিলে আপনার টাকা খোয়া যাবে।</li>
+                <li><strong>একমাত্র অথরিটি:</strong> কেবলমাত্র আপনার জেলার অফিশিয়াল ডিস্ট্রিক্ট ম্যানেজার (DM) ফিজিক্যাল ভেরিফিকেশনের মাধ্যমেই আপনার আবেদন চূড়ান্ত অনুমোদন দিতে পারেন।</li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Official Helpdesk & Support Desk -->
+        <div style="background: rgba(14, 165, 233, 0.05); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 16px; padding: 28px 32px; text-align: center; margin-bottom: 40px;">
+            <h3 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">সিএসসি সংক্রান্ত অফিশিয়াল সাহায্য ও সাপোর্ট</h3>
+            <p style="color: #94a3b8; font-size: 14.5px; max-width: 700px; margin: 0 auto 20px; line-height: 1.6;">
+                পাসওয়ার্ড রিসেট, ওয়ালেট রিচার্জ বা আইডি অনুমোদন সংক্রান্ত যেকোনো সমস্যায় সরাসরি সেন্ট্রাল হেল্পডেস্কে যোগাযোগ করুন:
+            </p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+                <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 18px; border-radius: 8px; font-size: 14px; color: #38bdf8;">
+                    📞 টোল-ফ্রি হেল্পলাইন: <strong>14599 / 1800-121-3468</strong>
+                </span>
+                <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 18px; border-radius: 8px; font-size: 14px; color: #34d399;">
+                    ✉️ অফিশিয়াল ইমেইল: <strong>helpdesk@csc.gov.in</strong>
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

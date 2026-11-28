@@ -13965,8 +13965,240 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                         "ভারত ফাইবার",
                         "बीएसएनएल"
                 ]
-        }
+        },
+{
+		"service_id": "csc-digital-seva-portal",
+		"official_apply_url": "https://digitalseva.csc.gov.in/",
+		"service_name": {
+			"en": "CSC Digital Seva Portal — Official MeitY VLE Login & Citizen Services",
+			"bn": "সিএসসি ডিজিটাল সেবা পোর্টাল — ভিএলই লগইন ও নাগরিক পরিষেবা কেন্দ্র",
+			"hi": "सीएससी डिजिटल सेवा पोर्टल — वीएलई लॉगिन और नागरिक सेवा केंद्र"
+		},
+		"short_description": {
+			"en": "Official Common Service Centre (CSC) Digital Seva Connect portal under MeitY, Govt of India. Gateway for VLEs to deliver 100+ G2C, B2C, banking, insurance, and welfare services.",
+			"bn": "ভারত সরকারের MeitY অধীনস্থ অফিশিয়াল সিএসসি ডিজিটাল সেবা কানেক্ট পোর্টাল। ভিএলই ও নাগরিকদের জন্য ১০০+ সরকারি, ব্যাংকিং, আধার ও স্বাস্থ্য প্রকল্পের কেন্দ্রীয় হাব।",
+			"hi": "भारत सरकार के MeitY के तहत आधिकारिक सीएससी डिजिटल सेवा पोर्टल। वीएलई और नागरिकों के लिए 100+ सरकारी, बैंकिंग और कल्याणकारी योजनाओं का प्रवेश द्वार।"
+		},
+		"category": "citizen_services",
+		"category_name": {
+			"en": "Citizen & Business Services",
+			"bn": "নাগরিক ও ডিজিটাল সেবা",
+			"hi": "नागरिक और व्यवसाय सेवाएँ"
+		},
+		"subcategory": "CSC & Digital Centres",
+		"authority": "CSC e-Governance Services India Limited & Ministry of Electronics and Information Technology (MeitY), Govt of India",
+		"government_level": "Central Government (All India)",
+		"service_type": "Government Portal",
+		"target_users": [
+			"CSC VLE",
+			"Cyber Cafe Operator",
+			"Citizen",
+			"Rural Entrepreneur"
+		],
+		"eligibility": {
+			"en": [
+				"Active CSC VLE with valid 12-digit CSC ID and password.",
+				"Biometric authentication device registered on local system.",
+				"Active internet connection and browser with enabled cookies."
+			],
+			"bn": [
+				"বৈধ ১২ সংখ্যার সিএসসি আইডি ও পাসওয়ার্ডসহ সক্রিয় সিএসসি ভিএলই।",
+				"সেন্টারে আধার ও ব্যাংকিং লেনদেনের জন্য আরডি নিবন্ধিত বায়োমেট্রিক স্ক্যানার।",
+				"সচল ব্রডব্যান্ড ইন্টারনেট সংযোগ।"
+			],
+			"hi": [
+				"वैध 12 अंकों की सीएससी आईडी और पासवर्ड वाले सक्रिय वीएलई।",
+				"आरडी पंजीकृत बायोमेट्रिक स्कैनर।",
+				"सक्रिय इंटरनेट कनेक्शन।"
+			]
+		},
+		"required_documents": {
+			"en": [
+				"CSC ID and Digimail Credentials",
+				"Registered Biometric Device (Mantra/Morpho)",
+				"Bank Account details for DigiPay Wallet settlement"
+			],
+			"bn": [
+				"সিএসসি আইডি ও পাসওয়ার্ড",
+				"নিবন্ধিত বায়োমেট্রিক ডিভাইস (Mantra/Morpho)",
+				"ডিজিপে ওয়ালেটের জন্য লিংক করা ব্যাংক একাউন্ট"
+			],
+			"hi": [
+				"सीएससी आईडी और पासवर्ड",
+				"बायोमेट्रिक डिवाइस",
+				"बैंक खाता विवरण"
+			]
+		},
+		"application_fee": {
+			"en": "Free login for registered VLEs. Service delivery fees per citizen vary by government scheme guidelines.",
+			"bn": "নিবন্ধিত ভিএলই-দের জন্য লগইন বিনামূল্যে। প্রকল্পভেদে নাগরিক পরিষেবা ফি সরকার নির্ধারিত নিয়ম অনুযায়ী প্রযোজ্য।",
+			"hi": "पंजीकृत वीएलई के लिए लॉगिन निःशुल्क।"
+		},
+		"benefits": {
+			"en": [
+				"Single sign-on access to 100+ G2C and B2C services.",
+				"Banking BC (CSP), AePS cash withdrawal, and DigiPay micro-ATM facility.",
+				"Direct online PM-KISAN, Ayushman Bharat, PAN card, and utility bill collection.",
+				"Official commission deposited directly into VLE bank account."
+			],
+			"bn": [
+				"একক সাইন-ইন ড্যাশবোর্ড থেকে ১০০টির বেশি সরকারি ও বাণিজ্যিক পরিষেবা দেওয়ার সুবিধা।",
+				"ব্যাংক মিত্র সিএসপি, আধার দিয়ে টাকা তোলা (AePS) এবং ডিজি-পে মাইক্রো এটিএম।",
+				"পিএম-কিসান, আয়ুষ্মান ভারত কার্ড, প্যান কার্ড ও বিদ্যুৎ বিল সংগ্রহ।",
+				"সরাসরি ভিএলই ব্যাংক অ্যাকাউন্টে সরকারি কমিশন জমা।"
+			],
+			"hi": [
+				"100+ सरकारी व गैर-सरकारी सेवाओं तक सीधी पहुँच।",
+				"बैंकिंग बीसी और एईपीएस नकद निकासी सुविधा।",
+				"सरकारी कमीशन सीधे खाते में।"
+			]
+		},
+		"official_contact": {
+			"phone": "14599 / 1800-121-3468 (Toll Free)",
+			"email": "helpdesk@csc.gov.in",
+			"address": "CSC e-Governance Services India Limited, 6, Lodhi Road, New Delhi 110003"
+		},
+		"state": "All India",
+		"availability": "Online Portal (24/7)",
+		"active_status": true,
+		"verification_status": "officially_verified",
+		"source_url": "https://digitalseva.csc.gov.in/",
+		"dedicated_page_url": "digital-seva/csc-digital-seva/index.html",
+		"last_verified": "29 Nov 2026",
+		"is_popular": true,
+		"intent_tags": [
+			"csc",
+			"digital seva",
+			"csc login",
+			"digitalseva.csc.gov.in",
+			"csc digital seva connect",
+			"vle login",
+			"csc portal",
+			"সিএসসি",
+			"ডিজিটাল সেবা",
+			"সিএসসি লগইন",
+			"सीएससी डिजिटल सेवा"
+		]
+	},
+	{
+		"service_id": "csc-vle-registration",
+		"official_apply_url": "https://register.csc.gov.in/",
+		"service_name": {
+			"en": "CSC VLE Registration 2026 — Apply for New CSC ID & Track Status",
+			"bn": "সিএসসি ভিএলই রেজিস্ট্রেশন ২০২৬ — নতুন সিএসসি আইডির আবেদন ও স্ট্যাটাস চেক",
+			"hi": "सीएससी वीएलई रजिस्ट्रेशन 2026 — नई सीएससी आईडी आवेदन व स्टेटस चेक"
+		},
+		"short_description": {
+			"en": "Official portal for new CSC VLE registration, Telecentre Entrepreneur Course (TEC) verification, application status tracking, and CSC ID generation under MeitY.",
+			"bn": "নতুন সিএসসি ভিএলই আইডি রেজিস্ট্রেশন, টিইসি (TEC) সার্টিফিকেট ভেরিফিকেশন এবং আবেদনের স্ট্যাটাস যাচাইয়ের সরকারি অফিশিয়াল পোর্টাল।",
+			"hi": "नई सीएससी वीएलई आईडी पंजीकरण, टीईसी प्रमाण पत्र सत्यापन और आवेदन स्थिति ट्रैकिंग हेतु आधिकारिक पोर्टल।"
+		},
+		"category": "citizen_services",
+		"category_name": {
+			"en": "Citizen & Business Services",
+			"bn": "নাগরিক ও ডিজিটাল সেবা",
+			"hi": "नागरिक और व्यवसाय सेवाएँ"
+		},
+		"subcategory": "Entrepreneurship & Registration",
+		"authority": "CSC e-Governance Services India Limited & Ministry of Electronics and IT (Govt of India)",
+		"government_level": "Central Government (All India)",
+		"service_type": "Government Portal",
+		"target_users": [
+			"Youth",
+			"Cyber Cafe Owner",
+			"Rural Entrepreneur",
+			"Women Self Help Group (SHG)"
+		],
+		"eligibility": {
+			"en": [
+				"Minimum 18 years of age and 10th pass qualification.",
+				"Must possess valid Telecentre Entrepreneur Course (TEC) Certificate.",
+				"Aadhaar card linked with active mobile number and PAN card.",
+				"Bank account with cancelled cheque/passbook.",
+				"Physical village kiosk space with geotagged interior and exterior photos."
+			],
+			"bn": [
+				"ন্যূনতম ১৮ বছর বয়স এবং মাধ্যমিক (১০ম শ্রেণী) পাশ।",
+				"টেলিসেন্টার এন্ট্রাপ্রেনিউর কোর্স (TEC) সার্টিফিকেট থাকা আবশ্যক।",
+				"আধার লিঙ্কড মোবাইল নম্বর ও প্যান কার্ড।",
+				"ব্যাংক পাসবুক বা ক্যান্সেলড চেক।",
+				"সেন্টারের ইনডোর ও আউটডোর জিও-ট্যাগ ছবি।"
+			],
+			"hi": [
+				"न्यूनतम 18 वर्ष की आयु व 10वीं उत्तीर्ण।",
+				"टीईसी प्रमाण पत्र अनिवार्य।",
+				"आधार लिंक मोबाइल और पैन कार्ड।"
+			]
+		},
+		"required_documents": {
+			"en": [
+				"TEC Certificate Number",
+				"Applicant Aadhaar Card and PAN Card",
+				"Bank Passbook / Cancelled Cheque",
+				"Geotagged Kiosk Interior and Exterior Photographs"
+			],
+			"bn": [
+				"টিইসি (TEC) সার্টিফিকেট নম্বর",
+				"আবেদনকারীর আধার কার্ড ও প্যান কার্ড",
+				"ব্যাংক পাসবুক বা ক্যান্সেলড চেক",
+				"দোকানের ভেতরের ও বাইরের জিও-ট্যাগ ছবি"
+			],
+			"hi": [
+				"टीईसी प्रमाण पत्र संख्या",
+				"आधार कार्ड और पैन कार्ड",
+				"बैंक पासबुक / चेक"
+			]
+		},
+		"application_fee": {
+			"en": "100% Free of Cost on official register.csc.gov.in portal. Beware of fake agents.",
+			"bn": "অফিশিয়াল register.csc.gov.in পোর্টালে রেজিস্ট্রেশন সম্পূর্ণ বিনামূল্যে। দালালের ফাঁদ থেকে সাবধান।",
+			"hi": "आधिकारिक पोर्टल पर 100% निःशुल्क।"
+		},
+		"benefits": {
+			"en": [
+				"Permanent 12-digit CSC ID and Digimail account.",
+				"Government recognized Village Level Entrepreneur status.",
+				"Empowerment to deliver rural financial and G2C welfare services.",
+				"Sustainable self-employment and monthly commission income."
+			],
+			"bn": [
+				"স্থায়ী ১২ সংখ্যার সরকারি সিএসসি আইডি ও ডিজিমেইল অ্যাকাউন্ট।",
+				"সরকারি স্বীকৃতিপ্রাপ্ত ভিলেজ লেভেল এন্ট্রাপ্রেনিউর (VLE) মর্যাদা।",
+				"স্থায়ী স্বনির্ভরতা ও প্রতি মাসে সম্মানজনক আয়ের সুযোগ।"
+			],
+			"hi": [
+				"स्थायी सीएससी आईडी और सरकारी मान्यता।",
+				"ग्रामीण डिजिटल स्वरोजगार का अवसर।"
+			]
+		},
+		"official_contact": {
+			"phone": "14599 / 1800-121-3468",
+			"email": "helpdesk@csc.gov.in",
+			"address": "Ministry of Electronics and Information Technology (MeitY), New Delhi"
+		},
+		"state": "All India",
+		"availability": "Online Portal",
+		"active_status": true,
+		"verification_status": "officially_verified",
+		"source_url": "https://register.csc.gov.in/",
+		"dedicated_page_url": "digital-seva/csc-digital-seva/index.html",
+		"last_verified": "29 Nov 2026",
+		"is_popular": true,
+		"intent_tags": [
+			"csc registration",
+			"register csc gov in",
+			"new csc id",
+			"vle registration 2026",
+			"tec certificate",
+			"csc application status",
+			"telecentre entrepreneur course",
+			"নতুন সিএসসি আইডি",
+			"ভিএলই রেজিস্ট্রেশন",
+			"सीएससी रजिस्ट्रेशन"
+		]
+	},
 ];
+
 
     // =========================================================================
     // 7. PUBLIC API EXPORTS

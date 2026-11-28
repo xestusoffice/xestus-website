@@ -43,7 +43,13 @@
         <priority>0.8</priority>
     </url>
         <url>
-        <loc>https://xestus.in/digital-seva/farmer-id/</loc>
+            <url>
+        <loc>https://xestus.in/digital-seva/csc-digital-seva/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.98</priority>
+    </url>
+    <loc>https://xestus.in/digital-seva/farmer-id/</loc>
         <lastmod>2026-11-08</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.98</priority>
