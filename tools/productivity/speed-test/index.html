@@ -604,7 +604,36 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+    <!-- Deep Technical Measurement Architecture & Indian Broadband Standards -->
+    <section class="tool-content-card" style="margin-top: 36px; padding: 32px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px;">
+        <h2 style="font-size: 1.6rem; color: #fff; margin-bottom: 16px;">Network Telemetry Architecture &amp; Broadband Benchmarks</h2>
+        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+            Traditional browser speed tests measure peak throughput by downloading uncompressed static chunks over HTTP/1.1 connections. XESTUS Speed Test leverages modern Web APIs, combining parallel multi-stream chunking with high-resolution <code>performance.now()</code> timestamps to capture true downstream throughput, upstream concurrency, and sub-millisecond round-trip packet latency without transmitting unencrypted personal payload data.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0;">
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; padding: 20px;">
+                <h3 style="color: #38bdf8; font-size: 16px; margin-bottom: 10px;">Latency vs. Jitter vs. Bufferbloat</h3>
+                <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                    Ping measures idle round-trip latency (RTT). Jitter quantifies packet delay variance over consecutive samples, critical for VoIP (WhatsApp/Zoom) and competitive gaming. Bufferbloat measures latency spikes during heavy saturated uploads.
+                </p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 12px; padding: 20px;">
+                <h3 style="color: #34d399; font-size: 16px; margin-bottom: 10px;">Indian ISP Quality Matrix</h3>
+                <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                    Optical fiber FTTH networks (JioFiber, Airtel Xstream, Alliance Broadband) typically deliver 2–15ms domestic ping with &lt;2ms jitter. 5G NR networks (True 5G SA / NSA) deliver 15–35ms ping with variable multi-band throughput depending on MIMO layer density.
+                </p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 12px; padding: 20px;">
+                <h3 style="color: #c084fc; font-size: 16px; margin-bottom: 10px;">Zero-Telemetry Privacy</h3>
+                <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                    Your public IP, ISP autonomous system number (ASN), and geolocation are never logged to remote databases. All bandwidth calculations run 100% in client-side memory and are instantly cleared upon tab termination.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">

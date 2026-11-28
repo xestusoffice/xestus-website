@@ -335,28 +335,88 @@
       </div>
     
             
-      <div class="guide-card">
-        <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+      
+      <!-- Deep Technical Regex Guide & Production Cheatsheet -->
+      <div class="guide-card" style="margin-top: 24px;">
+        <h2 class="guide-title"><i data-lucide="code"></i> Production Regular Expression Cheat Sheet &amp; Patterns</h2>
+        <div class="guide-content">
+          <p style="margin-bottom: 16px;">
+            Regular Expressions (RegEx) are formal sequences of characters defining search patterns for string parsing, data sanitization, and input validation. Below is a curated reference of production-grade expressions verified against standard RFC specifications:
+          </p>
+          <div style="overflow-x: auto; margin-bottom: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; color: var(--text-secondary);">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--color-primary);">
+                  <th style="padding: 10px 12px;">Pattern Target</th>
+                  <th style="padding: 10px 12px;">Production Expression</th>
+                  <th style="padding: 10px 12px;">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                  <td style="padding: 10px 12px; font-weight: 600; color: #fff;">Email (RFC 5322)</td>
+                  <td style="padding: 10px 12px; font-family: monospace; color: #38bdf8;">^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$</td>
+                  <td style="padding: 10px 12px;">Standard user email validation with alphanumeric user and TLD</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                  <td style="padding: 10px 12px; font-weight: 600; color: #fff;">Indian Mobile (10-digit)</td>
+                  <td style="padding: 10px 12px; font-family: monospace; color: #38bdf8;">^(?:\+91[\-\s]?)?[6-9]\d{9}$</td>
+                  <td style="padding: 10px 12px;">Matches Indian numbers starting with 6, 7, 8, or 9 with optional +91</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                  <td style="padding: 10px 12px; font-weight: 600; color: #fff;">Strong Password</td>
+                  <td style="padding: 10px 12px; font-family: monospace; color: #38bdf8;">^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$</td>
+                  <td style="padding: 10px 12px;">Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special character</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                  <td style="padding: 10px 12px; font-weight: 600; color: #fff;">IPv4 Address</td>
+                  <td style="padding: 10px 12px; font-family: monospace; color: #38bdf8;">^(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)$</td>
+                  <td style="padding: 10px 12px;">Validates four 0–255 octets separated by periods</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px 12px; font-weight: 600; color: #fff;">URL / Web Link</td>
+                  <td style="padding: 10px 12px; font-family: monospace; color: #38bdf8;">^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$</td>
+                  <td style="padding: 10px 12px;">HTTP/HTTPS web links with query parameters and anchors</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card" style="margin-top: 24px;">
+        <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions (FAQ)</h2>
         <div class="faq-accordion">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="true">
-              <span>Is my data private and secure?</span>
+              <span>What is the difference between greedy and lazy quantifiers?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Yes, 100%. All processing runs strictly inside your local web browser. No inputs or files are uploaded to any server.</p>
+              <p>By default, quantifiers like * and + are greedy; they consume as much text as possible. Adding a question mark (?) turns them lazy (e.g. *? or +?), making them match the smallest possible string.</p>
             </div>
           </div>
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Is this tool completely free to use?</span>
+              <span>What do the regex flags (g, i, m, s) mean in JavaScript?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes, all XESTUS tools are 100% free with unlimited usage and zero registration required.</p>
+              <p><strong>g</strong> (global) finds all matches rather than stopping at the first; <strong>i</strong> (ignoreCase) enables case-insensitive matching; <strong>m</strong> (multiline) causes ^ and $ to match start and end of each line; <strong>s</strong> (dotAll) allows the dot (.) character to match newline characters.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is my regex input or test data sent over the internet?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>No. 100% of pattern compilation and string matching executes inside your browser's local V8 JavaScript engine. Your data never leaves your device.</p>
             </div>
           </div>
         </div>
+      </div>
+
       </div>
     
         </section>

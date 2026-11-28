@@ -394,7 +394,23 @@
                     <span>Open PDF Compressor</span> <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                 </a>
             </div>
-        </section>
+        
+      <div class="guide-card" style="margin-top: 24px;">
+        <h2 class="guide-title"><i data-lucide="layers"></i> Technical Architecture: In-Browser PDF Stream Merging</h2>
+        <div class="guide-content">
+          <p style="margin-bottom: 14px;">
+            Traditional online PDF merger tools require uploading your sensitive legal contracts, bank statements, and tax receipts to third-party cloud servers. This exposes confidential information to data mining, unencrypted server storage, and accidental leaks.
+          </p>
+          <p style="margin-bottom: 14px;">
+            <strong>XESTUS PDF Merger</strong> operates on a fundamentally different paradigm. Using <em>pdf-lib</em> compiled to client-side WebAssembly, your documents are parsed into binary cross-reference tables (XRef) and content streams directly inside your local browser's memory space. Merging, re-indexing page objects, and synthesizing the new PDF catalog occurs entirely on your device's CPU with <strong>zero bytes transmitted over the network</strong>.
+          </p>
+          <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #94a3b8;">
+            <strong style="color: #38bdf8;">Privacy Guarantee:</strong> Disconnect your internet Wi-Fi or turn on Airplane Mode after loading the page — the PDF merger will continue to function flawlessly offline!
+          </div>
+        </div>
+      </div>
+
+      </section>
 
         <!-- Educational Guide & FAQ Section -->
         <section class="tool-guide-section" aria-label="PDF Merge Documentation">
