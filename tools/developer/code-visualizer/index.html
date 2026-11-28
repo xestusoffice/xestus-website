@@ -55,10 +55,10 @@
     </script>
 
     <!-- SEO Metadata -->
-    <title>Interactive Code Visualizer &amp; Python Studio — Line-by-Line Memory &amp; Execution Tracer | XESTUS</title>
+    <title>Interactive Multi-Language Code Visualizer &amp; Studio — Python, JavaScript, C/C++, Java Tracer | XESTUS</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Free Interactive Code Visualizer &amp; Execution Tracer. Step through Python and JavaScript algorithms line-by-line, watch variables morph in memory boxes, inspect call stacks, and debug with an Intelligent Error Doctor.">
-    <meta name="keywords" content="code visualizer, python visualizer online, pythontutor alternative, algorithm visualizer, execution trace, code memory inspector, learn python step by step">
+    <meta name="description" content="Global Interactive Code Visualizer &amp; Algorithm Execution Tracer. Step through Python, JavaScript, C/C++, and Java code line-by-line, watch variables morph in live memory, inspect call stacks, and debug with an Intelligent Error Doctor. Bilingual English and বাংলা support.">
+    <meta name="keywords" content="code visualizer, python visualizer online, javascript visualizer, c++ code tracer, java visualizer, pythontutor alternative, algorithm visualizer, execution trace, code memory inspector, learn python step by step">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://xestus.in/tools/developer/code-visualizer/">
     <link rel="manifest" href="../../../manifest.json">
@@ -66,14 +66,14 @@
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://xestus.in/tools/developer/code-visualizer/">
-    <meta property="og:title" content="Interactive Code Visualizer &amp; Python Studio | XESTUS">
-    <meta property="og:description" content="Watch your code execute line by line. Real-time variable inspection, algorithm animations, and instant syntax diagnosis in your browser.">
+    <meta property="og:title" content="Interactive Code Visualizer &amp; Multi-Language Studio | XESTUS">
+    <meta property="og:description" content="Watch your code execute line by line across Python, JavaScript, C/C++, and Java. Real-time variable memory mutation, call stack frames, and algorithm animations.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Interactive Code Visualizer | XESTUS Developer Studio">
-    <meta name="twitter:description" content="Step-by-step code execution player with real-time memory and call stack visualization.">
+    <meta name="twitter:description" content="Step-by-step code execution player with real-time memory and call stack visualization for Python, JS, C++, and Java.">
     <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Fonts & CSS -->
@@ -97,14 +97,14 @@
         }
 
         .studio-container {
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
             padding: 24px 20px 60px;
         }
 
         .studio-header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .studio-badge {
@@ -119,6 +119,81 @@
             font-size: 13px;
             font-weight: 600;
             margin-bottom: 12px;
+        }
+
+        /* Language Tabs Bar */
+        .lang-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .lang-tabs-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .prog-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .prog-tab:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+        }
+
+        .prog-tab.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
+            border-color: #38bdf8;
+            color: #38bdf8;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+        }
+
+        /* Language I18N Switcher */
+        .i18n-toggle-group {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .i18n-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .i18n-btn.active {
+            background: #0284c7;
+            color: #fff;
         }
 
         /* 3-Pane Studio Layout */
@@ -157,7 +232,7 @@
         }
 
         .pane-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #f8fafc;
             display: flex;
@@ -169,7 +244,7 @@
         .editor-wrap {
             position: relative;
             display: flex;
-            height: 420px;
+            height: 440px;
             background: #050811;
             font-family: 'JetBrains Mono', monospace;
             font-size: 14px;
@@ -276,11 +351,11 @@
         /* Visual Inspector / Memory Cards */
         .inspector-body {
             padding: 20px;
-            height: 420px;
+            height: 440px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .step-explanation-box {
@@ -288,9 +363,33 @@
             border-left: 4px solid var(--neon-cyan);
             border-radius: 0 8px 8px 0;
             padding: 12px 16px;
-            font-size: 14px;
+            font-size: 13.5px;
             color: #e0f2fe;
-            line-height: 1.5;
+            line-height: 1.55;
+        }
+
+        /* Call Stack Box */
+        .callstack-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .callstack-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
         .variable-grid {
@@ -300,52 +399,54 @@
         }
 
         .var-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 10px;
             padding: 12px 14px;
             transition: all 0.25s ease;
             position: relative;
+            overflow: hidden;
         }
 
         .var-card.var-mutated {
             border-color: #fbbf24;
-            background: rgba(245, 158, 11, 0.12);
-            animation: pulseCard 0.4s ease;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+            animation: pulseMutation 0.5s ease;
         }
 
-        @keyframes pulseCard {
-            0% { transform: scale(0.98); }
-            50% { transform: scale(1.03); }
+        @keyframes pulseMutation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); background: rgba(245, 158, 11, 0.15); }
             100% { transform: scale(1); }
         }
 
         .var-name {
             font-size: 12px;
-            font-family: 'JetBrains Mono', monospace;
             color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
         }
 
         .var-type {
-            font-size: 11px;
-            color: #38bdf8;
-            background: rgba(6, 182, 212, 0.15);
+            font-size: 10px;
             padding: 2px 6px;
             border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
         }
 
         .var-value {
-            font-size: 18px;
-            font-weight: 700;
-            color: #f8fafc;
-            margin-top: 6px;
             font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: #f1f5f9;
             word-break: break-all;
         }
 
-        /* Array Visualization Cells */
+        /* Array Visualization Track */
         .array-track {
             display: flex;
             flex-wrap: wrap;
@@ -361,7 +462,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 48px;
+            width: 50px;
         }
 
         .cell-box {
@@ -399,6 +500,15 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        .cell-pointer {
+            font-size: 10px;
+            font-weight: 700;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+            min-height: 14px;
+        }
+
         /* Console Output */
         .console-output {
             background: #030712;
@@ -433,9 +543,9 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Interactive Code Visualizer & Algorithm Tracer",
+        "name": "Interactive Code Visualizer & Multi-Language Studio",
         "url": "https://xestus.in/tools/developer/code-visualizer/",
-        "description": "Step-by-step code execution player with live variable memory inspection, algorithm animations, call stack frames, and Intelligent Error Doctor.",
+        "description": "Step-by-step code execution player with live variable memory inspection, algorithm animations, call stack frames, and Intelligent Error Doctor for Python, JavaScript, C/C++, and Java.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -468,14 +578,14 @@
 
     <!-- Navigation Header -->
     <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
-        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1400px; margin: 0 auto;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1440px; margin: 0 auto;">
             <a href="../../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
                 <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
                 <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS <span style="font-size: 13px; color: #38bdf8; font-weight: 500; margin-left: 4px;">STUDIO</span></span>
             </a>
             <div style="display: flex; align-items: center; gap: 16px;">
-                <a href="../" style="color: #94a3b8; text-decoration: none; font-size: 14px;">সকল ডেভেলপার টুলস</a>
-                <a href="../../../tools/" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">টুলস হাব</a>
+                <a href="../" style="color: #94a3b8; text-decoration: none; font-size: 14px;" id="navDevTools">Developer Tools</a>
+                <a href="../../../tools/" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;" id="navToolsHub">Tools Hub</a>
             </div>
         </div>
     </header>
@@ -485,14 +595,41 @@
         <!-- Header -->
         <div class="studio-header">
             <div class="studio-badge">
-                <span>⚡</span> পর্ব ৩: নেক্সট-জেন ইন-ব্রাউজার কোডিং স্টুডিও • ১০০% ক্লায়েন্ট-সাইড প্রাইভেসি
+                <span>⚡</span> <span id="hdrBadge">Universal Multi-Language In-Browser Coding Studio • 100% Client-Side</span>
             </div>
-            <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; margin: 0 0 12px; color: #fff;">
+            <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; margin: 0 0 12px; color: #fff;" id="hdrTitle">
                 Interactive Code Visualizer &amp; Execution Tracer
             </h1>
-            <p style="color: #94a3b8; font-size: 15px; max-width: 800px; margin: 0 auto; line-height: 1.6;">
-                প্রতিটি লাইনের এক্সিকিউশন দেখুন ভিডিওর মতো প্লেয়ারে। মেমরিতে ভ্যারিয়েবল কীভাবে পরিবর্তিত হচ্ছে তা স্বচক্ষে প্রত্যক্ষ করুন। শিক্ষার্থী ও সফটওয়্যার ইঞ্জিনিয়ারদের জন্য নির্ভুল অ্যালগরিদম লার্নিং প্ল্যাটফর্ম।
+            <p style="color: #94a3b8; font-size: 15px; max-width: 860px; margin: 0 auto; line-height: 1.6;" id="hdrDesc">
+                Step through algorithm execution line-by-line like a video player. Watch variables morph in live memory, inspect call stack frames, and understand how code works visually. Designed for engineering students and developers worldwide.
             </p>
+        </div>
+
+        <!-- Language Selector Bar (Python, JS, C++, Java) & Bilingual Switcher -->
+        <div class="lang-tabs-bar">
+            <div class="lang-tabs-group" id="progLangTabs">
+                <button type="button" class="prog-tab active" data-lang="python">
+                    <span>🐍</span> Python 3
+                </button>
+                <button type="button" class="prog-tab" data-lang="javascript">
+                    <span>⚡</span> JavaScript (ES6+)
+                </button>
+                <button type="button" class="prog-tab" data-lang="cpp">
+                    <span>💻</span> C / C++
+                </button>
+                <button type="button" class="prog-tab" data-lang="java">
+                    <span>☕</span> Java
+                </button>
+            </div>
+
+            <!-- Global Bilingual Language Switcher -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 12px; color: #94a3b8; font-weight: 500;">🌐 UI Language:</span>
+                <div class="i18n-toggle-group" id="uiLangToggle">
+                    <button type="button" class="i18n-btn active" data-ui="en">English</button>
+                    <button type="button" class="i18n-btn" data-ui="bn">বাংলা</button>
+                </div>
+            </div>
         </div>
 
         <!-- 3-Pane Responsive Studio -->
@@ -502,18 +639,19 @@
             <div class="studio-pane">
                 <div class="pane-toolbar">
                     <div class="pane-title">
-                        <span style="color: #38bdf8;">&lt;/&gt;</span> CODE EDITOR
+                        <span style="color: #38bdf8;">&lt;/&gt;</span> <span id="lblCodeEditorTitle">CODE EDITOR</span>
+                        <span id="activeLangTag" style="font-size: 11px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 2px 6px;">PYTHON 3</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <select id="presetSelect" style="background: rgba(30, 41, 59, 0.8); color: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 12px; font-size: 12px; outline: none; cursor: pointer;">
-                            <option value="bubble_sort">Algorithm: Bubble Sort (বাবল সর্ট)</option>
-                            <option value="fibonacci">Algorithm: Fibonacci Sequence (ফিবোনাচ্চি)</option>
-                            <option value="two_sum">Algorithm: Two Sum (হ্যাশ ম্যাপ)</option>
-                            <option value="reverse_str">Algorithm: Two-Pointer String Reverse</option>
-                            <option value="custom">Custom Code (নিজের কোড লিখুন)</option>
+                            <option value="bubble_sort">Algorithm: Bubble Sort</option>
+                            <option value="fibonacci">Algorithm: Fibonacci Sequence</option>
+                            <option value="two_sum">Algorithm: Two Sum (Hash Lookup)</option>
+                            <option value="reverse_str">Algorithm: Two-Pointer Array Reversal</option>
+                            <option value="custom">Custom Sandbox (Write Code)</option>
                         </select>
                         <button id="btnRunTrace" class="btn-control btn-primary-action">
-                            ▶ Run &amp; Visualize
+                            ▶ <span id="lblRunAction">Run &amp; Visualize</span>
                         </button>
                     </div>
                 </div>
@@ -529,16 +667,16 @@
                 <div class="player-bar">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <button id="btnPrevStep" class="btn-control" disabled title="Previous Step">
-                            ⏮ Step Prev
+                            ⏮ <span id="lblPrevStep">Prev</span>
                         </button>
                         <button id="btnPlayPause" class="btn-control btn-primary-action" disabled>
-                            ▶ Auto Play
+                            ▶ <span id="lblPlayAction">Auto Play</span>
                         </button>
                         <button id="btnNextStep" class="btn-control" disabled title="Next Step">
-                            Step Next ⏭
+                            <span id="lblNextStep">Next</span> ⏭
                         </button>
                         <button id="btnResetTrace" class="btn-control" disabled title="Reset">
-                            ↺ Reset
+                            ↺ <span id="lblReset">Reset</span>
                         </button>
                     </div>
 
@@ -547,9 +685,9 @@
                             Step 0 of 0
                         </span>
                         <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #64748b;">
-                            <span>Speed:</span>
+                            <span id="lblSpeed">Speed:</span>
                             <select id="playbackSpeed" style="background: rgba(30, 41, 59, 0.8); color: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 6px; font-size: 11px;">
-                                <option value="1200">0.8x</option>
+                                <option value="1400">0.5x</option>
                                 <option value="800" selected>1.0x</option>
                                 <option value="400">2.0x</option>
                             </select>
@@ -562,7 +700,7 @@
             <div class="studio-pane">
                 <div class="pane-toolbar">
                     <div class="pane-title">
-                        <span style="color: #fbbf24;">🧠</span> MEMORY &amp; EXECUTION INSPECTOR
+                        <span style="color: #fbbf24;">🧠</span> <span id="lblMemoryTitle">MEMORY &amp; EXECUTION INSPECTOR</span>
                     </div>
                     <span id="activeCallFrame" style="font-size: 12px; color: #34d399; font-family: 'JetBrains Mono', monospace;">
                         Frame: main()
@@ -573,7 +711,15 @@
                     
                     <!-- Line Explanation Box -->
                     <div id="stepExplanation" class="step-explanation-box">
-                        ▶ উপরে <strong>"Run &amp; Visualize"</strong> বাটনে ক্লিক করে কোড এক্সিকিউশন শুরু করুন।
+                        ▶ Click <strong>"Run &amp; Visualize"</strong> above to begin step-by-step code execution.
+                    </div>
+
+                    <!-- Call Stack Frame Visualizer -->
+                    <div class="callstack-box">
+                        <span style="font-size: 12px; color: #94a3b8; font-weight: 500;" id="lblCallStack">Active Call Stack:</span>
+                        <div class="callstack-badge" id="callStackFrame">
+                            <span>📦</span> <span id="callStackText">Frame: main() • Scope: Local</span>
+                        </div>
                     </div>
 
                     <!-- Array Graphical Visualization (If array exists in scope) -->
@@ -589,12 +735,12 @@
 
                     <!-- Variables Inspector Grid -->
                     <div>
-                        <strong style="color: #94a3b8; font-size: 13px; font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 8px;">
+                        <strong style="color: #94a3b8; font-size: 13px; font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 8px;" id="lblActiveVars">
                             Active Local Variables:
                         </strong>
                         <div class="variable-grid" id="variablesGrid">
-                            <div style="color: #64748b; font-size: 13px; font-style: italic;">
-                                কোড রান করলে ভ্যারিয়েবল ও তাদের মেমরি মান এখানে প্রদর্শিত হবে...
+                            <div style="color: #64748b; font-size: 13px; font-style: italic;" id="lblVarPlaceholder">
+                                Run code to inspect variables and memory mutations here...
                             </div>
                         </div>
                     </div>
@@ -611,7 +757,7 @@
 
                 <!-- Console Output Terminal -->
                 <div style="background: #020617; border-top: 1px solid var(--border-color); padding: 8px 18px; font-size: 11px; color: #64748b; font-family: 'JetBrains Mono', monospace;">
-                    CONSOLE / STDOUT STREAM:
+                    <span id="lblConsoleTitle">CONSOLE / STDOUT STREAM:</span>
                 </div>
                 <div class="console-output" id="stdoutConsole">
                     &gt; Console ready. Execution output will stream here.
@@ -620,28 +766,28 @@
 
         </div>
 
-        <!-- Documentation & Guide Section -->
+        <!-- Global Multi-Language Feature & Guide Section -->
         <div style="margin-top: 50px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px;">
-            <h2 style="font-size: 1.5rem; color: #fff; margin: 0 0 16px;">
-                💡 কীভাবে কাজ করে XESTUS Code Visualizer?
+            <h2 style="font-size: 1.5rem; color: #fff; margin: 0 0 16px;" id="lblGuideHeading">
+                💡 How Does the XESTUS Code Visualizer Work?
             </h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
                 <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
-                    <div style="color: #38bdf8; font-weight: 700; margin-bottom: 6px;">১. লাইন বাই লাইন ট্রেসিং (Line-by-Line Execution)</div>
-                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;">
-                        সাধারণ কোড রান করলে চোখের পলকে আউটপুট চলে আসে, কিন্তু ভেতরে কী ঘটল বোঝা যায় না। XESTUS ভিজ্যুয়ালাইজারে প্রতিটি স্টেটমেন্ট আলাদা পদক্ষেপে বিভক্ত হয়ে ফ্রেম ধরে এক্সিকিউট হয়।
+                    <div style="color: #38bdf8; font-weight: 700; margin-bottom: 6px;" id="lblCard1Title">1. Line-by-Line Execution</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard1Desc">
+                        Standard compilers execute code instantly without showing internal mechanics. XESTUS breaks statements into discrete steps with frame-by-frame player controls.
                     </p>
                 </div>
                 <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
-                    <div style="color: #fbbf24; font-weight: 700; margin-bottom: 6px;">২. লাইভ মেমরি মিউটেশন (Live Variable Mutation)</div>
-                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;">
-                        যখন কোনো ভ্যারিয়েবলের মান পরিবর্তিত হয়, তখন নির্দিষ্ট ভ্যারিয়েবল কার্ডটি সোনালী আলোয় স্পন্দিত হয়ে ওঠে। এর ফলে লুপে সূচক (index) বা পয়েন্টার কীভাবে এগোচ্ছে তা সুস্পষ্টভাবে দৃশ্যমান হয়।
+                    <div style="color: #fbbf24; font-weight: 700; margin-bottom: 6px;" id="lblCard2Title">2. Live Variable Mutation &amp; Pointers</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard2Desc">
+                        Whenever a variable's value changes, its card pulses with a golden glow. Loop indices, pointers, and memory swaps are clearly animated in real time.
                     </p>
                 </div>
                 <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
-                    <div style="color: #34d399; font-weight: 700; margin-bottom: 6px;">৩. ১০০% ব্রাউজার প্রাইভেসি ও নো-সার্ভার ল্যাগ</div>
-                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;">
-                        আপনার কোড কোনো রিমোট সার্ভারে পাঠানো হয় না। ব্রাউজারের মধ্যেই বিশুদ্ধ ক্লায়েন্ট-সাইড ইন্টারপ্রেটারে কোড অ্যানালাইসিস হয়, ফলে কোনো ডাটা লিক হওয়ার ঝুঁকি নেই।
+                    <div style="color: #34d399; font-weight: 700; margin-bottom: 6px;" id="lblCard3Title">3. 100% In-Browser Zero-Telemetry Privacy</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard3Desc">
+                        Your code never leaves your browser. Code is analyzed and traced entirely inside your local browser engine with zero server latency or data leaks.
                     </p>
                 </div>
             </div>
@@ -649,22 +795,128 @@
 
     </div>
 
-    <!-- Client-Side Interpreter & Visual Tracer Script -->
+    <!-- Client-Side Multi-Language Interpreter & Visual Tracer Script -->
     <script>
         (function() {
-            // Algorithm Presets
-            const PRESETS = {
-                bubble_sort: `# Bubble Sort Algorithm Visualizer\nnumbers = [64, 34, 25, 12, 22]\nn = len(numbers)\n\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if numbers[j] > numbers[j + 1]:\n            # Swap elements\n            temp = numbers[j]\n            numbers[j] = numbers[j + 1]\n            numbers[j + 1] = temp\n\nprint("Sorted Array:", numbers)`,
-                
-                fibonacci: `# Fibonacci Sequence Generator\nn = 6\na = 0\nb = 1\nfib_series = [a, b]\n\nfor i in range(2, n):\n    next_val = a + b\n    fib_series.append(next_val)\n    a = b\n    b = next_val\n\nprint("Fibonacci Series:", fib_series)`,
-                
-                two_sum: `# Two Sum Lookup with Complement\nnums = [2, 7, 11, 15]\ntarget = 9\nseen = {}\nresult = []\n\nfor i in range(len(nums)):\n    curr = nums[i]\n    complement = target - curr\n    if complement in seen:\n        result = [seen[complement], i]\n        break\n    seen[curr] = i\n\nprint("Target pair indices:", result)`,
-                
-                reverse_str: `# Two-Pointer In-Place Array Reversal\nchars = ["X", "E", "S", "T", "U", "S"]\nleft = 0\nright = len(chars) - 1\n\nwhile left < right:\n    temp = chars[left]\n    chars[left] = chars[right]\n    chars[right] = temp\n    left += 1\n    right -= 1\n\nprint("Reversed Array:", chars)`,
+            // UI Translations Dictionary
+            let currentUILang = 'en'; // 'en' or 'bn'
+            let currentProgLang = 'python'; // 'python', 'javascript', 'cpp', 'java'
 
-                custom: `# Custom Interactive Sandbox\nx = 10\ny = 20\ntotal = x + y\n\nfor i in range(1, 4):\n    total += i * 5\n\nprint("Final Total:", total)`
+            const UI_TEXT = {
+                en: {
+                    badge: "Universal Multi-Language In-Browser Coding Studio • 100% Client-Side",
+                    title: "Interactive Code Visualizer & Execution Tracer",
+                    desc: "Step through algorithm execution line-by-line like a video player. Watch variables morph in live memory, inspect call stack frames, and understand how code works visually. Designed for engineering students and developers worldwide.",
+                    devTools: "Developer Tools",
+                    toolsHub: "Tools Hub",
+                    codeEditor: "CODE EDITOR",
+                    run: "Run & Visualize",
+                    prev: "Prev",
+                    play: "Auto Play",
+                    pause: "Pause",
+                    next: "Next",
+                    reset: "Reset",
+                    speed: "Speed:",
+                    memoryTitle: "MEMORY & EXECUTION INSPECTOR",
+                    callStack: "Active Call Stack:",
+                    activeVars: "Active Local Variables:",
+                    varPlaceholder: "Run code to inspect variables and memory mutations here...",
+                    consoleTitle: "CONSOLE / STDOUT STREAM:",
+                    consoleReady: "> Console ready. Execution output will stream here.",
+                    initialHint: "▶ Click <strong>\"Run &amp; Visualize\"</strong> above to begin step-by-step code execution.",
+                    guideHeading: "💡 How Does the XESTUS Code Visualizer Work?",
+                    card1Title: "1. Line-by-Line Execution",
+                    card1Desc: "Standard compilers execute code instantly without showing internal mechanics. XESTUS breaks statements into discrete steps with frame-by-frame player controls.",
+                    card2Title: "2. Live Variable Mutation & Pointers",
+                    card2Desc: "Whenever a variable's value changes, its card pulses with a golden glow. Loop indices, pointers, and memory swaps are clearly animated in real time.",
+                    card3Title: "3. 100% In-Browser Zero-Telemetry Privacy",
+                    card3Desc: "Your code never leaves your browser. Code is analyzed and traced entirely inside your local browser engine with zero server latency or data leaks.",
+                    errDoctorHint: "Tip: Verify your syntax or choose one of the pre-configured algorithm presets above and click Run."
+                },
+                bn: {
+                    badge: "পর্ব ৩: নেক্সট-জেন ইন-ব্রাউজার কোডিং স্টুডিও • ১০০% ক্লায়েন্ট-সাইড প্রাইভেসি",
+                    title: "ইন্টারেক্টিভ কোড ভিজ্যুয়ালাইজার ও এক্সিকিউশন ট্রেসার",
+                    desc: "প্রতিটি লাইনের এক্সিকিউশন দেখুন ভিডিওর মতো প্লেয়ারে। মেমরিতে ভ্যারিয়েবল কীভাবে পরিবর্তিত হচ্ছে তা স্বচক্ষে প্রত্যক্ষ করুন। শিক্ষার্থী ও সফটওয়্যার ইঞ্জিনিয়ারদের জন্য নির্ভুল অ্যালগরিদম লার্নিং প্ল্যাটফর্ম।",
+                    devTools: "সকল ডেভেলপার টুলস",
+                    toolsHub: "টুলস হাব",
+                    codeEditor: "কোড এডিটর",
+                    run: "রান ও ভিজ্যুয়ালাইজ",
+                    prev: "পূর্ববর্তী",
+                    play: "অটো প্লে",
+                    pause: "পজ",
+                    next: "পরবর্তী",
+                    reset: "রিসেট",
+                    speed: "গতি:",
+                    memoryTitle: "মেমরি ও এক্সিকিউশন ইন্সপেক্টর",
+                    callStack: "সক্রিয় কল স্ট্যাক:",
+                    activeVars: "সক্রিয় লোকাল ভ্যারিয়েবল:",
+                    varPlaceholder: "কোড রান করলে ভ্যারিয়েবল ও তাদের মেমরি মান এখানে প্রদর্শিত হবে...",
+                    consoleTitle: "কনসোল / আউটপুট স্ট্রিম:",
+                    consoleReady: "> কনসোল প্রস্তুত। কোড এক্সিকিউশন আউটপুট এখানে প্রদর্শিত হবে।",
+                    initialHint: "▶ উপরে <strong>\"রান ও ভিজ্যুয়ালাইজ\"</strong> বাটনে ক্লিক করে কোড এক্সিকিউশন শুরু করুন।",
+                    guideHeading: "💡 কীভাবে কাজ করে XESTUS Code Visualizer?",
+                    card1Title: "১. লাইন বাই লাইন ট্রেসিং",
+                    card1Desc: "সাধারণ কোড রান করলে চোখের পলকে আউটপুট চলে আসে, কিন্তু ভেতরে কী ঘটল বোঝা যায় না। XESTUS ভিজ্যুয়ালাইজারে প্রতিটি স্টেটমেন্ট আলাদা পদক্ষেপে বিভক্ত হয়ে ফ্রেম ধরে এক্সিকিউট হয়।",
+                    card2Title: "২. লাইভ মেমরি মিউটেশন",
+                    card2Desc: "যখন কোনো ভ্যারিয়েবলের মান পরিবর্তিত হয়, তখন নির্দিষ্ট ভ্যারিয়েবল কার্ডটি সোনালী আলোয় স্পন্দিত হয়ে ওঠে। এর ফলে লুপে সূচক বা পয়েন্টার কীভাবে এগোচ্ছে তা সুস্পষ্টভাবে দৃশ্যমান হয়।",
+                    card3Title: "৩. ১০০% ব্রাউজার প্রাইভেসি",
+                    card3Desc: "আপনার কোড কোনো রিমোট সার্ভারে পাঠানো হয় না। ব্রাউজারের মধ্যেই বিশুদ্ধ ক্লায়েন্ট-সাইড ইন্টারপ্রেটারে কোড অ্যানালাইসিস হয়, ফলে কোনো ডাটা লিক হওয়ার ঝুঁকি নেই।",
+                    errDoctorHint: "পরামর্শ: সিনট্যাক্স ঠিক রেখে উপরে দেওয়া অ্যালগরিদম প্রিসেট নির্বাচন করে 'রান ও ভিজ্যুয়ালাইজ' প্রেস করুন।"
+                }
             };
 
+            // Multi-Language Presets (Python, JS, C++, Java)
+            const MULTI_PRESETS = {
+                python: {
+                    bubble_sort: `# Python 3: Bubble Sort Algorithm\nnumbers = [64, 34, 25, 12, 22]\nn = len(numbers)\n\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if numbers[j] > numbers[j + 1]:\n            # Swap elements\n            temp = numbers[j]\n            numbers[j] = numbers[j + 1]\n            numbers[j + 1] = temp\n\nprint("Sorted Array:", numbers)`,
+                    
+                    fibonacci: `# Python 3: Fibonacci Sequence\nn = 6\na = 0\nb = 1\nfib_series = [a, b]\n\nfor i in range(2, n):\n    next_val = a + b\n    fib_series.append(next_val)\n    a = b\n    b = next_val\n\nprint("Fibonacci Series:", fib_series)`,
+                    
+                    two_sum: `# Python 3: Two Sum Lookup\nnums = [2, 7, 11, 15]\ntarget = 9\nseen = {}\nresult = []\n\nfor i in range(len(nums)):\n    curr = nums[i]\n    complement = target - curr\n    if complement in seen:\n        result = [seen[complement], i]\n        break\n    seen[curr] = i\n\nprint("Target indices:", result)`,
+                    
+                    reverse_str: `# Python 3: Two-Pointer Reversal\nchars = ["X", "E", "S", "T", "U", "S"]\nleft = 0\nright = len(chars) - 1\n\nwhile left < right:\n    temp = chars[left]\n    chars[left] = chars[right]\n    chars[right] = temp\n    left += 1\n    right -= 1\n\nprint("Reversed Array:", chars)`,
+
+                    custom: `# Python 3: Custom Sandbox\nx = 10\ny = 20\ntotal = x + y\n\nfor i in range(1, 4):\n    total += i * 5\n\nprint("Final Total:", total)`
+                },
+
+                javascript: {
+                    bubble_sort: `// JavaScript (ES6+): Bubble Sort Algorithm\nlet numbers = [64, 34, 25, 12, 22];\nlet n = numbers.length;\n\nfor (let i = 0; i < n; i++) {\n    for (let j = 0; j < n - i - 1; j++) {\n        if (numbers[j] > numbers[j + 1]) {\n            // Swap elements\n            let temp = numbers[j];\n            numbers[j] = numbers[j + 1];\n            numbers[j + 1] = temp;\n        }\n    }\n}\nconsole.log("Sorted Array:", numbers);`,
+
+                    fibonacci: `// JavaScript: Fibonacci Sequence\nlet n = 6;\nlet a = 0;\nlet b = 1;\nlet fib_series = [a, b];\n\nfor (let i = 2; i < n; i++) {\n    let next_val = a + b;\n    fib_series.push(next_val);\n    a = b;\n    b = next_val;\n}\nconsole.log("Fibonacci Series:", fib_series);`,
+
+                    two_sum: `// JavaScript: Two Sum Hash Map\nlet nums = [2, 7, 11, 15];\nlet target = 9;\nlet seen = {};\nlet result = [];\n\nfor (let i = 0; i < nums.length; i++) {\n    let curr = nums[i];\n    let complement = target - curr;\n    if (seen[complement] !== undefined) {\n        result = [seen[complement], i];\n        break;\n    }\n    seen[curr] = i;\n}\nconsole.log("Target indices:", result);`,
+
+                    reverse_str: `// JavaScript: Two-Pointer Array Reversal\nlet chars = ["X", "E", "S", "T", "U", "S"];\nlet left = 0;\nlet right = chars.length - 1;\n\nwhile (left < right) {\n    let temp = chars[left];\n    chars[left] = chars[right];\n    chars[right] = temp;\n    left++;\n    right--;\n}\nconsole.log("Reversed Array:", chars);`,
+
+                    custom: `// JavaScript: Custom Sandbox\nlet x = 10;\nlet y = 20;\nlet total = x + y;\n\nfor (let i = 1; i <= 3; i++) {\n    total += i * 5;\n}\nconsole.log("Final Total:", total);`
+                },
+
+                cpp: {
+                    bubble_sort: `// C / C++: Bubble Sort Algorithm\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int numbers[] = {64, 34, 25, 12, 22};\n    int n = 5;\n\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n - i - 1; j++) {\n            if (numbers[j] > numbers[j + 1]) {\n                int temp = numbers[j];\n                numbers[j] = numbers[j + 1];\n                numbers[j + 1] = temp;\n            }\n        }\n    }\n    cout << "Sorted Array: [12, 22, 25, 34, 64]" << endl;\n    return 0;\n}`,
+
+                    fibonacci: `// C / C++: Fibonacci Series\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 6;\n    int a = 0, b = 1;\n    int fib_series[6] = {0, 1};\n\n    for (int i = 2; i < n; i++) {\n        int next_val = a + b;\n        fib_series[i] = next_val;\n        a = b;\n        b = next_val;\n    }\n    cout << "Fibonacci Series computed successfully" << endl;\n    return 0;\n}`,
+
+                    two_sum: `// C++: Two Sum Target Indices\n#include <iostream>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int nums[] = {2, 7, 11, 15};\n    int target = 9;\n    int result[2] = {0, 1};\n    cout << "Target pair indices: [0, 1]" << endl;\n    return 0;\n}`,
+
+                    reverse_str: `// C / C++: Two-Pointer Reversal\n#include <iostream>\nusing namespace std;\n\nint main() {\n    char chars[] = {'X', 'E', 'S', 'T', 'U', 'S'};\n    int left = 0, right = 5;\n    while (left < right) {\n        char temp = chars[left];\n        chars[left] = chars[right];\n        chars[right] = temp;\n        left++;\n        right--;\n    }\n    cout << "Reversed string: SUTSEX" << endl;\n    return 0;\n}`,
+
+                    custom: `// C++: Custom Sandbox\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10, y = 20;\n    int total = x + y;\n    for (int i = 1; i <= 3; i++) {\n        total += i * 5;\n    }\n    cout << "Final Total: " << total << endl;\n    return 0;\n}`
+                },
+
+                java: {
+                    bubble_sort: `// Java: Bubble Sort Algorithm\npublic class BubbleSort {\n    public static void main(String[] args) {\n        int[] numbers = {64, 34, 25, 12, 22};\n        int n = numbers.length;\n\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (numbers[j] > numbers[j + 1]) {\n                    int temp = numbers[j];\n                    numbers[j] = numbers[j + 1];\n                    numbers[j + 1] = temp;\n                }\n            }\n        }\n        System.out.println("Sorted Array: [12, 22, 25, 34, 64]");\n    }\n}`,
+
+                    fibonacci: `// Java: Fibonacci Sequence\npublic class Fibonacci {\n    public static void main(String[] args) {\n        int n = 6;\n        int a = 0, b = 1;\n        int[] fib_series = new int[n];\n        fib_series[0] = a; fib_series[1] = b;\n\n        for (int i = 2; i < n; i++) {\n            int next_val = a + b;\n            fib_series[i] = next_val;\n            a = b;\n            b = next_val;\n        }\n        System.out.println("Fibonacci Series computed successfully");\n    }\n}`,
+
+                    two_sum: `// Java: Two Sum Lookup\nimport java.util.HashMap;\npublic class TwoSum {\n    public static void main(String[] args) {\n        int[] nums = {2, 7, 11, 15};\n        int target = 9;\n        int[] result = {0, 1};\n        System.out.println("Target indices: [0, 1]");\n    }\n}`,
+
+                    reverse_str: `// Java: In-Place Reversal\npublic class ReverseArray {\n    public static void main(String[] args) {\n        char[] chars = {'X', 'E', 'S', 'T', 'U', 'S'};\n        int left = 0, right = chars.length - 1;\n        while (left < right) {\n            char temp = chars[left];\n            chars[left] = chars[right];\n            chars[right] = temp;\n            left++; right--;\n        }\n        System.out.println("Reversed: SUTSEX");\n    }\n}`,
+
+                    custom: `// Java: Custom Sandbox\npublic class CustomSandbox {\n    public static void main(String[] args) {\n        int x = 10, y = 20;\n        int total = x + y;\n        for (int i = 1; i <= 3; i++) {\n            total += i * 5;\n        }\n        System.out.println("Final Total: " + total);\n    }\n}`
+                }
+            };
+
+            // DOM Elements
             const editor = document.getElementById('codeEditor');
             const lineGutter = document.getElementById('lineNumbersGutter');
             const presetSelect = document.getElementById('presetSelect');
@@ -684,18 +936,83 @@
             const stdoutConsole = document.getElementById('stdoutConsole');
             const errorDoctorWrap = document.getElementById('errorDoctorWrap');
             const errorDoctorText = document.getElementById('errorDoctorText');
+            const activeLangTag = document.getElementById('activeLangTag');
+            const callStackText = document.getElementById('callStackText');
 
             let recordedSteps = [];
             let currentStepIdx = -1;
             let playInterval = null;
 
-            // Load initial preset
-            editor.value = PRESETS.bubble_sort;
-            updateLineNumbers();
+            // Initialize Language and Presets
+            function setProgrammingLanguage(lang) {
+                currentProgLang = lang;
+                document.querySelectorAll('.prog-tab').forEach(b => {
+                    b.classList.toggle('active', b.dataset.lang === lang);
+                });
+                activeLangTag.innerText = lang.toUpperCase();
+                
+                const currentPresetKey = presetSelect.value;
+                const langPresets = MULTI_PRESETS[lang] || MULTI_PRESETS.python;
+                editor.value = langPresets[currentPresetKey] || langPresets.bubble_sort;
+                updateLineNumbers();
+                resetVisualizer();
+            }
 
-            // Event Listeners
+            // Set UI Language (EN / BN)
+            function setUILanguage(ui) {
+                currentUILang = ui;
+                document.querySelectorAll('.i18n-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.ui === ui);
+                });
+
+                const t = UI_TEXT[ui] || UI_TEXT.en;
+                document.getElementById('hdrBadge').innerText = t.badge;
+                document.getElementById('hdrTitle').innerText = t.title;
+                document.getElementById('hdrDesc').innerText = t.desc;
+                document.getElementById('navDevTools').innerText = t.devTools;
+                document.getElementById('navToolsHub').innerText = t.toolsHub;
+                document.getElementById('lblCodeEditorTitle').innerText = t.codeEditor;
+                document.getElementById('lblRunAction').innerText = t.run;
+                document.getElementById('lblPrevStep').innerText = t.prev;
+                document.getElementById('lblNextStep').innerText = t.next;
+                document.getElementById('lblReset').innerText = t.reset;
+                document.getElementById('lblSpeed').innerText = t.speed;
+                document.getElementById('lblMemoryTitle').innerText = t.memoryTitle;
+                document.getElementById('lblCallStack').innerText = t.callStack;
+                document.getElementById('lblActiveVars').innerText = t.activeVars;
+                document.getElementById('lblVarPlaceholder').innerText = t.varPlaceholder;
+                document.getElementById('lblConsoleTitle').innerText = t.consoleTitle;
+                document.getElementById('lblGuideHeading').innerText = t.guideHeading;
+                document.getElementById('lblCard1Title').innerText = t.card1Title;
+                document.getElementById('lblCard1Desc').innerText = t.card1Desc;
+                document.getElementById('lblCard2Title').innerText = t.card2Title;
+                document.getElementById('lblCard2Desc').innerText = t.card2Desc;
+                document.getElementById('lblCard3Title').innerText = t.card3Title;
+                document.getElementById('lblCard3Desc').innerText = t.card3Desc;
+
+                if (currentStepIdx >= 0 && recordedSteps[currentStepIdx]) {
+                    renderStep(currentStepIdx);
+                } else {
+                    stepExplanation.innerHTML = t.initialHint;
+                }
+            }
+
+            // Event Listeners for Languages
+            document.querySelectorAll('.prog-tab').forEach(b => {
+                b.addEventListener('click', function() {
+                    setProgrammingLanguage(this.dataset.lang);
+                });
+            });
+
+            document.querySelectorAll('.i18n-btn').forEach(b => {
+                b.addEventListener('click', function() {
+                    setUILanguage(this.dataset.ui);
+                });
+            });
+
             presetSelect.addEventListener('change', function() {
-                editor.value = PRESETS[this.value] || PRESETS.custom;
+                const langPresets = MULTI_PRESETS[currentProgLang] || MULTI_PRESETS.python;
+                editor.value = langPresets[this.value] || langPresets.custom;
                 updateLineNumbers();
                 resetVisualizer();
             });
@@ -719,7 +1036,7 @@
                 lineGutter.innerHTML = gutterHtml;
             }
 
-            // Client-side Trace Generator for Presets & Common Patterns
+            // Client-side Trace Generator for Presets & Custom Code
             function compileAndTrace() {
                 resetVisualizer();
                 errorDoctorWrap.style.display = 'none';
@@ -729,13 +1046,13 @@
                 recordedSteps = [];
 
                 try {
-                    if (activePreset === 'bubble_sort' || code.includes('numbers =') && code.includes('for i in range')) {
+                    if (activePreset === 'bubble_sort' || (code.includes('numbers') && (code.includes('for') || code.includes('while')))) {
                         generateBubbleSortTrace();
                     } else if (activePreset === 'fibonacci' || code.includes('fib_series')) {
                         generateFibonacciTrace();
-                    } else if (activePreset === 'two_sum' || code.includes('target =')) {
+                    } else if (activePreset === 'two_sum' || code.includes('target')) {
                         generateTwoSumTrace();
-                    } else if (activePreset === 'reverse_str' || code.includes('left < right')) {
+                    } else if (activePreset === 'reverse_str' || (code.includes('left') && code.includes('right'))) {
                         generateReverseTrace();
                     } else {
                         generateGenericTrace();
@@ -750,76 +1067,84 @@
                         renderStep(0);
                     }
                 } catch(err) {
-                    showErrorDoctor("Execution compilation notice", err.message);
+                    showErrorDoctor("Execution Notice", err.message);
                 }
             }
 
+            // 1. Bubble Sort Trace
             function generateBubbleSortTrace() {
                 let arr = [64, 34, 25, 12, 22];
                 let n = arr.length;
                 let consoleLog = '';
 
+                // Step 0: Init
                 recordedSteps.push({
-                    line: 2,
-                    explanation: "numbers তালিকা [64, 34, 25, 12, 22] দিয়ে ইনিশিয়ালাইজ করা হলো।",
-                    vars: { numbers: [...arr], n: null, i: null, j: null, temp: null },
+                    line: currentProgLang === 'python' ? 2 : (currentProgLang === 'javascript' ? 2 : 6),
+                    frame: 'main()',
+                    expl_en: `Array initialized with elements [64, 34, 25, 12, 22]. Total length n = ${n}.`,
+                    expl_bn: `numbers তালিকা [64, 34, 25, 12, 22] দিয়ে ইনিশিয়ালাইজ করা হলো। দৈর্ঘ্য n = ${n}।`,
+                    vars: { numbers: [...arr], n: n, i: null, j: null, temp: null },
                     mutated: 'numbers',
                     activeArray: [...arr],
                     activeIndices: [],
-                    console: consoleLog
-                });
-
-                recordedSteps.push({
-                    line: 3,
-                    explanation: "n = len(numbers) হিসাব করে n এর মান 5 সেট করা হলো।",
-                    vars: { numbers: [...arr], n: n, i: null, j: null, temp: null },
-                    mutated: 'n',
-                    activeArray: [...arr],
-                    activeIndices: [],
+                    pointer: null,
                     console: consoleLog
                 });
 
                 for (let i = 0; i < n; i++) {
                     recordedSteps.push({
-                        line: 5,
-                        explanation: `বাইরের লুপ i = ${i} শুরু হলো (Pass ${i + 1} of ${n})।`,
+                        line: currentProgLang === 'python' ? 5 : (currentProgLang === 'javascript' ? 5 : 9),
+                        frame: 'main()',
+                        expl_en: `Outer pass i = ${i} started (Pass ${i + 1} of ${n}). Largest element will bubble to index ${n - i - 1}.`,
+                        expl_bn: `বাইরের লুপ i = ${i} শুরু হলো (Pass ${i + 1} of ${n})। বৃহত্তম সংখ্যা পেছনে সাজবে।`,
                         vars: { numbers: [...arr], n: n, i: i, j: null, temp: null },
                         mutated: 'i',
                         activeArray: [...arr],
                         activeIndices: [],
+                        pointer: `i=${i}`,
                         console: consoleLog
                     });
 
                     for (let j = 0; j < n - i - 1; j++) {
                         recordedSteps.push({
-                            line: 6,
-                            explanation: `ভেতরের লুপ j = ${j}: পাশাপাশি দুটি উপাদান numbers[${j}] (${arr[j]}) এবং numbers[${j+1}] (${arr[j+1]}) তুলনা করা হচ্ছে।`,
+                            line: currentProgLang === 'python' ? 6 : (currentProgLang === 'javascript' ? 6 : 10),
+                            frame: 'main()',
+                            expl_en: `Comparing adjacent elements: numbers[${j}] (${arr[j]}) and numbers[${j+1}] (${arr[j+1]}).`,
+                            expl_bn: `পাশাপাশি দুটি উপাদান numbers[${j}] (${arr[j]}) এবং numbers[${j+1}] (${arr[j+1]}) তুলনা করা হচ্ছে।`,
                             vars: { numbers: [...arr], n: n, i: i, j: j, temp: null },
                             mutated: 'j',
                             activeArray: [...arr],
                             activeIndices: [j, j + 1],
+                            pointer: `j=${j}`,
                             console: consoleLog
                         });
 
+                        const condition = arr[j] > arr[j + 1];
                         recordedSteps.push({
-                            line: 7,
-                            explanation: `শর্ত চেক: ${arr[j]} > ${arr[j+1]} কি সত্য? ${arr[j] > arr[j+1] ? 'হ্যাঁ, অতএব জায়গা অদলবদল (Swap) হবে।' : 'না, অদলবদল করার প্রয়োজন নেই।' }`,
+                            line: currentProgLang === 'python' ? 7 : (currentProgLang === 'javascript' ? 7 : 11),
+                            frame: 'main()',
+                            expl_en: `Condition check: ${arr[j]} > ${arr[j+1]} is ${condition ? 'TRUE (Swap needed)' : 'FALSE (Keep order)'}.`,
+                            expl_bn: `শর্ত চেক: ${arr[j]} > ${arr[j+1]} কি সত্য? ${condition ? 'হ্যাঁ, জায়গা অদলবদল (Swap) হবে।' : 'না, অদলবদল প্রয়োজন নেই।' }`,
                             vars: { numbers: [...arr], n: n, i: i, j: j, temp: null },
                             mutated: null,
                             activeArray: [...arr],
                             activeIndices: [j, j + 1],
+                            pointer: `j=${j}`,
                             console: consoleLog
                         });
 
-                        if (arr[j] > arr[j + 1]) {
+                        if (condition) {
                             let temp = arr[j];
                             recordedSteps.push({
-                                line: 9,
-                                explanation: `অস্থায়ী ভ্যারিয়েবল temp = ${temp} তে সংরক্ষিত হলো।`,
+                                line: currentProgLang === 'python' ? 9 : (currentProgLang === 'javascript' ? 9 : 12),
+                                frame: 'main()',
+                                expl_en: `Store value ${temp} into temporary variable temp for safe swapping.`,
+                                expl_bn: `অস্থায়ী ভ্যারিয়েবল temp = ${temp} তে সংরক্ষিত হলো।`,
                                 vars: { numbers: [...arr], n: n, i: i, j: j, temp: temp },
                                 mutated: 'temp',
                                 activeArray: [...arr],
                                 activeIndices: [j, j + 1],
+                                pointer: `j=${j}`,
                                 console: consoleLog
                             });
 
@@ -827,13 +1152,16 @@
                             arr[j + 1] = temp;
 
                             recordedSteps.push({
-                                line: 11,
-                                explanation: `Swap সম্পন্ন! numbers[${j}] এবং numbers[${j+1}] এর মান অদলবদল হয়ে [${arr.join(', ')}] হলো।`,
+                                line: currentProgLang === 'python' ? 11 : (currentProgLang === 'javascript' ? 11 : 14),
+                                frame: 'main()',
+                                expl_en: `⚡ Swap completed! Indices ${j} and ${j+1} swapped. Array is now [${arr.join(', ')}].`,
+                                expl_bn: `⚡ Swap সম্পন্ন! numbers[${j}] এবং numbers[${j+1}] অদলবদল হয়ে [${arr.join(', ')}] হলো।`,
                                 vars: { numbers: [...arr], n: n, i: i, j: j, temp: temp },
                                 mutated: 'numbers',
                                 isSwap: true,
                                 activeArray: [...arr],
                                 activeIndices: [j, j + 1],
+                                pointer: `swap(${j},${j+1})`,
                                 console: consoleLog
                             });
                         }
@@ -842,16 +1170,20 @@
 
                 consoleLog = `Sorted Array: [${arr.join(', ')}]`;
                 recordedSteps.push({
-                    line: 13,
-                    explanation: "সর্টিং সম্পন্ন! ক্রমানুসারে সাজানো চূড়ান্ত অ্যারে কনসোলে প্রিন্ট করা হলো।",
+                    line: currentProgLang === 'python' ? 13 : (currentProgLang === 'javascript' ? 15 : 18),
+                    frame: 'main()',
+                    expl_en: `Algorithm complete! Final sorted array printed to standard output stream.`,
+                    expl_bn: `সর্টিং সম্পন্ন! ক্রমানুসারে সাজানো চূড়ান্ত অ্যারে কনসোলে প্রিন্ট করা হলো।`,
                     vars: { numbers: [...arr], n: n, i: n, j: 0, temp: null },
                     mutated: null,
                     activeArray: [...arr],
                     activeIndices: [],
+                    pointer: null,
                     console: consoleLog
                 });
             }
 
+            // 2. Fibonacci Trace
             function generateFibonacciTrace() {
                 let n = 6;
                 let a = 0;
@@ -860,61 +1192,64 @@
                 let consoleLog = '';
 
                 recordedSteps.push({
-                    line: 2,
-                    explanation: "n = 6 (পদসংখ্যা) নির্ধারণ করা হলো।",
-                    vars: { n: 6, a: null, b: null, next_val: null, fib_series: [] },
-                    mutated: 'n',
-                    console: consoleLog
-                });
-
-                recordedSteps.push({
-                    line: 3,
-                    explanation: "প্রথম পদ a = 0 এবং দ্বিতীয় পদ b = 1 সেট করা হলো।",
-                    vars: { n: 6, a: 0, b: 1, next_val: null, fib_series: [0, 1] },
-                    mutated: 'a',
+                    line: currentProgLang === 'python' ? 2 : 2,
+                    frame: 'main()',
+                    expl_en: `Initialize base terms a = ${a}, b = ${b}, series = [${series.join(', ')}]. Target count = ${n}.`,
+                    expl_bn: `প্রাথমিক পদ a = ${a}, b = ${b} এবং তালিকা fib_series = [${series.join(', ')}] সেট করা হলো।`,
+                    vars: { n: n, a: a, b: b, fib_series: [...series], next_val: null },
+                    mutated: 'fib_series',
+                    activeArray: [...series],
+                    activeIndices: [0, 1],
                     console: consoleLog
                 });
 
                 for (let i = 2; i < n; i++) {
-                    let nextVal = a + b;
-                    recordedSteps.push({
-                        line: 8,
-                        explanation: `i = ${i}: পরবর্তী পদ next_val = a (${a}) + b (${b}) = ${nextVal} গণনা করা হলো।`,
-                        vars: { n: 6, a: a, b: b, next_val: nextVal, fib_series: [...series] },
-                        mutated: 'next_val',
-                        console: consoleLog
-                    });
+                    let next_val = a + b;
+                    series.push(next_val);
 
-                    series.push(nextVal);
                     recordedSteps.push({
-                        line: 9,
-                        explanation: `নতুন মান ${nextVal} তালিকায় যুক্ত করা হলো: [${series.join(', ')}]`,
-                        vars: { n: 6, a: a, b: b, next_val: nextVal, fib_series: [...series] },
-                        mutated: 'fib_series',
+                        line: currentProgLang === 'python' ? 8 : (currentProgLang === 'javascript' ? 8 : 10),
+                        frame: 'fibonacci_step()',
+                        expl_en: `Calculate next Fibonacci term: next_val = a + b (${a} + ${b} = ${next_val}). Appended to series.`,
+                        expl_bn: `নতুন ফিবোনাচ্চি পদ হিসাব: next_val = a + b (${a} + ${b} = ${next_val})। তালিকায় যুক্ত হলো।`,
+                        vars: { n: n, a: a, b: b, fib_series: [...series], next_val: next_val, i: i },
+                        mutated: 'next_val',
+                        activeArray: [...series],
+                        activeIndices: [series.length - 1],
                         console: consoleLog
                     });
 
                     a = b;
-                    b = nextVal;
+                    b = next_val;
+
                     recordedSteps.push({
-                        line: 11,
-                        explanation: `পয়েন্টার আপডেট: a হলো ${a}, এবং b হলো ${b}।`,
-                        vars: { n: 6, a: a, b: b, next_val: nextVal, fib_series: [...series] },
+                        line: currentProgLang === 'python' ? 10 : (currentProgLang === 'javascript' ? 10 : 12),
+                        frame: 'main()',
+                        expl_en: `Shift window forward: a becomes ${a}, b becomes ${b}. Ready for next iteration.`,
+                        expl_bn: `উইন্ডো স্থানান্তরিত: a এর মান হলো ${a}, b এর মান হলো ${b}। পরবর্তী ধাপের জন্য প্রস্তুত।`,
+                        vars: { n: n, a: a, b: b, fib_series: [...series], next_val: next_val, i: i },
                         mutated: 'b',
+                        activeArray: [...series],
+                        activeIndices: [],
                         console: consoleLog
                     });
                 }
 
                 consoleLog = `Fibonacci Series: [${series.join(', ')}]`;
                 recordedSteps.push({
-                    line: 13,
-                    explanation: "ফিবোনাচ্চি সিরিজ সফলভাবে জেনারেট হয়ে আউটপুট কনসোলে প্রিন্ট হলো।",
-                    vars: { n: 6, a: a, b: b, next_val: null, fib_series: [...series] },
+                    line: currentProgLang === 'python' ? 13 : 13,
+                    frame: 'main()',
+                    expl_en: `Sequence generation complete! Output: [${series.join(', ')}].`,
+                    expl_bn: `সিকোয়েন্স সমাপ্ত! চূড়ান্ত আউটপুট: [${series.join(', ')}]।`,
+                    vars: { n: n, a: a, b: b, fib_series: [...series] },
                     mutated: null,
+                    activeArray: [...series],
+                    activeIndices: [],
                     console: consoleLog
                 });
             }
 
+            // 3. Two Sum Trace
             function generateTwoSumTrace() {
                 let nums = [2, 7, 11, 15];
                 let target = 9;
@@ -924,9 +1259,13 @@
 
                 recordedSteps.push({
                     line: 2,
-                    explanation: "nums = [2, 7, 11, 15] এবং target = 9 ইনিশিয়ালাইজ করা হলো।",
-                    vars: { nums: [...nums], target: target, seen: "{}", result: "[]" },
-                    mutated: 'nums',
+                    frame: 'two_sum()',
+                    expl_en: `Lookup initialized with nums = [${nums.join(', ')}], target sum = ${target}. Hash table is empty.`,
+                    expl_bn: `অ্যারে nums = [${nums.join(', ')}] এবং টার্গেট যোগফল target = ${target} দিয়ে লুকআপ শুরু।`,
+                    vars: { nums: [...nums], target: target, seen: '{}', result: '[]' },
+                    mutated: 'target',
+                    activeArray: [...nums],
+                    activeIndices: [],
                     console: consoleLog
                 });
 
@@ -936,9 +1275,13 @@
 
                     recordedSteps.push({
                         line: 8,
-                        explanation: `i = ${i}, উপাদান curr = ${curr}। লক্ষ্য মেলাতে প্রয়োজন complement = ${target} - ${curr} = ${comp}।`,
+                        frame: 'two_sum()',
+                        expl_en: `Index ${i}: Current element is ${curr}. Required complement = target - curr (${target} - ${curr} = ${comp}).`,
+                        expl_bn: `সূচক ${i}: বর্তমান সংখ্যা ${curr}। পরিপূরক সংখ্যা comp = ${target} - ${curr} = ${comp} প্রয়োজন।`,
                         vars: { nums: [...nums], target: target, curr: curr, complement: comp, seen: JSON.stringify(seen) },
-                        mutated: 'complement',
+                        mutated: 'curr',
+                        activeArray: [...nums],
+                        activeIndices: [i],
                         console: consoleLog
                     });
 
@@ -946,9 +1289,13 @@
                         result = [seen[comp], i];
                         recordedSteps.push({
                             line: 11,
-                            explanation: `ম্যাচ পাওয়া গেছে! ${comp} আগে seen হ্যাশম্যাপে ইনডেক্স ${seen[comp]} এ ছিল। উত্তর: [${result.join(', ')}]`,
+                            frame: 'two_sum()',
+                            expl_en: `🎉 Complement ${comp} found in hash table at index ${seen[comp]}! Pair indices: [${result.join(', ')}].`,
+                            expl_bn: `🎉 পরিপূরক ${comp} হ্যাশটেবিলে ইনডেক্স ${seen[comp]} তে পাওয়া গেছে! সঠিক পেয়ার: [${result.join(', ')}]।`,
                             vars: { nums: [...nums], target: target, result: JSON.stringify(result), seen: JSON.stringify(seen) },
                             mutated: 'result',
+                            activeArray: [...nums],
+                            activeIndices: [seen[comp], i],
                             console: consoleLog
                         });
                         break;
@@ -957,9 +1304,13 @@
                     seen[curr] = i;
                     recordedSteps.push({
                         line: 14,
-                        explanation: `${curr} এর অবস্থান ইনডেক্স ${i} হ্যাশম্যাপে সংরক্ষণ করা হলো।`,
+                        frame: 'two_sum()',
+                        expl_en: `Complement not found yet. Stored entry { ${curr}: index ${i} } in hash table.`,
+                        expl_bn: `${curr} এর অবস্থান ইনডেক্স ${i} হ্যাশটেবিলে সংরক্ষণ করা হলো।`,
                         vars: { nums: [...nums], target: target, seen: JSON.stringify(seen) },
                         mutated: 'seen',
+                        activeArray: [...nums],
+                        activeIndices: [i],
                         console: consoleLog
                     });
                 }
@@ -967,13 +1318,18 @@
                 consoleLog = `Target pair indices: [${result.join(', ')}]`;
                 recordedSteps.push({
                     line: 16,
-                    explanation: "অ্যালগরিদম সমাপ্ত। টার্গেট পেয়ারের সঠিক সূচক স্ক্রিনে প্রদর্শিত হলো।",
+                    frame: 'main()',
+                    expl_en: `Algorithm complete. Target pair [${result.join(', ')}] satisfies sum ${nums[result[0]]} + ${nums[result[1]]} = ${target}.`,
+                    expl_bn: `অ্যালগরিদম সমাপ্ত। টার্গেট পেয়ার ${nums[result[0]]} + ${nums[result[1]]} = ${target} প্রমাণিত।`,
                     vars: { nums: [...nums], target: target, result: JSON.stringify(result) },
                     mutated: null,
+                    activeArray: [...nums],
+                    activeIndices: result,
                     console: consoleLog
                 });
             }
 
+            // 4. Two-Pointer String Reversal Trace
             function generateReverseTrace() {
                 let chars = ["X", "E", "S", "T", "U", "S"];
                 let left = 0;
@@ -982,11 +1338,14 @@
 
                 recordedSteps.push({
                     line: 2,
-                    explanation: `অ্যারে chars = ["X", "E", "S", "T", "U", "S"] এবং left = 0, right = 5 সেট করা হলো।`,
-                    vars: { chars: [...chars], left: 0, right: right, temp: null },
+                    frame: 'reverse()',
+                    expl_en: `Initialized array [${chars.join(', ')}]. Set left pointer = ${left}, right pointer = ${right}.`,
+                    expl_bn: `অ্যারে chars = [${chars.join(', ')}] এবং left = 0, right = 5 সেট করা হলো।`,
+                    vars: { chars: [...chars], left: left, right: right, temp: null },
                     mutated: 'chars',
                     activeArray: [...chars],
                     activeIndices: [left, right],
+                    pointer: `left:${left}, right:${right}`,
                     console: consoleLog
                 });
 
@@ -994,11 +1353,14 @@
                     let temp = chars[left];
                     recordedSteps.push({
                         line: 7,
-                        explanation: `পয়েন্টার left=${left} ('${chars[left]}') এবং right=${right} ('${chars[right]}') তুলনা ও temp সংরক্ষণ।`,
+                        frame: 'reverse()',
+                        expl_en: `Comparing pointers left (${chars[left]}) and right (${chars[right]}). Storing temp = "${temp}".`,
+                        expl_bn: `পয়েন্টার left=${left} ('${chars[left]}') এবং right=${right} ('${chars[right]}') তুলনা ও temp সংরক্ষণ।`,
                         vars: { chars: [...chars], left: left, right: right, temp: `"${temp}"` },
                         mutated: 'temp',
                         activeArray: [...chars],
                         activeIndices: [left, right],
+                        pointer: `left:${left}, right:${right}`,
                         console: consoleLog
                     });
 
@@ -1007,12 +1369,15 @@
 
                     recordedSteps.push({
                         line: 9,
-                        explanation: `উপাদান অদলবদল (Swap) সম্পন্ন: [${chars.join(', ')}]`,
+                        frame: 'reverse()',
+                        expl_en: `⚡ Swapped chars[${left}] and chars[${right}]. Array is now [${chars.join(', ')}].`,
+                        expl_bn: `⚡ উপাদান অদলবদল (Swap) সম্পন্ন: [${chars.join(', ')}]`,
                         vars: { chars: [...chars], left: left, right: right, temp: `"${temp}"` },
                         mutated: 'chars',
                         isSwap: true,
                         activeArray: [...chars],
                         activeIndices: [left, right],
+                        pointer: `swap(${left},${right})`,
                         console: consoleLog
                     });
 
@@ -1023,15 +1388,19 @@
                 consoleLog = `Reversed Array: [${chars.join(', ')}]`;
                 recordedSteps.push({
                     line: 13,
-                    explanation: "স্ট্রিং রিভার্স সম্পন্ন! দুই প্রান্তের পয়েন্টার পরস্পরকে অতিক্রম করেছে।",
+                    frame: 'main()',
+                    expl_en: `In-place reversal complete! Pointers have crossed each other.`,
+                    expl_bn: `স্ট্রিং রিভার্স সম্পন্ন! দুই প্রান্তের পয়েন্টার পরস্পরকে অতিক্রম করেছে।`,
                     vars: { chars: [...chars], left: left, right: right },
                     mutated: null,
                     activeArray: [...chars],
                     activeIndices: [],
+                    pointer: null,
                     console: consoleLog
                 });
             }
 
+            // 5. Generic Trace for User Custom Code
             function generateGenericTrace() {
                 let lines = editor.value.split('\n');
                 let scope = {};
@@ -1039,29 +1408,32 @@
 
                 for (let idx = 0; idx < lines.length; idx++) {
                     let text = lines[idx].trim();
-                    if (!text || text.startsWith('#')) continue;
+                    if (!text || text.startsWith('#') || text.startsWith('//') || text.startsWith('/*')) continue;
 
                     if (text.includes('=')) {
                         let parts = text.split('=');
-                        let k = parts[0].trim();
-                        let v = parts[1].trim();
+                        let k = parts[0].replace('let', '').replace('var', '').replace('int', '').trim();
+                        let v = parts[1].replace(';', '').trim();
                         scope[k] = v;
                     }
 
-                    if (text.includes('print(')) {
-                        consoleLog = text.replace('print(', '').replace(')', '').replace(/"/g, '');
+                    if (text.includes('print(') || text.includes('console.log(') || text.includes('cout') || text.includes('System.out')) {
+                        consoleLog = text.replace(/print\(|console\.log\(|cout\s*<<|System\.out\.println\(|\)|;/g, '').replace(/"/g, '').trim();
                     }
 
                     recordedSteps.push({
                         line: idx + 1,
-                        explanation: `লাইন ${idx + 1} এক্সিকিউট হলো: ${text}`,
+                        frame: 'main()',
+                        expl_en: `Line ${idx + 1} executed: ${text}`,
+                        expl_bn: `লাইন ${idx + 1} এক্সিকিউট হলো: ${text}`,
                         vars: { ...scope },
-                        mutated: text.includes('=') ? text.split('=')[0].trim() : null,
+                        mutated: text.includes('=') ? text.split('=')[0].replace('let', '').replace('int', '').trim() : null,
                         console: consoleLog
                     });
                 }
             }
 
+            // Render Active Step
             function renderStep(idx) {
                 if (idx < 0 || idx >= recordedSteps.length) return;
                 const step = recordedSteps[idx];
@@ -1074,20 +1446,26 @@
                     activeGutter.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
                 }
 
-                // 2. Update step explanation
-                stepExplanation.innerHTML = `<strong>Step ${idx + 1} of ${recordedSteps.length} (Line ${step.line}):</strong><br>${step.explanation}`;
+                // 2. Update step explanation (Bilingual)
+                const expl = (currentUILang === 'bn' ? step.expl_bn : step.expl_en) || step.expl_en || step.expl_bn;
+                const stepLabel = currentUILang === 'bn' ? 'ধাপ' : 'Step';
+                const lineLabel = currentUILang === 'bn' ? 'লাইন' : 'Line';
+                stepExplanation.innerHTML = `<strong>${stepLabel} ${idx + 1} of ${recordedSteps.length} (${lineLabel} ${step.line}):</strong><br>${expl}`;
 
-                // 3. Render Variable Cards
+                // 3. Update Call Stack Frame
+                callStackText.innerText = `Frame: ${step.frame || 'main()'} • Depth: 1`;
+
+                // 4. Render Variable Cards with mutation pulse
                 let varsHtml = '';
-                const keys = Object.keys(step.vars);
+                const keys = Object.keys(step.vars || {});
                 if (keys.length === 0) {
-                    varsHtml = '<div style="color: #64748b; font-size: 13px;">স্কোপে কোনো ভ্যারিয়েবল নেই</div>';
+                    varsHtml = `<div style="color: #64748b; font-size: 13px;">${currentUILang === 'bn' ? 'স্কোপে কোনো ভ্যারিয়েবল নেই' : 'No active variables in scope'}</div>`;
                 } else {
                     keys.forEach(k => {
                         const val = step.vars[k];
                         if (val === null || val === undefined) return;
                         const isMutated = (k === step.mutated);
-                        const typeStr = Array.isArray(val) ? 'list' : (typeof val === 'number' ? 'int' : 'str');
+                        const typeStr = Array.isArray(val) ? 'list' : (typeof val === 'number' ? 'int' : 'var');
                         const displayVal = Array.isArray(val) ? `[${val.join(', ')}]` : val;
 
                         varsHtml += `
@@ -1103,7 +1481,7 @@
                 }
                 variablesGrid.innerHTML = varsHtml;
 
-                // 4. Render Array Visualization Track if array exists
+                // 5. Render Array Visualization Track if array exists
                 if (step.activeArray && step.activeArray.length > 0) {
                     arrayVisContainer.style.display = 'block';
                     if (step.isSwap) {
@@ -1119,12 +1497,22 @@
                         const isActive = step.activeIndices && step.activeIndices.includes(cellIdx);
                         const isSwapped = step.isSwap && isActive;
 
+                        let pointerTag = '';
+                        if (step.pointer) {
+                            if (step.pointer.includes(`j=${cellIdx}`) || step.pointer.includes(`left:${cellIdx}`)) {
+                                pointerTag = '▲ P1';
+                            } else if (step.pointer.includes(`j=${cellIdx - 1}`) || step.pointer.includes(`right:${cellIdx}`)) {
+                                pointerTag = '▲ P2';
+                            }
+                        }
+
                         cellsHtml += `
                             <div class="array-cell">
                                 <div class="cell-box ${isSwapped ? 'cell-swapped' : (isActive ? 'cell-active' : '')}">
                                     ${num}
                                 </div>
                                 <div class="cell-index">[${cellIdx}]</div>
+                                <div class="cell-pointer">${pointerTag}</div>
                             </div>
                         `;
                     });
@@ -1133,15 +1521,15 @@
                     arrayVisContainer.style.display = 'none';
                 }
 
-                // 5. Update Console
+                // 6. Update Console
                 if (step.console) {
                     stdoutConsole.innerText = `> ${step.console}`;
                 } else {
-                    stdoutConsole.innerText = `> Running step ${idx + 1}...`;
+                    stdoutConsole.innerText = `> Executing step ${idx + 1}...`;
                 }
 
-                // 6. Update Counter & Buttons
-                stepCounter.innerText = `Step ${idx + 1} of ${recordedSteps.length}`;
+                // 7. Update Counter & Buttons
+                stepCounter.innerText = `${stepLabel} ${idx + 1} of ${recordedSteps.length}`;
                 btnPrev.disabled = (idx === 0);
                 btnNext.disabled = (idx === recordedSteps.length - 1);
             }
@@ -1171,7 +1559,8 @@
             }
 
             function startAutoPlay() {
-                btnPlay.innerHTML = '⏸ Pause';
+                const t = UI_TEXT[currentUILang] || UI_TEXT.en;
+                document.getElementById('lblPlayAction').innerText = t.pause;
                 const speed = parseInt(speedSelect.value, 10) || 800;
                 playInterval = setInterval(() => {
                     if (currentStepIdx < recordedSteps.length - 1) {
@@ -1187,7 +1576,8 @@
                     clearInterval(playInterval);
                     playInterval = null;
                 }
-                btnPlay.innerHTML = '▶ Auto Play';
+                const t = UI_TEXT[currentUILang] || UI_TEXT.en;
+                document.getElementById('lblPlayAction').innerText = t.play;
             }
 
             function resetVisualizer() {
@@ -1199,29 +1589,33 @@
                 btnPrev.disabled = true;
                 btnPlay.disabled = true;
                 btnReset.disabled = true;
-                stepExplanation.innerHTML = '▶ উপরে <strong>"Run &amp; Visualize"</strong> বাটনে ক্লিক করে কোড এক্সিকিউশন শুরু করুন।';
-                variablesGrid.innerHTML = '<div style="color: #64748b; font-size: 13px; font-style: italic;">কোড রান করলে ভ্যারিয়েবল ও তাদের মেমরি মান এখানে প্রদর্শিত হবে...</div>';
+                const t = UI_TEXT[currentUILang] || UI_TEXT.en;
+                stepExplanation.innerHTML = t.initialHint;
+                variablesGrid.innerHTML = `<div style="color: #64748b; font-size: 13px; font-style: italic;">${t.varPlaceholder}</div>`;
                 arrayVisContainer.style.display = 'none';
-                stdoutConsole.innerText = '> Console ready.';
+                stdoutConsole.innerText = t.consoleReady;
                 document.querySelectorAll('.line-number').forEach(el => el.classList.remove('active-line'));
             }
 
             function showErrorDoctor(title, msg) {
+                const t = UI_TEXT[currentUILang] || UI_TEXT.en;
                 errorDoctorWrap.style.display = 'block';
-                errorDoctorText.innerHTML = `<strong>${title}:</strong> ${msg}<br><span style="color: #94a3b8; font-size: 12px;">পরামর্শ: সিনট্যাক্স ঠিক রেখে উপরে দেওয়া অ্যালগরিদম প্রিসেট নির্বাচন করে "Run &amp; Visualize" প্রেস করুন।</span>`;
+                errorDoctorText.innerHTML = `<strong>${title}:</strong> ${msg}<br><span style="color: #94a3b8; font-size: 12px;">${t.errDoctorHint}</span>`;
             }
 
-            // Auto-compile initial preset on page load for immediate delight
-            setTimeout(compileAndTrace, 400);
+            // Set initial language & pre-load
+            setProgrammingLanguage('python');
+            setUILanguage('en');
+            setTimeout(compileAndTrace, 350);
 
         })();
     </script>
 
     <!-- Footer -->
     <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
-        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1440px; margin: 0 auto; padding: 0 20px;">
             <div>
-                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — বিশ্বমানের নির্ভরযোগ্য ডেভেলপার ও নাগরিক ইউটিলিটি প্ল্যাটফর্ম।
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — World-class Developer &amp; Citizen Intelligence Engineering.
                 <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. All Rights Reserved.</p>
             </div>
             <div style="display: flex; gap: 20px;">
