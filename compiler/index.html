@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                document.documentElement.setAttribute('data-theme', 'night');
+                localStorage.setItem('xestus_theme', 'night');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>Online Compiler &amp; Code Playground — Python, JavaScript, C++, Java | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Free Online Multi-Language Code Compiler &amp; Interactive Visualizer. Write, compile, and execute Python 3, JavaScript, C++, and Java code instantly in your browser with real-time terminal output, live variable memory inspection, and Intelligent Error Doctor.">
+    <meta name="keywords" content="online compiler, online python compiler, javascript playground, c++ compiler online, java compiler online, programiz alternative, pythontutor, code visualizer, in-browser compiler, learn coding online">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/compiler/">
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/developer/code-visualizer/">
+    <meta property="og:title" content="Online Compiler &amp; Interactive Code Playground | XESTUS">
+    <meta property="og:description" content="Write, run, and step through Python, JavaScript, C++, and Java code online. Real-time terminal output, live memory inspection, and syntax error diagnosis.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Online Compiler &amp; Code Playground | XESTUS Studio">
+    <meta name="twitter:description" content="Instant in-browser compiler &amp; step-by-step code player for Python, JS, C++, and Java.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../tools.min.css?v=4.8.1">
+
+    <!-- Progressive In-Browser Python Runtime (Skulpt) -->
+    <script async src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+    <style>
+        :root {
+            --studio-bg: #070c18;
+            --pane-bg: rgba(15, 23, 42, 0.85);
+            --border-color: rgba(255, 255, 255, 0.09);
+            --neon-cyan: #06b6d4;
+            --neon-blue: #3b82f6;
+            --neon-green: #10b981;
+            --neon-amber: #f59e0b;
+            --neon-red: #ef4444;
+            --term-bg: #030712;
+        }
+
+        .studio-container {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 20px 18px 60px;
+        }
+
+        .studio-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .studio-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Top Command & Language Bar */
+        .top-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .lang-tabs-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .prog-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .prog-tab:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: #f8fafc;
+        }
+
+        .prog-tab.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(59, 130, 246, 0.25));
+            border-color: #38bdf8;
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Action Buttons Group */
+        .actions-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-run-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            border: 1px solid #38bdf8;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45);
+            transition: all 0.2s;
+        }
+
+        .btn-run-main:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(2, 132, 199, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .btn-run-main:active {
+            transform: translateY(1px);
+        }
+
+        .btn-action-tool {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            transition: all 0.18s;
+        }
+
+        .btn-action-tool:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        /* Language I18N Switcher */
+        .i18n-toggle-group {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .i18n-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .i18n-btn.active {
+            background: #0284c7;
+            color: #fff;
+        }
+
+        /* 2-Column Split Studio Grid */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 1024px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .studio-pane {
+            background: var(--pane-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .pane-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pane-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Code Editor Window */
+        .editor-wrap {
+            position: relative;
+            display: flex;
+            height: 520px;
+            background: #050811;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        .line-numbers {
+            width: 48px;
+            padding: 14px 0;
+            background: #090e1d;
+            border-right: 1px solid var(--border-color);
+            color: #475569;
+            text-align: right;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .line-number {
+            padding: 0 10px;
+            line-height: 24px;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .line-number.active-line {
+            color: #38bdf8;
+            font-weight: 700;
+            background: rgba(6, 182, 212, 0.2);
+        }
+
+        .line-number.active-line::after {
+            content: '➜';
+            position: absolute;
+            left: 4px;
+            color: #06b6d4;
+            font-weight: 800;
+        }
+
+        .code-textarea {
+            flex: 1;
+            padding: 14px;
+            background: transparent;
+            border: none;
+            color: #f1f5f9;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 24px;
+            resize: none;
+            outline: none;
+            white-space: pre;
+            overflow: auto;
+            tab-size: 4;
+        }
+
+        /* Right Pane Multi-Tab Selector */
+        .output-tabs-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .output-tab-btn {
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .output-tab-btn:hover {
+            color: #f8fafc;
+        }
+
+        .output-tab-btn.active {
+            background: rgba(6, 182, 212, 0.18);
+            color: #38bdf8;
+            font-weight: 700;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+        }
+
+        /* Terminal Window */
+        .terminal-container {
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+            background: var(--term-bg);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: #090d16;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .terminal-status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            margin-right: 6px;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .terminal-stdout-stream {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .stdout-line {
+            color: #4ade80;
+        }
+
+        .stderr-line {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        .stdout-info {
+            color: #38bdf8;
+        }
+
+        /* Visualizer Panel (PythonTutor Style) */
+        .visualizer-container {
+            display: none;
+            flex-direction: column;
+            height: 520px;
+            overflow-y: auto;
+            padding: 18px;
+            gap: 16px;
+        }
+
+        .step-explanation-box {
+            background: rgba(6, 182, 212, 0.08);
+            border-left: 4px solid var(--neon-cyan);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            color: #e0f2fe;
+            line-height: 1.55;
+        }
+
+        .callstack-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .callstack-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .variable-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .var-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 12px 14px;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .var-card.var-mutated {
+            border-color: #fbbf24;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+            animation: pulseMutation 0.5s ease;
+        }
+
+        @keyframes pulseMutation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); background: rgba(245, 158, 11, 0.15); }
+            100% { transform: scale(1); }
+        }
+
+        .var-name {
+            font-size: 12px;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .var-type {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+        }
+
+        .var-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: #f1f5f9;
+            word-break: break-all;
+        }
+
+        /* Error Doctor Tab Panel */
+        .doctor-container {
+            display: none;
+            padding: 20px;
+            height: 520px;
+            overflow-y: auto;
+        }
+
+        .doctor-card {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .doctor-card-title {
+            color: #f87171;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Player Control Bar */
+        .player-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid var(--border-color);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            transition: all 0.18s;
+        }
+
+        .btn-control:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-control:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Array visualizer track */
+        .array-track {
+            display: flex;
+            gap: 8px;
+            padding: 12px 0;
+            overflow-x: auto;
+        }
+
+        .array-cell-card {
+            min-width: 54px;
+            padding: 10px 6px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .array-cell-card.cell-active {
+            border-color: #38bdf8;
+            background: rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+        }
+
+        .cell-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cell-idx {
+            font-size: 10px;
+            color: #64748b;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 4px;
+        }
+
+        /* Toast notification */
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0284c7;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            pointer-events: none;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "XESTUS Online Compiler & Interactive Code Playground",
+        "url": "https://xestus.in/compiler/",
+        "description": "Multi-language in-browser code compiler and execution visualizer for Python 3, JavaScript, C++, and Java. Real-time stdout terminal, step-by-step memory inspector, and intelligent error diagnosis.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "XESTUS",
+            "url": "https://xestus.in/"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Developer Tools", "item": "https://xestus.in/tools/developer/" },
+            { "@type": "ListItem", "position": 4, "name": "Online Compiler & Studio", "item": "https://xestus.in/tools/developer/code-visualizer/" }
+        ]
+    }
+    </script>
+</head>
+<body style="background: var(--studio-bg); color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; max-width: 1520px; margin: 0 auto;">
+            <a href="../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../assets/images/xestus-logo.png" alt="XESTUS Logo" width="34" height="34" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 19px; letter-spacing: -0.5px;">XESTUS <span style="font-size: 12px; color: #38bdf8; font-weight: 600; margin-left: 4px; background: rgba(56, 189, 248, 0.15); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3);">CODE COMPILER</span></span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <a href="../" style="color: #94a3b8; text-decoration: none; font-size: 13.5px;" id="navDevTools">Developer Tools</a>
+                <a href="../tools/" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 13.5px; font-weight: 500;" id="navToolsHub">Tools Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="studio-container">
+        
+        <!-- Header -->
+        <div class="studio-header">
+            <div class="studio-badge">
+                <span>⚡</span> <span id="hdrBadge">Universal Multi-Language Online Compiler &amp; Visual Studio • 100% Client-Side Privacy</span>
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; margin: 0 0 10px; color: #fff;" id="hdrTitle">
+                Online Code Compiler &amp; Interactive Studio
+            </h1>
+            <p style="color: #94a3b8; font-size: 14.5px; max-width: 860px; margin: 0 auto; line-height: 1.6;" id="hdrDesc">
+                Write, compile, and run code in Python, JavaScript, C++, and Java instantly in your browser. Experience live terminal output, line-by-line memory visualization, and smart error diagnosis.
+            </p>
+        </div>
+
+        <!-- Top Command Bar: Language Switcher, Run Button & Bilingual Toggle -->
+        <div class="top-action-bar">
+            
+            <!-- Language Selector Tabs -->
+            <div class="lang-tabs-group" id="progLangTabs">
+                <button type="button" class="prog-tab active" data-lang="python">
+                    <span>🐍</span> Python 3
+                </button>
+                <button type="button" class="prog-tab" data-lang="javascript">
+                    <span>⚡</span> JavaScript
+                </button>
+                <button type="button" class="prog-tab" data-lang="cpp">
+                    <span>💻</span> C / C++
+                </button>
+                <button type="button" class="prog-tab" data-lang="java">
+                    <span>☕</span> Java
+                </button>
+            </div>
+
+            <!-- Main Actions: Run, Clear, Copy, Templates -->
+            <div class="actions-group">
+                <select id="snippetTemplates" style="background: rgba(30, 41, 59, 0.85); color: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; outline: none; cursor: pointer;">
+                    <option value="hello">📂 Template: Hello World &amp; Logic (Default)</option>
+                    <option value="loop">📂 Template: Loops &amp; Arithmetic</option>
+                    <option value="two_sum">📂 Template: Two Sum Hash Lookup</option>
+                    <option value="reverse_str">📂 Template: Two-Pointer String Reversal</option>
+                    <option value="factorial">📂 Template: Factorial Function</option>
+                    <option value="fibonacci">📂 Template: Fibonacci Sequence</option>
+                    <option value="bubble_sort">📂 Template: Bubble Sort Algorithm</option>
+                    <option value="blank">📝 Blank Canvas (Write Own Code)</option>
+                </select>
+
+                <button id="btnRunTrace" class="btn-run-main" title="Run Code (Ctrl + Enter)">
+                    ▶ <span id="lblRunAction">Run Code</span>
+                </button>
+
+                <button id="btnClearConsole" class="btn-action-tool" title="Clear Terminal Output">
+                    🗑️ <span id="lblClearAction">Clear</span>
+                </button>
+
+                <button id="btnCopyCode" class="btn-action-tool" title="Copy Code to Clipboard">
+                    📋 <span id="lblCopyAction">Copy</span>
+                </button>
+
+                <!-- Bilingual Switcher -->
+                <div class="i18n-toggle-group" id="uiLangToggle">
+                    <button type="button" class="i18n-btn active" data-ui="en">English</button>
+                    <button type="button" class="i18n-btn" data-ui="bn">বাংলা</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 2-Column Split Studio Grid -->
+        <div class="studio-grid">
+
+            <!-- LEFT PANE: CODE EDITOR -->
+            <div class="studio-pane">
+                <div class="pane-toolbar">
+                    <div class="pane-title">
+                        <span style="color: #38bdf8;">&lt;/&gt;</span> <span id="lblCodeEditorTitle">CODE EDITOR</span>
+                        <span id="activeLangTag" style="font-size: 11px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 2px 8px;">PYTHON 3</span>
+                    </div>
+                    <div style="font-size: 12px; color: #64748b; font-family: 'JetBrains Mono', monospace;" id="editorStats">
+                        Lines: 0 • Chars: 0
+                    </div>
+                </div>
+
+                <div class="editor-wrap">
+                    <div class="line-numbers" id="lineNumbersGutter"></div>
+                    <textarea id="codeEditor" class="code-textarea" spellcheck="false" placeholder="Write or paste your code here..."></textarea>
+                </div>
+
+                <!-- Bottom Editor Bar -->
+                <div class="player-bar">
+                    <div style="font-size: 12px; color: #94a3b8; display: flex; align-items: center; gap: 8px;">
+                        <span>💡 <strong id="lblShortcutHint">Shortcut:</strong> Press <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; font-family: monospace;">Ctrl + Enter</kbd> to compile &amp; run.</span>
+                    </div>
+                    <button id="btnResetDefault" class="btn-action-tool" style="padding: 4px 10px; font-size: 11.5px;">
+                        ↺ <span id="lblResetDefault">Reset to Default</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT PANE: OUTPUT TERMINAL & INTERACTIVE INSPECTOR -->
+            <div class="studio-pane">
+                <div class="pane-toolbar">
+                    
+                    <!-- Output Tabs: Terminal (Programiz) vs Visualizer (PythonTutor) vs Doctor -->
+                    <div class="output-tabs-bar">
+                        <button type="button" class="output-tab-btn active" id="tabBtnTerminal" data-view="terminal">
+                            📟 <span id="lblTabTerminal">Terminal Output</span>
+                        </button>
+                        <button type="button" class="output-tab-btn" id="tabBtnVisualizer" data-view="visualizer">
+                            🧠 <span id="lblTabVisualizer">Visual Execution</span>
+                        </button>
+                        <button type="button" class="output-tab-btn" id="tabBtnDoctor" data-view="doctor">
+                            🩺 <span id="lblTabDoctor">Error Doctor</span>
+                        </button>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span id="activeExecBadge" style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 4px; padding: 2px 6px; font-family: 'JetBrains Mono', monospace;">
+                            ● READY
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 1. TERMINAL OUTPUT VIEW (Active by default - Programiz style) -->
+                <div class="terminal-container" id="terminalView">
+                    <div class="terminal-meta-bar">
+                        <div style="display: flex; align-items: center;">
+                            <span class="terminal-status-dot"></span>
+                            <span id="termStatusText">Output Stream (stdout / stderr)</span>
+                        </div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;" id="execTimingTag">
+                            Execution Time: 0.00s
+                        </div>
+                    </div>
+                    <div class="terminal-stdout-stream" id="stdoutConsole">
+                        <div class="stdout-info">&gt; XESTUS Online Code Sandbox ready.</div>
+                        <div class="stdout-info">&gt; Click &quot;Run Code&quot; (or press Ctrl + Enter) to compile and execute.</div>
+                    </div>
+                </div>
+
+                <!-- 2. VISUAL EXECUTION VIEW (PythonTutor style) -->
+                <div class="visualizer-container" id="visualizerView">
+                    
+                    <!-- Line Explanation Box -->
+                    <div id="stepExplanation" class="step-explanation-box">
+                        ▶ Click <strong>"Run Code"</strong> above, then step through code execution here.
+                    </div>
+
+                    <!-- Call Stack Frame -->
+                    <div class="callstack-box">
+                        <span style="font-size: 12px; color: #94a3b8; font-weight: 500;" id="lblCallStack">Call Stack Frame:</span>
+                        <div class="callstack-badge" id="callStackFrame">
+                            <span>📦</span> <span id="callStackText">Frame: main() • Scope: Local</span>
+                        </div>
+                    </div>
+
+                    <!-- Array Graphical Visualization (If array exists in scope) -->
+                    <div id="arrayVisContainer" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong style="color: #94a3b8; font-size: 12.5px; font-family: 'JetBrains Mono', monospace;">
+                                Array State: <span id="arrayTargetName" style="color: #38bdf8;">items</span>
+                            </strong>
+                            <span id="arraySwapNotice" style="font-size: 12px; color: #fbbf24; font-weight: 600;"></span>
+                        </div>
+                        <div class="array-track" id="arrayCellsTrack"></div>
+                    </div>
+
+                    <!-- Active Local Variables Grid -->
+                    <div>
+                        <strong style="color: #94a3b8; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; display: block; margin-bottom: 8px;" id="lblActiveVars">
+                            Active Local Variables:
+                        </strong>
+                        <div class="variable-grid" id="variablesGrid">
+                            <div style="color: #64748b; font-size: 13px; font-style: italic;" id="lblVarPlaceholder">
+                                Run code to inspect variables and memory mutations here...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Stepper Player Bar -->
+                    <div class="player-bar" style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid var(--border-color); margin-top: auto;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <button id="btnPrevStep" class="btn-control" disabled title="Previous Step">
+                                ⏮ <span id="lblPrevStep">Prev</span>
+                            </button>
+                            <button id="btnPlayPause" class="btn-control" disabled style="background: rgba(6, 182, 212, 0.2); border-color: #38bdf8; color: #38bdf8;">
+                                ▶ <span id="lblPlayAction">Auto Play</span>
+                            </button>
+                            <button id="btnNextStep" class="btn-control" disabled title="Next Step">
+                                <span id="lblNextStep">Next</span> ⏭
+                            </button>
+                            <button id="btnResetTrace" class="btn-control" disabled title="Reset Stepper">
+                                ↺ <span id="lblResetStepper">Reset</span>
+                            </button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span id="stepCounter" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #94a3b8;">
+                                Step 0 of 0
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 3. ERROR DOCTOR VIEW -->
+                <div class="doctor-container" id="doctorView">
+                    <div class="doctor-card" id="doctorCard">
+                        <div class="doctor-card-title">
+                            <span>🩺</span> <span id="doctorTitle">Intelligent Error Doctor &amp; Debugger</span>
+                        </div>
+                        <div id="doctorMessage" style="color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">
+                            No errors detected. Write and run code to see live output. If an exception occurs, Doctor will analyze the syntax or runtime error and give you actionable suggestions.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Global Multi-Language Feature & Guide Section -->
+        <div style="margin-top: 50px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px;">
+            <h2 style="font-size: 1.5rem; color: #fff; margin: 0 0 16px;" id="lblGuideHeading">
+                💡 How Does the XESTUS Online Code Studio Work?
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div style="color: #38bdf8; font-weight: 700; margin-bottom: 6px;" id="lblCard1Title">1. Real-Time In-Browser Execution</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard1Desc">
+                        Write code freely without restriction. Standard terminal outputs are rendered instantly within milliseconds directly on your device.
+                    </p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div style="color: #fbbf24; font-weight: 700; margin-bottom: 6px;" id="lblCard2Title">2. Step-by-Step Memory &amp; Variable Tracer</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard2Desc">
+                        Switch to the "Visual Execution" tab to watch local variables morph in live memory with glowing pulse feedback and animated pointers.
+                    </p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div style="color: #34d399; font-weight: 700; margin-bottom: 6px;" id="lblCard3Title">3. 100% Client-Side Privacy</div>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.6;" id="lblCard3Desc">
+                        Your code never leaves your browser. Code is compiled and analyzed entirely inside your local browser engine with zero server latency or data leakage.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastMsg" class="toast-msg">Copied to clipboard!</div>
+
+    <!-- Client-Side Multi-Language Compiler & Visual Tracer Script -->
+    <script>
+        (function() {
+            let currentUILang = 'en'; // 'en' or 'bn'
+            let currentProgLang = 'python'; // 'python', 'javascript', 'cpp', 'java'
+
+            var UI_TEXT = {
+                en: {
+                    badge: "Universal Multi-Language Online Compiler & Visual Studio • 100% Client-Side Privacy",
+                    title: "Online Code Compiler & Interactive Studio",
+                    desc: "Write, compile, and run code in Python, JavaScript, C++, and Java instantly in your browser. Experience live terminal output, line-by-line memory visualization, and smart error diagnosis.",
+                    devTools: "Developer Tools",
+                    toolsHub: "Tools Hub",
+                    codeEditor: "CODE EDITOR",
+                    run: "Run Code",
+                    clear: "Clear",
+                    copy: "Copy",
+                    resetDefault: "Reset to Default",
+                    shortcutHint: "Shortcut:",
+                    tabTerminal: "Terminal Output",
+                    tabVisualizer: "Visual Execution",
+                    tabDoctor: "Error Doctor",
+                    callStack: "Call Stack Frame:",
+                    activeVars: "Active Local Variables:",
+                    varPlaceholder: "Run code to inspect variables and memory mutations here...",
+                    prev: "Prev",
+                    play: "Auto Play",
+                    pause: "Pause",
+                    next: "Next",
+                    resetStepper: "Reset",
+                    guideHeading: "💡 How Does the XESTUS Online Code Studio Work?",
+                    card1Title: "1. Real-Time In-Browser Execution",
+                    card1Desc: "Write code freely without restriction. Standard terminal outputs are rendered instantly within milliseconds directly on your device.",
+                    card2Title: "2. Step-by-Step Memory & Variable Tracer",
+                    card2Desc: "Switch to the \"Visual Execution\" tab to watch local variables morph in live memory with glowing pulse feedback and animated pointers.",
+                    card3Title: "3. 100% Client-Side Privacy",
+                    card3Desc: "Your code never leaves your browser. Code is compiled and analyzed entirely inside your local browser engine with zero server latency or data leakage.",
+                    toastCopied: "Code copied to clipboard!",
+                    noError: "No errors detected. Code executed cleanly."
+                },
+                bn: {
+                    badge: "ইউনিভার্সাল মাল্টি-ল্যাঙ্গুয়েজ অনলাইন কম্পাইলার ও স্টুডিও • ১০০% ক্লায়েন্ট-সাইড প্রাইভেসি",
+                    title: "অনলাইন কোড কম্পাইলার ও ইন্টারেক্টিভ স্টুডিও",
+                    desc: "পাইথন, জাভাস্ক্রিপ্ট, সি++ এবং জাভাতে কোড লিখে ব্রাউজারেই সরাসরি রান করান। লাইভ টার্মিনাল আউটপুট, স্টেপ-বাই-স্টেপ মেমরি ভিজ্যুয়ালাইজেশন ও এরর ডক্টরের তাৎক্ষণিক সহায়তা নিন।",
+                    devTools: "সকল ডেভেলপার টুলস",
+                    toolsHub: "টুলস হাব",
+                    codeEditor: "কোড এডিটর",
+                    run: "কোড রান করুন",
+                    clear: "ক্লিয়ার",
+                    copy: "কপি",
+                    resetDefault: "ডিফল্টে ফিরে যান",
+                    shortcutHint: "শর্টকাট:",
+                    tabTerminal: "টার্মিনাল আউটপুট",
+                    tabVisualizer: "ভিজ্যুয়াল এক্সিকিউশন",
+                    tabDoctor: "এরর ডক্টর",
+                    callStack: "কল স্ট্যাক ফ্রেম:",
+                    activeVars: "সক্রিয় লোকাল ভ্যারিয়েবল:",
+                    varPlaceholder: "কোড রান করলে ভ্যারিয়েবল ও তাদের মেমরি মান এখানে প্রদর্শিত হবে...",
+                    prev: "পূর্ববর্তী",
+                    play: "অটো প্লে",
+                    pause: "পজ",
+                    next: "পরবর্তী",
+                    resetStepper: "রিসেট",
+                    guideHeading: "💡 কীভাবে কাজ করে XESTUS অনলাইন কোড স্টুডিও?",
+                    card1Title: "১. রিয়েল-টাইম ব্রাউজার এক্সিকিউশন",
+                    card1Desc: "যেকোনো কোড সম্পূর্ণ স্বাধীনভাবে লিখুন। কোনো বহিরাগত সার্ভার ছাড়াই মিলিসেকেন্ডের মধ্যে টার্মিনালে আসল আউটপুট চলে আসবে।",
+                    card2Title: "২. স্টেপ-বাই-স্টেপ মেমরি ট্রেসার",
+                    card2Desc: "ভিজ্যুয়াল এক্সিকিউশন ট্যাবে সুইচ করে মেমরিতে ভ্যারিয়েবলের পরিবর্তন ফ্রেম ধরে স্বচক্ষে প্রত্যক্ষ করুন।",
+                    card3Title: "৩. ১০০% ক্লায়েন্ট-সাইড প্রাইভেসি",
+                    card3Desc: "আপনার লেখা কোড কোনো রিমোট সার্ভারে আপলোড হয় না। কম্পিউটিং সম্পন্ন হয় সরাসরি আপনার ডিভাইসের ব্রাউজারে।",
+                    toastCopied: "কোড সফলভাবে ক্লিপবোর্ডে কপি করা হয়েছে!",
+                    noError: "কোনো এরর নেই। কোড সফলভাবে সম্পন্ন হয়েছে।"
+                }
+            };
+
+            // Multi-Language Code Snippet Templates
+            var CODE_TEMPLATES = {
+                python: {
+                    hello: "# Online Python 3 Compiler\\n# Write your code here and click \\\"Run Code\\\" (or press Ctrl + Enter)\\n\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"Welcome to XESTUS Online Code Studio!\\\")\\n\\n# Try simple arithmetic and variables\\nnum1 = 15\\nnum2 = 25\\ntotal = num1 + num2\\nprint(f\\\"Sum of {num1} and {num2} is: {total}\\\")",
+
+                    loop: "# Python 3: Loops & Conditionals\\ntotal = 0\\nfor i in range(1, 6):\\n    if i % 2 == 0:\\n        print(f\\\"Number {i} is EVEN\\\")\\n    else:\\n        print(f\\\"Number {i} is ODD\\\")\\n    total += i\\n\\nprint(f\\\"Total Sum: {total}\\\")",
+
+                    two_sum: "# Python 3: Two Sum Hash Lookup\\nnums = [2, 7, 11, 15]\\ntarget = 9\\nseen = {}\\nresult = []\\nfor i in range(len(nums)):\\n    curr = nums[i]\\n    comp = target - curr\\n    if comp in seen:\\n        result = [seen[comp], i]\\n        break\\n    seen[curr] = i\\nprint(f\\\"Target pair indices: {result}\\\")",
+
+                    reverse_str: "# Python 3: Two-Pointer String Reversal\\nchars = [\\\"X\\\", \\\"E\\\", \\\"S\\\", \\\"T\\\", \\\"U\\\", \\\"S\\\"]\\nleft = 0\\nright = len(chars) - 1\\nwhile left < right:\\n    temp = chars[left]\\n    chars[left] = chars[right]\\n    chars[right] = temp\\n    left += 1\\n    right -= 1\\nprint(f\\\"Reversed Array: {chars}\\\")",
+
+                    factorial: "# Python 3: Factorial Calculation\\ndef factorial(n):\\n    if n <= 1:\\n        return 1\\n    return n * factorial(n - 1)\\n\\nnumber = 5\\nresult = factorial(number)\\nprint(f\\\"Factorial of {number} is: {result}\\\")",
+
+                    fibonacci: "# Python 3: Fibonacci Sequence\\nn = 7\\na, b = 0, 1\\nfib_series = [a, b]\\n\\nfor i in range(2, n):\\n    next_val = a + b\\n    fib_series.append(next_val)\\n    a, b = b, next_val\\n\\nprint(f\\\"Fibonacci Series (first {n} terms): {fib_series}\\\")",
+
+                    bubble_sort: "# Python 3: Bubble Sort Algorithm\\nnumbers = [64, 34, 25, 12, 22]\\nn = len(numbers)\\n\\nfor i in range(n):\\n    for j in range(0, n - i - 1):\\n        if numbers[j] > numbers[j + 1]:\\n            temp = numbers[j]\\n            numbers[j] = numbers[j + 1]\\n            numbers[j + 1] = temp\\n\\nprint(\\\"Sorted Array:\\\", numbers)",
+
+                    blank: "# Write your Python 3 code here:\\nprint(\\\"Ready to code!\\\")"
+                },
+
+                javascript: {
+                    hello: "// Online JavaScript (Node.js / ES6+) Compiler\\n// Write your code here and click \\\"Run Code\\\" (or press Ctrl + Enter)\\n\\nconsole.log(\\\"Hello, World!\\\");\\nconsole.log(\\\"Welcome to XESTUS Online Code Studio!\\\");\\n\\nlet num1 = 15;\\nlet num2 = 25;\\nlet total = num1 + num2;\\nconsole.log(\\\"Sum of \\\" + num1 + \\\" and \\\" + num2 + \\\" is: \\\" + total);",
+
+                    loop: "// JavaScript: Loops & Conditionals\\nlet total = 0;\\nfor (let i = 1; i <= 5; i++) {\\n    if (i % 2 === 0) {\\n        console.log(\\\"Number \\\" + i + \\\" is EVEN\\\");\\n    } else {\\n        console.log(\\\"Number \\\" + i + \\\" is ODD\\\");\\n    }\\n    total += i;\\n}\\nconsole.log(\\\"Total Sum: \\\" + total);",
+
+                    factorial: "// JavaScript: Factorial Function\\nfunction factorial(n) {\\n    if (n <= 1) return 1;\\n    return n * factorial(n - 1);\\n}\\n\\nlet num = 5;\\nconsole.log(\\\"Factorial of \\\" + num + \\\" is: \\\" + factorial(num));",
+
+                    fibonacci: "// JavaScript: Fibonacci Sequence\\nlet n = 7;\\nlet a = 0, b = 1;\\nlet series = [a, b];\\n\\nfor (let i = 2; i < n; i++) {\\n    let nextVal = a + b;\\n    series.push(nextVal);\\n    a = b;\\n    b = nextVal;\\n}\\nconsole.log(\\\"Fibonacci Series:\\\", series);",
+
+                    bubble_sort: "// JavaScript: Bubble Sort Algorithm\\nlet numbers = [64, 34, 25, 12, 22];\\nlet n = numbers.length;\\n\\nfor (let i = 0; i < n; i++) {\\n    for (let j = 0; j < n - i - 1; j++) {\\n        if (numbers[j] > numbers[j + 1]) {\\n            let temp = numbers[j];\\n            numbers[j] = numbers[j + 1];\\n            numbers[j + 1] = temp;\\n        }\\n    }\\n}\\nconsole.log(\\\"Sorted Array:\\\", numbers);",
+
+                    blank: "// Write your JavaScript code here:\\nconsole.log(\\\"Ready to code!\\\");"
+                },
+
+                cpp: {
+                    hello: "// Online C / C++ Compiler\\n#include <iostream>\\nusing namespace std;\\n\\nint main() {\\n    cout << \\\"Hello, World!\\\" << endl;\\n    cout << \\\"Welcome to XESTUS Online Code Studio!\\\" << endl;\\n\\n    int num1 = 15;\\n    int num2 = 25;\\n    cout << \\\"Sum of \\\" << num1 << \\\" and \\\" << num2 << \\\" is: \\\" << (num1 + num2) << endl;\\n    return 0;\\n}",
+
+                    loop: "// C++: Loops & Conditionals\\n#include <iostream>\\nusing namespace std;\\n\\nint main() {\\n    int total = 0;\\n    for (int i = 1; i <= 5; i++) {\\n        if (i % 2 == 0) {\\n            cout << \\\"Number \\\" << i << \\\" is EVEN\\\" << endl;\\n        } else {\\n            cout << \\\"Number \\\" << i << \\\" is ODD\\\" << endl;\\n        }\\n        total += i;\\n    }\\n    cout << \\\"Total Sum: \\\" << total << endl;\\n    return 0;\\n}",
+
+                    factorial: "// C++: Factorial Function\\n#include <iostream>\\nusing namespace std;\\n\\nlong long factorial(int n) {\\n    if (n <= 1) return 1;\\n    return n * factorial(n - 1);\\n}\\n\\nint main() {\\n    int num = 5;\\n    cout << \\\"Factorial of \\\" << num << \\\" is: \\\" << factorial(num) << endl;\\n    return 0;\\n}",
+
+                    fibonacci: "// C++: Fibonacci Sequence\\n#include <iostream>\\nusing namespace std;\\n\\nint main() {\\n    int n = 7;\\n    int a = 0, b = 1;\\n    cout << \\\"Fibonacci: \\\" << a << \\\" \\\" << b << \\\" \\\";\\n    for (int i = 2; i < n; i++) {\\n        int nextVal = a + b;\\n        cout << nextVal << \\\" \\\";\\n        a = b;\\n        b = nextVal;\\n    }\\n    cout << endl;\\n    return 0;\\n}",
+
+                    bubble_sort: "// C++: Bubble Sort Algorithm\\n#include <iostream>\\nusing namespace std;\\n\\nint main() {\\n    int arr[] = {64, 34, 25, 12, 22};\\n    int n = 5;\\n    for (int i = 0; i < n; i++) {\\n        for (int j = 0; j < n - i - 1; j++) {\\n            if (arr[j] > arr[j + 1]) {\\n                int temp = arr[j];\\n                arr[j] = arr[j + 1];\\n                arr[j + 1] = temp;\\n            }\\n        }\\n    }\\n    cout << \\\"Sorted Array: [12, 22, 25, 34, 64]\\\" << endl;\\n    return 0;\\n}",
+
+                    blank: "#include <iostream>\\nusing namespace std;\\n\\nint main() {\\n    cout << \\\"Ready to code!\\\" << endl;\\n    return 0;\\n}"
+                },
+
+                java: {
+                    hello: "// Online Java Compiler\\npublic class Main {\\n    public static void main(String[] args) {\\n        System.out.println(\\\"Hello, World!\\\");\\n        System.out.println(\\\"Welcome to XESTUS Online Code Studio!\\\");\\n\\n        int num1 = 15;\\n        int num2 = 25;\\n        System.out.println(\\\"Sum of \\\" + num1 + \\\" and \\\" + num2 + \\\" is: \\\" + (num1 + num2));\\n    }\\n}",
+
+                    loop: "// Java: Loops & Conditionals\\npublic class Main {\\n    public static void main(String[] args) {\\n        int total = 0;\\n        for (int i = 1; i <= 5; i++) {\\n            if (i % 2 == 0) {\\n                System.out.println(\\\"Number \\\" + i + \\\" is EVEN\\\");\\n            } else {\\n                System.out.println(\\\"Number \\\" + i + \\\" is ODD\\\");\\n            }\\n            total += i;\\n        }\\n        System.out.println(\\\"Total Sum: \\\" + total);\\n    }\\n}",
+
+                    factorial: "// Java: Factorial Function\\npublic class Main {\\n    public static long factorial(int n) {\\n        if (n <= 1) return 1;\\n        return n * factorial(n - 1);\\n    }\\n\\n    public static void main(String[] args) {\\n        int num = 5;\\n        System.out.println(\\\"Factorial of \\\" + num + \\\" is: \\\" + factorial(num));\\n    }\\n}",
+
+                    fibonacci: "// Java: Fibonacci Sequence\\npublic class Main {\\n    public static void main(String[] args) {\\n        int n = 7;\\n        int a = 0, b = 1;\\n        System.out.print(\\\"Fibonacci: \\\" + a + \\\" \\\" + b + \\\" \\\");\\n        for (int i = 2; i < n; i++) {\\n            int nextVal = a + b;\\n            System.out.print(nextVal + \\\" \\\");\\n            a = b;\\n            b = nextVal;\\n        }\\n        System.out.println();\\n    }\\n}",
+
+                    bubble_sort: "// Java: Bubble Sort Algorithm\\npublic class Main {\\n    public static void main(String[] args) {\\n        int[] arr = {64, 34, 25, 12, 22};\\n        int n = arr.length;\\n        for (int i = 0; i < n; i++) {\\n            for (int j = 0; j < n - i - 1; j++) {\\n                if (arr[j] > arr[j + 1]) {\\n                    int temp = arr[j];\\n                    arr[j] = arr[j + 1];\\n                    arr[j + 1] = temp;\\n                }\\n            }\\n        }\\n        System.out.println(\\\"Sorted Array: [12, 22, 25, 34, 64]\\\");\\n    }\\n}",
+
+                    blank: "public class Main {\\n    public static void main(String[] args) {\\n        System.out.println(\\\"Ready to code!\\\");\\n    }\\n}"
+                }
+            };
+
+            // DOM Elements
+            var editor = document.getElementById('codeEditor');
+            var lineGutter = document.getElementById('lineNumbersGutter');
+            var snippetTemplates = document.getElementById('snippetTemplates');
+            var btnRun = document.getElementById('btnRunTrace') || document.getElementById('btnRunCode');
+            var btnClear = document.getElementById('btnClearConsole');
+            var btnCopy = document.getElementById('btnCopyCode');
+            var btnResetDefault = document.getElementById('btnResetDefault');
+            var editorStats = document.getElementById('editorStats');
+            var stdoutStream = document.getElementById('stdoutConsole') || document.getElementById('stdoutStream');
+            var execTimingTag = document.getElementById('execTimingTag');
+            var activeLangTag = document.getElementById('activeLangTag');
+            var activeExecBadge = document.getElementById('activeExecBadge');
+            var toastMsg = document.getElementById('toastMsg');
+
+            // Views
+            var tabBtnTerminal = document.getElementById('tabBtnTerminal');
+            var tabBtnVisualizer = document.getElementById('tabBtnVisualizer');
+            var tabBtnDoctor = document.getElementById('tabBtnDoctor');
+            var terminalView = document.getElementById('terminalView');
+            var visualizerView = document.getElementById('visualizerView');
+            var doctorView = document.getElementById('doctorView');
+
+            // Visualizer & Stepper Elements
+            var stepExplanation = document.getElementById('stepExplanation');
+            var variablesGrid = document.getElementById('variablesGrid');
+            var callStackText = document.getElementById('callStackText');
+            var arrayVisContainer = document.getElementById('arrayVisContainer');
+            var arrayCellsTrack = document.getElementById('arrayCellsTrack');
+            var arrayTargetName = document.getElementById('arrayTargetName');
+            var arraySwapNotice = document.getElementById('arraySwapNotice');
+            var btnNext = document.getElementById('btnNextStep');
+            var btnPrev = document.getElementById('btnPrevStep');
+            var btnPlay = document.getElementById('btnPlayPause');
+            var btnResetTrace = document.getElementById('btnResetTrace');
+            var stepCounter = document.getElementById('stepCounter');
+            var doctorMessage = document.getElementById('doctorMessage');
+
+            var recordedSteps = [];
+            var currentStepIdx = -1;
+            var playInterval = null;
+
+            // Toast helper
+            function showToast(text) {
+                toastMsg.innerText = text;
+                toastMsg.classList.add('show');
+                setTimeout(function() { toastMsg.classList.remove('show'); }, 2200);
+            }
+
+            // Tab View Switching (Terminal vs Visualizer vs Doctor)
+            function switchOutputView(viewName) {
+                [tabBtnTerminal, tabBtnVisualizer, tabBtnDoctor].forEach(function(btn) {
+                    btn.classList.toggle('active', btn.dataset.view === viewName);
+                });
+
+                terminalView.style.display = viewName === 'terminal' ? 'flex' : 'none';
+                visualizerView.style.display = viewName === 'visualizer' ? 'flex' : 'none';
+                doctorView.style.display = viewName === 'doctor' ? 'block' : 'none';
+            }
+
+            tabBtnTerminal.addEventListener('click', function() { switchOutputView('terminal'); });
+            tabBtnVisualizer.addEventListener('click', function() { switchOutputView('visualizer'); });
+            tabBtnDoctor.addEventListener('click', function() { switchOutputView('doctor'); });
+
+            // Set Programming Language
+            function setProgrammingLanguage(lang) {
+                currentProgLang = lang;
+                document.querySelectorAll('.prog-tab').forEach(function(b) {
+                    b.classList.toggle('active', b.dataset.lang === lang);
+                });
+                activeLangTag.innerText = lang.toUpperCase();
+
+                var currentTpl = snippetTemplates.value || 'hello';
+                var langTemplates = CODE_TEMPLATES[lang] || CODE_TEMPLATES.python;
+                editor.value = langTemplates[currentTpl] || langTemplates.hello;
+                updateLineNumbers();
+                clearTerminal();
+                resetVisualizer();
+            }
+
+            // Set UI Language (EN / BN)
+            function setUILanguage(ui) {
+                currentUILang = ui;
+                document.querySelectorAll('.i18n-btn').forEach(function(b) {
+                    b.classList.toggle('active', b.dataset.ui === ui);
+                });
+
+                var t = UI_TEXT[ui] || UI_TEXT.en;
+                document.getElementById('hdrBadge').innerText = t.badge;
+                document.getElementById('hdrTitle').innerText = t.title;
+                document.getElementById('hdrDesc').innerText = t.desc;
+                document.getElementById('navDevTools').innerText = t.devTools;
+                document.getElementById('navToolsHub').innerText = t.toolsHub;
+                document.getElementById('lblCodeEditorTitle').innerText = t.codeEditor;
+                document.getElementById('lblRunAction').innerText = t.run;
+                document.getElementById('lblClearAction').innerText = t.clear;
+                document.getElementById('lblCopyAction').innerText = t.copy;
+                document.getElementById('lblResetDefault').innerText = t.resetDefault;
+                document.getElementById('lblShortcutHint').innerText = t.shortcutHint;
+                document.getElementById('lblTabTerminal').innerText = t.tabTerminal;
+                document.getElementById('lblTabVisualizer').innerText = t.tabVisualizer;
+                document.getElementById('lblTabDoctor').innerText = t.tabDoctor;
+                document.getElementById('lblCallStack').innerText = t.callStack;
+                document.getElementById('lblActiveVars').innerText = t.activeVars;
+                document.getElementById('lblVarPlaceholder').innerText = t.varPlaceholder;
+                document.getElementById('lblPrevStep').innerText = t.prev;
+                document.getElementById('lblPlayAction').innerText = t.play;
+                document.getElementById('lblNextStep').innerText = t.next;
+                document.getElementById('lblResetStepper').innerText = t.resetStepper;
+                document.getElementById('lblGuideHeading').innerText = t.guideHeading;
+                document.getElementById('lblCard1Title').innerText = t.card1Title;
+                document.getElementById('lblCard1Desc').innerText = t.card1Desc;
+                document.getElementById('lblCard2Title').innerText = t.card2Title;
+                document.getElementById('lblCard2Desc').innerText = t.card2Desc;
+                document.getElementById('lblCard3Title').innerText = t.card3Title;
+                document.getElementById('lblCard3Desc').innerText = t.card3Desc;
+
+                if (currentStepIdx >= 0 && recordedSteps[currentStepIdx]) {
+                    renderStep(currentStepIdx);
+                }
+            }
+
+            // Event Listeners for Tabs
+            document.querySelectorAll('.prog-tab').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    setProgrammingLanguage(this.dataset.lang);
+                });
+            });
+
+            document.querySelectorAll('.i18n-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    setUILanguage(this.dataset.ui);
+                });
+            });
+
+            snippetTemplates.addEventListener('change', function() {
+                var langTemplates = CODE_TEMPLATES[currentProgLang] || CODE_TEMPLATES.python;
+                editor.value = langTemplates[this.value] || langTemplates.hello;
+                updateLineNumbers();
+                clearTerminal();
+                resetVisualizer();
+            });
+
+            btnResetDefault.addEventListener('click', function() {
+                var langTemplates = CODE_TEMPLATES[currentProgLang] || CODE_TEMPLATES.python;
+                editor.value = langTemplates.hello;
+                snippetTemplates.value = 'hello';
+                updateLineNumbers();
+                clearTerminal();
+                resetVisualizer();
+                showToast("Reset to default template.");
+            });
+
+            btnClear.addEventListener('click', clearTerminal);
+
+            btnCopy.addEventListener('click', function() {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(editor.value).then(function() {
+                        showToast(UI_TEXT[currentUILang].toastCopied);
+                    });
+                } else {
+                    editor.select();
+                    document.execCommand('copy');
+                    showToast(UI_TEXT[currentUILang].toastCopied);
+                }
+            });
+
+            // Keyboard Shortcut: Ctrl + Enter / Cmd + Enter
+            window.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    executeCode();
+                }
+            });
+
+            btnRun.addEventListener('click', executeCode);
+
+            // Textarea line numbers & tab indentation
+            editor.addEventListener('input', updateLineNumbers);
+            editor.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    var start = this.selectionStart;
+                    var end = this.selectionEnd;
+                    this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                    this.selectionStart = this.selectionEnd = start + 4;
+                    updateLineNumbers();
+                }
+            });
+
+            function updateLineNumbers() {
+                var lines = editor.value.split('\n');
+                var gutterHtml = '';
+                for (var i = 1; i <= lines.length; i++) {
+                    gutterHtml += '<div class="line-number" id="gutter-line-' + i + '">' + i + '</div>';
+                }
+                lineGutter.innerHTML = gutterHtml;
+                editorStats.innerText = 'Lines: ' + lines.length + ' • Chars: ' + editor.value.length;
+            }
+
+            function clearTerminal() {
+                stdoutStream.innerHTML = '<div class="stdout-info">&gt; Terminal cleared. Ready for execution.</div>';
+                execTimingTag.innerText = "Execution Time: 0.00s";
+                activeExecBadge.innerHTML = "● READY";
+                activeExecBadge.style.color = "#34d399";
+                activeExecBadge.style.borderColor = "rgba(16, 185, 129, 0.3)";
+                activeExecBadge.style.background = "rgba(16, 185, 129, 0.15)";
+            }
+
+            // CORE COMPILER & EXECUTION ENGINE
+            function executeCode() {
+                var code = editor.value;
+                var startTime = performance.now();
+                activeExecBadge.innerHTML = "● RUNNING...";
+                activeExecBadge.style.color = "#38bdf8";
+                activeExecBadge.style.borderColor = "rgba(56, 189, 248, 0.4)";
+                activeExecBadge.style.background = "rgba(56, 189, 248, 0.18)";
+
+                // Switch to terminal tab so user sees stdout immediately!
+                switchOutputView('terminal');
+                stdoutStream.innerHTML = '';
+
+                // Execute based on language
+                if (currentProgLang === 'javascript') {
+                    runJavaScriptEngine(code, startTime);
+                } else if (currentProgLang === 'python') {
+                    runPythonEngine(code, startTime);
+                } else if (currentProgLang === 'cpp') {
+                    runCppEngine(code, startTime);
+                } else if (currentProgLang === 'java') {
+                    runJavaEngine(code, startTime);
+                }
+
+                // Build step visualizer in background
+                buildVisualizerTrace(code);
+            }
+
+            // 1. JavaScript Engine (In-Browser Sandboxed)
+            function runJavaScriptEngine(code, startTime) {
+                var stdoutLogs = [];
+                var customConsole = {
+                    log: function() {
+                        var args = Array.prototype.slice.call(arguments);
+                        stdoutLogs.push({ type: 'stdout', text: args.map(formatLogArg).join(' ') });
+                    },
+                    error: function() {
+                        var args = Array.prototype.slice.call(arguments);
+                        stdoutLogs.push({ type: 'stderr', text: args.map(formatLogArg).join(' ') });
+                    },
+                    warn: function() {
+                        var args = Array.prototype.slice.call(arguments);
+                        stdoutLogs.push({ type: 'stderr', text: '[WARN] ' + args.map(formatLogArg).join(' ') });
+                    },
+                    info: function() {
+                        var args = Array.prototype.slice.call(arguments);
+                        stdoutLogs.push({ type: 'stdout', text: args.map(formatLogArg).join(' ') });
+                    }
+                };
+
+                try {
+                    var wrappedFunc = new Function('console', code);
+                    wrappedFunc(customConsole);
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    renderStdout(stdoutLogs, elapsed, true);
+                    doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+                } catch(err) {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    stdoutLogs.push({ type: 'stderr', text: 'Error: ' + err.message });
+                    renderStdout(stdoutLogs, elapsed, false);
+                    handleErrorDiagnosis('JavaScript', err.message);
+                }
+            }
+
+            function formatLogArg(arg) {
+                if (arg === null) return 'null';
+                if (arg === undefined) return 'undefined';
+                if (typeof arg === 'object') {
+                    try { return JSON.stringify(arg); } catch(e) { return String(arg); }
+                }
+                return String(arg);
+            }
+
+            // 2. Python Engine (Skulpt Progressive + Built-in Fallback)
+            function runPythonEngine(code, startTime) {
+                var stdoutLogs = [];
+
+                if (window.Sk && typeof window.Sk.importMainWithBody === 'function') {
+                    window.Sk.configure({
+                        output: function(text) {
+                            if (text && text !== '\n') {
+                                stdoutLogs.push({ type: 'stdout', text: text.replace(/\n$/, '') });
+                            }
+                        },
+                        read: function(x) {
+                            if (window.Sk.builtinFiles === undefined || window.Sk.builtinFiles["files"][x] === undefined)
+                                throw "File not found: '" + x + "'";
+                            return window.Sk.builtinFiles["files"][x];
+                        }
+                    });
+
+                    window.Sk.misceval.asyncToPromise(function() {
+                        return window.Sk.importMainWithBody("<stdin>", false, code, true);
+                    }).then(function() {
+                        var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                        renderStdout(stdoutLogs, elapsed, true);
+                        doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+                    }, function(err) {
+                        var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                        stdoutLogs.push({ type: 'stderr', text: err.toString() });
+                        renderStdout(stdoutLogs, elapsed, false);
+                        handleErrorDiagnosis('Python', err.toString());
+                    });
+                } else {
+                    runPythonFallback(code, startTime);
+                }
+            }
+
+            // Fallback lightweight Python runner
+            function runPythonFallback(code, startTime) {
+                var stdoutLogs = [];
+                var lines = code.split('\n');
+                var scope = {};
+
+                try {
+                    for (var i = 0; i < lines.length; i++) {
+                        var line = lines[i].trim();
+                        if (!line || line.startsWith('#')) continue;
+
+                        var printMatch = line.match(/^print\((.*)\)$/);
+                        if (printMatch) {
+                            var inner = printMatch[1].trim();
+                            if (inner.startsWith('f"') || inner.startsWith("f'")) {
+                                var str = inner.slice(2, -1);
+                                str = str.replace(/\{([^}]+)\}/g, function(_, expr) {
+                                    try {
+                                        var keys = Object.keys(scope);
+                                        var vals = Object.values(scope);
+                                        return new Function(keys.join(','), 'return ' + expr + ';').apply(null, vals);
+                                    } catch(e) { return '{' + expr + '}'; }
+                                });
+                                stdoutLogs.push({ type: 'stdout', text: str });
+                            } else if ((inner.startsWith('"') && inner.endsWith('"')) || (inner.startsWith("'") && inner.endsWith("'"))) {
+                                stdoutLogs.push({ type: 'stdout', text: inner.slice(1, -1) });
+                            } else {
+                                try {
+                                    var keys = Object.keys(scope);
+                                    var vals = Object.values(scope);
+                                    var res = new Function(keys.join(','), 'return ' + inner + ';').apply(null, vals);
+                                    stdoutLogs.push({ type: 'stdout', text: res !== undefined ? String(res) : "" });
+                                } catch(e) {
+                                    stdoutLogs.push({ type: 'stdout', text: inner });
+                                }
+                            }
+                            continue;
+                        }
+
+                        // Variable assignment: x = 10
+                        if (line.includes('=') && !line.includes('==') && !line.startsWith('for')) {
+                            var parts = line.split('=');
+                            var varName = parts[0].trim();
+                            var valExpr = parts.slice(1).join('=').trim();
+                            try {
+                                var keys = Object.keys(scope);
+                                var vals = Object.values(scope);
+                                scope[varName] = new Function(keys.join(','), 'return ' + valExpr + ';').apply(null, vals);
+                            } catch(e) {
+                                scope[varName] = valExpr;
+                            }
+                            continue;
+                        }
+
+                        // For loop: for i in range(...)
+                        var loopMatch = line.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+range\(([^)]+)\)\s*:/);
+                        if (loopMatch) {
+                            var iterVar = loopMatch[1];
+                            var rangeArgs = loopMatch[2].split(',').map(function(s) { return parseInt(s.trim(), 10); });
+                            var start = rangeArgs.length === 1 ? 0 : rangeArgs[0];
+                            var end = rangeArgs.length === 1 ? rangeArgs[0] : rangeArgs[1];
+                            var step = rangeArgs.length > 2 ? rangeArgs[2] : 1;
+
+                            var loopBody = [];
+                            var j = i + 1;
+                            while (j < lines.length && (lines[j].startsWith('    ') || lines[j].startsWith('\t'))) {
+                                loopBody.push(lines[j].trim());
+                                j++;
+                            }
+                            i = j - 1;
+
+                            for (var v = start; v < end; v += step) {
+                                scope[iterVar] = v;
+                                for (var k = 0; k < loopBody.length; k++) {
+                                    var bLine = loopBody[k];
+                                    var pM = bLine.match(/^print\((.*)\)$/);
+                                    if (pM) {
+                                        var bInner = pM[1].trim();
+                                        if (bInner.startsWith('f"') || bInner.startsWith("f'")) {
+                                            var bStr = bInner.slice(2, -1);
+                                            bStr = bStr.replace(/\{([^}]+)\}/g, function(_, expr) {
+                                                try {
+                                                    var sKeys = Object.keys(scope);
+                                                    var sVals = Object.values(scope);
+                                                    return new Function(sKeys.join(','), 'return ' + expr + ';').apply(null, sVals);
+                                                } catch(e) { return '{' + expr + '}'; }
+                                            });
+                                            stdoutLogs.push({ type: 'stdout', text: bStr });
+                                        } else {
+                                            try {
+                                                var sKeys = Object.keys(scope);
+                                                var sVals = Object.values(scope);
+                                                var bRes = new Function(sKeys.join(','), 'return ' + bInner + ';').apply(null, sVals);
+                                                stdoutLogs.push({ type: 'stdout', text: String(bRes) });
+                                            } catch(e) { stdoutLogs.push({ type: 'stdout', text: bInner }); }
+                                        }
+                                    }
+                                }
+                            }
+                            continue;
+                        }
+                    }
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    renderStdout(stdoutLogs, elapsed, true);
+                    doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+                } catch(err) {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    stdoutLogs.push({ type: 'stderr', text: 'SyntaxError: ' + err.message });
+                    renderStdout(stdoutLogs, elapsed, false);
+                    handleErrorDiagnosis('Python', err.message);
+                }
+            }
+
+            // 3. C / C++ Engine (AST & Execution Simulator)
+            function runCppEngine(code, startTime) {
+                var stdoutLogs = [];
+                var lines = code.split('\n');
+                var hasMain = code.includes('main()') || code.includes('main (');
+
+                if (!hasMain) {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    stdoutLogs.push({ type: 'stderr', text: "main.cpp: error: undefined reference to 'main'" });
+                    renderStdout(stdoutLogs, elapsed, false);
+                    handleErrorDiagnosis('C++', "Missing main() function. Every C++ program requires 'int main() { ... }'.");
+                    return;
+                }
+
+                for (var i = 0; i < lines.length; i++) {
+                    var l = lines[i].trim();
+                    if (!l || l.startsWith('//') || l.startsWith('#') || l.endsWith('{') || l.endsWith('}') || l.startsWith('for') || l.startsWith('while') || l.startsWith('if') || l.startsWith('else')) continue;
+                    if (!l.endsWith(';') && !l.endsWith(')')) {
+                        var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                        stdoutLogs.push({ type: 'stderr', text: "main.cpp:" + (i + 1) + ": error: expected ';' before end of line" });
+                        renderStdout(stdoutLogs, elapsed, false);
+                        handleErrorDiagnosis('C++', 'Missing semicolon (;) on line ' + (i + 1) + ': "' + l + '"');
+                        return;
+                    }
+                }
+
+                for (var i = 0; i < lines.length; i++) {
+                    var l = lines[i].trim();
+                    if (l.includes('cout <<')) {
+                        var content = l.replace('cout <<', '').replace(';', '').trim();
+                        var parts = content.split('<<').map(function(p) { return p.trim(); });
+                        var outStr = '';
+                        for (var pIdx = 0; pIdx < parts.length; pIdx++) {
+                            var p = parts[pIdx];
+                            if (p === 'endl') continue;
+                            if ((p.startsWith('"') && p.endsWith('"')) || (p.startsWith("'") && p.endsWith("'"))) {
+                                outStr += p.slice(1, -1);
+                            } else {
+                                outStr += p;
+                            }
+                        }
+                        stdoutLogs.push({ type: 'stdout', text: outStr });
+                    }
+                }
+
+                var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                renderStdout(stdoutLogs, elapsed, true);
+                doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+            }
+
+            // 4. Java Engine (Simulator)
+            function runJavaEngine(code, startTime) {
+                var stdoutLogs = [];
+                var lines = code.split('\n');
+                var hasMain = code.includes('main(String[] args)') || code.includes('main(String args[])');
+
+                if (!hasMain) {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    stdoutLogs.push({ type: 'stderr', text: "Error: Main method not found in class Main, please define the main method as:\n   public static void main(String[] args)" });
+                    renderStdout(stdoutLogs, elapsed, false);
+                    handleErrorDiagnosis('Java', "Main method missing. Define: 'public static void main(String[] args)'.");
+                    return;
+                }
+
+                for (var i = 0; i < lines.length; i++) {
+                    var l = lines[i].trim();
+                    if (l.includes('System.out.println') || l.includes('System.out.print')) {
+                        var match = l.match(/System\.out\.print(?:ln)?\((.*)\);?/);
+                        if (match) {
+                            var inner = match[1].trim();
+                            var clean = inner.replace(/^"|"$/g, '').replace(/" \+ "/g, '');
+                            stdoutLogs.push({ type: 'stdout', text: clean });
+                        }
+                    }
+                }
+
+                var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                renderStdout(stdoutLogs, elapsed, true);
+                doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+            }
+
+            // Render Stdout & Stderr in Terminal
+            function renderStdout(logs, elapsed, success) {
+                execTimingTag.innerText = 'Execution Time: ' + elapsed + 's';
+                if (success) {
+                    activeExecBadge.innerHTML = "● SUCCESS (0)";
+                    activeExecBadge.style.color = "#34d399";
+                    activeExecBadge.style.borderColor = "rgba(16, 185, 129, 0.4)";
+                    activeExecBadge.style.background = "rgba(16, 185, 129, 0.15)";
+                } else {
+                    activeExecBadge.innerHTML = "● ERROR (1)";
+                    activeExecBadge.style.color = "#f87171";
+                    activeExecBadge.style.borderColor = "rgba(239, 68, 68, 0.4)";
+                    activeExecBadge.style.background = "rgba(239, 68, 68, 0.15)";
+                }
+
+                if (logs.length === 0) {
+                    stdoutStream.innerHTML = '<div class="stdout-info">&gt; Program executed cleanly with no stdout output.</div>';
+                    return;
+                }
+
+                var html = '';
+                for (var i = 0; i < logs.length; i++) {
+                    var log = logs[i];
+                    if (log.type === 'stderr') {
+                        html += '<div class="stderr-line">' + escapeHtml(log.text) + '</div>\n';
+                    } else {
+                        html += '<div class="stdout-line">' + escapeHtml(log.text) + '</div>\n';
+                    }
+                }
+                stdoutStream.innerHTML = html;
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function handleErrorDiagnosis(lang, msg) {
+                doctorMessage.innerHTML = 
+                    '<div style="color: #f87171; font-weight: 700; margin-bottom: 8px;">' + lang + ' Exception Detected:</div>' +
+                    '<pre style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 6px; color: #fca5a5; font-family: monospace; font-size: 12px; margin-bottom: 12px; white-space: pre-wrap;">' + escapeHtml(msg) + '</pre>' +
+                    '<div style="color: #cbd5e1; font-size: 13px;">' +
+                    '<strong>Doctor Tip:</strong> Check your syntax on the indicated line. Ensure brackets, quotes, and semicolons are properly closed.' +
+                    '</div>';
+            }
+
+            // BUILD STEP-BY-STEP VISUALIZER TRACE (PythonTutor style)
+            function buildVisualizerTrace(code) {
+                recordedSteps = [];
+                resetVisualizer();
+
+                var lines = code.split('\n');
+                var scope = {};
+                var consoleAccum = '';
+
+                for (var idx = 0; idx < lines.length; idx++) {
+                    var text = lines[idx].trim();
+                    if (!text || text.startsWith('#') || text.startsWith('//') || text.startsWith('/*')) continue;
+
+                    var mutatedVar = null;
+                    if (text.includes('=') && !text.includes('==') && !text.startsWith('for')) {
+                        var parts = text.split('=');
+                        var k = parts[0].replace('let', '').replace('var', '').replace('int', '').trim();
+                        var v = parts[1].replace(';', '').trim();
+                        scope[k] = v;
+                        mutatedVar = k;
+                    }
+
+                    if (text.includes('print(') || text.includes('console.log(') || text.includes('cout') || text.includes('System.out')) {
+                        consoleAccum += text + '\n';
+                    }
+
+                    var stepVars = {};
+                    for (var sK in scope) { stepVars[sK] = scope[sK]; }
+
+                    recordedSteps.push({
+                        line: idx + 1,
+                        frame: 'main()',
+                        expl_en: 'Line ' + (idx + 1) + ' executed: ' + text,
+                        expl_bn: 'লাইন ' + (idx + 1) + ' এক্সিকিউট হলো: ' + text,
+                        vars: stepVars,
+                        mutated: mutatedVar,
+                        console: consoleAccum
+                    });
+                }
+
+                if (recordedSteps.length > 0) {
+                    btnNext.disabled = false;
+                    btnPrev.disabled = true;
+                    btnPlay.disabled = false;
+                    btnResetTrace.disabled = false;
+                    currentStepIdx = 0;
+                    renderStep(0);
+                }
+            }
+
+            function renderStep(idx) {
+                if (idx < 0 || idx >= recordedSteps.length) return;
+                var step = recordedSteps[idx];
+
+                // 1. Highlight line in gutter
+                document.querySelectorAll('.line-number').forEach(function(el) { el.classList.remove('active-line'); });
+                var activeGutter = document.getElementById('gutter-line-' + step.line);
+                if (activeGutter) {
+                    activeGutter.classList.add('active-line');
+                    activeGutter.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+
+                // 2. Explanation
+                var expl = currentUILang === 'bn' ? step.expl_bn : step.expl_en;
+                stepExplanation.innerHTML = '▶ ' + expl;
+
+                // 3. Render Variables
+                var varCardsHtml = '';
+                var varKeys = Object.keys(step.vars || {});
+                if (varKeys.length === 0) {
+                    variablesGrid.innerHTML = '<div style="color: #64748b; font-size: 13px; font-style: italic;">' + UI_TEXT[currentUILang].varPlaceholder + '</div>';
+                } else {
+                    varKeys.forEach(function(k) {
+                        var val = step.vars[k];
+                        var isMutated = step.mutated === k;
+                        varCardsHtml += 
+                            '<div class="var-card ' + (isMutated ? 'var-mutated' : '') + '">' +
+                                '<div class="var-name">' +
+                                    '<span>' + escapeHtml(k) + '</span>' +
+                                    '<span class="var-type">' + typeof val + '</span>' +
+                                '</div>' +
+                                '<div class="var-value">' + escapeHtml(String(val)) + '</div>' +
+                            '</div>';
+                    });
+                    variablesGrid.innerHTML = varCardsHtml;
+                }
+
+                // 4. Update controls
+                stepCounter.innerText = 'Step ' + (idx + 1) + ' of ' + recordedSteps.length;
+                btnPrev.disabled = idx === 0;
+                btnNext.disabled = idx === recordedSteps.length - 1;
+            }
+
+            function stepForward() {
+                if (currentStepIdx < recordedSteps.length - 1) {
+                    currentStepIdx++;
+                    renderStep(currentStepIdx);
+                }
+            }
+
+            function stepBackward() {
+                if (currentStepIdx > 0) {
+                    currentStepIdx--;
+                    renderStep(currentStepIdx);
+                }
+            }
+
+            function resetVisualizer() {
+                clearInterval(playInterval);
+                playInterval = null;
+                btnPlay.innerHTML = '▶ <span>' + UI_TEXT[currentUILang].play + '</span>';
+                currentStepIdx = -1;
+                document.querySelectorAll('.line-number').forEach(function(el) { el.classList.remove('active-line'); });
+                variablesGrid.innerHTML = '<div style="color: #64748b; font-size: 13px; font-style: italic;">' + UI_TEXT[currentUILang].varPlaceholder + '</div>';
+                stepExplanation.innerHTML = currentUILang === 'bn' ? '▶ উপরে "কোড রান করুন" বাটনে ক্লিক করে এক্সিকিউশন শুরু করুন।' : '▶ Click "Run Code" above to begin execution.';
+                stepCounter.innerText = 'Step 0 of 0';
+                btnNext.disabled = true;
+                btnPrev.disabled = true;
+                btnPlay.disabled = true;
+                btnResetTrace.disabled = true;
+            }
+
+            function toggleAutoPlay() {
+                if (playInterval) {
+                    clearInterval(playInterval);
+                    playInterval = null;
+                    btnPlay.innerHTML = '▶ <span>' + UI_TEXT[currentUILang].play + '</span>';
+                } else {
+                    btnPlay.innerHTML = '⏸ <span>' + UI_TEXT[currentUILang].pause + '</span>';
+                    playInterval = setInterval(function() {
+                        if (currentStepIdx < recordedSteps.length - 1) {
+                            stepForward();
+                        } else {
+                            clearInterval(playInterval);
+                            playInterval = null;
+                            btnPlay.innerHTML = '▶ <span>' + UI_TEXT[currentUILang].play + '</span>';
+                        }
+                    }, 800);
+                }
+            }
+
+            btnNext.addEventListener('click', stepForward);
+            btnPrev.addEventListener('click', stepBackward);
+            btnPlay.addEventListener('click', toggleAutoPlay);
+            btnResetTrace.addEventListener('click', function() {
+                if (recordedSteps.length > 0) {
+                    currentStepIdx = 0;
+                    renderStep(0);
+                }
+            });
+
+            // Initialize on Load
+            setProgrammingLanguage('python');
+            updateLineNumbers();
+
+        })();
+    </script>
+</body>
+</html>

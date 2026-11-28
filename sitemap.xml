@@ -259,6 +259,12 @@
         <priority>0.85</priority>
     </url>
     <url>
+        <loc>https://xestus.in/compiler/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.98</priority>
+    </url>
+    <url>
         <loc>https://xestus.in/tools/developer/code-visualizer/</loc>
         <lastmod>2026-11-29</lastmod>
         <changefreq>weekly</changefreq>
