@@ -507,18 +507,19 @@ window.XESTUS_TOOLS_REGISTRY = {
   }    ,
   {
         "slug": "code-visualizer",
-        "title": "Interactive Visual Code Studio & Execution Tracer",
+        "title": "Online Code Compiler & Interactive Studio",
         "category": "developer",
         "icon": "play-circle",
-        "badge": "⚡ 3-Pane Studio",
-        "description": "Write Python/JS algorithms and watch line-by-line execution with animated variable cards, memory mutation effects, and an Intelligent Error Doctor.",
+        "badge": "⚡ Multi-Lang",
+        "description": "Write, compile, and run Python 3, JavaScript, C++, and Java online with real-time terminal output, live variable memory inspection, and smart error diagnosis.",
         "keywords": [
-              "code visualizer",
-              "python tutor alternative",
-              "line by line code execution",
-              "visual programming",
-              "algorithm animator",
-              "code debugger online"
+              "online compiler",
+              "python compiler online",
+              "javascript playground",
+              "c++ compiler online",
+              "java compiler online",
+              "programiz alternative",
+              "code visualizer"
         ],
         "url": "/tools/developer/code-visualizer/",
         "related": [
