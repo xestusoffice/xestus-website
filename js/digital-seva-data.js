@@ -6948,6 +6948,134 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                 }
         },
         {
+                "service_id": "wbsetcl-recruitment-2026",
+                "dedicated_page_url": "digital-seva/wbsetcl-recruitment/",
+                "service_name": {
+                        "en": "WBSETCL Technical & Executive Recruitment (Advt REC/2026/04 — 202 Posts)",
+                        "bn": "পশ্চিমবঙ্গ বিদ্যুৎ সংবহন নিগম নিয়োগ (বিজ্ঞপ্তি REC/2026/04 — ২০২টি পদে ফ্রি আবেদন)",
+                        "hi": "पश्चिम बंगाल बिजली पारेषण निगम भर्ती (REC/2026/04 — 202 पद)"
+                },
+                "short_description": {
+                        "en": "Official recruitment notification REC/2026/04 by West Bengal State Electricity Transmission Company Limited (WBSETCL) for 202 vacancies across Office Executive, Junior Executive, and Technician grades. 100% Free Application Fee.",
+                        "bn": "পশ্চিমবঙ্গ রাজ্য বিদ্যুৎ সংবহন নিগমে ২০২টি শূন্যপদে নিয়োগ। অফিস এক্সিকিউটিভ, জুনিয়র এক্সিকিউটিভ ও টেকনিশিয়ান পদে সম্পূর্ণ বিনামূল্যে অনলাইন আবেদন।",
+                        "hi": "डब्ल्यूबीएसईटीसीएल में 202 पदों पर सीधी भर्ती। कार्यालय कार्यकारी और तकनीशियन पदों के लिए निःशुल्क ऑनलाइन आवेदन।"
+                },
+                "category": "wb-govt-jobs",
+                "category_name": {
+                        "en": "West Bengal Govt Jobs (WBPSC/WBP)",
+                        "bn": "পশ্চিমবঙ্গ সরকারি চাকরি (WBPSC/WBP)",
+                        "hi": "पश्चिम बंगाल सरकारी नौकरियां"
+                },
+                "subcategory": "State Power Corporation",
+                "authority": "West Bengal State Electricity Transmission Company Limited (WBSETCL)",
+                "government_level": "West Bengal",
+                "service_type": "Job",
+                "target_users": [
+                        "Job Seeker",
+                        "Student"
+                ],
+                "eligibility": {
+                        "en": [
+                                "Indian citizen residing in West Bengal with proficiency in Bengali or Nepali.",
+                                "Office Executive: Graduation in any discipline with at least 6 months computer course.",
+                                "Junior Operator Technician: Madhyamik (10th) + 2 years ITI Trade Certificate in Electrician.",
+                                "Age Limit: 18 to 32 years (Relaxation: SC/ST 5 years, OBC 3 years)."
+                        ],
+                        "bn": [
+                                "বাংলা বা নেপালি ভাষায় পারদর্শী পশ্চিমবঙ্গের নাগরিক।",
+                                "অফিস এক্সিকিউটিভ: যেকোনো বিষয়ে স্নাতক ও ৬ মাসের কম্পিউটার কোর্স।",
+                                "জুনিয়র অপারেটর টেকনিশিয়ান: মাধ্যমিক পাস ও ২ বছরের ITI (Electrician)।",
+                                "বয়সসীমা: ১৮ থেকে ৩২ বছর (এসসি/এসটি ৫ বছর ও ওবিসি ৩ বছর ছাড়)।"
+                        ],
+                        "hi": [
+                                "स्नातक या 10वीं + आईटीआई। आयु 18 से 32 वर्ष।"
+                        ]
+                },
+                "required_documents": {
+                        "en": [
+                                "Madhyamik Admit Card for Age Proof",
+                                "Graduation / ITI Marksheet & Certificate",
+                                "Aadhaar Card / Voter Card for Photo ID",
+                                "Scanned Passport Photograph (20KB - 50KB)",
+                                "Scanned Signature (10KB - 20KB)"
+                        ],
+                        "bn": [
+                                "মাধ্যমিক অ্যাডমিট কার্ড (বয়সের প্রমাণ)",
+                                "স্নাতক বা আইটিআই মার্কশিট ও সার্টিফিকেট",
+                                "আধার কার্ড বা ভোটার আইডি",
+                                "পাসপোর্ট সাইজ রঙিন ছবি (২০-৫০ কেবি)",
+                                "স্বাক্ষরের স্ক্যান কপি (১০-২০ কেবি)"
+                        ],
+                        "hi": [
+                                "10वीं का प्रवेश पत्र, शैक्षणिक प्रमाण पत्र, आधार कार्ड, फोटो और हस्ताक्षर।"
+                        ]
+                },
+                "application_fee": {
+                        "en": "₹0 (Completely Free for ALL categories - UR, OBC, SC, ST, EWS).",
+                        "bn": "₹০ (সকল প্রার্থীর জন্য আবেদন সম্পূর্ণ বিনামূল্যে)।",
+                        "hi": "सभी वर्गों के लिए बिल्कुल निःशुल्क (₹0)।"
+                },
+                "benefits": {
+                        "en": [
+                                "Permanent State PSU Employment in West Bengal power transmission infrastructure.",
+                                "Pay Matrix Level 3 to Level 5 (₹24,500 to ₹82,000) with DA, HRA, Medical allowance, and Gratuity."
+                        ],
+                        "bn": [
+                                "পশ্চিমবঙ্গ বিদ্যুৎ সংবহন নিগমে সরকারি স্থায়ী চাকরি।",
+                                "পে ম্যাট্রিক্স লেভেল ৩ থেকে লেভেল ৫ অনুযায়ী নিয়মিত বেতন ও সুযোগ-সুবিধা।"
+                        ],
+                        "hi": [
+                                "स्थायी राज्य पीएसयू नौकरी और वेतन भत्ते।"
+                        ]
+                },
+                "process_steps": {
+                        "en": [
+                                "Visit official WBSETCL career portal at wbsetcl.in.",
+                                "Click on Notification REC/2026/04 and complete Candidate Registration.",
+                                "Fill educational qualifications and upload photo & signature using XESTUS Image Resizer.",
+                                "Verify all entered details and submit application (₹0 fee). Print confirmation slip."
+                        ],
+                        "bn": [
+                                "wbsetcl.in অফিশিয়াল সাইটে গিয়ে ক্যারিয়ার সেকশনে যান।",
+                                "বিজ্ঞপ্তি REC/2026/04 সিলেক্ট করে অনলাইন রেজিস্ট্রেশন করুন।",
+                                "যোগ্যতার তথ্য পূরণ করে ছবি ও সই আপলোড করুন।",
+                                "সম্পূর্ণ বিনামূল্যে (₹০) ফাইনাল সাবমিট করে স্লিপ প্রিন্ট করুন।"
+                        ],
+                        "hi": [
+                                "wbsetcl.in पर जाकर फॉर्म भरें और निःशुल्क आवेदन जमा करें।"
+                        ]
+                },
+                "official_homepage": "https://www.wbsetcl.in/",
+                "official_apply_url": "https://www.wbsetcl.in/",
+                "official_status_url": "https://www.wbsetcl.in/",
+                "official_helpline": "033-2319-7666 (WBSETCL Corporate Office)",
+                "official_email": "wbsetcl.recruitment@wbsetcl.in",
+                "state": "West Bengal",
+                "availability": "Online 24x7 till 15 Dec 2026",
+                "active_status": true,
+                "verification_status": "officially_verified",
+                "source_url": "https://www.wbsetcl.in/",
+                "last_verified": "28 Nov 2026",
+                "is_popular": true,
+                "intent_tags": [
+                        "wbsetcl",
+                        "wbsetcl recruitment 2026",
+                        "rec 2026 04",
+                        "wbsetcl office executive",
+                        "wbsetcl technician",
+                        "wbsetcl online apply",
+                        "wbsetcl in",
+                        "পশ্চিমবঙ্গ বিদ্যুৎ নিগম",
+                        "ডাব্লুবিএসইটিসিএল",
+                        "डब्ल्यूबीएसईटीसीएल भर्ती"
+                ],
+                "scam_warning": {
+                        "en": "WBSETCL does not charge any application fee for REC/2026/04. Beware of fraudulent agents demanding money.",
+                        "bn": "সতর্কতা: WBSETCL এই নিয়োগে কোনো আবেদন ফি নিচ্ছে না। চাকরি দেওয়ার নামে কারও সাথে আর্থিক লেনদেন করবেন না।",
+                        "hi": "इस भर्ती के लिए कोई शुल्क नहीं है। दलालों से सावधान रहें।"
+                }
+        },
+        {
                 "service_id": "rrb-indian-railway-recruitment-board",
                 "dedicated_page_url": "digital-seva/wb-govt-jobs/",
                 "service_name": {
