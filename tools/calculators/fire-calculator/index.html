@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                document.documentElement.setAttribute('data-theme', 'night');
+                localStorage.setItem('xestus_theme', 'night');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>F.I.R.E. Calculator — Financial Independence &amp; Early Retirement Visualizer | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Calculate your exact F.I.R.E. Number, early retirement age, compound interest growth curve, and inflation-adjusted corpus for Lean, Standard, and Fat FIRE. 100% free with interactive wealth charts.">
+    <meta name="keywords" content="fire calculator, financial independence retire early calculator, retirement age calculator, early retirement planner, coast fire calculator, safe withdrawal rate 4 percent">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/tools/calculators/fire-calculator/">
+    <link rel="manifest" href="../../../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/calculators/fire-calculator/">
+    <meta property="og:title" content="F.I.R.E. Retirement &amp; Wealth Freedom Calculator | XESTUS">
+    <meta property="og:description" content="Discover when you can achieve complete financial freedom and retire early. Interactive compound interest charts and inflation simulations.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F.I.R.E. Wealth Freedom Calculator | XESTUS">
+    <meta name="twitter:description" content="Calculate your exact FIRE number and early retirement milestone year.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
+
+    <style>
+        .fire-hero {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.04) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 44px 0 32px;
+            text-align: center;
+        }
+        .fire-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .fire-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 28px;
+            margin-top: 36px;
+        }
+        @media (max-width: 992px) {
+            .fire-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .calc-panel {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .input-control {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            outline: none;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        .input-control:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+        .fire-stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            background: #050811;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+        .tier-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "F.I.R.E. Retirement & Wealth Freedom Calculator",
+        "url": "https://xestus.in/tools/calculators/fire-calculator/",
+        "description": "Interactive early retirement planner and compound interest wealth freedom visualizer.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "XESTUS",
+            "url": "https://xestus.in/"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Calculators", "item": "https://xestus.in/tools/calculators/" },
+            { "@type": "ListItem", "position": 4, "name": "FIRE Calculator", "item": "https://xestus.in/tools/calculators/fire-calculator/" }
+        ]
+    }
+    </script>
+</head>
+<body style="background: #070c18; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1300px; margin: 0 auto;">
+            <a href="../../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS <span style="font-size: 13px; color: #fbbf24; font-weight: 500; margin-left: 4px;">FINANCE</span></span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../emi-calculator/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">EMI ক্যালকুলেটর</a>
+                <a href="../../../tools/" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">টুলস হাব</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="fire-hero">
+        <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
+            <div class="fire-badge">
+                <span>🔥</span> পর্ব ৪: গ্লোবাল ফিনান্সিয়াল ফ্রিডম টুল • কত বয়সে চাকরি ছাড়তে পারব?
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; margin: 0 0 12px; color: #fff;">
+                F.I.R.E. Retirement &amp; Wealth Freedom Calculator
+            </h1>
+            <p style="color: #94a3b8; font-size: 15px; max-width: 780px; margin: 0 auto; line-height: 1.6;">
+                Financial Independence, Retire Early (F.I.R.E.) ক্যালকুলেটরের মাধ্যমে হিসাব করুন আপনার আর্থিক স্বাধীনতার জন্য কত টাকা প্রয়োজন, কত বছর বয়সে রিটায়ার করতে পারবেন এবং কম্পাউন্ডিংয়ের জাদু কীভাবে কাজ করে।
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="container" style="max-width: 1300px; margin: 0 auto; padding: 0 20px 60px;">
+        <div class="fire-grid">
+
+            <!-- LEFT: INPUT FORM -->
+            <div class="calc-panel">
+                <h2 style="font-size: 1.25rem; color: #fff; margin: 0 0 22px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #fbbf24;">⚙️</span> আপনার বর্তমান আর্থিক তথ্য (Inputs)
+                </h2>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label" for="inpCurrentAge">বর্তমান বয়স (Age)</label>
+                        <input type="number" id="inpCurrentAge" class="input-control" value="25" min="18" max="70">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="inpRetireAge">লক্ষ্য বয়স (Target Age)</label>
+                        <input type="number" id="inpRetireAge" class="input-control" value="45" min="20" max="80">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="inpMonthlyExp">
+                        <span>মাসিক বর্তমান খরচ (Monthly Expenses)</span>
+                        <span style="color: #fbbf24;">₹ / মাস</span>
+                    </label>
+                    <input type="number" id="inpMonthlyExp" class="input-control" value="35000" step="1000">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="inpCurrentSavings">
+                        <span>বর্তমান মোট সঞ্চয় / নেট ওয়ার্থ (Current Net Worth)</span>
+                        <span style="color: #38bdf8;">₹ মোট</span>
+                    </label>
+                    <input type="number" id="inpCurrentSavings" class="input-control" value="200000" step="10000">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="inpMonthlyInvest">
+                        <span>প্রতি মাসে নতুন বিনিয়োগ / এসআইপি (Monthly Investment)</span>
+                        <span style="color: #34d399;">₹ / মাস</span>
+                    </label>
+                    <input type="number" id="inpMonthlyInvest" class="input-control" value="25000" step="1000">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label" for="inpReturnRate">প্রত্যাশিত রিটার্ন (%)</label>
+                        <input type="number" id="inpReturnRate" class="input-control" value="12" step="0.5" min="1" max="25">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="inpInflation">মুদ্রাস্ফীতি বা ইনফ্লেশন (%)</label>
+                        <input type="number" id="inpInflation" class="input-control" value="6" step="0.5" min="1" max="15">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="inpSwr">নিরাপদ প্রত্যাহার হার / SWR (%)</label>
+                    <select id="inpSwr" class="input-control">
+                        <option value="4" selected>4.0% (Trinity Study - গ্লোবাল স্ট্যান্ডার্ড)</option>
+                        <option value="3.5">3.5% (Conservative - অতি নিরাপদ)</option>
+                        <option value="3.0">3.0% (Ultra Safe - আজীবন নিঃশেষ হবে না)</option>
+                    </select>
+                </div>
+
+                <button id="btnCalculateFire" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: 1px solid #fbbf24; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);">
+                    🔥 Calculate My Freedom Milestone
+                </button>
+            </div>
+
+            <!-- RIGHT: RESULTS & CHARTS -->
+            <div class="calc-panel">
+                <h2 style="font-size: 1.25rem; color: #fff; margin: 0 0 22px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #34d399;">🎯</span> আপনার ফিনান্সিয়াল ফ্রিডম রোডম্যাপ (Milestones)
+                </h2>
+
+                <!-- Big Result Badge -->
+                <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 14px; padding: 22px; text-align: center; margin-bottom: 22px;">
+                    <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">আপনার প্রয়োজনীয় মোট FIRE কর্পাস</div>
+                    <div id="resFireNumber" style="font-size: clamp(2rem, 3.5vw, 2.7rem); font-weight: 800; color: #fbbf24; margin: 6px 0; font-family: 'JetBrains Mono', monospace;">
+                        ₹১,০৫,০০,০০০
+                    </div>
+                    <div id="resFireAge" style="font-size: 14px; color: #34d399; font-weight: 600;">
+                        প্রত্যাশিত অবসর গ্রহণের বয়স: ৩৮ বছর (আর ১৩ বছর পর)
+                    </div>
+                </div>
+
+                <!-- 4 Tiers of FIRE -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                    <div class="fire-stat-card">
+                        <span class="tier-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Lean FIRE</span>
+                        <div id="resLeanFire" style="font-size: 18px; font-weight: 700; color: #fff; margin-top: 6px; font-family: 'JetBrains Mono', monospace;">
+                            ₹৭৮.৭৫ লক্ষ
+                        </div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">মৌলিক জীবনযাত্রার খরচ</div>
+                    </div>
+                    <div class="fire-stat-card">
+                        <span class="tier-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">Fat FIRE</span>
+                        <div id="resFatFire" style="font-size: 18px; font-weight: 700; color: #fff; margin-top: 6px; font-family: 'JetBrains Mono', monospace;">
+                            ₹২.১০ কোটি
+                        </div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">বিলাসবহুল ও স্বাধীন জীবন</div>
+                    </div>
+                </div>
+
+                <!-- Interactive SVG Chart -->
+                <div class="chart-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span style="font-size: 12px; font-weight: 600; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">
+                            📈 WEALTH ACCUMULATION CURVE
+                        </span>
+                        <div style="display: flex; gap: 12px; font-size: 11px;">
+                            <span style="color: #34d399;">● পোর্টফোলিও বৃদ্ধি</span>
+                            <span style="color: #f87171;">-- FIRE টার্গেট</span>
+                        </div>
+                    </div>
+                    <canvas id="fireChartCanvas" width="550" height="240" style="width: 100%; height: 220px;"></canvas>
+                </div>
+
+                <!-- Strategic Summary Advice -->
+                <div id="resAdviceBox" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 14px; margin-top: 18px; font-size: 13px; line-height: 1.6; color: #cbd5e1;">
+                    💡 বর্তমান হারে আপনি প্রতি মাসে ₹২৫,০০০ টাকা ১২% সুদে নিয়মিত বিনিয়োগ করলে কম্পাউন্ডিংয়ের গতিতে আগামী কয়েক বছরে আপনার সঞ্চয়ের বার্ষিক রিটার্ন আপনার মাসিক খরচের চেয়েও বেশি হয়ে যাবে!
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Educational Deep Dive on FIRE -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 32px; margin-top: 40px;">
+            <h2 style="color: #fff; font-size: 1.5rem; margin: 0 0 16px;">
+                📚 F.I.R.E. আন্দোলনের মূল দর্শন ও ৪% নিয়মের সত্যতা (The 4% Rule)
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 16px;">
+                আমেরিকার ট্রিনিটি বিশ্ববিদ্যালয়ের বিখ্যাত গবেষণা অনুযায়ী, আপনার বার্ষিক খরচের অন্তত <strong>২৫ গুণ অর্থ (Annual Expenses × 25)</strong> একটি সুষম পোর্টফোলিওতে (ইক্যুইটি মিউচুয়াল ফান্ড, ইনডেক্স ফান্ড ও সরকারি বন্ড) বিনিয়োগ করা থাকলে আপনি প্রতি বছর মোট টাকার ৪% তুলে সারা জীবন স্বাচ্ছন্দ্যে কাটিয়ে দিতে পারেন—আপনার মূল টাকা কখনোই শেষ হবে না।
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 20px;">
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <strong style="color: #fbbf24; font-size: 15px;">Coast FIRE কী?</strong>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 8px 0 0; line-height: 1.6;">
+                        এমন একটি পয়েন্ট যেখানে আপনার অলরেডি জমানো টাকা শুধুমাত্র কম্পাউন্ডিংয়ের ওপর ছেড়ে দিলে কোনো অতিরিক্ত সঞ্চয় ছাড়াই অবসর বয়সে নির্দিষ্ট লক্ষ্যে পৌঁছে যায়। তখন আপনি যেকোনো কম চাপের চাকরি বা পছন্দের কাজ করতে পারেন।
+                    </p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <strong style="color: #38bdf8; font-size: 15px;">ইনফ্লেশন বা মুদ্রাস্ফীতির হিসাব কেন জরুরি?</strong>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 8px 0 0; line-height: 1.6;">
+                        আজকের ₹৩৫,০০০ টাকা ২০ বছর পর ৬% মুদ্রাস্ফীতিতে প্রায় ₹১,১২,০০০ টাকার সমান খরচ তৈরি করবে। তাই শুধুমাত্র ব্যাংকে টাকা না রেখে ইক্যুইটি ও স্টক মার্কেটের মতো মুদ্রাস্ফীতি প্রতিরোধী অ্যাসেটে নিয়মিত বিনিয়োগ করা আবশ্যক।
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        (function() {
+            const inpCurrentAge = document.getElementById('inpCurrentAge');
+            const inpRetireAge = document.getElementById('inpRetireAge');
+            const inpMonthlyExp = document.getElementById('inpMonthlyExp');
+            const inpCurrentSavings = document.getElementById('inpCurrentSavings');
+            const inpMonthlyInvest = document.getElementById('inpMonthlyInvest');
+            const inpReturnRate = document.getElementById('inpReturnRate');
+            const inpInflation = document.getElementById('inpInflation');
+            const inpSwr = document.getElementById('inpSwr');
+            const btnCalculate = document.getElementById('btnCalculateFire');
+
+            const resFireNumber = document.getElementById('resFireNumber');
+            const resFireAge = document.getElementById('resFireAge');
+            const resLeanFire = document.getElementById('resLeanFire');
+            const resFatFire = document.getElementById('resFatFire');
+            const resAdviceBox = document.getElementById('resAdviceBox');
+            const canvas = document.getElementById('fireChartCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function formatINR(val) {
+                if (val >= 10000000) {
+                    return '₹' + (val / 10000000).toFixed(2) + ' কোটি';
+                } else if (val >= 100000) {
+                    return '₹' + (val / 100000).toFixed(2) + ' লক্ষ';
+                } else {
+                    return '₹' + Math.round(val).toLocaleString('en-IN');
+                }
+            }
+
+            function calculateFIRE() {
+                const currentAge = parseInt(inpCurrentAge.value, 10) || 25;
+                const monthlyExp = parseFloat(inpMonthlyExp.value) || 35000;
+                let portfolio = parseFloat(inpCurrentSavings.value) || 200000;
+                const monthlyInvest = parseFloat(inpMonthlyInvest.value) || 25000;
+                const r = (parseFloat(inpReturnRate.value) || 12) / 100;
+                const inf = (parseFloat(inpInflation.value) || 6) / 100;
+                const swr = (parseFloat(inpSwr.value) || 4) / 100;
+
+                // Annual expense today
+                const annualExpenseToday = monthlyExp * 12;
+                // Standard FIRE corpus needed today
+                const standardFireCorpus = annualExpenseToday / swr;
+                const leanFireCorpus = standardFireCorpus * 0.75;
+                const fatFireCorpus = standardFireCorpus * 2.0;
+
+                resFireNumber.innerText = formatINR(standardFireCorpus);
+                resLeanFire.innerText = formatINR(leanFireCorpus);
+                resFatFire.innerText = formatINR(fatFireCorpus);
+
+                // Simulation Year by Year
+                const years = [];
+                const portfolioValues = [];
+                const targetValues = [];
+                let achievedAge = null;
+                let currentYearCorpus = portfolio;
+                let currentYearExpense = annualExpenseToday;
+
+                for (let y = 0; y <= 35; y++) {
+                    const simAge = currentAge + y;
+                    years.push(simAge);
+                    portfolioValues.push(currentYearCorpus);
+
+                    // Inflation adjusted target
+                    const targetCorpus = currentYearExpense / swr;
+                    targetValues.push(targetCorpus);
+
+                    if (currentYearCorpus >= targetCorpus && achievedAge === null) {
+                        achievedAge = simAge;
+                    }
+
+                    // Compound for next year
+                    currentYearCorpus = (currentYearCorpus + (monthlyInvest * 12)) * (1 + r);
+                    currentYearExpense = currentYearExpense * (1 + inf);
+                }
+
+                if (achievedAge) {
+                    const yearsLeft = achievedAge - currentAge;
+                    resFireAge.innerHTML = `🎉 অভিনন্দন! আপনি <strong>${achievedAge} বছর বয়সে</strong> (আর ${yearsLeft} বছর পর) সম্পূর্ণ আর্থিকভাবে স্বাধীন হতে পারবেন!`;
+                    resAdviceBox.innerHTML = `💡 বর্তমান হারে নিয়মিত প্রতি মাসে <strong>${formatINR(monthlyInvest)}</strong> বিনিয়োগ চালিয়ে গেলে ${achievedAge} বছর বয়সেই আপনার পোর্টফোলিওর বার্ষিক ডিভিডেন্ড ও মুনাফা আপনার পুরো বছরের খরচের চেয়েও বেশি হয়ে যাবে! আপনি কাজ করবেন কেবল নিজের আনন্দের জন্য, টাকার চাপে নয়।`;
+                } else {
+                    resFireAge.innerText = "লক্ষ্য অর্জনে মাসিক বিনিয়োগের পরিমাণ সামান্য বৃদ্ধি করার পরামর্শ দেওয়া হচ্ছে।";
+                    resAdviceBox.innerText = "💡 মাসিক বিনিয়োগ বা রিটার্ন রেট কিছুটা বাড়িয়ে দেখুন—কম্পাউন্ডিংয়ের জাদুতে সময় অনেকটাই কমে আসবে।";
+                }
+
+                drawChart(years, portfolioValues, targetValues, achievedAge);
+            }
+
+            function drawChart(years, pValues, tValues, fireAge) {
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const padding = { top: 20, right: 30, bottom: 35, left: 60 };
+                const plotW = w - padding.left - padding.right;
+                const plotH = h - padding.top - padding.bottom;
+
+                const maxVal = Math.max(...pValues.slice(0, 25), ...tValues.slice(0, 25)) * 1.1;
+
+                // Draw Grid
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                ctx.lineWidth = 1;
+                for (let i = 0; i <= 4; i++) {
+                    const y = padding.top + (plotH / 4) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, y);
+                    ctx.lineTo(w - padding.right, y);
+                    ctx.stroke();
+
+                    // Y labels
+                    const val = maxVal * (1 - i / 4);
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '10px JetBrains Mono';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(formatINR(val), padding.left - 8, y + 3);
+                }
+
+                // X points (first 25 years)
+                const totalPoints = 25;
+                function getX(idx) {
+                    return padding.left + (plotW / (totalPoints - 1)) * idx;
+                }
+                function getY(val) {
+                    return padding.top + plotH - (val / maxVal) * plotH;
+                }
+
+                // Draw FIRE Target Line (Dashed Red)
+                ctx.strokeStyle = '#f87171';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                for (let i = 0; i < totalPoints; i++) {
+                    const x = getX(i);
+                    const y = getY(tValues[i]);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Draw Portfolio Growth Line (Solid Green with Gradient)
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let i = 0; i < totalPoints; i++) {
+                    const x = getX(i);
+                    const y = getY(pValues[i]);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Draw Crossover point if exists
+                if (fireAge) {
+                    const ageIdx = years.indexOf(fireAge);
+                    if (ageIdx >= 0 && ageIdx < totalPoints) {
+                        const cx = getX(ageIdx);
+                        const cy = getY(pValues[ageIdx]);
+
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#fff';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.font = 'bold 11px JetBrains Mono';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(`FIRE: Age ${fireAge}`, cx, cy - 12);
+                    }
+                }
+
+                // X labels
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px JetBrains Mono';
+                ctx.textAlign = 'center';
+                for (let i = 0; i < totalPoints; i += 5) {
+                    const x = getX(i);
+                    ctx.fillText(`${years[i]}y`, x, h - 12);
+                }
+            }
+
+            btnCalculate.addEventListener('click', calculateFIRE);
+            [inpCurrentAge, inpRetireAge, inpMonthlyExp, inpCurrentSavings, inpMonthlyInvest, inpReturnRate, inpInflation, inpSwr].forEach(el => {
+                el.addEventListener('input', calculateFIRE);
+            });
+
+            // Initial computation
+            calculateFIRE();
+
+        })();
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1300px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../../../terms-of-service.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
