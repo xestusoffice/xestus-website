@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                document.documentElement.setAttribute('data-theme', 'night');
+                localStorage.setItem('xestus_theme', 'night');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>WB Student Credit Card EMI Calculator — ৪% সুদে কিস্তি ও মোরেটোরিয়াম ক্যালকুলেটর | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ড (WBSCC) লোন EMI ও রি-পেমেন্ট ক্যালকুলেটর। ৪% সরল সুদ, মোরেটোরিয়াম পিরিয়ড ও ১% রিবেট ছাড় সহ সঠিক মাসিক কিস্তির নির্ভুল হিসাব।">
+    <meta name="keywords" content="wb student credit card emi calculator, wbscc emi planner, west bengal student credit card loan calculator, 4 percent interest student loan, moratorium period wb credit card">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/tools/calculators/student-credit-card/">
+    <link rel="manifest" href="../../../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/calculators/student-credit-card/">
+    <meta property="og:title" content="WB Student Credit Card EMI &amp; Repayment Planner | XESTUS">
+    <meta property="og:description" content="Calculate your exact monthly EMI, moratorium interest, and total repayment under the West Bengal Student Credit Card Scheme.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WB Student Credit Card EMI Calculator | XESTUS">
+    <meta name="twitter:description" content="Official 4% simple interest and moratorium calculator for WB Student Credit Card Scheme.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
+
+    <style>
+        .wbscc-hero {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.05) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 44px 0 32px;
+            text-align: center;
+        }
+        .wbscc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .calc-wrapper {
+            max-width: 1200px;
+            margin: -24px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+        }
+        @media (max-width: 992px) {
+            .calc-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        .calc-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .input-group {
+            margin-bottom: 22px;
+        }
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+        .input-val-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 8px;
+            padding: 4px 12px;
+            color: #34d399;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 6px;
+            background: #334155;
+            outline: none;
+            -webkit-appearance: none;
+            accent-color: #10b981;
+        }
+        .range-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        .switch-toggle-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider-round {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider-round:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider-round {
+            background-color: #10b981;
+        }
+        input:checked + .slider-round:before {
+            transform: translateX(24px);
+        }
+        .stat-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: #34d399;
+            letter-spacing: -0.5px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .sub-stat {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .sub-stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        .sub-stat-val {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: #f1f5f9;
+        }
+        .breakdown-bar {
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            display: flex;
+            margin: 16px 0 8px;
+            background: #1e293b;
+        }
+        .bar-principal {
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+        .bar-interest {
+            background: #f59e0b;
+            transition: width 0.3s ease;
+        }
+        .faq-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 18px;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        .faq-a {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .amort-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+        .amort-table th {
+            background: rgba(15, 23, 42, 0.8);
+            color: #94a3b8;
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .amort-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "West Bengal Student Credit Card EMI Calculator",
+        "url": "https://xestus.in/tools/calculators/student-credit-card/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Calculate monthly EMI, simple interest subvention, moratorium timeline, and total repayment under the West Bengal Student Credit Card Scheme.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "হোম", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "টুলস হাব", "item": "https://xestus.in/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "ক্যালকুলেটর", "item": "https://xestus.in/tools/calculators/" },
+            { "@type": "ListItem", "position": 4, "name": "স্টুডেন্ট ক্রেডিট কার্ড EMI", "item": "https://xestus.in/tools/calculators/student-credit-card/" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ডে সুদের হার কত?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "পশ্চিমবঙ্গ সরকারের সাবভেনশনের পর কার্যকর সুদের হার বার্ষিক ৪% (সরল সুদ)। কোর্স চলাকালীন সম্পূর্ণ সুদ নিয়মিত পরিশোধ করলে আরও ১% রিবেট ছাড় পাওয়া যায়, যার ফলে কার্যকর সুদ মাত্র ৩% হয়।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "মোরেটোরিয়াম পিরিয়ড (Moratorium Period) বলতে কী বোঝায়?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "মোরেটোরিয়াম বা গ্রেস পিরিয়ড হলো সেই সময় যে সময় ছাত্রছাত্রীকে কোনো মাসিক কিস্তি (EMI) দিতে হয় না। এটি সম্পূর্ণ কোর্সের সময়সীমা এবং কোর্স শেষ হওয়ার পর আরও ১ বছর (অথবা চাকরি পাওয়ার ৬ মাস পর্যন্ত, যেটি আগে ঘটে) পর্যন্ত কার্যকর থাকে।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "এই প্রকল্পে সর্বোচ্চ কত টাকা ঋণ পাওয়া যায়?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ড প্রকল্পের অধীনে কোনো জামানত বা থার্ড পার্টি গ্যারান্টার ছাড়াই সর্বোচ্চ ১০,০০,০০০ টাকা (১০ লাখ টাকা) পর্যন্ত ঋণ পাওয়া যায়।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "লোন পরিশোধের সর্বোচ্চ সময়সীমা কত?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "মোরেটোরিয়াম পিরিয়ড সহ লোন পরিশোধের সর্বোচ্চ সময়সীমা হলো ১৫ বছর (১৮০ মাস)।"
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body style="background-color: #0b0f19; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 1000; padding: 12px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <a href="../../../index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="34" height="34" style="border-radius: 8px;">
+                <span style="font-weight: 800; font-size: 20px; color: #fff; letter-spacing: -0.5px;">XESTUS</span>
+            </a>
+            <nav style="display: flex; gap: 20px; align-items: center;">
+                <a href="../../../digital-seva/" style="color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500;">ডিজিটাল সেবা</a>
+                <a href="../../" style="color: #34d399; text-decoration: none; font-size: 14px; font-weight: 600;">টুলস হাব</a>
+                <a href="../../developer/code-visualizer/" style="color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500;">কোড স্টুডিও</a>
+                <a href="../../../blog/" style="color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500;">ব্লগ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Header -->
+    <div style="background: rgba(15, 23, 42, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.04); padding: 10px 0; font-size: 13px;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; color: #64748b; display: flex; gap: 8px; align-items: center;">
+            <a href="../../../" style="color: #94a3b8; text-decoration: none;">হোম</a>
+            <span>/</span>
+            <a href="../../" style="color: #94a3b8; text-decoration: none;">টুলস</a>
+            <span>/</span>
+            <a href="../" style="color: #94a3b8; text-decoration: none;">ক্যালকুলেটর</a>
+            <span>/</span>
+            <span style="color: #34d399;">স্টুডেন্ট ক্রেডিট কার্ড EMI</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="wbscc-hero">
+        <div style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+            <div class="wbscc-badge">
+                <span>🎓</span> উচ্চশিক্ষা দপ্তর, পশ্চিমবঙ্গ সরকার অনুমোদিত নীতি অনুযায়ী তৈরি
+            </div>
+            <h1 style="font-size: 32px; font-weight: 800; color: #fff; margin: 0 0 12px; line-height: 1.25;">
+                WB Student Credit Card EMI ও রি-পেমেন্ট ক্যালকুলেটর
+            </h1>
+            <p style="font-size: 15px; color: #94a3b8; margin: 0 auto; line-height: 1.6; max-width: 750px;">
+                ৪% সরকারি সরল সুদ, কোর্স পিরিয়ড + ১ বছর মোরেটোরিয়াম (গ্রেস পিরিয়ড) এবং সময়মতো সুদ মেটালে ১% অতিরিক্ত রিবেট ছাড় সহ আপনার সঠিক মাসিক কিস্তি কত হবে, এক ক্লিকে হিসাব করুন।
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <main class="calc-wrapper">
+
+        <!-- Left Column: Inputs & Sliders -->
+        <div class="calc-card">
+            <h2 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 20px; display: flex; align-items: center; gap: 8px;">
+                <span>⚙️</span> লোনের বিস্তারিত তথ্য দিন
+            </h2>
+
+            <!-- Loan Amount -->
+            <div class="input-group">
+                <div class="input-header">
+                    <span>প্রয়োজনীয় লোনের পরিমাণ (Loan Amount):</span>
+                    <span class="input-val-box">₹ <span id="lblAmount">4,00,000</span></span>
+                </div>
+                <input type="range" class="range-slider" id="inpAmount" min="50000" max="1000000" step="10000" value="400000">
+                <div class="range-ticks">
+                    <span>₹৫০ হাজার</span>
+                    <span>₹৫ লাখ</span>
+                    <span>সর্বোচ্চ ₹১০ লাখ</span>
+                </div>
+            </div>
+
+            <!-- Course Duration -->
+            <div class="input-group">
+                <div class="input-header">
+                    <span>কোর্সের সময়সীমা (Course Duration):</span>
+                    <span class="input-val-box"><span id="lblCourseYears">4</span> বছর</span>
+                </div>
+                <input type="range" class="range-slider" id="inpCourseYears" min="1" max="5" step="1" value="4">
+                <div class="range-ticks">
+                    <span>১ বছর (ডিপ্লোমা)</span>
+                    <span>৩ বছর (ডিগ্রি)</span>
+                    <span>৪ বছর (বি.টেক)</span>
+                    <span>৫ বছর (মেডিকেল/ল)</span>
+                </div>
+            </div>
+
+            <!-- Moratorium Period Info Card -->
+            <div style="background: rgba(15, 23, 42, 0.5); border: 1px dashed rgba(52, 211, 153, 0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 22px; font-size: 13px; color: #94a3b8; display: flex; gap: 10px; align-items: center;">
+                <span style="font-size: 20px;">ℹ️</span>
+                <div>
+                    <strong style="color: #34d399;">মোরেটোরিয়াম (গ্রেস পিরিয়ড):</strong> কোর্সের সময়সীমা + ১ বছর (মোট <span id="lblTotalMoratorium" style="color: #fff; font-weight: 700;">৫</span> বছর)। এই সময়ে কোনো মূল কিস্তি শোধ করতে হয় না।
+                </div>
+            </div>
+
+            <!-- Repayment Tenure -->
+            <div class="input-group">
+                <div class="input-header">
+                    <span>কোর্স শেষের পর ঋণ পরিশোধের সময়সীমা (Repayment Period):</span>
+                    <span class="input-val-box"><span id="lblRepayYears">10</span> বছর</span>
+                </div>
+                <input type="range" class="range-slider" id="inpRepayYears" min="1" max="15" step="1" value="10">
+                <div class="range-ticks">
+                    <span>১ বছর</span>
+                    <span>৫ বছর</span>
+                    <span>১০ বছর</span>
+                    <span>সর্বোচ্চ ১৫ বছর</span>
+                </div>
+            </div>
+
+            <!-- Interest Rebate Concession Switch -->
+            <div class="switch-toggle-box">
+                <div>
+                    <div style="font-weight: 600; color: #f1f5f9; font-size: 14px; margin-bottom: 2px;">
+                        কোর্স চলাকালীন সুদ পরিশোধ করবেন? (Interest Servicing)
+                    </div>
+                    <div style="font-size: 12px; color: #94a3b8;">
+                        কোর্স চলাকালে সুদ নিয়মিত দিলে পশ্চিমবঙ্গ সরকার ১% অতিরিক্ত ছাড় দেয় (কার্যকর সুদ ৩%)।
+                    </div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chkRebate">
+                    <span class="slider-round"></span>
+                </label>
+            </div>
+
+            <!-- Interest Rate Badge -->
+            <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; color: #cbd5e1;">কার্যকর সুদের হার (Effective Simple Interest):</span>
+                <span id="lblEffectiveRate" style="font-size: 18px; font-weight: 800; color: #34d399; font-family: 'JetBrains Mono';">৪.০% বার্ষিক</span>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px;">
+                <a href="https://wbscc.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="flex: 1; text-align: center; background: #10b981; color: #0f172a; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 10px; text-decoration: none; transition: opacity 0.2s;">
+                    🌐 অফিসিয়াল WBSCC পোর্টালে যান ↗
+                </a>
+                <button id="btnShareWa" style="background: rgba(37, 211, 102, 0.2); border: 1px solid #25d366; color: #25d366; font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                    <span>📲</span> শেয়ার
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Column: Results & Visualizer -->
+        <div>
+            <div class="calc-card">
+                <h2 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 20px; display: flex; align-items: center; gap: 8px;">
+                    <span>📊</span> আপনার সম্ভাব্য কিস্তির হিসাব
+                </h2>
+
+                <!-- Main EMI Banner -->
+                <div class="stat-banner">
+                    <div style="font-size: 13px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
+                        মাসিক কিস্তির পরিমাণ (Monthly EMI)
+                    </div>
+                    <div class="stat-value" id="resMonthlyEmi">₹ ৪,৬৬৮</div>
+                    <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                        গ্রেস পিরিয়ড শেষ হওয়ার পর প্রতি মাসে প্রদেয়
+                    </div>
+                </div>
+
+                <!-- 4 Sub-stats -->
+                <div class="stat-grid">
+                    <div class="sub-stat">
+                        <div class="sub-stat-label">মূল ঋণের টাকা</div>
+                        <div class="sub-stat-val" id="resPrincipal">₹ ৪,০০,০০০</div>
+                    </div>
+                    <div class="sub-stat">
+                        <div class="sub-stat-label">মোট প্রদেয় সুদ</div>
+                        <div class="sub-stat-val" style="color: #fbbf24;" id="resTotalInterest">₹ ১,৬০,০০০</div>
+                    </div>
+                    <div class="sub-stat">
+                        <div class="sub-stat-label">মোরেটোরিয়ামে জমা সুদ</div>
+                        <div class="sub-stat-val" style="color: #38bdf8;" id="resMoratoriumInterest">₹ ৮০,০০০</div>
+                    </div>
+                    <div class="sub-stat">
+                        <div class="sub-stat-label">মোট পরিশোধযোগ্য টাকা</div>
+                        <div class="sub-stat-val" style="color: #34d399;" id="resTotalPayment">₹ ৫,৬০,০০০</div>
+                    </div>
+                </div>
+
+                <!-- Visual Breakdown Bar -->
+                <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8;">
+                        <span>মূল আসল (<span id="lblPrincipalPct">71%</span>)</span>
+                        <span>মোট সুদ (<span id="lblInterestPct">29%</span>)</span>
+                    </div>
+                    <div class="breakdown-bar">
+                        <div class="bar-principal" id="barPrincipal" style="width: 71%;"></div>
+                        <div class="bar-interest" id="barInterest" style="width: 29%;"></div>
+                    </div>
+                </div>
+
+                <!-- 1% Rebate Benefit Box -->
+                <div id="boxRebateAlert" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 12px; padding: 12px; margin-top: 20px; font-size: 13px; color: #fde68a;">
+                    💡 <strong>সুদ সাশ্রয়ের সুযোগ:</strong> কোর্স চলাকালীন সুদ মেটালে আপনি প্রায় <strong id="lblRebateSavings" style="color: #fff;">₹ ৪০,০০০</strong> অতিরিক্ত সুদ সাশ্রয় করতে পারবেন!
+                </div>
+            </div>
+
+            <!-- Quick Key Rules Card -->
+            <div class="calc-card" style="margin-top: 24px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #fff; margin: 0 0 12px;">
+                    🎯 WBSCC-এর ৪টি মূল নিয়মাবলী
+                </h3>
+                <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #94a3b8; line-height: 1.8;">
+                    <li><strong style="color: #e2e8f0;">জামানতমুক্ত:</strong> কোনো বাড়ি, জমি বা থার্ড-পার্টি গ্যারান্টি ছাড়া সম্পূর্ণ পশ্চিমবঙ্গ সরকারের গ্যারান্টিতে লোন পাওয়া যায়।</li>
+                    <li><strong style="color: #e2e8f0;">বয়সসীমা:</strong> আবেদনের সময় ছাত্র/ছাত্রীর সর্বোচ্চ বয়স ৪০ বছর পর্যন্ত হতে পারে।</li>
+                    <li><strong style="color: #e2e8f0;">খরচের আওতা:</strong> কলেজ ফি, হোস্টেল ফি, ল্যাপটপ/কম্পিউটার কেনা ও বই কেনার খরচের জন্য এই ফান্ড ব্যবহার করা যায়।</li>
+                    <li><strong style="color: #e2e8f0;">ট্যাক্স ছাড়:</strong> আয়কর আইনের ৮০ই (Section 80E) ধারা অনুযায়ী প্রদত্ত সুদের উপর সম্পূর্ণ ট্যাক্স ছাড় পাওয়া যায়।</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Amortization / Year-by-Year Schedule Section -->
+    <section style="max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;">
+        <div class="calc-card">
+            <h2 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 14px; display: flex; align-items: center; gap: 8px;">
+                <span>📅</span> বছরভিত্তিক পরিশোধের সময়সূচি (Amortization Schedule)
+            </h2>
+            <p style="font-size: 13px; color: #94a3b8; margin: 0 0 16px;">
+                কোর্সের মোরেটোরিয়াম পর্বের পর ঋণ পরিশোধের সময় প্রতি বছর কীভাবে আপনার মূল আসল এবং সুদের অনুপাত পরিবর্তিত হবে তা নিচে দেখুন:
+            </p>
+            <div style="overflow-x: auto;">
+                <table class="amort-table">
+                    <thead>
+                        <tr>
+                            <th>বছর (Year)</th>
+                            <th>প্রারম্ভিক আসল (Opening Balance)</th>
+                            <th>বার্ষিক কিস্তি (Yearly EMI)</th>
+                            <th>পরিশোধিত আসল (Principal)</th>
+                            <th>পরিশোধিত সুদ (Interest)</th>
+                            <th>অবশিষ্ট ব্যালেন্স (Closing Balance)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblAmortBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Guide & FAQs -->
+    <section style="max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;">
+        <div style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 32px;">
+            <h2 style="font-size: 24px; font-weight: 800; color: #fff; margin: 0 0 24px; text-align: center;">
+                পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ড স্কিম: সাধারণ প্রশ্নোত্তর ও নির্দেশিকা
+            </h2>
+
+            <div class="faq-card">
+                <div class="faq-q">১. কারা এই স্টুডেন্ট ক্রেডিট কার্ডের জন্য আবেদন করতে পারবেন?</div>
+                <div class="faq-a">
+                    পশ্চিমবঙ্গের যেকোনো স্থায়ী বাসিন্দা যিনি অন্তত ১০ বছর এ রাজ্যে বসবাস করছেন এবং মাধ্যমিক, উচ্চমাধ্যমিক, পলিটেকনিক, আন্ডারগ্রাজুয়েট (UG), পোস্টগ্রাজুয়েট (PG), ডক্টরেট অথবা যেকোনো পেশাদার কোর্সে (ইঞ্জিনিয়ারিং, মেডিকেল, ম্যানেজমেন্ট ইত্যাদি) ভারত কিংবা বিদেশের কোনো স্বীকৃত শিক্ষা প্রতিষ্ঠানে ভর্তি হয়েছেন, তাঁরাই আবেদন করতে পারেন। আবেদনের সময় বয়স সর্বোচ্চ ৪০ বছর পর্যন্ত হতে হবে।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">২. আবেদনের জন্য কী কী প্রয়োজনীয় নথিপত্র লাগবে?</div>
+                <div class="faq-a">
+                    আবেদনকারী ছাত্র/ছাত্রী এবং সহ-আবেদনকারী (অভিভাবকের) রঙিন পাসপোর্ট ছবি, স্বাক্ষর, আধার কার্ড (অথবা দশম শ্রেণির এডমিট কার্ড), অভিভাবকের ভোটার কার্ড/আধার কার্ড, ভর্তির রসিদ বা ফি বুকলেট, কোর্স স্ট্রাকচার এবং ছাত্র ও অভিভাবক উভয়ের ব্যাংক অ্যাকাউন্টের পাসবই লাগবে।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৩. লোনের টাকা দিয়ে কি ল্যাপটপ বা হোস্টেল খরচ দেওয়া সম্ভব?</div>
+                <div class="faq-a">
+                    হ্যাঁ, নিশ্চয়ই। মোট অনুমোদিত লোন পরিমাণের সর্বোচ্চ ৩০% অংশ নন-ইনস্টিটিউশনাল খরচ যেমন—হোস্টেল ফি, মেসের খরচ, বইপত্র, ল্যাপটপ বা কম্পিউটার কেনার কাজে ব্যবহার করা বৈধ।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৪. লোন শোধ করতে ব্যর্থ হলে কী হবে?</div>
+                <div class="faq-a">
+                    এই লোনের ১০০% গ্যারান্টার হলো পশ্চিমবঙ্গ সরকার। তাই ছাত্রছাত্রীদের পরিবারের বাড়ি বা জমি বাজেয়াপ্ত হওয়ার কোনো ভয় থাকে না। তবে ঋণ খেলাপি হলে ভবিষ্যৎ ক্রেডিট স্কোর (CIBIL) ক্ষতিগ্রস্ত হতে পারে, তাই চাকরি বা উপার্জনের পর নিয়মিত কিস্তি মেটানোই বিচক্ষণ কাজ।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৫. হেল্পলাইন ও অফিসিয়াল সহায়তা কীভাবে পাব?</div>
+                <div class="faq-a">
+                    পশ্চিমবঙ্গ সরকারের টোল-ফ্রি হেল্পলাইন নম্বর: <strong>1800-102-8014</strong> অথবা ইমেল করতে পারেন: <strong>support-wbscc@bangla.gov.in</strong>-এ।
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logic Script -->
+    <script>
+        (function() {
+            const inpAmount = document.getElementById('inpAmount');
+            const lblAmount = document.getElementById('lblAmount');
+            const inpCourseYears = document.getElementById('inpCourseYears');
+            const lblCourseYears = document.getElementById('lblCourseYears');
+            const lblTotalMoratorium = document.getElementById('lblTotalMoratorium');
+            const inpRepayYears = document.getElementById('inpRepayYears');
+            const lblRepayYears = document.getElementById('lblRepayYears');
+            const chkRebate = document.getElementById('chkRebate');
+            const lblEffectiveRate = document.getElementById('lblEffectiveRate');
+
+            const resMonthlyEmi = document.getElementById('resMonthlyEmi');
+            const resPrincipal = document.getElementById('resPrincipal');
+            const resTotalInterest = document.getElementById('resTotalInterest');
+            const resMoratoriumInterest = document.getElementById('resMoratoriumInterest');
+            const resTotalPayment = document.getElementById('resTotalPayment');
+            const barPrincipal = document.getElementById('barPrincipal');
+            const barInterest = document.getElementById('barInterest');
+            const lblPrincipalPct = document.getElementById('lblPrincipalPct');
+            const lblInterestPct = document.getElementById('lblInterestPct');
+            const boxRebateAlert = document.getElementById('boxRebateAlert');
+            const lblRebateSavings = document.getElementById('lblRebateSavings');
+            const tblAmortBody = document.getElementById('tblAmortBody');
+            const btnShareWa = document.getElementById('btnShareWa');
+
+            function formatINR(val) {
+                return '₹ ' + Math.round(val).toLocaleString('en-IN');
+            }
+
+            function calculateWBSCC() {
+                const P = parseFloat(inpAmount.value);
+                const courseY = parseInt(inpCourseYears.value, 10);
+                const moratY = courseY + 1; // Course period + 1 year moratorium
+                const repayY = parseInt(inpRepayYears.value, 10);
+                const isRebate = chkRebate.checked;
+
+                // Base interest: 4% simple interest; with rebate: 3%
+                const annualRate = isRebate ? 0.03 : 0.04;
+
+                lblAmount.textContent = P.toLocaleString('en-IN');
+                lblCourseYears.textContent = courseY;
+                lblTotalMoratorium.textContent = moratY;
+                lblRepayYears.textContent = repayY;
+                lblEffectiveRate.textContent = (annualRate * 100).toFixed(1) + '% বার্ষিক';
+
+                // Under WBSCC, simple interest accrues during the moratorium period.
+                // Moratorium simple interest:
+                const moratInterest = P * annualRate * moratY;
+
+                // Total loan balance at the start of repayment = Principal + Moratorium interest (unless serviced)
+                const startBalance = isRebate ? P : (P + moratInterest);
+
+                // Monthly interest rate for EMI
+                const monthlyRate = annualRate / 12;
+                const totalMonths = repayY * 12;
+
+                // Standard EMI formula: [P * r * (1+r)^n] / [(1+r)^n - 1]
+                let emi = 0;
+                if (monthlyRate > 0) {
+                    emi = (startBalance * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+                } else {
+                    emi = startBalance / totalMonths;
+                }
+
+                const totalRepayAmount = emi * totalMonths;
+                const repayInterest = totalRepayAmount - startBalance;
+                const grandTotalInterest = (isRebate ? 0 : moratInterest) + repayInterest;
+                const grandTotalPayment = P + grandTotalInterest;
+
+                // Display Results
+                resMonthlyEmi.textContent = formatINR(emi);
+                resPrincipal.textContent = formatINR(P);
+                resTotalInterest.textContent = formatINR(grandTotalInterest);
+                resMoratoriumInterest.textContent = isRebate ? '₹ ০ (কোর্স চলাকালে পরিশোধিত)' : formatINR(moratInterest);
+                resTotalPayment.textContent = formatINR(grandTotalPayment);
+
+                // Proportions
+                const pPct = Math.round((P / grandTotalPayment) * 100);
+                const iPct = 100 - pPct;
+                barPrincipal.style.width = pPct + '%';
+                barInterest.style.width = iPct + '%';
+                lblPrincipalPct.textContent = pPct + '%';
+                lblInterestPct.textContent = iPct + '%';
+
+                // Rebate savings calculation (Difference between 4% without rebate and 3% with rebate)
+                const noRebateMoratInt = P * 0.04 * moratY;
+                const noRebateStart = P + noRebateMoratInt;
+                const noRebateMR = 0.04 / 12;
+                const noRebateEMI = (noRebateStart * noRebateMR * Math.pow(1 + noRebateMR, totalMonths)) / (Math.pow(1 + noRebateMR, totalMonths) - 1);
+                const noRebateTotal = noRebateEMI * totalMonths;
+
+                const withRebateMR = 0.03 / 12;
+                const withRebateEMI = (P * withRebateMR * Math.pow(1 + withRebateMR, totalMonths)) / (Math.pow(1 + withRebateMR, totalMonths) - 1);
+                const withRebateTotal = (withRebateEMI * totalMonths) + (P * 0.03 * moratY);
+
+                const totalSavings = Math.max(0, noRebateTotal - withRebateTotal);
+                lblRebateSavings.textContent = formatINR(totalSavings);
+
+                if (isRebate) {
+                    boxRebateAlert.style.borderColor = '#10b981';
+                    boxRebateAlert.style.background = 'rgba(16, 185, 129, 0.1)';
+                    boxRebateAlert.innerHTML = `🎉 <strong>১% রিবেট সক্রিয়:</strong> কোর্স চলাকালীন সুদ দেওয়ায় আপনি মোট <strong>${formatINR(totalSavings)}</strong> সাশ্রয় করছেন এবং সুদের হার কমে ৩% হয়েছে!`;
+                } else {
+                    boxRebateAlert.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                    boxRebateAlert.style.background = 'rgba(245, 158, 11, 0.1)';
+                    boxRebateAlert.innerHTML = `💡 <strong>সুদ সাশ্রয়ের সুযোগ:</strong> কোর্স চলাকালীন সুদ মেটালে আপনি প্রায় <strong>${formatINR(totalSavings)}</strong> অতিরিক্ত সুদ সাশ্রয় করতে পারবেন!`;
+                }
+
+                // Populate Amortization Table (Yearly)
+                let balance = startBalance;
+                let tableHtml = '';
+                const yearlyEMI = emi * 12;
+
+                for (let y = 1; y <= repayY; y++) {
+                    const openBal = balance;
+                    let yearlyInterest = 0;
+                    let yearlyPrincipal = 0;
+
+                    for (let m = 1; m <= 12; m++) {
+                        const mInterest = balance * monthlyRate;
+                        const mPrincipal = emi - mInterest;
+                        yearlyInterest += mInterest;
+                        yearlyPrincipal += mPrincipal;
+                        balance = Math.max(0, balance - mPrincipal);
+                    }
+
+                    tableHtml += `
+                        <tr>
+                            <td>বছর ${y}</td>
+                            <td>${formatINR(openBal)}</td>
+                            <td>${formatINR(yearlyEMI)}</td>
+                            <td style="color: #34d399;">${formatINR(yearlyPrincipal)}</td>
+                            <td style="color: #fbbf24;">${formatINR(yearlyInterest)}</td>
+                            <td>${formatINR(balance)}</td>
+                        </tr>
+                    `;
+                }
+                tblAmortBody.innerHTML = tableHtml;
+            }
+
+            [inpAmount, inpCourseYears, inpRepayYears].forEach(el => {
+                el.addEventListener('input', calculateWBSCC);
+            });
+            chkRebate.addEventListener('change', calculateWBSCC);
+
+            // WhatsApp Share
+            btnShareWa.addEventListener('click', function() {
+                const P = inpAmount.value;
+                const emi = resMonthlyEmi.textContent;
+                const text = encodeURIComponent(`পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ডে ₹${parseInt(P).toLocaleString('en-IN')} লোন নিলে মাসিক EMI পড়বে মাত্র ${emi} (৪% সরকারি সুদে)। আপনিও আপনার EMI হিসাব করুন: https://xestus.in/tools/calculators/student-credit-card/`);
+                window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+            });
+
+            // Initial calculation
+            calculateWBSCC();
+        })();
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

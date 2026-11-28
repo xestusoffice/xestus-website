@@ -461,6 +461,92 @@ window.XESTUS_TOOLS_REGISTRY = {
       keywords: ["jpg to png", "png to jpg", "convert image format", "image converter online"],
       url: "/tools/image/jpg-to-png/",
       related: ["image-compressor", "image-resizer", "image-to-pdf"]
-    }
+    }    ,
+  {
+        "slug": "fire-calculator",
+        "title": "F.I.R.E. Retirement & Wealth Freedom Calculator",
+        "category": "calculators",
+        "icon": "flame",
+        "badge": "🔥 Financial Freedom",
+        "description": "Calculate your exact FIRE Number, early retirement age, compound wealth accumulation, and 4% Trinity Rule safe withdrawal corpus with live interactive charts.",
+        "keywords": [
+              "fire calculator",
+              "financial independence retire early",
+              "early retirement calculator",
+              "coast fire",
+              "trinity study 4 percent",
+              "wealth freedom"
+        ],
+        "url": "/tools/calculators/fire-calculator/",
+        "related": [
+              "emi-calculator",
+              "salary-calculator",
+              "percentage-calculator"
+        ]
+  }    ,
+  {
+        "slug": "student-credit-card",
+        "title": "WB Student Credit Card EMI & Repayment Planner",
+        "category": "calculators",
+        "icon": "graduation-cap",
+        "badge": "🎓 4% Govt Loan",
+        "description": "Calculate monthly EMI, simple interest during moratorium, and 1% prompt servicing rebate for the West Bengal Student Credit Card Scheme (up to ₹10 Lakhs).",
+        "keywords": [
+              "wb student credit card",
+              "wbscc emi calculator",
+              "student loan emi",
+              "moratorium calculator",
+              "higher education wb loan"
+        ],
+        "url": "/tools/calculators/student-credit-card/",
+        "related": [
+              "emi-calculator",
+              "salary-calculator",
+              "eligibility-matcher"
+        ]
+  }    ,
+  {
+        "slug": "code-visualizer",
+        "title": "Interactive Visual Code Studio & Execution Tracer",
+        "category": "developer",
+        "icon": "play-circle",
+        "badge": "⚡ 3-Pane Studio",
+        "description": "Write Python/JS algorithms and watch line-by-line execution with animated variable cards, memory mutation effects, and an Intelligent Error Doctor.",
+        "keywords": [
+              "code visualizer",
+              "python tutor alternative",
+              "line by line code execution",
+              "visual programming",
+              "algorithm animator",
+              "code debugger online"
+        ],
+        "url": "/tools/developer/code-visualizer/",
+        "related": [
+              "json-formatter",
+              "regex-tester",
+              "diff-checker"
+        ]
+  }    ,
+  {
+        "slug": "eligibility-matcher",
+        "title": "Govt Scheme & Job Eligibility Matcher",
+        "category": "student",
+        "icon": "sparkles",
+        "badge": "🎯 30s Match",
+        "description": "Instantly check which West Bengal and Central Government jobs, welfare schemes, and scholarships you qualify for based on age, education, and category.",
+        "keywords": [
+              "job eligibility matcher",
+              "sarkari scheme matcher",
+              "wbpsc eligibility",
+              "wb govt scholarship eligibility",
+              "lakshmir bhandar qualification"
+        ],
+        "url": "/tools/student/eligibility-matcher/",
+        "related": [
+              "student-credit-card",
+              "age-calculator",
+              "cgpa-calculator"
+        ]
+  }
   ]
 };

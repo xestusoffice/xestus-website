@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                document.documentElement.setAttribute('data-theme', 'night');
+                localStorage.setItem('xestus_theme', 'night');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>Smart Govt Scheme &amp; Job Eligibility Matchmaker — ১ ক্লিকে সরকারি চাকরির যোগ্যতা পরীক্ষা | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="আপনার বয়স, শিক্ষাগত যোগ্যতা ও ক্যাটাগরি দিয়ে ১ মিনিটে জেনে নিন আপনি বর্তমানে কোন কোন সরকারি চাকরি এবং সরকারি প্রকল্পে আবেদনের যোগ্য। সম্পূর্ণ ফ্রি ও ১০০% প্রাইভেট।">
+    <meta name="keywords" content="sarkari job eligibility checker, govt scheme eligibility test, সরকারি চাকরির যোগ্যতা পরীক্ষা, wbpsc eligibility, wb govt schemes matcher, lakshmir bhandar eligibility">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/tools/student/eligibility-matcher/">
+    <link rel="manifest" href="../../../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/student/eligibility-matcher/">
+    <meta property="og:title" content="Smart Govt Scheme &amp; Job Eligibility Matchmaker | XESTUS">
+    <meta property="og:description" content="Check which government jobs and citizen welfare schemes you qualify for in 30 seconds.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Govt Jobs &amp; Schemes Eligibility Matcher | XESTUS">
+    <meta name="twitter:description" content="Instant personalized matching for West Bengal and Central Govt recruitment and citizen schemes.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
+
+    <style>
+        .matcher-hero {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(59, 130, 246, 0.05) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(6, 182, 212, 0.25);
+            padding: 44px 0 32px;
+            text-align: center;
+        }
+        .matcher-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .wizard-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            max-width: 800px;
+            margin: 36px auto 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .field-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .opt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+        }
+        .opt-btn {
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s;
+            outline: none;
+        }
+        .opt-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .opt-btn.opt-active {
+            background: rgba(6, 182, 212, 0.18);
+            border-color: #38bdf8;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+        }
+        .btn-match-now {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            border: 1px solid #38bdf8;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 18px rgba(2, 132, 199, 0.4);
+            margin-top: 10px;
+        }
+        .btn-match-now:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+        .result-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .tag-job {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .tag-scheme {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Smart Govt Scheme & Job Eligibility Matchmaker",
+        "url": "https://xestus.in/tools/student/eligibility-matcher/",
+        "description": "Interactive personalized matcher for West Bengal and Central Govt recruitment and social welfare schemes.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "XESTUS",
+            "url": "https://xestus.in/"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Student Tools", "item": "https://xestus.in/tools/student/" },
+            { "@type": "ListItem", "position": 4, "name": "Eligibility Matcher", "item": "https://xestus.in/tools/student/eligibility-matcher/" }
+        ]
+    }
+    </script>
+</head>
+<body style="background: #070c18; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1200px; margin: 0 auto;">
+            <a href="../../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS <span style="font-size: 13px; color: #38bdf8; font-weight: 500; margin-left: 4px;">STUDENT</span></span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../../../digital-seva/wb-govt-jobs/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">চাকরি হাব</a>
+                <a href="../../../tools/" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">টুলস হাব</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="matcher-hero">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+            <div class="matcher-badge">
+                <span>🎯</span> ১ মিনিটে সরকারি চাকরির যোগ্যতা ম্যাচমেকার • ১০০% প্রাইভেট ও ফ্রি
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; margin: 0 0 12px; color: #fff;">
+                স্মার্ট সরকারি চাকরি ও স্কিম যোগ্যতা ম্যাচমেকার
+            </h1>
+            <p style="color: #94a3b8; font-size: 15px; max-width: 750px; margin: 0 auto; line-height: 1.6;">
+                সাইবার ক্যাফেতে না গিয়ে আপনার বয়স, শিক্ষাগত যোগ্যতা ও ক্যাটাগরি সিলেক্ট করুন। আমাদের রিয়েল-টাইম সিস্টেম নিমিষেই মিলিয়ে দেবে আপনি বর্তমানে কোন কোন সরকারি চাকরি এবং ভাতার জন্য যোগ্য!
+            </p>
+        </div>
+    </section>
+
+    <!-- Wizard Form Container -->
+    <main class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px 60px;">
+        
+        <div class="wizard-card" id="inputFormCard">
+            
+            <!-- Question 1: Gender -->
+            <div class="field-group">
+                <label class="field-label">১. আপনার লিঙ্গ (Gender) নির্বাচন করুন:</label>
+                <div class="opt-grid" id="gridGender">
+                    <button type="button" class="opt-btn opt-active" data-val="female">মহিলা (Female)</button>
+                    <button type="button" class="opt-btn" data-val="male">পুরুষ (Male)</button>
+                    <button type="button" class="opt-btn" data-val="all">অন্যান্য (All)</button>
+                </div>
+            </div>
+
+            <!-- Question 2: Age -->
+            <div class="field-group">
+                <label class="field-label" for="inpUserAge">
+                    <span>২. আপনার বর্তমান বয়স (Age):</span>
+                    <span id="txtAgeDisplay" style="color: #38bdf8; font-weight: 700; margin-left: 8px;">২৪ বছর</span>
+                </label>
+                <input type="range" id="inpUserAge" min="18" max="55" value="24" style="width: 100%; accent-color: #0284c7; cursor: pointer;">
+            </div>
+
+            <!-- Question 3: Education -->
+            <div class="field-group">
+                <label class="field-label">৩. সর্বোচ্চ শিক্ষাগত যোগ্যতা (Qualification):</label>
+                <div class="opt-grid" id="gridEdu">
+                    <button type="button" class="opt-btn" data-val="8th">অষ্টম শ্রেণি (8th)</button>
+                    <button type="button" class="opt-btn" data-val="10th">মাধ্যমিক (10th/Madhyamik)</button>
+                    <button type="button" class="opt-btn opt-active" data-val="12th">উচ্চমাধ্যমিক (12th/HS)</button>
+                    <button type="button" class="opt-btn" data-val="iti">ITI / ডিপ্লোমা (Technical)</button>
+                    <button type="button" class="opt-btn" data-val="grad">স্নাতক (Graduation+)</button>
+                </div>
+            </div>
+
+            <!-- Question 4: Category -->
+            <div class="field-group">
+                <label class="field-label">৪. সামাজিক ক্যাটাগরি (Caste/Category):</label>
+                <div class="opt-grid" id="gridCategory">
+                    <button type="button" class="opt-btn opt-active" data-val="general">সাধারণ (General/UR)</button>
+                    <button type="button" class="opt-btn" data-val="obc">OBC (A / B)</button>
+                    <button type="button" class="opt-btn" data-val="sc">SC (তফসিলি জাতি)</button>
+                    <button type="button" class="opt-btn" data-val="st">ST (তফসিলি উপজাতি)</button>
+                    <button type="button" class="opt-btn" data-val="ews">EWS</button>
+                </div>
+            </div>
+
+            <button type="button" id="btnMatch" class="btn-match-now">
+                ⚡ আমার যোগ্যতা ম্যাচ করুন (Find Matching Jobs &amp; Schemes)
+            </button>
+
+        </div>
+
+        <!-- RESULTS SECTION (Initially hidden) -->
+        <div id="resultsWrap" style="display: none; max-width: 850px; margin: 40px auto 0;">
+            <div style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 16px; padding: 28px; text-align: center; margin-bottom: 28px;">
+                <div style="font-size: 13px; color: #94a3b8; text-transform: uppercase;">ম্যাচিং ফলাফল সম্পন্ন</div>
+                <h2 id="resHeadline" style="font-size: 1.8rem; color: #fff; margin: 8px 0; font-weight: 800;">
+                    🎉 অভিনন্দন! আপনার প্রোফাইলের সাথে ৫টি সুযোগ ম্যাচ করেছে!
+                </h2>
+                <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 16px;">
+                    আপনার বয়স ও যোগ্যতার ভিত্তিতে বর্তমানে পশ্চিমবঙ্গ ও কেন্দ্রের যে সমস্ত রিক্রুটমেন্ট ও স্কিমে আপনি সরাসরি আবেদন করতে পারেন:
+                </p>
+                <button type="button" id="btnShareWhatsapp" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #22c55e; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none;">
+                    📲 বন্ধুদের সাথে WhatsApp-এ শেয়ার করুন
+                </button>
+            </div>
+
+            <div id="matchedList"></div>
+
+            <div style="text-align: center; margin-top: 24px;">
+                <button type="button" id="btnResetMatcher" style="padding: 10px 22px; background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; font-weight: 600; cursor: pointer;">
+                    ↺ পুনরায় অন্য তথ্য দিয়ে টেস্ট করুন
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Interactive Matching Logic -->
+    <script>
+        (function() {
+            let selectedGender = 'female';
+            let selectedEdu = '12th';
+            let selectedCat = 'general';
+
+            const inpAge = document.getElementById('inpUserAge');
+            const txtAge = document.getElementById('txtAgeDisplay');
+            const btnMatch = document.getElementById('btnMatch');
+            const inputFormCard = document.getElementById('inputFormCard');
+            const resultsWrap = document.getElementById('resultsWrap');
+            const resHeadline = document.getElementById('resHeadline');
+            const matchedList = document.getElementById('matchedList');
+            const btnReset = document.getElementById('btnResetMatcher');
+            const btnShare = document.getElementById('btnShareWhatsapp');
+
+            // Wire option buttons
+            function setupGrid(gridId, onSelect) {
+                const btns = document.querySelectorAll(`#${gridId} .opt-btn`);
+                btns.forEach(b => {
+                    b.addEventListener('click', function() {
+                        btns.forEach(x => x.classList.remove('opt-active'));
+                        this.classList.add('opt-active');
+                        onSelect(this.dataset.val);
+                    });
+                });
+            }
+
+            setupGrid('gridGender', val => selectedGender = val);
+            setupGrid('gridEdu', val => selectedEdu = val);
+            setupGrid('gridCategory', val => selectedCat = val);
+
+            inpAge.addEventListener('input', function() {
+                txtAge.innerText = this.value + ' বছর';
+            });
+
+            btnMatch.addEventListener('click', function() {
+                const age = parseInt(inpAge.value, 10);
+                const results = computeMatches(selectedGender, age, selectedEdu, selectedCat);
+
+                resHeadline.innerText = `🎉 অভিনন্দন! আপনার প্রোফাইলের সাথে ${results.length}টি সুযোগ ম্যাচ করেছে!`;
+                
+                let html = '';
+                results.forEach(r => {
+                    html += `
+                        <div class="result-card">
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                                    <span class="${r.type === 'job' ? 'tag-job' : 'tag-scheme'}">${r.type === 'job' ? 'সরকারি চাকরি' : 'নাগরিক সেবা/ভাতা'}</span>
+                                    <span style="font-size: 12px; color: #94a3b8;">${r.dept}</span>
+                                </div>
+                                <h3 style="color: #fff; font-size: 16px; margin: 0 0 6px;">${r.title}</h3>
+                                <p style="color: #94a3b8; font-size: 13px; margin: 0;">${r.desc}</p>
+                            </div>
+                            <div>
+                                <a href="${r.url}" style="display: inline-block; padding: 10px 18px; background: rgba(6, 182, 212, 0.15); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; white-space: nowrap;">
+                                    বিস্তারিত গাইড ↗
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                matchedList.innerHTML = html;
+                inputFormCard.style.display = 'none';
+                resultsWrap.style.display = 'block';
+                window.scrollTo({ top: 300, behavior: 'smooth' });
+            });
+
+            btnReset.addEventListener('click', function() {
+                inputFormCard.style.display = 'block';
+                resultsWrap.style.display = 'none';
+                window.scrollTo({ top: 200, behavior: 'smooth' });
+            });
+
+            btnShare.addEventListener('click', function() {
+                const shareText = encodeURIComponent(`আমি XESTUS Eligibility Matcher দিয়ে চেক করে দেখলাম আমি সরকারি চাকরি ও স্কিমে আবেদনের যোগ্য! তুমিও ৩০ সেকেন্ডে নিজের যোগ্যতা টেস্ট করো: https://xestus.in/tools/student/eligibility-matcher/`);
+                window.open(`https://api.whatsapp.com/send?text=${shareText}`, '_blank');
+            });
+
+            function computeMatches(gender, age, edu, cat) {
+                const matches = [];
+
+                // 1. WBSETCL Recruitment 2026 (REC/2026/04 - Free, age 18-32, relaxable)
+                const maxAgeSetcl = (cat === 'sc' || cat === 'st') ? 37 : (cat === 'obc' ? 35 : 32);
+                if (age >= 18 && age <= maxAgeSetcl) {
+                    if (edu === 'iti') {
+                        matches.push({
+                            type: 'job',
+                            dept: 'WBSETCL বিদ্যুৎ সংবহন নিগম',
+                            title: 'Junior Operator Technician (REC/2026/04)',
+                            desc: '২০২টি টেকনিক্যাল শূন্যপদে নিয়োগ। আবেদন ফি সম্পূর্ণ ₹০ (ফ্রি)! শেষ তারিখ ১৫ ডিসেম্বর ২০২৬।',
+                            url: '../../../digital-seva/wbsetcl-recruitment/'
+                        });
+                    }
+                    if (edu === 'grad') {
+                        matches.push({
+                            type: 'job',
+                            dept: 'WBSETCL বিদ্যুৎ সংবহন নিগম',
+                            title: 'Office Executive & Junior Executive (REC/2026/04)',
+                            desc: 'স্নাতক ডিগ্রিধারীদের জন্য বিদ্যুৎ পর্ষদে স্থায়ী নিয়োগ। আবেদন ফি ₹০। শেষ তারিখ ১৫ ডিসেম্বর।',
+                            url: '../../../digital-seva/wbsetcl-recruitment/'
+                        });
+                    }
+                }
+
+                // 2. WBPSC Clerkship
+                if (age >= 18 && age <= 40 && (edu === '10th' || edu === '12th' || edu === 'grad')) {
+                    matches.push({
+                        type: 'job',
+                        dept: 'WBPSC কমিশন',
+                        title: 'WBPSC Clerkship ২০২৬ পার্ট-১ লিখিত পরীক্ষা',
+                        desc: 'আগামী ২৬ ও ২৭ ডিসেম্বর পরীক্ষা। ১৪ ডিসেম্বর থেকে psc.wb.gov.in-এ এডমিট কার্ড ডাউনলোড শুরু।',
+                        url: '../../../digital-seva/wbpsc-clerkship/'
+                    });
+                }
+
+                // 3. Railway RRB Ministerial CEN 09/2026 (urgent till 4 Dec)
+                if (age >= 18 && age <= 40 && (edu === '12th' || edu === 'grad')) {
+                    matches.push({
+                        type: 'job',
+                        dept: 'ভারতীয় রেলওয়ে RRB',
+                        title: 'RRB Ministerial & Isolated Categories (CEN 09/2026)',
+                        desc: 'স্টেনোগ্রাফার ও মিনিস্টেরিয়াল নিয়োগ। শেষ তারিখ ০৪ ডিসেম্বর ২০২৬। পরীক্ষা দিলে ₹৪০০/₹২৫০ ফি রিফান্ড।',
+                        url: '../../../digital-seva/rrb-ministerial-recruitment/'
+                    });
+                }
+
+                // 4. Annapurna Bhandar (Women aged 25-60)
+                if ((gender === 'female' || gender === 'all') && age >= 25 && age <= 60) {
+                    matches.push({
+                        type: 'scheme',
+                        dept: 'পশ্চিমবঙ্গ নারী ও শিশু কল্যাণ দপ্তর',
+                        title: 'অন্নপূর্ণা ভাণ্ডার (লক্ষ্মীর ভাণ্ডার রূপান্তর — ₹৩,০০০/মাস)',
+                        desc: 'যোগ্য মহিলাদের ব্যাংক অ্যাকাউন্টে প্রতি মাসে ৩,০০০ টাকা সরাসরি DBT অনুদান পাওয়ার সম্পূর্ণ নিয়ম।',
+                        url: '../../../digital-seva/lakshmir-bhandar/'
+                    });
+                }
+
+                // 5. Yuva Shakti & Yuvasree Allowance
+                if (age >= 18 && age <= 45 && (edu === '12th' || edu === 'grad' || edu === 'iti')) {
+                    matches.push({
+                        type: 'scheme',
+                        dept: 'পশ্চিমবঙ্গ শ্রম দপ্তর (Employment Bank)',
+                        title: 'যুবশক্তি ও যুবশ্রী বেকার ভাতা (₹১,৫০০ ও ₹২,০০০/মাস)',
+                        desc: 'কর্মসংস্থান ব্যাংকে নাম নথিভুক্তদের মাসিক ভাতা পাওয়ার আসল অফিশিয়াল পদ্ধতি ও অ্যান্টি-স্ক্যাম গাইড।',
+                        url: '../../../digital-seva/wb-bharosa-prakalpa/'
+                    });
+                }
+
+                // 6. WBSSC Group C & Group D
+                if (age >= 18 && age <= 40) {
+                    matches.push({
+                        type: 'job',
+                        dept: 'WBSSC স্কুল ও স্টাফ সিলেকশন',
+                        title: 'WBSSC গ্রুপ সি (করণিক) ও গ্রুপ ডি নিয়োগ',
+                        desc: '৮ম শ্রেণি ও মাধ্যমিক পাশের যোগ্যতায় রাজ্য সরকারের বিভিন্ন দপ্তরে স্থায়ী কর্মী নিয়োগ।',
+                        url: '../../../digital-seva/wb-ssc-group-c-d/'
+                    });
+                }
+
+                return matches;
+            }
+
+        })();
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

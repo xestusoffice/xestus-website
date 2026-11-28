@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+            });
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>Live Govt Exam &amp; Application Deadline Radar 2026: লাইভ কাউন্টডাউন ও সময়সূচি | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="পশ্চিমবঙ্গ ও কেন্দ্রীয় সরকারি চাকরির রিয়েল-টাইম ডেডলাইন কাউন্টডাউন রাডার। RRB মিনিস্টেরিয়াল, WBSETCL, WBPSC ক্লার্কশিপ ও IDO এডিট উইন্ডোর শেষ সময় দেখুন লাইভ।">
+    <meta name="keywords" content="govt exam countdown radar, sarkari exam deadline live, wbpsc clerkship countdown, rrb deadline countdown, wbsetcl last date countdown, exam calendar wb 2026">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/digital-seva/exam-radar/">
+    <link rel="manifest" href="../../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/digital-seva/exam-radar/">
+    <meta property="og:title" content="Live Govt Exam &amp; Application Deadline Radar | XESTUS">
+    <meta property="og:description" content="Live real-time ticking countdown timers for WBPSC, Railway RRB, and WBSETCL exams and applications.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Live Exam Deadline Radar | XESTUS">
+    <meta name="twitter:description" content="Never miss a government job form fill-up deadline. Real-time ticking timers.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../tools/tools.min.css?v=4.8.1">
+
+    <style>
+        .radar-hero {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.05) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 44px 0 32px;
+            text-align: center;
+        }
+        .radar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .radar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 36px;
+        }
+        .radar-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .radar-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        .countdown-digits {
+            display: flex;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .digit-box {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .digit-num {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: #fff;
+        }
+        .digit-lbl {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+    </style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Live Govt Exam & Deadline Radar",
+        "url": "https://xestus.in/digital-seva/exam-radar/",
+        "description": "Real-time countdown radar tracking West Bengal and Central Govt recruitment deadlines and admit card schedules.",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "XESTUS",
+            "url": "https://xestus.in/"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Digital Seva", "item": "https://xestus.in/digital-seva/" },
+            { "@type": "ListItem", "position": 3, "name": "Exam Radar", "item": "https://xestus.in/digital-seva/exam-radar/" }
+        ]
+    }
+    </script>
+</head>
+<body style="background: #070c18; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1200px; margin: 0 auto;">
+            <a href="../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS <span style="font-size: 13px; color: #f87171; font-weight: 500; margin-left: 4px;">RADAR</span></span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../wb-govt-jobs/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">চাকরি হাব</a>
+                <a href="../../" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">হোম</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="radar-hero">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+            <div class="radar-badge">
+                <span>⏰</span> লাইভ রিয়েল-টাইম ডেডলাইন ট্র্যাকার • কখনো ফর্ম ফিলাপের শেষ সময় মিস করবেন না
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; margin: 0 0 12px; color: #fff;">
+                লাইভ সরকারি চাকরি ও পরীক্ষার ডেডলাইন রাডার
+            </h1>
+            <p style="color: #94a3b8; font-size: 15px; max-width: 750px; margin: 0 auto; line-height: 1.6;">
+                সার্ভার জ্যাম হওয়ার আগেই ফর্ম ফিলাপ করুন। সেকেন্ডে সেকেন্ডে লাইভ কাউন্টডাউন দেখুন এবং ১ ক্লিকে নিজের গুগল ক্যালেন্ডারে এলার্ম সেট করে রাখুন।
+            </p>
+        </div>
+    </section>
+
+    <!-- Radar Grid Container -->
+    <main class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px 60px;">
+        <div class="radar-grid">
+
+            <!-- Card 1: RRB Ministerial CEN 09/2026 -->
+            <div class="radar-card" style="border-top: 4px solid #ef4444;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 11px; font-weight: 700; color: #ef4444; background: rgba(239, 68, 68, 0.15); padding: 3px 8px; border-radius: 4px;">URGENT • আর মাত্র কয়েকদিন</span>
+                        <span style="font-size: 12px; color: #64748b;">রেলওয়ে RRB</span>
+                    </div>
+                    <h3 style="color: #fff; font-size: 18px; margin: 12px 0 4px;">RRB Ministerial &amp; Isolated (CEN 09/2026)</h3>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">অনলাইন ফর্ম ফিলাপের অন্তিম সময়সীমা</p>
+
+                    <div class="countdown-digits" id="timerRRB">
+                        <div class="digit-box"><div class="digit-num" id="rrbD">00</div><div class="digit-lbl">Days</div></div>
+                        <div class="digit-box"><div class="digit-num" id="rrbH">00</div><div class="digit-lbl">Hours</div></div>
+                        <div class="digit-box"><div class="digit-num" id="rrbM">00</div><div class="digit-lbl">Mins</div></div>
+                        <div class="digit-box"><div class="digit-num" id="rrbS">00</div><div class="digit-lbl">Secs</div></div>
+                    </div>
+
+                    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px;">
+                        শেষ তারিখ: <strong>০৪ ডিসেম্বর ২০২৬ (রাত ১১:৫৯)</strong>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <a href="../rrb-ministerial-recruitment/" style="flex: 1; text-align: center; padding: 10px; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                        ফর্ম ফিলাপ গাইড ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: WBPSC IDO Edit Window -->
+            <div class="radar-card" style="border-top: 4px solid #a855f7;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 11px; font-weight: 700; color: #c084fc; background: rgba(168, 85, 247, 0.15); padding: 3px 8px; border-radius: 4px;">লাইভ এডিট উইন্ডো</span>
+                        <span style="font-size: 12px; color: #64748b;">WBPSC কমিশন</span>
+                    </div>
+                    <h3 style="color: #fff; font-size: 18px; margin: 12px 0 4px;">WBPSC IDO 2026 Application Edit Window</h3>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">ফর্মের ভুল তথ্য ও ফটো সংশোধনের সুযোগ</p>
+
+                    <div class="countdown-digits" id="timerIDO">
+                        <div class="digit-box"><div class="digit-num" id="idoD">00</div><div class="digit-lbl">Days</div></div>
+                        <div class="digit-box"><div class="digit-num" id="idoH">00</div><div class="digit-lbl">Hours</div></div>
+                        <div class="digit-box"><div class="digit-num" id="idoM">00</div><div class="digit-lbl">Mins</div></div>
+                        <div class="digit-box"><div class="digit-num" id="idoS">00</div><div class="digit-lbl">Secs</div></div>
+                    </div>
+
+                    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px;">
+                        সংশোধনের শেষ সময়: <strong>০২ ডিসেম্বর ২০২৬ (রাত ১১:৫৯)</strong>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <a href="../wbpsc-ido/" style="flex: 1; text-align: center; padding: 10px; background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                        সংশোধনের নিয়মাবলী ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: WBSETCL Free Application -->
+            <div class="radar-card" style="border-top: 4px solid #38bdf8;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 11px; font-weight: 700; color: #38bdf8; background: rgba(14, 165, 233, 0.15); padding: 3px 8px; border-radius: 4px;">₹০ আবেদন ফি • ২০২ পদ</span>
+                        <span style="font-size: 12px; color: #64748b;">WBSETCL বিদ্যুৎ নিগম</span>
+                    </div>
+                    <h3 style="color: #fff; font-size: 18px; margin: 12px 0 4px;">WBSETCL Technical &amp; Executive (REC/2026/04)</h3>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">বিনামূল্যে সরকারি চাকরির আবেদন চলছে</p>
+
+                    <div class="countdown-digits" id="timerSETCL">
+                        <div class="digit-box"><div class="digit-num" id="setclD">00</div><div class="digit-lbl">Days</div></div>
+                        <div class="digit-box"><div class="digit-num" id="setclH">00</div><div class="digit-lbl">Hours</div></div>
+                        <div class="digit-box"><div class="digit-num" id="setclM">00</div><div class="digit-lbl">Mins</div></div>
+                        <div class="digit-box"><div class="digit-num" id="setclS">00</div><div class="digit-lbl">Secs</div></div>
+                    </div>
+
+                    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px;">
+                        আবেদনের শেষ তারিখ: <strong>১৫ ডিসেম্বর ২০২৬ (রাত ১১:৫৯)</strong>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <a href="../wbsetcl-recruitment/" style="flex: 1; text-align: center; padding: 10px; background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                        ফ্রি আবেদন গাইড ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4: WBPSC Clerkship Written Exam -->
+            <div class="radar-card" style="border-top: 4px solid #10b981;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16, 185, 129, 0.15); padding: 3px 8px; border-radius: 4px;">লিখিত পরীক্ষা</span>
+                        <span style="font-size: 12px; color: #64748b;">WBPSC ক্লার্কশিপ</span>
+                    </div>
+                    <h3 style="color: #fff; font-size: 18px; margin: 12px 0 4px;">WBPSC Clerkship Part-I Written Exam</h3>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">অ্যাডমিট কার্ড রিলিজ: ১৪ ডিসেম্বর ২০২৬</p>
+
+                    <div class="countdown-digits" id="timerClerk">
+                        <div class="digit-box"><div class="digit-num" id="clerkD">00</div><div class="digit-lbl">Days</div></div>
+                        <div class="digit-box"><div class="digit-num" id="clerkH">00</div><div class="digit-lbl">Hours</div></div>
+                        <div class="digit-box"><div class="digit-num" id="clerkM">00</div><div class="digit-lbl">Mins</div></div>
+                        <div class="digit-box"><div class="digit-num" id="clerkS">00</div><div class="digit-lbl">Secs</div></div>
+                    </div>
+
+                    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px;">
+                        পরীক্ষার তারিখ: <strong>২৬ ও ২৭ ডিসেম্বর ২০২৬</strong>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <a href="../wbpsc-clerkship/" style="flex: 1; text-align: center; padding: 10px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                        সিলেবাস ও অ্যাডমিট গাইড ↗
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Real-Time Ticking Logic -->
+    <script>
+        (function() {
+            const targets = [
+                {
+                    dId: 'rrbD', hId: 'rrbH', mId: 'rrbM', sId: 'rrbS',
+                    date: new Date('2026-12-04T23:59:59+05:30').getTime()
+                },
+                {
+                    dId: 'idoD', hId: 'idoH', mId: 'idoM', sId: 'idoS',
+                    date: new Date('2026-12-02T23:59:59+05:30').getTime()
+                },
+                {
+                    dId: 'setclD', hId: 'setclH', mId: 'setclM', sId: 'setclS',
+                    date: new Date('2026-12-15T23:59:59+05:30').getTime()
+                },
+                {
+                    dId: 'clerkD', hId: 'clerkH', mId: 'clerkM', sId: 'clerkS',
+                    date: new Date('2026-12-26T10:00:00+05:30').getTime()
+                }
+            ];
+
+            function padZero(num) {
+                return num < 10 ? '0' + num : num;
+            }
+
+            function updateClocks() {
+                const now = new Date().getTime();
+                targets.forEach(t => {
+                    const diff = t.date - now;
+                    if (diff <= 0) {
+                        document.getElementById(t.dId).innerText = '00';
+                        document.getElementById(t.hId).innerText = '00';
+                        document.getElementById(t.mId).innerText = '00';
+                        document.getElementById(t.sId).innerText = '00';
+                        return;
+                    }
+
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    document.getElementById(t.dId).innerText = padZero(days);
+                    document.getElementById(t.hId).innerText = padZero(hours);
+                    document.getElementById(t.mId).innerText = padZero(mins);
+                    document.getElementById(t.sId).innerText = padZero(secs);
+                });
+            }
+
+            setInterval(updateClocks, 1000);
+            updateClocks();
+        })();
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
