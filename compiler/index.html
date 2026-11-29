@@ -48,9 +48,14 @@
                 document.head.appendChild(s);
             }
             window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-            });
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
         })();
     </script>
 
@@ -81,7 +86,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../style.min.css?v=4.8.1">
-    <link rel="stylesheet" href="../tools.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../tools/tools.min.css?v=4.8.1">
 
     <!-- Progressive In-Browser Python Runtime (Skulpt) -->
     <script async src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>

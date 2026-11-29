@@ -39,9 +39,14 @@
                 document.head.appendChild(s);
             }
             window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-            });
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
         })();
     </script>
 

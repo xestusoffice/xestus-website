@@ -39,9 +39,14 @@
                 document.head.appendChild(s);
             }
             window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-            });
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
         })();
     </script>
 
@@ -73,6 +78,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Outlier AI is a global platform that connects developers, domain experts, and researchers to fine-tune and evaluate frontier AI foundation models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Model Context Protocol (MCP) work with AI agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model Context Protocol (MCP) is an open standard that allows large language models to interact securely with local files, tools, and enterprise repositories through standardized JSON-RPC protocols without exposing private database credentials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are AI prompt tests executed client-side on XESTUS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All token counting, JSON schema validation, and prompt formatting run 100% in local browser memory without transmitting private prompts or system instructions to remote third-party servers."
       }
     }
   ]
@@ -267,6 +288,26 @@
                   </button>
                   <div class="faq-answer" style="display: block;">
                     <p>Outlier AI is a global platform that connects developers, domain experts, and researchers to fine-tune and evaluate frontier AI foundation models.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question" aria-expanded="false">
+                    <span>How does Model Context Protocol (MCP) work with AI agents?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Model Context Protocol (MCP) is an open standard that allows large language models to interact securely with local files, tools, and enterprise repositories through standardized JSON-RPC protocols without exposing private database credentials.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question" aria-expanded="false">
+                    <span>Are AI prompt tests executed client-side on XESTUS?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. All token counting, JSON schema validation, and prompt formatting run 100% in local browser memory without transmitting private prompts or system instructions to remote third-party servers.</p>
                   </div>
                 </div>
               

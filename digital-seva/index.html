@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070c18">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>Digital Seva Portal &amp; Govt Scheme Directory 2026 — West Bengal &amp; Central Services | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Official West Bengal &amp; Central Digital Seva Hub. Direct access, step-by-step application guides, and eligibility tracking for 100+ government welfare schemes, recruitment, CSC services, and farmer registries.">
+    <meta name="keywords" content="digital seva, digital seva portal, wb digital seva, csc digital seva, banglarbhumi, farmer id, lakshmir bhandar, wbpsc clerkship, rrb recruitment, ডিজিটাল সেবা, পশ্চিমবঙ্গ সরকারি প্রকল্প">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/digital-seva/">
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/digital-seva/">
+    <meta property="og:title" content="Digital Seva &amp; Citizen Governance Hub | XESTUS">
+    <meta property="og:description" content="Verified directory for 100+ Central and West Bengal government schemes, recruitments, and e-governance utilities.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Digital Seva Portal &amp; Govt Scheme Directory | XESTUS">
+    <meta name="twitter:description" content="Direct links, statutory eligibility, and official timelines for Indian citizen welfare schemes.">
+    <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../tools/tools.min.css?v=4.8.1">
+
+    <style>
+        .hub-hero {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.05) 50%, rgba(15, 23, 42, 0) 100%);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.25);
+            padding: 52px 0 40px;
+        }
+        .hub-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            margin-bottom: 16px;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .service-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 24px -10px rgba(14, 165, 233, 0.3);
+        }
+        .tag-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+
+    <!-- Schema.org CollectionPage & BreadcrumbList JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "XESTUS Digital Seva & Citizen Governance Hub",
+        "url": "https://xestus.in/digital-seva/",
+        "description": "Comprehensive verified directory for 100+ West Bengal and Central Government welfare schemes, recruitment, and digital utilities.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "XESTUS",
+            "url": "https://xestus.in/"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Digital Seva Hub", "item": "https://xestus.in/digital-seva/" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "XESTUS ডিজিটাল সেবা হাবের উদ্দেশ্য কী?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "সাধারণ নাগরিক, কৃষক ও চাকরিপ্রার্থীদের জন্য পশ্চিমবঙ্গ ও ভারত সরকারের ১০০টিরও বেশি জনকল্যাণমূলক প্রকল্প, চাকরি ও ডিজিটাল পরিষেবার সঠিক তথ্য, অফিশিয়াল লিংক এবং নির্ভুল আবেদন পদ্ধতি এক ছাতার তলায় বিনামূল্যে পৌঁছে দেওয়া।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "এই পোর্টালে তালিকাভুক্ত সব তথ্য কতটা বিশ্বস্ত ও প্রামাণ্য?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "প্রতিটি প্রকল্পের তথ্য সরাসরি সরকারি গেজেট, বিজ্ঞপ্তিপত্র ও মন্ত্রণালয়ের অফিসিয়াল পোর্টাল (যেমন: psc.wb.gov.in, wbfr.agristack.gov.in, digitalseva.csc.gov.in) থেকে যাচাই করে নিয়মিত আপডেট করা হয়।"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "সরকারি প্রকল্প ও চাকরির ফর্ম ফিলাপের জন্য কি কোনো টাকা দিতে হয়?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "XESTUS একটি ১০০% ফ্রি তথ্য হাব। সরকারি ফি ছাড়া কোনো স্কিম (যেমন কৃষক বন্ধু, লক্ষ্মীর ভাণ্ডার বা সিএসসি ভিএলই) আবেদনের জন্য কোনো দালালকে বাড়তি টাকা দেওয়া সম্পূর্ণ বেআইনি।"
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body style="background: #070c18; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <header style="background: rgba(7, 12, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 100;">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1200px; margin: 0 auto;">
+            <a href="../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+                <img src="../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" style="border-radius: 8px;">
+                <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.5px;">XESTUS</span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="wb-govt-jobs/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">চাকরি হাব</a>
+                <a href="farmer-id/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">ফার্মার আইডি</a>
+                <a href="csc-digital-seva/" style="color: #94a3b8; text-decoration: none; font-size: 14px;">CSC সেবা</a>
+                <a href="../" style="background: rgba(255, 255, 255, 0.08); color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500;">হোম</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hub-hero">
+        <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div class="hub-badge">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #38bdf8;"></span>
+                ১০৪টি ভেরিফায়েড সরকারি প্রকল্প ও ডিজিটাল ডিরেক্টরি
+            </div>
+            <h1 style="font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.25; margin: 0 0 16px; color: #fff;">
+                Digital Seva Portal &amp; Citizen Governance Directory
+            </h1>
+            <p style="font-size: 16px; color: #94a3b8; max-width: 860px; margin: 0 0 24px; line-height: 1.6;">
+                পশ্চিমবঙ্গ ও কেন্দ্রীয় সরকারের সমস্ত গুরুত্বপূর্ণ জনকল্যাণমূলক প্রকল্প, অফিশিয়াল রিক্রুটমেন্ট পোর্টাল, সিএসসি ডিজিটাল সেবা ও জমি-কৃষি নথির এক ক্লিকে সমাধান। সরাসরি সরকারি লিংকে প্রবেশ করুন এবং নির্ভুল তথ্য জানুন।
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="container" style="max-width: 1100px; margin: 40px auto 60px; padding: 0 20px;">
+
+        <!-- Category 1: Central Govt & CSC Services -->
+        <div style="margin-bottom: 44px;">
+            <h2 style="font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="color: #38bdf8;">●</span> কমন সার্ভিস সেন্টার ও কেন্দ্রীয় পরিষেবা (Central &amp; CSC Hub)
+            </h2>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">সিএসসি লগইন, ভিএলই নতুন রেজিস্ট্রেশন এবং কেন্দ্রীয় পরীক্ষা ও রিক্রুটমেন্ট হাব।</p>
+            
+            <div class="service-grid">
+                <a href="csc-digital-seva/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3);">MeitY CSC 2026</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">CSC Digital Seva &amp; VLE Registration</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">digitalseva.csc.gov.in ডাইরেক্ট লগইন, নতুন VLE আবেদন, TEC কোর্স সার্টিফিকেট ও ১০০+ সার্ভিস গাইড।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #38bdf8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        সম্পূর্ণ গাইড ও লগইন ↗
+                    </div>
+                </a>
+
+                <a href="exam-radar/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">Live Ticker</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">Govt Exam &amp; Application Deadline Radar</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">রেলওয়ে RRB, WBPSC, SSC ও সরকারি চাকরির শেষ তারিখ ও অ্যাডমিট কার্ডের লাইভ কাউন্টডাউন টাইমার।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #f87171; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        লাইভ রাডার খুলুন ↗
+                    </div>
+                </a>
+
+                <a href="rrb-ministerial-recruitment/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">CEN 09/2026</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">RRB Ministerial &amp; Isolated Categories</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">ভারতীয় রেলওয়ের স্টেনোগ্রাফার, চিফ ল অ্যাসিস্ট্যান্ট ও জুনিয়র ট্রান্সলেটর নিয়োগ ও ফি রিফান্ড নিয়ম।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #c084fc; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        রেলওয়ে বিজ্ঞপ্তি দেখুন ↗
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category 2: West Bengal Public Recruitment -->
+        <div style="margin-bottom: 44px;">
+            <h2 style="font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="color: #34d399;">●</span> পশ্চিমবঙ্গ সরকারি চাকরি ও নিয়োগ নির্দেশিকা (WB Jobs)
+            </h2>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">ডব্লিউবিসিএস, ক্লার্কশিপ, পঞ্চায়েত, পুলিশ ও বিদ্যুৎ পর্ষদের অফিশিয়াল তথ্য।</p>
+            
+            <div class="service-grid">
+                <a href="wb-govt-jobs/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);">Mega Hub</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WB Govt Jobs &amp; Exams Central Portal</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">পশ্চিমবঙ্গের সকল সরকারি চাকরির নোটিফিকেশন, অফিসিয়াল লিংক ও শূন্যপদের একক তথ্য ভাণ্ডার।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #34d399; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        চাকরি হাব খুলুন ↗
+                    </div>
+                </a>
+
+                <a href="wbpsc-clerkship/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">Exam 26-27 Dec</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WBPSC Clerkship 2026: এডমিট ও গাইড</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">ক্লার্কশিপ পার্ট-১ ও পার্ট-২ পরীক্ষার সিলেবাস, এডমিট কার্ড ডাউনলোড তারিখ ও টাইপিং টেস্ট নির্দেশিকা।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #60a5fa; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        ক্লার্কশিপ গাইড ↗
+                    </div>
+                </a>
+
+                <a href="wbpsc-ido/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">Edit Window</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WBPSC IDO: ফর্ম কারেকশন পোর্টাল</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">ইন্ডাস্ট্রিয়াল ডেভেলপমেন্ট অফিসার পদের অনলাইন ফর্মের ভুল সংশোধনের নিয়ম ও সিলেকশন স্কিম।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #c084fc; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        কারেকশন গাইড ↗
+                    </div>
+                </a>
+
+                <a href="wbsetcl-recruitment/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">Advt REC/2026/04</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WBSETCL ২০২ ইঞ্জিনিয়ার ও অফিসার নিয়োগ</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">পশ্চিমবঙ্গ রাজ্য বিদ্যুৎ সঞ্চালন সংস্থায় অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার ও ম্যানেজার পদের শূন্যপদ ও আবেদন।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #fbbf24; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        বিজ্ঞপ্তি দেখুন ↗
+                    </div>
+                </a>
+
+                <a href="wb-panchayat-recruitment/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">Panchayat WB</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WB পঞ্চায়েত নিয়োগ পোর্টাল গাইড</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">গ্রাম পঞ্চায়েত কর্মী, সহায়ক, নির্মাণ সহায়ক ও সচিব পদের জেলাভিত্তিক শূন্যপদ ও আবেদন প্রক্রিয়া।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #38bdf8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        পঞ্চায়েত হাব ↗
+                    </div>
+                </a>
+
+                <a href="wb-ssc-group-c-d/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3);">WBSSC Update</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WBSSC Group C &amp; Group D স্কুল নিয়োগ</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">পশ্চিমবঙ্গ স্কুল সার্ভিস কমিশনের গ্রুপ সি ক্লার্ক ও গ্রুপ ডি কর্মীদের নিয়োগ নির্দেশিকা ও নিয়মাবলী।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #fb7185; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        স্কুল সার্ভিস হাব ↗
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category 3: Land Records, Farmer ID & Agriculture -->
+        <div style="margin-bottom: 44px;">
+            <h2 style="font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="color: #4ade80;">●</span> জমি-জায়গা ও কৃষক কল্যাণ প্রকল্প (Land &amp; AgriStack)
+            </h2>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">ডিজিটাল ফার্মার আইডি, খতিয়ান পর্চা ও কৃষক বন্ধু অনুদান।</p>
+            
+            <div class="service-grid">
+                <a href="farmer-id/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3);">AgriStack WB</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WBFR Farmer ID: কৃষক রেজিস্ট্রি পোর্টাল</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">wbfr.agristack.gov.in সরাসরি লগইন, ডিজিটাল ফার্মার আইডি তৈরি ও পিএম-কিসানের জন্য e-KYC।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #4ade80; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        ফার্মার আইডি গাইড ↗
+                    </div>
+                </a>
+
+                <a href="banglarbhumi/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">Banglarbhumi</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">বাংলারভূমি: খতিয়ান ও দাগের তথ্য যাচাই</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">অনলাইনে জমির পর্চা (ROR), প্লট ম্যাপ ও মিউটেশন স্ট্যাটাস যাচাইয়ের সরকারি পোর্টাল গাইড।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #38bdf8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        বাংলারভূমি পোর্টাল ↗
+                    </div>
+                </a>
+
+                <a href="krishak-bandhu/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">Krishak Bandhu</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">কৃষক বন্ধু প্রকল্প: স্ট্যাটাস ও অনুদান</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">বার্ষিক ₹১০,০০০ অনুদান এবং ₹২ লক্ষ মৃত্যু সুবিধা পাওয়ার আবেদন ও পেমেন্ট স্ট্যাটাস চেক।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #fbbf24; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        কৃষক বন্ধু গাইড ↗
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category 4: Direct Benefit Transfer (DBT) & Welfare -->
+        <div style="margin-bottom: 44px;">
+            <h2 style="font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="color: #e879f9;">●</span> সামাজিক সুরক্ষা ও স্কলারশিপ (Welfare &amp; DBT)
+            </h2>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">লক্ষ্মীর ভাণ্ডার, স্বামী বিবেকানন্দ স্কলারশিপ ও স্টুডেন্ট ক্রেডিট কার্ড।</p>
+            
+            <div class="service-grid">
+                <a href="lakshmir-bhandar/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(232, 121, 249, 0.15); color: #e879f9; border: 1px solid rgba(232, 121, 249, 0.3);">DBT WB</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">লক্ষ্মীর ভাণ্ডার প্রকল্প: স্ট্যাটাস ও নিয়ম</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">মহিলাদের মাসিক ₹১,০০০ ও ₹১,২০০ সরাসরি ব্যাংক একাউন্টে পাওয়ার নিয়ম ও আধার সিডিং স্ট্যাটাস।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #e879f9; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        লক্ষ্মীর ভাণ্ডার হাব ↗
+                    </div>
+                </a>
+
+                <a href="annapurna-bhandar/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3);">DBT Scheme</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">অন্নপূর্ণা ভাণ্ডার প্রকল্প: ₹৩,০০০ মাসিক সহায়তা</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">অসহায় ও দুঃস্থ পরিবারের মহিলাদের জন্য সামাজিক সুরক্ষা বিভাগের আর্থিক অনুদান নির্দেশিকা।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #fb7185; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        অন্নপূর্ণা ভাণ্ডার গাইড ↗
+                    </div>
+                </a>
+
+                <a href="svmcm-scholarship/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">Bikash Bhavan</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">স্বামী বিবেকানন্দ মেরিট-কাম-মিন্স স্কলারশিপ</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">মাধ্যমিক, উচ্চমাধ্যমিক ও কলেজ ছাত্র-ছাত্রীদের বার্ষিক ₹১২,০০০ থেকে ₹৯৬,০০০ টাকা স্কলারশিপ গাইড।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #60a5fa; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        SVMCM স্কলারশিপ ↗
+                    </div>
+                </a>
+
+                <a href="../tools/calculators/student-credit-card/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);">WBSCC Loan</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">WB Student Credit Card EMI ক্যালকুলেটর</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">১০ লক্ষ টাকা পর্যন্ত ৪% সরল সুদের স্টুডেন্ট লোনের মোরাটোরিয়াম ও মাসিক কিস্তির নিখুঁত হিসাব।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #34d399; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        ইএমআই ক্যালকুলেটর ↗
+                    </div>
+                </a>
+
+                <a href="wb-bharosa-prakalpa/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3);">WB Bharosa</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">পশ্চিমবঙ্গ ভরসা প্রকল্প: নতুন ভাতা স্কিম</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">১ জানুয়ারি ২০২৭ থেকে শুরু হতে চলা নতুন সামাজিক সুরক্ষা ভাতা ও এমপ্লয়মেন্ট ব্যাংক লিংক।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #38bdf8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        ভরসা প্রকল্প গাইড ↗
+                    </div>
+                </a>
+
+                <a href="wb-yuva-shakti/" class="service-card">
+                    <div>
+                        <span class="tag-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">Yuva Shakti</span>
+                        <h3 style="font-size: 1.15rem; color: #fff; margin: 12px 0 8px;">পশ্চিমবঙ্গ যুব শক্তি প্রকল্প ২০২৬</h3>
+                        <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin: 0;">বেকার যুবক-যুবতীদের স্কিল ডেভেলপমেন্ট ও স্বনির্ভর অনুদান প্রকল্পের বিস্তারিত নির্দেশিকা।</p>
+                    </div>
+                    <div style="margin-top: 16px; color: #fbbf24; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        যুব শক্তি গাইড ↗
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section 5: Editorial Governance & Anti-Scam Public Advisory -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 32px; margin-top: 40px;">
+            <h2 style="font-size: 1.4rem; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px;">
+                <span style="color: #38bdf8;">🛡️</span> নাগরিক অধিকার, স্বচ্ছতা ও সুরক্ষায় XESTUS
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 16px; font-size: 14.5px;">
+                ভারতের ডিজিটাল পাবলিক ইনফ্রাস্ট্রাকচার (DPI) এবং প্রত্যক্ষ সুবিধা হস্তান্তর (Direct Benefit Transfer - DBT) ব্যবস্থার অগ্রগতির সাথে সাথে সাধারণ মানুষের কাছে সঠিক সরকারি তথ্যের প্রয়োজনীয়তা অপরিহার্য। XESTUS ডিজিটাল সেবা প্ল্যাটফর্মটি পশ্চিমবঙ্গের ২১টি জেলা এবং সমগ্র ভারতের নাগরিকদের জন্য সম্পূর্ণ নিরপেক্ষ, বিজ্ঞাপন-বান্ধব ও বিভ্রান্তিমুক্ত তথ্য নিশ্চিত করে।
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px;">
+                <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #38bdf8; padding: 16px 18px; border-radius: 0 8px 8px 0;">
+                    <strong style="color: #38bdf8; font-size: 15px;">১. আধার NPCI ব্যাংক সিডিং অপরিহার্য</strong>
+                    <p style="color: #94a3b8; font-size: 13px; line-height: 1.6; margin: 6px 0 0;">
+                        লক্ষ্মীর ভাণ্ডার, কৃষক বন্ধু বা পিএম-কিসানের টাকা আটকে থাকার প্রধান কারণ হলো ব্যাংকে আধার ডিবিটি সক্রিয় না থাকা। আপনার ব্যাংকে গিয়ে অবিলম্বে আধার-এনপিসিআই ম্যাপিং যাচাই করুন।
+                    </p>
+                </div>
+                <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #34d399; padding: 16px 18px; border-radius: 0 8px 8px 0;">
+                    <strong style="color: #34d399; font-size: 15px;">২. সরকারি ফি ছাড়া বাড়তি টাকা দেবেন না</strong>
+                    <p style="color: #94a3b8; font-size: 13px; line-height: 1.6; margin: 6px 0 0;">
+                        দুয়ারে সরকার ক্যাম্প বা সরকারি সাইটে ফর্ম ফিলাপ বিনামূল্যে করা যায়। কোনো মধ্যস্বত্বভোগী বা দালালকে সরকারি সুবিধার নামে টাকা দেবেন না।
+                    </p>
+                </div>
+                <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #c084fc; padding: 16px 18px; border-radius: 0 8px 8px 0;">
+                    <strong style="color: #c084fc; font-size: 15px;">৩. অফিশিয়াল পোর্টাল চেনার নিয়ম</strong>
+                    <p style="color: #94a3b8; font-size: 13px; line-height: 1.6; margin: 6px 0 0;">
+                        সর্বদা <code>.gov.in</code> বা <code>.nic.in</code> ডোমেইন যুক্ত লিংক থেকেই তথ্য গ্রহণ ও লগইন করুন। ভুয়া হোয়াটসঅ্যাপ লিংকে ব্যক্তিগত ওটিপি বা ব্যাংকের তথ্য শেয়ার করবেন না।
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #050811; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; margin-top: 60px; color: #94a3b8; font-size: 14px;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
+                <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+                <a href="../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
