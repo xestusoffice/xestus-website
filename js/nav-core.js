@@ -409,6 +409,125 @@
         });
     }
 
+    // 5. Privacy-First Live Platform Stats & Realtime Counter (Cloudflare D1)
+    function initLiveStatsTelemetry() {
+        const ENDPOINT = "https://xestus-stats.xestus-office.workers.dev/";
+        const SID_KEY = "xestus_ephemeral_sid";
+        const CACHE_KEY = "xestus_d1_stats_v1";
+
+        function getSid() {
+            try {
+                let s = sessionStorage.getItem(SID_KEY);
+                if (!s) {
+                    s = (window.crypto && typeof window.crypto.randomUUID === "function")
+                        ? window.crypto.randomUUID().replace(/-/g, "").slice(0, 16)
+                        : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+                    sessionStorage.setItem(SID_KEY, s);
+                }
+                return s;
+            } catch (_) {
+                return "anon" + Math.random().toString(36).slice(2, 10);
+            }
+        }
+
+        function fmt(n) {
+            return Number(n || 0).toLocaleString("en-IN");
+        }
+
+        function renderStats(data) {
+            if (!data || data.status !== "ok") return;
+            const live = Number(data.realtimeOnline || 0);
+            const tViews = Number((data.today && data.today.views) || 0);
+            const tUsers = Number((data.today && data.today.users) || 0);
+            const totViews = Number((data.total && data.total.views) || 0);
+            const totUsers = Number((data.total && data.total.users) || 0);
+
+            // Populate About page dedicated transparency report if present
+            const setTxt = (id, v) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = v;
+            };
+            setTxt("xestusAboutLive", fmt(live));
+            setTxt("xestusAboutTodayViews", fmt(tViews));
+            setTxt("xestusAboutTodayUsers", fmt(tUsers));
+            setTxt("xestusAboutTotalViews", fmt(totViews));
+            setTxt("xestusAboutTotalUsers", fmt(totUsers));
+            const upd = document.getElementById("xestusAboutUpdated");
+            if (upd && data.todayDate) upd.textContent = "Updated IST: " + data.todayDate;
+
+            // Populate subtle footer bar across every page cleanly
+            const footer = document.querySelector("footer");
+            if (!footer) return;
+            let bar = document.getElementById("xestusLiveFooterBar");
+            if (!bar) {
+                bar = document.createElement("div");
+                bar.id = "xestusLiveFooterBar";
+                bar.style.cssText = [
+                    "margin:14px auto 0",
+                    "padding:8px 14px",
+                    "border-radius:999px",
+                    "border:1px solid rgba(16, 185, 129, 0.28)",
+                    "background:rgba(16, 185, 129, 0.08)",
+                    "display:inline-flex",
+                    "flex-wrap:wrap",
+                    "align-items:center",
+                    "justify-content:center",
+                    "gap:10px",
+                    "font-size:12px",
+                    "color:var(--text-secondary, #cbd5e1)"
+                ].join(";");
+                const wrap = document.createElement("div");
+                wrap.style.cssText = "text-align:center;margin-top:8px;";
+                wrap.appendChild(bar);
+                const bottom = footer.querySelector(".footer-bottom, .footer-bottom-bar, .footer-container") || footer;
+                bottom.appendChild(wrap);
+            }
+            const depth = Math.max(0, (window.location.pathname || "/").replace(/\/$/, "").split("/").filter(Boolean).length - (window.location.pathname.endsWith(".html") ? 1 : 0));
+            const aboutHref = (depth > 0 ? "../".repeat(depth) : "") + "about.html#live-usage";
+            bar.innerHTML = [
+                '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;">',
+                '  <span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;"></span>',
+                '  <span>' + fmt(live) + ' Live Now</span>',
+                '</span>',
+                '<span aria-hidden="true">•</span>',
+                '<span>Today: <strong>' + fmt(tUsers) + '</strong> users (' + fmt(tViews) + ' views)</span>',
+                '<span aria-hidden="true">•</span>',
+                '<span>Total: <strong>' + fmt(totUsers) + '</strong> users (' + fmt(totViews) + ' visits)</span>',
+                '<a href="' + aboutHref + '" style="color:var(--cyan-bright,#38bdf8);text-decoration:none;font-weight:600;margin-left:4px;">Live Report ↗</a>'
+            ].join("");
+        }
+
+        // Render cached stats immediately if < 30s old, then record genuine page hit
+        try {
+            const raw = sessionStorage.getItem(CACHE_KEY);
+            if (raw) {
+                const c = JSON.parse(raw);
+                if (c && c.data && (Date.now() - c.ts) < 30000) {
+                    renderStats(c.data);
+                }
+            }
+        } catch (_) {}
+
+        const sid = getSid();
+        fetch(ENDPOINT, {
+            method: "POST",
+            mode: "cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sid: sid, path: window.location.pathname || "/" }),
+            keepalive: true
+        })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+            if (data && data.status === "ok") {
+                try {
+                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+                } catch (_) {}
+                renderStats(data);
+            }
+        })
+        .catch(() => {});
+    }
+
     // Run on DOM ready
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
@@ -416,12 +535,14 @@
             initNavigation();
             initPwaEngine();
             initFaqAccordions();
+            initLiveStatsTelemetry();
         });
     } else {
         applyStoredTheme();
         initNavigation();
         initPwaEngine();
         initFaqAccordions();
+        initLiveStatsTelemetry();
     }
 
     // Auto-load Spotlight Command Search Engine & Citizen Voice Reader
