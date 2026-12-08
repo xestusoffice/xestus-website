@@ -794,9 +794,9 @@ Case B — 1/3rd Negative Marking (WBPSC Clerkship / WBCS +1, -0.333):
             });
 
             btnEval.addEventListener('click', () => {
-                const raw = (keyInput.value || '').toUpperCase();
-                // Extract single A-D answers even from "1.A 2:B 3-C" patterns cleanly
-                const matches = raw.match(/(?<![A-Z])[ABCD](?![A-Z])/g) || [];
+                const raw = (keyInput.value || '').toUpperCase()
+                    .replace(/\b(?:QUESTION|ANSWER|ANS|KEY|SET|NO|SERIAL|CODE|PART|SECTION|PAGE|MARKS)\b/g, ' ');
+                const matches = raw.match(/[ABCD]/g) || [];
                 const total = Math.min(200, Math.max(10, parseInt(totalQInput.value, 10) || 100));
                 if (!matches.length) {
                     statusBox.className = 'tool-status-box show error';

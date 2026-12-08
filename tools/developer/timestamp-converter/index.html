@@ -581,10 +581,12 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
 
             // Live clock ticker
             function tickLiveClock() {
-                liveEpochNum.textContent = Math.floor(Date.now() / 1000);
+                if (liveEpochNum) liveEpochNum.textContent = Math.floor(Date.now() / 1000);
             }
-            setInterval(tickLiveClock, 1000);
-            tickLiveClock();
+            if (liveEpochNum) {
+                setInterval(tickLiveClock, 1000);
+                tickLiveClock();
+            }
 
             function getRelativeTime(d) {
                 const deltaSec = Math.round((d.getTime() - Date.now()) / 1000);
@@ -624,10 +626,12 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
             btnConvertTs.addEventListener("click", convertTimestamp);
             inputTimestamp.addEventListener("input", convertTimestamp);
 
-            btnUseCurrent.addEventListener("click", () => {
-                inputTimestamp.value = Math.floor(Date.now() / 1000);
-                convertTimestamp();
-            });
+            if (btnUseCurrent) {
+                btnUseCurrent.addEventListener("click", () => {
+                    inputTimestamp.value = Math.floor(Date.now() / 1000);
+                    convertTimestamp();
+                });
+            }
 
             function convertDateToEpoch() {
                 const val = inputDate.value;
