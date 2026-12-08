@@ -6,10 +6,8 @@
 
 "use strict";
 
-const CACHE_NAME = "xestus-v5.4.0";
+const CACHE_NAME = "xestus-v5.5.0";
 const STATIC_ASSETS = [
-    "/",
-    "/index.html",
     "/style.min.css",
     "/assets/images/xestus-logo.png"
 ];
@@ -60,10 +58,10 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // HTML Document Navigations: Network-first to always ensure fresh content
+    // HTML Document Navigations: Network-first (bypass HTTP cache) to always ensure fresh content
     if (event.request.mode === "navigate") {
         event.respondWith(
-            fetch(event.request)
+            fetch(event.request, { cache: "no-store" })
                 .then((networkResponse) => {
                     if (networkResponse && networkResponse.status === 200) {
                         const responseClone = networkResponse.clone();
