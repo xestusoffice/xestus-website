@@ -12,8 +12,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -91,7 +91,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="style.min.css?v=4.8.0">
+    <link rel="stylesheet" href="style.min.css?v=4.9.0">
 
     <!-- Schema.org WebPage JSON-LD -->
     <script type="application/ld+json">
@@ -116,22 +116,21 @@
 
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="about.html" class="nav-link ">About</a></li>
                 <li class="desktop-nav-item"><a href="contact.html" class="nav-link ">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="index.html#lab" class="nav-link">Innovation Lab</a></li>
-                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Tools Directory</a></li>
-                <li class="mobile-nav-item"><a href="about.html" class="nav-link">About</a></li>
-                <li class="mobile-nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="nav-link ">About Us</a></li>
+                <li class="mobile-nav-item"><a href="contact.html" class="nav-link ">Contact Us</a></li>
+                <li class="mobile-nav-item"><a href="disclaimer.html" class="nav-link active">Disclaimer</a></li>
 
                 <!-- Mobile Theme Selector Strip -->
                 <li class="mobile-theme-strip" aria-label="Select Theme Mode">
@@ -216,7 +215,7 @@
                 <h2><i data-lucide="landmark"></i> 1. Digital Seva Independence &amp; Non-Government Advisory</h2>
                 <div class="policy-highlight-box" style="border-left-color: #ffaa00; background: rgba(255, 170, 0, 0.08);">
                     <p>
-                        <strong>CRITICAL CITIZEN NOTICE:</strong> <strong>XESTUS is a private, independent software engineering and digital assistance consultancy.</strong> XESTUS is NOT affiliated with, authorized by, sponsored by, endorsed by, or in any way officially connected with the Government of India, the Government of West Bengal, or any Ministry, Department, District Administration, or statutory public authority.
+                        <strong>CRITICAL CITIZEN NOTICE:</strong> <strong>XESTUS is an independent informational, educational, and client-side browser utility publisher.</strong> XESTUS is NOT affiliated with, authorized by, sponsored by, endorsed by, or in any way officially connected with the Government of India, the Government of West Bengal, or any Ministry, Department, District Administration, or statutory public authority.
                     </p>
                 </div>
                 <p>
@@ -240,9 +239,12 @@
             </div>
 
             <div class="policy-section">
-                <h2><i data-lucide="bot"></i> 3. AI Assistant &amp; Innovation Lab Disclaimer</h2>
+                <h2><i data-lucide="book-open"></i> 3. Financial Calculators &amp; Accuracy Disclaimer</h2>
                 <p>
-                    Information provided by the on-site XESTUS AI Assistant or interactive Innovation Lab demos is generated programmatically for interactive assistance. AI outputs should not be construed as binding professional engineering blueprints or legal guarantees without direct consultation with our engineering team.
+                    Our GST, EMI, In-Hand Salary, FIRE Retirement, CGPA, and WB Student Credit Card calculators use standard statutory mathematical formulas for educational illustration and personal budgeting. Actual bank sanction letters, tax assessments, and university transcript conversion rules may apply rounding or surcharges specific to your institution. Always cross-verify financial decisions against official bank or university notifications.
+                </p>
+                <p>
+                    Similarly, public welfare and recruitment guides summarize publicly available circulars for citizen convenience. While every effort is made to cite authentic primary sources, statutory authorities may revise dates, vacancies, or eligibility criteria without prior notice. Readers should always verify final terms on the official government domain before applying.
                 </p>
             </div>
 
@@ -254,7 +256,14 @@
             </div>
 
             <div class="policy-section">
-                <h2><i data-lucide="mail"></i> 5. Questions &amp; Inquiries</h2>
+                <h2><i data-lucide="shield-check"></i> 5. Zero-Fee &amp; Anti-Phishing Citizen Protection Notice</h2>
+                <p>
+                    XESTUS never charges visitors to read informational scheme guides, view document checklists, or use browser-side calculators and file tools. Be alert against unauthorized websites, social media ads, or phone callers demanding advance registration fees, security deposits, or Aadhaar/banking OTPs while claiming government affiliation. Always report cyber fraud immediately through the National Cyber Crime Helpline <strong>1930</strong> or official <code>cybercrime.gov.in</code> portal.
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="mail"></i> 6. Questions &amp; Inquiries</h2>
                 <p>
                     If you require any more information or have any questions about our site's disclaimer, please feel free to contact us:
                 </p>
@@ -276,19 +285,23 @@
                         <img src="assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
                 <div class="footer-copyright">
-                    <p>© 2026 XESTUS. All Rights Reserved.</p>
+                    <p>© 2026 XESTUS. All Rights Reserved. Independent Informational Portal.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="terms.html" class="legal-link-btn">Terms of Service</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
-                    <a href="disclaimer.html" class="legal-link-btn" style="color:var(--cyan-bright);font-weight:600;">Disclaimer</a>
+                    <a href="disclaimer.html" class="legal-link-btn">Disclaimer</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
                 </div>
@@ -345,6 +358,6 @@
         });
     </script>
     <script src="js/security-shield.min.js?v=4.1.0"></script>
-    <script src="js/nav-core.min.js?v=4.1.0"></script>
+    <script src="js/nav-core.min.js?v=4.9.0"></script>
 </body>
 </html>

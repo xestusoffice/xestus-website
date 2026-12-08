@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -468,7 +468,60 @@ Output: <code>photo.png</code> (Lossless PNG-24 with full pixel fidelity)
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">JPEG vs PNG Format Conversion Guide: Choosing the Right Output Every Time</h2>
+<div class="guide-content">
+<p>Converting between <strong>JPG (Joint Photographic Experts Group)</strong> and <strong>PNG (Portable Network Graphics)</strong> is a daily necessity for students, office staff, designers, and developers. While both represent 2D raster graphics, their mathematical compression engines behave oppositely depending on image content:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Why Choose PNG Lossless Encoding:</strong> PNG uses lossless DEFLATE compression so text screenshots, vector UI icons, company logos, and scanned diagrams never suffer mosquito-noise ringing around sharp letters. It also supports an Alpha channel for transparent backgrounds.</li>
+<li><strong>Why Government Portals Prefer JPG/JPEG Over PNG:</strong> A passport photograph exported as PNG can easily weigh 600 KB–1.4 MB, immediately exceeding strict 50 KB or 100 KB exam upload limits. Converting PNG screenshots back to standard JPG with adjustable quality drops size dramatically while remaining compatible with legacy portal validators.</li>
+<li><strong>Beware Fake Extension Renaming:</strong> Manually renaming <code>photo.png</code> to <code>photo.jpg</code> inside Windows Explorer or Android Files does NOT convert image headers—automated recruitment servers inspect magic file bytes (<code>FF D8 FF</code> vs <code>89 50 4E 47</code>) and reject mismatched uploads. Real browser Canvas re-encoding rewrites valid format headers cleanly.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Why is my converted PNG file larger than the original JPG?</strong> Because PNG guarantees 100% bit-exact lossless pixel reconstruction without dropping photographic noise, converting a camera photo to PNG naturally increases disk size. Use PNG for logos, clean screenshots, and graphics; keep JPG for photographs.</p>
+<p><strong>Does conversion send my pictures over the network?</strong> Zero data leaves your phone or PC—decoding and re-encoding happen strictly locally in client-side memory.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Step-by-Step Guide &amp; Practical Format Comparison Table</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Understanding pixel encoding helps avoid blurry prints and oversized attachments. Select your local image file, confirm the target MIME output (<strong>PNG</strong> for crisp lossless diagrams/UI transparency or <strong>JPEG</strong> for smaller photo uploads), inspect the byte comparison bar, and click Download to write clean format headers on disk.
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Signature &amp; Stamp Workflows:</strong> Scan logos or official club stamps into lossless PNG cleanly so crisp letter edges stay sharp inside office reports or digital letterheads without grey JPEG block noise.</li>
+<li><strong>Exam &amp; Scholarship Portals:</strong> If an iPhone saves HEIC/PNG camera captures or screenshots over 2 MB that fail government validators, re-export directly as JPEG at 80%–85% quality to match strict <code>.jpg</code> form checks immediately.</li>
+<li><strong>Web Transparency vs Print Solid White:</strong> Remember JPEG does not store alpha transparency—transparent PNG areas automatically render over solid white (<code>#FFFFFF</code>) so black logos never vanish against dark backgrounds!</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">All decoding executes natively inside browser Canvas memory with full support across Chrome, Edge, Firefox, and Safari.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Frequently Asked Technical Notes</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+When exporting screenshots containing UI wireframes, invoice tables, or vector diagrams for documentation, choose lossless PNG so clean high-contrast gridlines avoid fuzzy halos. Conversely, when preparing studio portraits for email or portal uploads under 100 KB, convert bulky PNG captures smoothly into compact JPEG while keeping pixel readability high and zero files uploaded to cloud endpoints.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Color Profile Consistency Reminder:</strong> Browser Canvas encoding outputs standardized 8-bit sRGB color spaces widely accepted across government upload forms, CMS editors, and print shops without weird dull-gray color shifts on mobile screens.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Zero Watermarks Across Commercial &amp; Student Exports:</strong> Every output downloads clean without corner watermarks, resolution throttling, or daily conversion counters—simply convert batch documents smoothly offline.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -491,8 +544,8 @@ Output: <code>photo.png</code> (Lossless PNG-24 with full pixel fidelity)
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -502,7 +555,8 @@ Output: <code>photo.png</code> (Lossless PNG-24 with full pixel fidelity)
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -512,7 +566,7 @@ Output: <code>photo.png</code> (Lossless PNG-24 with full pixel fidelity)
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

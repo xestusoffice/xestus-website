@@ -1,16 +1,11 @@
 /**
  * XESTUS Multi-Language Translation System (i18n)
  * Supported Languages: English (en - default), Bengali (bn - বাংলা), Hindi (hi - हिन्दी)
- * 
- * Note: Technical brand terms (XESTUS, AI, API, IoT, FastAPI, LangGraph, Python, Docker, etc.)
- * are preserved for professional clarity and SEO integrity.
  */
-
 window.XESTUS_TRANSLATIONS = {
-  en: {
-    // Meta / Common
-    "meta.title": "XESTUS | Intelligence Beyond Limits — AI Software, Autonomous Systems & Web Development",
-    "meta.description": "XESTUS engineers autonomous AI agent swarms, Model Context Protocol (MCP) integrations, high-performance web platforms, and mission-critical enterprise workflow automation.",
+  "en": {
+    "meta.title": "XESTUS | Citizen Digital Seva Guides, Free Web Utilities & Online Compiler",
+    "meta.description": "XESTUS is a free client-side utility toolkit, online code compiler, and independent West Bengal & Central Digital Seva informational guide portal.",
     "common.brand": "XESTUS",
     "common.tagline": "Intelligence Beyond Limits",
     "common.start_project": "Start a Project",
@@ -29,8 +24,6 @@ window.XESTUS_TRANSLATIONS = {
     "pwa.bookmark_toast": "⭐ Press Ctrl+D (Cmd+D on Mac) or tap browser menu to bookmark XESTUS!",
     "share.copied_toast": "✓ Direct Link Copied to Clipboard! Share it with anyone.",
     "share.button_text": "Share / Copy Link",
-
-    // Navigation
     "nav.services": "Services",
     "nav.solutions": "Solutions",
     "nav.digital_services": "Digital Help",
@@ -47,11 +40,9 @@ window.XESTUS_TRANSLATIONS = {
     "nav.contact": "Contact",
     "nav.internship": "Internship & Training",
     "nav.more": "More",
-
-    // Hero Section
     "hero.badge": "INTELLIGENCE BEYOND LIMITS",
     "hero.headline_sub": "Intelligence Beyond Limits",
-    "hero.description": "We engineer autonomous AI agent swarms, high-performance web platforms, and mission-critical enterprise automation pipelines.",
+    "hero.description": "Practical client-side photo/PDF tools, financial calculators, online code compiler, and clear step-by-step West Bengal Digital Seva guides.",
     "hero.explore_solutions": "Explore Solutions",
     "hero.follow_hint": "Get notified when we build something new.",
     "hero.cap1_val": "AI Software",
@@ -61,16 +52,12 @@ window.XESTUS_TRANSLATIONS = {
     "hero.cap3_val": "Cloud & Web",
     "hero.cap3_lbl": "Scalable Systems",
     "hero.trusted": "Trusted by innovators",
-
-    // Truthful Core Commitments (KPI Cards)
     "kpi.client_side": "Client-Side",
     "kpi.client_side_sub": "Privacy-First In-Browser Utilities",
     "kpi.edge_cdn": "Edge CDN",
     "kpi.edge_cdn_sub": "Resilient Global Infrastructure",
     "kpi.direct_sla": "Direct SLA",
     "kpi.direct_sla_sub": "Senior Engineering Collaboration",
-
-    // Floating HUD Tags
     "hud.aiml": "AI & ML",
     "hud.aiml_sub": "Smarter Solutions",
     "hud.cloud": "Cloud",
@@ -79,8 +66,6 @@ window.XESTUS_TRANSLATIONS = {
     "hud.dev_sub": "Build What Matters",
     "hud.iot": "IoT",
     "hud.iot_sub": "Connected Future",
-
-    // Live Stats & Telemetry Modal
     "stats.live_badge": "LIVE STATS",
     "stats.visits": "Visits",
     "stats.page_views": "Page Views",
@@ -102,8 +87,6 @@ window.XESTUS_TRANSLATIONS = {
     "stats.privacy_title": "Privacy & Data Integrity Guarantee:",
     "stats.privacy_note": "All statistics represent verified aggregate metrics. We never track individual IP addresses, cookies, or expose subscriber identities.",
     "stats.close": "Close Breakdown",
-
-    // Core Services Section
     "services.badge": "CORE CAPABILITIES",
     "services.title": "Specialized Engineering Services",
     "services.desc": "End-to-end technical solutions designed to automate operations, modernize digital platforms, and deploy custom artificial intelligence.",
@@ -131,8 +114,6 @@ window.XESTUS_TRANSLATIONS = {
     "services.s8_title": "AutoCAD & Technical Design",
     "services.s8_desc": "Professional 2D drafting, CAD drawings, and technical drafting solutions for engineering and architectural specifications.",
     "services.s8_cta": "Discuss CAD Project",
-
-    // Enterprise Solutions
     "solutions.badge": "ENTERPRISE SOLUTIONS",
     "solutions.title": "Tailored Systems for Modern Enterprises",
     "solutions.desc": "Purpose-built software architectures addressing operational scale, intelligence, and business automation.",
@@ -152,42 +133,31 @@ window.XESTUS_TRANSLATIONS = {
     "solutions.sol4_title": "Intelligent Dashboards & Telemetry",
     "solutions.sol4_desc": "Unified control centers and real-time analytics portals that aggregate operational data into clear, actionable visual intelligence for leadership teams.",
     "solutions.sol4_cta": "Explore Dashboards",
-
-    // Digital Services for Everyone Section
     "digital.badge": "DIGITAL SERVICES FOR EVERYONE",
     "digital.title": "Digital Help, Made Simple & Affordable",
     "digital.desc": "XESTUS is not only building future technology—we also help ordinary people solve everyday digital problems. Simple, accurate, and affordable online assistance.",
     "digital.pricing_note": "Transparent & Affordable Assistance • Direct Step-by-Step Support • Zero Complicated Pricing",
-    
     "digital.card1_title": "Online Form Filling & Applications",
     "digital.card1_desc": "Get expert assistance completing online job applications, official registration forms, and web portals accurately and on time.",
     "digital.card1_tag": "Accurate & Fast",
-    
     "digital.card2_title": "Admissions & Exam Registrations",
     "digital.card2_desc": "Hassle-free application support for school/college admissions, competitive entrance exams, hall ticket downloads, and counseling.",
     "digital.card2_tag": "Students & Candidates",
-    
     "digital.card3_title": "Government & Citizen Portals",
     "digital.card3_desc": "Step-by-step guidance navigating public citizen portals, welfare scheme registrations, certificates, and online status inquiries.",
     "digital.card3_tag": "Citizen Assistance",
-    
     "digital.card4_title": "Scholarships & Financial Aid",
     "digital.card4_desc": "Complete support for state and national scholarship applications, student grant paperwork, renewal tracking, and document verification.",
     "digital.card4_tag": "Higher Education",
-    
     "digital.card5_title": "Document Formatting & PDF Uploads",
     "digital.card5_desc": "Precision document scanning, file compression (KB/MB targets), photo/signature resizing, and format conversion required by online portals.",
     "digital.card5_tag": "Portal Compliant",
-    
     "digital.card6_title": "Online Appointments & Bookings",
     "digital.card6_desc": "Timely booking of official appointments, slot selection, digital verification appointments, and acknowledgment receipt downloads.",
     "digital.card6_tag": "Timely Slots",
-
     "digital.trust_title": "Responsible & Transparent Digital Support",
     "digital.trust_text": "XESTUS provides practical technical and digital assistance. We do not act as an official government authority. Applicants remain responsible for reviewing all information before final submission.",
     "digital.banner_cta": "Need Help With An Online Form?",
-
-    // Digital Services Filters & Modal
     "digital.filter_all": "All Services",
     "digital.filter_forms": "Applications & Forms",
     "digital.filter_admissions": "Admissions & Exams",
@@ -207,15 +177,11 @@ window.XESTUS_TRANSLATIONS = {
     "digital.modal_req_cta": "Request XESTUS Assistance",
     "digital.modal_open_portal": "Open Official Portal",
     "digital.modal_close": "Close Details",
-
-    // Digital Seva Command Center Keys
     "seva.task_discovery_title": "I NEED HELP WITH...",
-    "seva.all_categories_btn": "All 59 Categories ↗",
-    "seva.scam_center_btn": "Scam Defense Hub ↗",
+    "seva.all_categories_btn": "View All 59 Categories",
+    "seva.scam_center_btn": "Scam Defense Center",
     "seva.master_portals_title": "Direct Access to Verified Government Portals",
-    "seva.master_portals_sub": "Authentic statutory gateways for direct citizen services (BSK, e-District 2.0, UMANG, India.gov.in, Duare Sarkar, ServicePlus).",
-
-    // Projects Section
+    "seva.master_portals_sub": "Authentic statutory gateways for direct citizen services.",
     "portfolio.badge": "CASE STUDIES & PORTFOLIO",
     "portfolio.title": "Featured Engineering Projects",
     "portfolio.desc": "Explore our specialized work in autonomous AI agents, enterprise workflow automation, high-performance web platforms, and telemetry architectures.",
@@ -225,14 +191,10 @@ window.XESTUS_TRANSLATIONS = {
     "portfolio.filter_web": "Web Platforms",
     "portfolio.filter_cad": "Technical CAD",
     "portfolio.view_case_study": "View Case Study",
-
-    // Innovation Lab
     "lab.badge": "R&D & INNOVATION",
     "lab.title": "XESTUS Innovation Lab",
     "lab.desc": "Where we build tomorrow's intelligent software systems, experimental AI protocols, and autonomous infrastructure today.",
     "lab.live_telemetry": "Live Protocol R&D Terminal",
-
-    // Why XESTUS Section
     "why.badge": "WHY XESTUS",
     "why.title": "Engineered for Operational Superiority",
     "why.desc": "We combine deep artificial intelligence research, high-performance software engineering, and mission-critical reliability to eliminate operational limits.",
@@ -244,8 +206,6 @@ window.XESTUS_TRANSLATIONS = {
     "why.p3_desc": "Closed-loop self-healing automation, defense-in-depth security principles, automated TLS encryption, and zero-loss webhook queues.",
     "why.p4_title": "Direct Leadership & Craftsmanship",
     "why.p4_desc": "Direct collaboration with senior engineering leadership, transparent roadmaps, and custom systems built without generic templates.",
-
-    // Founder Section
     "founder.badge": "FOUNDER & LEADERSHIP",
     "founder.title": "The Vision Driving XESTUS",
     "founder.desc": "Dedicated to engineering intelligent software systems that empower organizations, automate complexity, and build future-proof technology.",
@@ -258,12 +218,10 @@ window.XESTUS_TRANSLATIONS = {
     "founder.domain_mastery": "Domain Mastery:",
     "founder.connect_linkedin": "Connect on LinkedIn",
     "founder.direct_consultation": "Direct Consultation",
-
-    // Follow XESTUS Section & Modal
     "follow.badge": "STAY IN THE LOOP",
     "follow.title_pre": "Follow",
     "follow.title_post": "Updates",
-    "follow.desc": "Be the first to know when we launch meaningful innovations, new AI agent swarms, open-source R&D breakthroughs, and enterprise platforms.",
+    "follow.desc": "Get notified whenever we publish verified West Bengal public scheme guides, new client-side browser utilities, or step-by-step troubleshooting articles.",
     "follow.g1": "100% Spam-Free",
     "follow.g2": "Meaningful Launches Only",
     "follow.g3": "1-Click Unfollow Anytime",
@@ -285,8 +243,6 @@ window.XESTUS_TRANSLATIONS = {
     "follow.unfollow_btn": "Unfollow / Stop Receiving Updates",
     "follow.toast_followed": "You are now following XESTUS updates!",
     "follow.toast_unfollowed": "You have unfollowed XESTUS.",
-
-    // Contact Section
     "contact.badge": "DIRECT CONSULTATION & INQUIRY",
     "contact.title": "Let's Engineer Your Next Competitive Advantage",
     "contact.desc": "Connect directly with our engineering team to discuss custom AI systems, enterprise workflow automation, digital applications, or technical consultations.",
@@ -314,13 +270,6 @@ window.XESTUS_TRANSLATIONS = {
     "contact.msg_label": "Project Brief or Assistance Required *",
     "contact.msg_placeholder": "Describe your requirements, timeline, or the specific online help you need...",
     "contact.submit_btn": "Send Message",
-
-    // Navigation additions
-    "nav.products": "Products",
-    "nav.roadmap": "Roadmap",
-    "nav.faq": "FAQ",
-
-    // Future Products Foundation
     "products.badge": "PRODUCT PIPELINE",
     "products.title": "Upcoming Flagship Systems",
     "products.desc": "Architectural space for next-generation autonomous software products currently undergoing research, alpha engineering, and private benchmarking.",
@@ -345,8 +294,6 @@ window.XESTUS_TRANSLATIONS = {
     "products.target_runtime": "Target Runtime:",
     "products.access_tier": "Access Tier:",
     "products.waitlist_btn": "Request Early Access / Waitlist",
-
-    // Technology Roadmap & Vision
     "roadmap.badge": "STRATEGIC TRAJECTORY",
     "roadmap.title": "Technology & Company Roadmap",
     "roadmap.desc": "A transparent architectural timeline detailing our multi-phase evolution from core foundations to global autonomous agent clusters and distributed edge computing.",
@@ -378,29 +325,25 @@ window.XESTUS_TRANSLATIONS = {
     "roadmap.ep4_m1": "Multi-region distributed agent cluster deployments",
     "roadmap.ep4_m2": "Enterprise on-premise AI sovereignty appliances",
     "roadmap.ep4_m3": "Open-source developer toolkits and community plugins",
-
-    // FAQ Knowledge Base
-    "faq.badge": "KNOWLEDGE BASE",
-    "faq.title": "Frequently Asked Questions",
-    "faq.desc": "Clear, transparent answers regarding our engineering standards, intellectual property ownership, security protocols, and practical digital assistance.",
+    "faq.badge": "HELP & TRANSPARENCY // FAQ",
+    "faq.title": "FREQUENTLY ASKED QUESTIONS",
+    "faq.desc": "Clear answers regarding tool privacy, government source independence, document sizes, and how we keep Digital Seva guides updated.",
     "faq.tab_all": "All Questions",
     "faq.tab_engineering": "Software & AI Engineering",
     "faq.tab_digital": "Digital Help & Form Assistance",
     "faq.tab_trust": "Security & Confidentiality",
-    "faq.q1": "Who owns the intellectual property and source code of custom projects?",
-    "faq.a1": "You do. Upon project completion and final settlement, 100% of the custom source code, documentation, architectural schemas, and deployed assets belong exclusively to you or your organization under clear contractual ownership.",
-    "faq.q2": "What is the typical turnaround timeline for custom software or automation?",
-    "faq.a2": "Turnaround times depend on system complexity: focused automation workflows and landing platforms typically take 3–7 business days, while custom AI agent swarms and enterprise RAG systems take 2–4 weeks with continuous milestone demos.",
-    "faq.q3": "How does XESTUS help ordinary people with online form filling and applications?",
-    "faq.a3": "We provide personalized, step-by-step assistance in accurately filling college admissions, scholarship forms, job applications, document compression/formatting, and exam registrations. You review all details before final submission.",
-    "faq.q4": "Is digital form assistance affordable for students and individuals?",
-    "faq.a4": "Yes. Our digital assistance services are intentionally priced at accessible, transparent rates with zero hidden fees. We believe practical digital help should be easily reachable for everyone.",
-    "faq.q5": "How do you ensure data confidentiality and privacy?",
-    "faq.a5": "We treat all client briefs, technical schemas, and personal application documents under strict confidentiality. We are ready to execute Non-Disclosure Agreements (NDAs) before discussing sensitive enterprise architectures.",
-    "faq.q6": "How does the XESTUS development lab and edge hardware operate?",
-    "faq.a6": "Our public website runs with 99.98% reliability on global edge CDNs, completely decoupled from local experiments. Our Samsung Galaxy F41 ARM64 Linux node serves strictly as an internal development, micro-server, and cybersecurity research lab.",
-
-    // Interactive Project Estimator
+    "faq.q1": "Is XESTUS an official West Bengal or Central Government website?",
+    "faq.a1": "No. XESTUS (xestus.in) is strictly an independent informational portal and web-utility platform. We never process government applications on our own servers—after reading our guides and document checklists, users submit applications directly on authentic statutory .gov.in or .nic.in portals.",
+    "faq.q2": "Are my photos, signatures, or PDFs uploaded to any server?",
+    "faq.a2": "Never. Our Image Resizer, Image Compressor, PDF Merger, PDF Compressor, Resume Maker, and JSON/Text utilities execute 100% client-side inside your web browser memory. Your documents remain solely on your own phone or computer.",
+    "faq.q3": "How can I resize my exam photo & signature to 20KB–50KB accurately?",
+    "faq.a3": "Open our Govt Exam Photo & Signature Resizer, choose your exam preset (such as WBPSC, SSC, WBP, or RRB), and click Export. The tool scales exact pixel dimensions and compresses to the official KB limits immediately.",
+    "faq.q4": "Do I need to pay or create an account to read guides or use tools?",
+    "faq.a4": "No registration or payment is required for any XESTUS web calculator, document converter, online code compiler, or written guide. The site is supported responsibly through non-intrusive advertising.",
+    "faq.q5": "How often are government scheme dates and eligibility details updated?",
+    "faq.a5": "We review major circulars and active recruitment deadlines weekly against official notices. Because government dates can extend without prior warning, we also display clear Last-Verified notices and reference links on every guide page.",
+    "faq.q6": "How do I report an error, broken government URL, or request a new utility?",
+    "faq.a6": "Write directly via the Contact form below with the page URL and exact correction details, or email",
     "estimator.badge": "INTERACTIVE SCOPE BUILDER",
     "estimator.title": "Project Estimator & Scope Builder",
     "estimator.desc": "Configure your technical requirements or digital assistance needs to generate an architectural scope and automatically populate your inquiry.",
@@ -428,8 +371,6 @@ window.XESTUS_TRANSLATIONS = {
     "estimator.metric_sla_val": "< 24 Hours SLA",
     "estimator.deliverables_title": "Core Architectural Deliverables:",
     "estimator.transfer_btn": "Transfer Scope to Inquiry Form",
-
-    // Floating Assistant & Community Widget
     "assistant.launcher": "Ask XESTUS AI",
     "assistant.title": "XESTUS AI Assistant",
     "assistant.status": "Online • Digital Concierge",
@@ -443,25 +384,28 @@ window.XESTUS_TRANSLATIONS = {
     "community.github_desc": "Explore open-source repositories, agent architectures & tools.",
     "community.linkedin_desc": "Executive updates, company milestones & technical insights.",
     "community.consult_desc": "Speak directly with our solutions engineering team.",
-
-    // Digital Seva Hub
     "seva.iwant_title": "What do you need help with?",
     "seva.search_placeholder": "Search services (e.g. passport, scholarship, admission, ration, driving licence, PDF)...",
-    "seva.master_portals_title": "Direct Access to Verified Government Portals",
-    "seva.master_portals_sub": "Authentic statutory gateways for direct citizen services.",
-    "seva.all_categories_btn": "View All 59 Categories",
-    "seva.scam_center_btn": "Scam Defense Center",
-
-    // Footer
-    "footer.tagline": "Enterprise technology and AI software engineering company developing autonomous agent swarms, web platforms, and digital assistance.",
+    "footer.tagline": "Independent informational citizen guide portal and 100% client-side daily digital utilities toolkit.",
     "footer.rights": "All Rights Reserved.",
-    "footer.designed": "Engineered with Precision & Intelligence."
+    "footer.designed": "Engineered with Precision & Intelligence.",
+    "deck.title": "Explore XESTUS Hub",
+    "deck.badge": "Clean & Free",
+    "deck.item1_title": "Digital Seva & Scheme Guides",
+    "deck.item1_desc": "Step-by-step checklists for Farmer ID, Krishak Bandhu, BanglarBhumi & WB Exams",
+    "deck.item2_title": "Exam Photo, PDF & Finance Tools",
+    "deck.item2_desc": "Resize photos (20–50KB), compress PDFs, calculate EMI, GST & CGPA locally",
+    "deck.item3_title": "Online Code Compiler",
+    "deck.item3_desc": "Practice Python, JavaScript, C, C++, HTML & trace execution step by step",
+    "deck.item4_title": "In-Depth Guides & Knowledge Hub",
+    "deck.item4_desc": "Troubleshooting tutorials for Aadhaar DBT, online forms, privacy & web math",
+    "deck.footer": "Independent informational portal • Not affiliated with any government body",
+    "showcase.title": "Featured West Bengal & Central Citizen Guides",
+    "showcase.subtitle": "Read detailed eligibility rules, required documents, fee structures, and troubleshooting steps directly on XESTUS before visiting statutory portals."
   },
-
-  bn: {
-    // Meta / Common
-    "meta.title": "XESTUS | কৃত্রিম বুদ্ধিমত্তা ও আধুনিক ওয়েব ইঞ্জিনিয়ারিং — সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
-    "meta.description": "XESTUS তৈরি করে স্বায়ত্তশাসিত AI এজেন্ট, আধুনিক ওয়েব প্ল্যাটফর্ম ও এন্টারপ্রাইজ অটোমেশন পাইপলাইন।",
+  "bn": {
+    "meta.title": "XESTUS | ডিজিটাল সেবা গাইড, ফ্রি ওয়েব টুলস ও অনলাইন কোড কম্পাইলার",
+    "meta.description": "XESTUS হলো ১০০% ব্রাউজার-ভিত্তিক ফ্রি ডকুমেন্ট টুলস, অনলাইন কোড কম্পাইলার এবং পশ্চিমবঙ্গ ও ভারতের সরকারি প্রকল্পের নির্ভরযোগ্য বাংলা তথ্য পোর্টাল।",
     "common.brand": "XESTUS",
     "common.tagline": "সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
     "common.start_project": "প্রজেক্ট শুরু করুন",
@@ -480,15 +424,13 @@ window.XESTUS_TRANSLATIONS = {
     "pwa.bookmark_toast": "⭐ বুকমার্ক করতে Ctrl+D চাপুন (বা ব্রাউজার মেনু থেকে বুকমার্ক করুন)!",
     "share.copied_toast": "✓ সরাসরি লিঙ্ক কপি হয়েছে! যে কারো সাথে শেয়ার করুন।",
     "share.button_text": "শেয়ার / কপি লিঙ্ক",
-
-    // Navigation
     "nav.services": "পরিষেবা",
     "nav.solutions": "সলিউশন",
     "nav.digital_services": "ডিজিটাল সহায়তা",
     "nav.tools": "টুলস (Tools)",
     "nav.tools_dir": "টুলস ডিরেক্টরি",
     "nav.projects": "প্রজেক্টসমূহ",
-    "nav.products": "প্রোডাক্টস",
+    "nav.products": "পণ্যসমূহ",
     "nav.lab": "ইনোভেশন ল্যাব",
     "nav.roadmap": "রোডম্যাপ",
     "nav.about": "পরিচিতি",
@@ -498,11 +440,9 @@ window.XESTUS_TRANSLATIONS = {
     "nav.contact": "যোগাযোগ",
     "nav.internship": "ইন্টার্নশিপ ও ট্রেনিং",
     "nav.more": "আরও",
-
-    // Hero Section
     "hero.badge": "সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
     "hero.headline_sub": "সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
-    "hero.description": "আমরা অত্যাধুনিক AI সফটওয়্যার, স্বয়ংক্রিয় সিস্টেম, আধুনিক ওয়েব প্ল্যাটফর্ম এবং সাধারণ মানুষের জন্য সাশ্রয়ী ডিজিটাল সহায়তা তৈরি করি।",
+    "hero.description": "পরীক্ষার ফটো ও PDF রিসাইজার, ফাইন্যান্স ক্যালকুলেটর, অনলাইন কোড কম্পাইলার এবং সহজ বাংলায় ধাপে ধাপে ডিজিটাল সেবা গাইড।",
     "hero.explore_solutions": "সলিউশন দেখুন",
     "hero.follow_hint": "নতুন কিছু তৈরি করলে সবার আগে জানতে যুক্ত থাকুন।",
     "hero.cap1_val": "AI সফটওয়্যার",
@@ -512,16 +452,12 @@ window.XESTUS_TRANSLATIONS = {
     "hero.cap3_val": "ক্লাউড ও ওয়েব",
     "hero.cap3_lbl": "গতিশীল সিস্টেম",
     "hero.trusted": "উদ্ভাবকদের আস্থাভাজন",
-
-    // Truthful Core Commitments (KPI Cards)
     "kpi.client_side": "ক্লায়েন্ট-সাইড",
     "kpi.client_side_sub": "ব্রাউজারে ১০০% প্রাইভেট ও নিরাপদ ইউটিলিটি",
     "kpi.edge_cdn": "এজ সিডিএন (Edge CDN)",
     "kpi.edge_cdn_sub": "শক্তিশালী দ্রুতগতির গ্লোবাল ইনফ্রাস্ট্রাকচার",
     "kpi.direct_sla": "সরাসরি সহায়তা",
     "kpi.direct_sla_sub": "সিনিয়র ইঞ্জিনিয়ারিং কোলাবরেশন",
-
-    // Floating HUD Tags
     "hud.aiml": "AI & ML",
     "hud.aiml_sub": "স্মার্টার সলিউশন",
     "hud.cloud": "ক্লাউড",
@@ -530,8 +466,6 @@ window.XESTUS_TRANSLATIONS = {
     "hud.dev_sub": "কার্যকর প্রযুক্তি",
     "hud.iot": "IoT",
     "hud.iot_sub": "সংযুক্ত ভবিষ্যৎ",
-
-    // Live Stats & Telemetry Modal
     "stats.live_badge": "লাইভ স্ট্যাটস",
     "stats.visits": "ভিজিট",
     "stats.page_views": "পেজ ভিউ",
@@ -553,8 +487,6 @@ window.XESTUS_TRANSLATIONS = {
     "stats.privacy_title": "গোপনীয়তা ও ডেটা সততা নিশ্চয়তা:",
     "stats.privacy_note": "সমস্ত পরিসংখ্যান যাচাইকৃত সামগ্রিক মেট্রিক উপস্থাপন করে। আমরা কখনই ব্যক্তিগত আইপি ঠিকানা, কুকিজ ট্র্যাক করি না বা গ্রাহকদের পরিচয় প্রকাশ করি না।",
     "stats.close": "বন্ধ করুন",
-
-    // Core Services Section
     "services.badge": "মূল কারিগরি দক্ষতা",
     "services.title": "বিশেষায়িত ইঞ্জিনিয়ারিং সেবা",
     "services.desc": "ব্যবসার কাজ দ্রুত করতে, ডিজিটাল প্ল্যাটফর্ম আধুনিক করতে এবং কাস্টম AI বাস্তবায়নে এন্ড-টু-এন্ড কারিগরি সমাধান।",
@@ -582,8 +514,6 @@ window.XESTUS_TRANSLATIONS = {
     "services.s8_title": "AutoCAD ও টেকনিক্যাল ড্রয়িং",
     "services.s8_desc": "নির্ভুল 2D ড্রাফটিং, আর্কিটেকচারাল ও ইঞ্জিনিয়ারিং প্ল্যান এবং স্ট্যান্ডার্ড টেকনিক্যাল ড্রয়িং।",
     "services.s8_cta": "CAD প্রজেক্ট আলোচনা",
-
-    // Enterprise Solutions
     "solutions.badge": "এন্টারপ্রাইজ সলিউশন",
     "solutions.title": "আধুনিক প্রতিষ্ঠানের জন্য বিশেষায়িত সিস্টেম",
     "solutions.desc": "প্রতিষ্ঠানের কর্মক্ষমতা ও কাজের গতি কয়েকগুণ বাড়াতে কাস্টম সফটওয়্যার আর্কিটেকচার।",
@@ -603,42 +533,31 @@ window.XESTUS_TRANSLATIONS = {
     "solutions.sol4_title": "ইন্টেলিজেন্ট ড্যাশবোর্ড ও টেলিমেট্রি",
     "solutions.sol4_desc": "এক নজরে ব্যবসায়ের সমস্ত ডেটা ও অগ্রগতি দেখার জন্য লাইভ ভিজ্যুয়াল ড্যাশবোর্ড।",
     "solutions.sol4_cta": "ড্যাশবোর্ড দেখুন",
-
-    // Digital Services for Everyone Section
     "digital.badge": "সবার জন্য ডিজিটাল সেবা",
     "digital.title": "ডিজিটাল সহায়তা, সহজ ও সাশ্রয়ী",
     "digital.desc": "XESTUS শুধুমাত্র বড় প্রযুক্তি তৈরি করে না—আমরা সাধারণ মানুষের প্রতিদিনের অনলাইন কাজের সমস্যাও সমাধান করি। নির্ভুল, সহজ ও সাশ্রয়ী ডিজিটাল সহায়তা।",
     "digital.pricing_note": "স্বচ্ছ ও সাশ্রয়ী সহায়তা • সরাসরি ধাপে ধাপে সাহায্য • কোনো গোপন বাড়তি চার্জ নেই",
-    
     "digital.card1_title": "অনলাইন ফর্ম পূরণ ও আবেদন",
     "digital.card1_desc": "বিভিন্ন সরকারি ও বেসরকারি চাকরির ফর্ম, অনলাইন রেজিস্ট্রেশন ও অ্যাপ্লিকেশন নিখুঁতভাবে পূরণ করার নির্ভরযোগ্য সহায়তা।",
     "digital.card1_tag": "নির্ভুল ও দ্রুত",
-    
     "digital.card2_title": "ভর্তি ও পরীক্ষা রেজিস্ট্রেশন",
     "digital.card2_desc": "স্কুল/কলেজ ভর্তি, প্রতিযোগিতামূলক পরীক্ষার আবেদন, অ্যাডমিট কার্ড ডাউনলোড ও কাউন্সেলিং ফর্ম পূরণ।",
     "digital.card2_tag": "ছাত্র-ছাত্রী ও পরীক্ষার্থীদের জন্য",
-    
     "digital.card3_title": "সরকারি ও নাগরিক পোর্টাল সহায়তা",
     "digital.card3_desc": "বিভিন্ন নাগরিক পোর্টাল, সরকারি জনকল্যাণমূলক প্রকল্পের আবেদন, সার্টিফিকেট ও স্ট্যাটাস যাচাইয়ে সহজ গাইডেন্স।",
     "digital.card3_tag": "নাগরিক সহায়তা",
-    
     "digital.card4_title": "স্কলারশিপ ও অনুদান আবেদন",
     "digital.card4_desc": "রাজ্য ও জাতীয় স্তরের বিভিন্ন স্কলারশিপ আবেদন, রিনিউয়াল, প্রয়োজনীয় নথি যাচাই ও স্ট্যাটাস ট্র্যাকিং।",
     "digital.card4_tag": "উচ্চশিক্ষা সহায়তা",
-    
     "digital.card5_title": "ডকুমেন্ট ফরম্যাটিং ও PDF আপলোড",
     "digital.card5_desc": "অনলাইন পোর্টালে আপলোডের উপযোগী মাপ অনুযায়ী ছবি/স্বাক্ষর রিসাইজ, ফাইল সাইজ কমানো (KB/MB) ও PDF তৈরি।",
     "digital.card5_tag": "পোর্টাল অনুযায়ী ফরম্যাট",
-    
     "digital.card6_title": "অনলাইন অ্যাপয়েন্টমেন্ট ও বুকিং",
     "digital.card6_desc": "প্রয়োজনীয় সরকারি/অফিসিয়াল কাজের জন্য অনলাইন স্লট বুকিং, তারিখ নির্বাচন ও রসিদ ডাউনলোড সহায়তা।",
     "digital.card6_tag": "সঠিক সময়ে স্লট",
-
     "digital.trust_title": "দায়িত্বশীল ও স্বচ্ছ ডিজিটাল সহায়তা",
     "digital.trust_text": "XESTUS সাধারণ মানুষকে প্রযুক্তিগত ও ফর্ম পূরণের সহায়তা প্রদান করে। আমরা কোনো সরকারি সংস্থা নই। চূড়ান্ত সাবমিশনের আগে সকল তথ্য যাচাই করার দায়িত্ব আবেদনকারীর।",
     "digital.banner_cta": "কোনো অনলাইন ফর্ম বা ডিজিটাল কাজে সাহায্য দরকার?",
-
-    // Digital Services Filters & Modal
     "digital.filter_all": "সকল পরিষেবা",
     "digital.filter_forms": "আবেদন ও ফর্ম পূরণ",
     "digital.filter_admissions": "ভর্তি ও পরীক্ষা",
@@ -658,15 +577,11 @@ window.XESTUS_TRANSLATIONS = {
     "digital.modal_req_cta": "সহায়তার আবেদন করুন",
     "digital.modal_open_portal": "অফিশিয়াল পোর্টাল খুলুন",
     "digital.modal_close": "বন্ধ করুন",
-
-    // Digital Seva Command Center Keys (Bengali)
     "seva.task_discovery_title": "কিসে সাহায্য চান?",
-    "seva.all_categories_btn": "সকল ৫৯টি ক্যাটাগরি ↗",
-    "seva.scam_center_btn": "সাইবার স্ক্যাম সুরক্ষা কেন্দ্র ↗",
-    "seva.master_portals_title": "যাচাইকৃত সরকারি পোর্টাল ডিরেক্টরি",
-    "seva.master_portals_sub": "সরাসরি নাগরিক সেবার জন্য আসল সরকারি ওয়েবসাইট (BSK, e-District 2.0, UMANG, India.gov.in, দুয়ারে সরকার, ServicePlus)।",
-
-    // Projects Section
+    "seva.all_categories_btn": "সকল ৫৯টি ক্যাটাগরি দেখুন",
+    "seva.scam_center_btn": "সাইবার সুরক্ষা কেন্দ্র",
+    "seva.master_portals_title": "যাচাইকৃত সরকারি পোর্টালে সরাসরি প্রবেশ",
+    "seva.master_portals_sub": "সরাসরি নাগরিক সেবার জন্য নির্ভরযোগ্য আনুষ্ঠানিক সরকারি পোর্টাল।",
     "portfolio.badge": "কেস স্টাডি ও পোর্টফোলিও",
     "portfolio.title": "আমাদের উল্লেখযোগ্য কারিগরি প্রজেক্ট",
     "portfolio.desc": "কৃত্রিম বুদ্ধিমত্তা, স্বয়ংক্রিয় পাইপলাইন এবং উচ্চক্ষমতাসম্পন্ন ওয়েব প্ল্যাটফর্মে আমাদের তৈরি প্রজেক্টসমূহ দেখুন।",
@@ -676,14 +591,10 @@ window.XESTUS_TRANSLATIONS = {
     "portfolio.filter_web": "ওয়েব প্ল্যাটফর্ম",
     "portfolio.filter_cad": "টেকনিক্যাল CAD",
     "portfolio.view_case_study": "কেস স্টাডি দেখুন",
-
-    // Innovation Lab
     "lab.badge": "গবেষণা ও উদ্ভাবন",
     "lab.title": "XESTUS ইনোভেশন ল্যাব",
     "lab.desc": "যেখানে ভবিষ্যতের বুদ্ধিমান সফটওয়্যার, পরীক্ষামূলক AI প্রোটোকল এবং আধুনিক প্রযুক্তি নিয়ে নিয়মিত গবেষণা চলছে।",
     "lab.live_telemetry": "লাইভ প্রোটোকল R&D টার্মিনাল",
-
-    // Why XESTUS Section
     "why.badge": "কেন XESTUS",
     "why.title": "উৎকর্ষ ও নির্ভরযোগ্যতার জন্য নির্মিত",
     "why.desc": "আমরা গভীর AI গবেষণা, নিখুঁত সফটওয়্যার ইঞ্জিনিয়ারিং এবং নির্ভরযোগ্যতার সমন্বয়ে ব্যবসার প্রতিবন্ধকতা দূর করি।",
@@ -695,8 +606,6 @@ window.XESTUS_TRANSLATIONS = {
     "why.p3_desc": "নিরাপদ ডেটা আদান-প্রদান, শক্তিশালী এনক্রিপশন এবং নিরবচ্ছিন্ন ক্লাউড আর্কিটেকচার।",
     "why.p4_title": "সরাসরি নেতৃত্ব ও কারিগরি যত্ন",
     "why.p4_desc": "সরাসরি অভিজ্ঞ নেতৃত্ব ও ইঞ্জিনিয়ারদের সাথে কাজ করার স্বচ্ছ ও নির্ভরযোগ্য পরিবেশ।",
-
-    // Founder Section
     "founder.badge": "প্রতিষ্ঠাতা ও নেতৃত্ব",
     "founder.title": "XESTUS-এর মূল দর্শন ও দৃষ্টিভঙ্গি",
     "founder.desc": "জটিল প্রযুক্তির সহজ রূপান্তর এবং ভবিষ্যৎ-উপযোগী সফটওয়্যার তৈরির লক্ষ্যে নিবেদিত।",
@@ -709,12 +618,10 @@ window.XESTUS_TRANSLATIONS = {
     "founder.domain_mastery": "বিশেষ পারদর্শিতা:",
     "founder.connect_linkedin": "LinkedIn-এ যুক্ত হোন",
     "founder.direct_consultation": "সরাসরি পরামর্শ নিন",
-
-    // Follow XESTUS Section & Modal
     "follow.badge": "যুক্ত থাকুন",
     "follow.title_pre": "XESTUS-এর সাথে",
     "follow.title_post": "যুক্ত থাকুন",
-    "follow.desc": "নতুন নতুন প্রযুক্তি, AI উদ্ভাবন, ওপেন সোর্স আপডেট এবং গুরুত্বপূর্ণ ঘোষণা সম্পর্কে সবার আগে জানুন।",
+    "follow.desc": "পশ্চিমবঙ্গের নতুন সরকারি প্রকল্পের যাচাইকৃত গাইড, ক্লায়েন্ট-সাইড ব্রাউজার টুলস এবং টেকনিক্যাল টিউটোরিয়াল প্রকাশিত হলেই নোটিফিকেশন পান।",
     "follow.g1": "১০০% স্প্যাম-মুক্ত",
     "follow.g2": "কেবল প্রয়োজনীয় আপডেট",
     "follow.g3": "যেকোনো সময় আনফলো করার সুবিধা",
@@ -736,8 +643,6 @@ window.XESTUS_TRANSLATIONS = {
     "follow.unfollow_btn": "আনফলো করুন / আপডেট বন্ধ করুন",
     "follow.toast_followed": "আপনি এখন XESTUS-এর আপডেট অনুসরণ করছেন!",
     "follow.toast_unfollowed": "আপনি XESTUS আনফলো করেছেন।",
-
-    // Contact Section
     "contact.badge": "সরাসরি পরামর্শ ও যোগাযোগ",
     "contact.title": "আপনার নতুন প্রযুক্তিগত সম্ভাবনা শুরু করুন",
     "contact.desc": "কাস্টম AI সফটওয়্যার, অটোমেশন, ডিজিটাল সহায়তা বা যেকোনো কারিগরি আলোচনার জন্য আমাদের সাথে সরাসরি যোগাযোগ করুন।",
@@ -765,13 +670,6 @@ window.XESTUS_TRANSLATIONS = {
     "contact.msg_label": "আপনার প্রজেক্ট বা কাজের বিবরণ *",
     "contact.msg_placeholder": "আপনার প্রয়োজনীয় কাজের বিবরণ, সময়সীমা বা নির্দিষ্ট অনলাইন সহায়তার কথা লিখুন...",
     "contact.submit_btn": "বার্তা পাঠান",
-
-    // Navigation additions
-    "nav.products": "পণ্যসমূহ",
-    "nav.roadmap": "রোডম্যাপ",
-    "nav.faq": "প্রশ্নোত্তর (FAQ)",
-
-    // Future Products Foundation
     "products.badge": "প্রোডাক্ট পাইপলাইন",
     "products.title": "আসন্ন ফ্ল্যাগশিপ সিস্টেম",
     "products.desc": "ভবিষ্যত প্রজন্মের স্বায়ত্তশাসিত সফটওয়্যার পণ্যের জন্য নিবেদিত আর্কিটেকচারাল স্পেস, যা বর্তমানে গবেষণা ও প্রাইভেট আলফা টেস্টিং পর্যায়ে রয়েছে।",
@@ -796,8 +694,6 @@ window.XESTUS_TRANSLATIONS = {
     "products.target_runtime": "টার্গেট রানটাইম:",
     "products.access_tier": "অ্যাক্সেস স্তর:",
     "products.waitlist_btn": "প্রারম্ভিক অ্যাক্সেস / ওয়েটলিস্টে যোগ দিন",
-
-    // Technology Roadmap & Vision
     "roadmap.badge": "কৌশলগত অভিমুখ",
     "roadmap.title": "প্রযুক্তি ও প্রাতিষ্ঠানিক রোডম্যাপ",
     "roadmap.desc": "মৌলিক পরিকাঠামো থেকে শুরু করে বিশ্বব্যাপী স্বায়ত্তশাসিত এজেন্ট ক্লাস্টার ও এজ কম্পিউটিং পর্যন্ত আমাদের বহু-পর্যায়ভিত্তিক অগ্রগতির স্বচ্ছ টাইমলাইন।",
@@ -829,29 +725,25 @@ window.XESTUS_TRANSLATIONS = {
     "roadmap.ep4_m1": "মাল্টি-রিজিয়ন বিতরণকৃত এজেন্ট ক্লাস্টার মোতায়েন",
     "roadmap.ep4_m2": "এন্টারপ্রাইজ অন-প্রিমিসেস ডেটা সার্বভৌমত্ব সমাধান",
     "roadmap.ep4_m3": "ওপেন-সোর্স ডেভেলপার টুলকিট ও কমিউনিটি প্লাগইন",
-
-    // FAQ Knowledge Base
-    "faq.badge": "নলেজ বেস",
+    "faq.badge": "সহায়তা ও স্বচ্ছতা // FAQ",
     "faq.title": "সাধারণ জিজ্ঞাসা ও প্রশ্নোত্তর",
-    "faq.desc": "আমাদের ইঞ্জিনিয়ারিং মানদণ্ড, সোর্স কোড মালিকানা, নিরাপত্তা নীতি এবং ব্যবহারিক ডিজিটাল সহায়তা সম্পর্কিত স্পষ্ট উত্তর।",
+    "faq.desc": "টুলের প্রাইভেসি, সরকারি উৎসের স্বতন্ত্রতা, ডকুমেন্টের মাপ এবং ডিজিটাল সেবা গাইড আপডেট রাখার পদ্ধতি সম্পর্কে স্পষ্ট উত্তর।",
     "faq.tab_all": "সকল প্রশ্ন",
     "faq.tab_engineering": "সফটওয়্যার ও AI ইঞ্জিনিয়ারিং",
     "faq.tab_digital": "ডিজিটাল সহায়তা ও ফর্ম পূরণ",
     "faq.tab_trust": "নিরাপত্তা ও গোপনীয়তা",
-    "faq.q1": "কাস্টম প্রজেক্টের সোর্স কোড ও বুদ্ধিবৃত্তিক সম্পদের মালিকানা কার থাকে?",
-    "faq.a1": "আপনার। প্রজেক্ট সম্পন্ন ও চূড়ান্ত নিষ্পত্তির পর, সমস্ত কাস্টম সোর্স কোড, ডকুমেন্টেশন ও আর্কিটেকচারের ১০০% পূর্ণ মালিকানা আপনার বা আপনার প্রতিষ্ঠানের থাকে।",
-    "faq.q2": "কাস্টম সফটওয়্যার বা অটোমেশন ডেলিভারি করতে সাধারণত কত সময় লাগে?",
-    "faq.a2": "কাজের জটিলতার উপর নির্ভর করে: সাধারণ অটোমেশন ও ওয়েব প্ল্যাটফর্ম ৩–৭ কার্যদিবসে সম্পন্ন হয়, এবং জটিল AI এজেন্ট সোয়ার্ম বা RAG সিস্টেমে ২–৪ সপ্তাহ সময় লাগে।",
-    "faq.q3": "অনলাইন ফর্ম পূরণ ও আবেদনে XESTUS সাধারণ মানুষকে কীভাবে সাহায্য করে?",
-    "faq.a3": "আমরা কলেজ ভর্তি, স্কলারশিপ, চাকরির আবেদন, ডকুমেন্ট সাইজ ঠিক করা ও পরীক্ষার রেজিস্ট্রেশনে নিখুঁত সহায়তা দিই। চূড়ান্ত সাবমিটের আগে আপনি সবকিছু যাচাই করতে পারেন।",
-    "faq.q4": "ছাত্রছাত্রী ও সাধারণ মানুষের জন্য ডিজিটাল সহায়তা কতটা সাশ্রয়ী?",
-    "faq.a4": "হ্যাঁ, সম্পূর্ণ সাশ্রয়ী। আমাদের ডিজিটাল সহায়তা অত্যন্ত ন্যায্য মূল্যে এবং কোনো লুকানো খরচ ছাড়াই প্রদান করা হয়, যাতে সবাই সহজে প্রযুক্তিগত সুবিধা পায়।",
-    "faq.q5": "আপনারা তথ্যের গোপনীয়তা ও সুরক্ষা কীভাবে নিশ্চিত করেন?",
-    "faq.a5": "আমরা প্রতিটি প্রজেক্ট ব্রিফ এবং ব্যক্তিগত নথিপত্র অত্যন্ত সতর্কতার সাথে সুরক্ষিত রাখি। এন্টারপ্রাইজ প্রজেক্টের জন্য আমরা Non-Disclosure Agreement (NDA) স্বাক্ষরে প্রস্তুত।",
-    "faq.q6": "XESTUS ডেভেলপমেন্ট ল্যাব ও হোম সার্ভার কীভাবে কাজ করে?",
-    "faq.a6": "আমাদের মূল ওয়েবসাইট গ্লোবাল এজ CDN-এ ৯৯.৯৮% নির্ভরতায় চলে। Samsung Galaxy F41 ARM64 ল্যাবটি সম্পূর্ণ আলাদা অভ্যন্তরীণ গবেষণা ও সার্ভার টেস্টিংয়ের জন্য ব্যবহৃত হয়।",
-
-    // Interactive Project Estimator
+    "faq.q1": "XESTUS কি পশ্চিমবঙ্গ বা কেন্দ্রীয় সরকারের কোনো অফিসিয়াল ওয়েবসাইট?",
+    "faq.a1": "না। XESTUS (xestus.in) একটি সম্পূর্ণ স্বাধীন তথ্যমূলক পোর্টাল এবং ওয়েব-ইউটিলিটি প্ল্যাটফর্ম। আমরা নিজেদের সার্ভারে কোনো সরকারি আবেদন গ্রহণ করি না—আমাদের গাইড ও চেকলিস্ট দেখে ব্যবহারকারীরা সরাসরি আসল .gov.in বা .nic.in পোর্টালে আবেদন করেন।",
+    "faq.q2": "আমার ছবি, স্বাক্ষর বা PDF ফাইল কি কোনো সার্ভারে আপলোড হয়?",
+    "faq.a2": "কখনোই নয়। আমাদের Image Resizer, Image Compressor, PDF Merger, PDF Compressor, Resume Maker এবং ডেভেলপার টুলগুলো ১০০% আপনার ব্রাউজার মেমোরিতেই চলে। আপনার ডকুমেন্ট কেবল আপনার ফোন বা কম্পিউটারেই থাকে।",
+    "faq.q3": "পরীক্ষার ফটো ও সিগনেচার কীভাবে নিখুঁতভাবে ২০KB–৫০KB সাইজে বানাব?",
+    "faq.a3": "আমাদের Govt Exam Photo & Signature Resizer টুলটি খুলে আপনার পরীক্ষার প্রিসেট (যেমন WBPSC, SSC, WBP বা RRB) বেছে নিয়ে Export-এ ক্লিক করুন। এটি সঠিক পিক্সেল ও KB সাইজে ছবি তৈরি করে দেবে।",
+    "faq.q4": "গাইড পড়া বা টুল ব্যবহার করার জন্য কি কোনো টাকা দিতে বা অ্যাকাউন্ট খুলতে হয়?",
+    "faq.a4": "XESTUS-এর কোনো ওয়েব ক্যালকুলেটর, ডকুমেন্ট কনভার্টার, অনলাইন কোড কম্পাইলার বা গাইড ব্যবহার করতে কোনো রেজিস্ট্রেশন বা পেমেন্ট লাগে না।",
+    "faq.q5": "সরকারি প্রকল্পের তারিখ ও যোগ্যতার তথ্য কত ঘন ঘন আপডেট করা হয়?",
+    "faq.a5": "আমরা প্রতি সপ্তাহে অফিসিয়াল বিজ্ঞপ্তি মিলিয়ে প্রধান প্রকল্প ও চাকরির তারিখ যাচাই করি এবং প্রতিটি গাইডে 'Last Verified' তারিখ ও মূল সরকারি সূত্র উল্লেখ রাখি।",
+    "faq.q6": "কোনো তথ্যগত ভুল, ভাঙা লিংক বা নতুন টুলের অনুরোধ কীভাবে জানাব?",
+    "faq.a6": "নিচের Contact ফর্মের মাধ্যমে নির্দিষ্ট পেজের URL ও সংশোধনের বিবরণ লিখে পাঠান, অথবা সরাসরি ইমেইল করুন:",
     "estimator.badge": "ইন্টারেক্টিভ প্রজেক্ট এস্টিমেটর",
     "estimator.title": "প্রজেক্ট এস্টিমেটর ও স্কোপ বিল্ডার",
     "estimator.desc": "আপনার প্রযুক্তিগত বা ডিজিটাল সহায়তার চাহিদা অনুযায়ী কাজের সম্ভাব্য পরিধি তৈরি করুন এবং সরাসরি বার্তা পাঠানোর জন্য ইনকোয়ারি ফর্মে যুক্ত করুন।",
@@ -879,8 +771,6 @@ window.XESTUS_TRANSLATIONS = {
     "estimator.metric_sla_val": "২৪ ঘণ্টার মধ্যে SLA",
     "estimator.deliverables_title": "মূল আর্কিটেকচারাল ডেলিভারেবল:",
     "estimator.transfer_btn": "এই বিবরণ ইনকোয়ারি ফর্মে যুক্ত করুন",
-
-    // Floating Assistant & Community Widget
     "assistant.launcher": "XESTUS AI-কে জিজ্ঞাসা করুন",
     "assistant.title": "XESTUS AI অ্যাসিস্ট্যান্ট",
     "assistant.status": "অনলাইন • ডিজিটাল সহায়ক",
@@ -894,25 +784,28 @@ window.XESTUS_TRANSLATIONS = {
     "community.github_desc": "ওপেন-সোর্স রিপোজিটরি, AI এজেন্ট ও টুলস অন্বেষণ করুন।",
     "community.linkedin_desc": "কোম্পানি আপডেট, কারিগরি অগ্রগতি ও গুরুত্বপূর্ণ তথ্য।",
     "community.consult_desc": "সরাসরি আমাদের ইঞ্জিনিয়ারিং দলের সাথে কথা বলুন।",
-
-    // Digital Seva Hub
     "seva.iwant_title": "আপনার কী ধরনের সহায়তা প্রয়োজন?",
     "seva.search_placeholder": "সেবা খুঁজুন (যেমন: পাসপোর্ট, স্কলারশিপ, ভর্তি, রেশন, ড্রাইভিং লাইসেন্স, PDF)...",
-    "seva.master_portals_title": "যাচাইকৃত সরকারি পোর্টালে সরাসরি প্রবেশ",
-    "seva.master_portals_sub": "সরাসরি নাগরিক সেবার জন্য নির্ভরযোগ্য আনুষ্ঠানিক সরকারি পোর্টাল।",
-    "seva.all_categories_btn": "সকল ৫৯টি ক্যাটাগরি দেখুন",
-    "seva.scam_center_btn": "সাইবার সুরক্ষা কেন্দ্র",
-
-    // Footer
-    "footer.tagline": "অটোনোমাস AI সিস্টেম, আধুনিক ওয়েব প্ল্যাটফর্ম এবং সবার জন্য ব্যবহারিক ডিজিটাল সহায়তার নির্ভরযোগ্য প্রতিষ্ঠান।",
+    "footer.tagline": "স্বাধীন নাগরিক তথ্য পোর্টাল ও ১০০% ব্রাউজার-ভিত্তিক দৈনন্দিন ফ্রি ডিজিটাল টুলকিট।",
     "footer.rights": "সর্বস্বত্ব সংরক্ষিত।",
-    "footer.designed": "নিখুঁত কারিগরি ও বুদ্ধিমত্তার সাথে নির্মিত।"
+    "footer.designed": "নিখুঁত কারিগরি ও বুদ্ধিমত্তার সাথে নির্মিত।",
+    "deck.title": "XESTUS হাব অন্বেষণ করুন",
+    "deck.badge": "পরিচ্ছন্ন ও ফ্রি",
+    "deck.item1_title": "ডিজিটাল সেবা ও প্রকল্প গাইড",
+    "deck.item1_desc": "ফার্মার আইডি, কৃষক বন্ধু, বাংলারভূমি ও WB পরীক্ষার ধাপে ধাপে চেকলিস্ট",
+    "deck.item2_title": "ফটো, PDF ও ফাইন্যান্স টুলস",
+    "deck.item2_desc": "২০–৫০KB ফটো রিসাইজ, PDF কম্প্রেস, EMI, GST ও CGPA ক্যালকুলেটর",
+    "deck.item3_title": "অনলাইন কোড কম্পাইলার",
+    "deck.item3_desc": "Python, JavaScript, C, C++, HTML অনুশীলন ও স্টেপ-বাই-স্টেপ ট্রেসিং",
+    "deck.item4_title": "গভীর গাইড ও নলেজ হাব",
+    "deck.item4_desc": "আধার DBT, অনলাইন ফর্ম ফিলাপ ও প্রাইভেসি সংক্রান্ত সমাধানমূলক টিউটোরিয়াল",
+    "deck.footer": "স্বাধীন তথ্যমূলক পোর্টাল • কোনো সরকারি সংস্থার সাথে যুক্ত নয়",
+    "showcase.title": "বিশেষ পশ্চিমবঙ্গ ও কেন্দ্রীয় নাগরিক গাইডসমূহ",
+    "showcase.subtitle": "অফিসিয়াল সরকারি পোর্টালে যাওয়ার আগে XESTUS-এ যোগ্যতা, প্রয়োজনীয় নথিপত্র, ফি এবং সাধারণ ভুলের সমাধান পড়ে নিন।"
   },
-
-  hi: {
-    // Meta / Common
-    "meta.title": "XESTUS | कृत्रिम बुद्धिमत्ता एवं आधुनिक वेब इंजीनियरिंग — सीमाओं से परे बुद्धिमत्ता",
-    "meta.description": "XESTUS स्वायत्त AI एजेंट, आधुनिक वेब प्लेटफ़ॉर्म और मिशन-क्रिटिकल एंटरप्राइज ऑटोमेशन समाधान तैयार करता है।",
+  "hi": {
+    "meta.title": "XESTUS | डिजिटल सेवा गाइड, मुफ्त वेब टूल्स और ऑनलाइन कोड कंपाइलर",
+    "meta.description": "XESTUS एक 100% ब्राउज़र-आधारित मुफ्त यूटिलिटी टूलकिट, ऑनलाइन कोड कंपाइलर और स्वतंत्र नागरिक सूचना पोर्टल है।",
     "common.brand": "XESTUS",
     "common.tagline": "सीमाओं से परे बुद्धिमत्ता",
     "common.start_project": "प्रोजेक्ट शुरू करें",
@@ -931,29 +824,25 @@ window.XESTUS_TRANSLATIONS = {
     "pwa.bookmark_toast": "⭐ बुकमार्क करने के लिए Ctrl+D दबाएं (या ब्राउज़र मेनू से बुकमार्क करें)!",
     "share.copied_toast": "✓ डायरेक्ट लिंक कॉपी हो गया! इसे किसी के साथ भी शेयर करें।",
     "share.button_text": "शेयर / कॉपी लिंक",
-
-    // Navigation
     "nav.services": "सेवाएं",
     "nav.solutions": "सॉल्यूशंस",
     "nav.digital_services": "डिजिटल सहायता",
     "nav.tools": "टूल्स (Tools)",
     "nav.tools_dir": "टूल्स डायरेक्टरी",
     "nav.projects": "प्रोजेक्ट्स",
-    "nav.products": "उत्पाद (Products)",
+    "nav.products": "उत्पाद",
     "nav.lab": "इनोवेशन लैब",
     "nav.roadmap": "रोडमैप",
     "nav.about": "परिचय",
     "nav.founder": "संस्थापक",
     "nav.follow": "फ़ॉलो",
-    "nav.faq": "सामान्य प्रश्न (FAQ)",
+    "nav.faq": "प्रश्नोत्तरी (FAQ)",
     "nav.contact": "संपर्क",
     "nav.internship": "इन्टर्नशिप और प्रशिक्षण",
     "nav.more": "और अधिक",
-
-    // Hero Section
     "hero.badge": "सीमाओं से परे बुद्धिमत्ता",
     "hero.headline_sub": "सीमाओं से परे बुद्धिमत्ता",
-    "hero.description": "हम उन्नत AI सॉफ्टवेयर, ऑटोमेशन वर्कफ़्लो, आधुनिक वेब प्लेटफ़ॉर्म और आम नागरिकों के लिए सुलभ व किफायती डिजिटल सहायता सेवाएं प्रदान करते हैं।",
+    "hero.description": "परीक्षा फोटो/PDF रिसाइज़र, वित्तीय कैलकुलेटर, ऑनलाइन कोड कंपाइलर और सरल चरण-दर-चरण डिजिटल सेवा मार्गदर्शन।",
     "hero.explore_solutions": "सॉल्यूशंस देखें",
     "hero.follow_hint": "जब भी हम कुछ नया बनाएं, तुरंत जानने के लिए जुड़े रहें।",
     "hero.cap1_val": "AI सॉफ्टवेयर",
@@ -963,16 +852,12 @@ window.XESTUS_TRANSLATIONS = {
     "hero.cap3_val": "क्लाउड व वेब",
     "hero.cap3_lbl": "स्केलेबल सिस्टम",
     "hero.trusted": "इनोवेटर्स का भरोसा",
-
-    // Truthful Core Commitments (KPI Cards)
     "kpi.client_side": "क्लाइंट-साइड",
     "kpi.client_side_sub": "ब्राउज़र में 100% निजी और सुरक्षित उपयोगिता",
     "kpi.edge_cdn": "एज सीडीएन (Edge CDN)",
     "kpi.edge_cdn_sub": "मजबूत और तेज ग्लोबल इंफ्रास्ट्रक्चर",
     "kpi.direct_sla": "प्रत्यक्ष सहायता",
     "kpi.direct_sla_sub": "वरिष्ठ इंजीनियरिंग सहयोग",
-
-    // Floating HUD Tags
     "hud.aiml": "AI & ML",
     "hud.aiml_sub": "स्मार्ट सॉल्यूशंस",
     "hud.cloud": "क्लाउड",
@@ -981,8 +866,6 @@ window.XESTUS_TRANSLATIONS = {
     "hud.dev_sub": "सार्थक निर्माण",
     "hud.iot": "IoT",
     "hud.iot_sub": "कनेक्टेड भविष्य",
-
-    // Live Stats & Telemetry Modal
     "stats.live_badge": "लाइव स्टैट्स",
     "stats.visits": "विज़िट्स",
     "stats.page_views": "पेज व्यूज़",
@@ -1004,8 +887,6 @@ window.XESTUS_TRANSLATIONS = {
     "stats.privacy_title": "गोपनीयता और डेटा अखंडता गारंटी:",
     "stats.privacy_note": "सभी आंकड़े सत्यापित समग्र मेट्रिक्स का प्रतिनिधित्व करते हैं। हम कभी भी व्यक्तिगत आईपी पते, कुकीज़ ट्रैक नहीं करते हैं और न ही ग्राहकों की पहचान उजागर करते हैं।",
     "stats.close": "बंद करें",
-
-    // Core Services Section
     "services.badge": "मुख्य तकनीकी क्षमताएं",
     "services.title": "विशेषज्ञ इंजीनियरिंग सेवाएं",
     "services.desc": "व्यवसाय को गति देने, डिजिटल सिस्टम को आधुनिक बनाने और कस्टम AI लागू करने के लिए संपूर्ण तकनीकी समाधान।",
@@ -1033,8 +914,6 @@ window.XESTUS_TRANSLATIONS = {
     "services.s8_title": "AutoCAD व तकनीकी डिजाइन",
     "services.s8_desc": "सटीक 2D ड्राफ्टिंग, आर्किटेक्चरल और इंजीनियरिंग प्लान्स के लिए पेशेवर CAD ड्राइंग्स।",
     "services.s8_cta": "CAD प्रोजेक्ट चर्चा",
-
-    // Enterprise Solutions
     "solutions.badge": "एंटरप्राइज सॉल्यूशंस",
     "solutions.title": "आधुनिक संस्थानों के लिए विशेष सिस्टम",
     "solutions.desc": "संस्थानों के पैमाने, बुद्धिमत्ता और कार्यकुशलता को बढ़ाने के लिए तैयार सॉफ्टवेयर आर्किटेक्चर।",
@@ -1054,42 +933,31 @@ window.XESTUS_TRANSLATIONS = {
     "solutions.sol4_title": "इंटेलिजेंट डैशबोर्ड व टेलीमेट्री",
     "solutions.sol4_desc": "व्यवसाय की वास्तविक स्थिति और प्रगति को स्पष्ट रूप से देखने के लिए रियल-टाइम विज़ुअल डैशबोर्ड।",
     "solutions.sol4_cta": "डैशबोर्ड देखें",
-
-    // Digital Services for Everyone Section
     "digital.badge": "सभी के लिए डिजिटल सेवाएं",
     "digital.title": "डिजिटल सहायता, सरल और किफायती",
     "digital.desc": "XESTUS केवल भविष्य की तकनीक ही नहीं बनाता—हम आम लोगों की रोज़मर्रा की ऑनलाइन समस्याओं का भी समाधान करते हैं। सटीक, सरल और किफायती डिजिटल सहायता।",
     "digital.pricing_note": "पारदर्शी और किफायती सहायता • चरण-दर-चरण व्यक्तिगत मदद • कोई छिपा हुआ शुल्क नहीं",
-    
     "digital.card1_title": "ऑनलाइन फॉर्म भरना व आवेदन",
     "digital.card1_desc": "विभिन्न सरकारी व गैर-सरकारी नौकरियों के फॉर्म, ऑनलाइन पंजीकरण और पोर्टल आवेदनों को सही तरीके से भरने में विशेषज्ञ सहायता।",
     "digital.card1_tag": "सटीक और त्वरित",
-    
     "digital.card2_title": "प्रवेश व परीक्षा पंजीकरण",
     "digital.card2_desc": "स्कूल/कॉलेज प्रवेश, प्रतियोगी परीक्षाओं के फॉर्म, एडमिट कार्ड डाउनलोड और काउंसलिंग फॉर्म भरने में पूर्ण सहयोग।",
     "digital.card2_tag": "छात्रों व परीक्षार्थियों के लिए",
-    
     "digital.card3_title": "सरकारी व नागरिक पोर्टल सहायता",
     "digital.card3_desc": "विभिन्न सरकारी कल्याणकारी योजनाओं के आवेदन, नागरिक पोर्टल्स, प्रमाण पत्र और स्थिति जांच में सरल मार्गदर्शन।",
     "digital.card3_tag": "नागरिक सहायता",
-    
     "digital.card4_title": "छात्रवृत्ति व वित्तीय सहायता",
     "digital.card4_desc": "राज्य व राष्ट्रीय स्तर की छात्रवृत्ति (Scholarship) आवेदनों, नवीनीकरण, दस्तावेज़ सत्यापन और स्थिति ट्रैकिंग में सहायता।",
     "digital.card4_tag": "उच्च शिक्षा सहायता",
-    
     "digital.card5_title": "दस्तावेज़ फॉर्मेटिंग व PDF अपलोड",
     "digital.card5_desc": "ऑनलाइन पोर्टल की आवश्यकताओं के अनुसार फोटो/हस्ताक्षर का आकार बदलना (KB/MB), दस्तावेज़ स्कैनिंग और PDF निर्माण।",
     "digital.card5_tag": "पोर्टल अनुसार फॉर्मेटिंग",
-    
     "digital.card6_title": "ऑनलाइन अपॉइंटमेंट व बुकिंग",
     "digital.card6_desc": "आवश्यक आधिकारिक कार्यों के लिए ऑनलाइन स्लॉट बुकिंग, समय चयन और पावती रसीद (Receipt) डाउनलोड सहायता।",
     "digital.card6_tag": "सटीक समय स्लॉट",
-
     "digital.trust_title": "ज़िम्मेदार और पारदर्शी डिजिटल सहयोग",
     "digital.trust_text": "XESTUS आम जनता को तकनीकी और फॉर्म भरने में सहायता प्रदान करता है। हम कोई आधिकारिक सरकारी संस्था नहीं हैं। अंतिम सबमिशन से पहले सभी विवरणों की जांच करने की ज़िम्मेदारी आवेदक की है।",
     "digital.banner_cta": "क्या आपको किसी ऑनलाइन फॉर्म या काम में मदद चाहिए?",
-
-    // Digital Services Filters & Modal
     "digital.filter_all": "सभी सेवाएं",
     "digital.filter_forms": "आवेदन व फॉर्म",
     "digital.filter_admissions": "प्रवेश व परीक्षाएं",
@@ -1109,15 +977,11 @@ window.XESTUS_TRANSLATIONS = {
     "digital.modal_req_cta": "सहायता का अनुरोध करें",
     "digital.modal_open_portal": "आधिकारिक पोर्टल खोलें",
     "digital.modal_close": "बंद करें",
-
-    // Digital Seva Command Center Keys (Hindi)
     "seva.task_discovery_title": "आपको किसमें सहायता चाहिए?",
-    "seva.all_categories_btn": "सभी 59 श्रेणियां ↗",
-    "seva.scam_center_btn": "स्कैम सुरक्षा केंद्र ↗",
-    "seva.master_portals_title": "सत्यापित सरकारी पोर्टल डायरेक्टरी",
-    "seva.master_portals_sub": "प्रत्यक्ष नागरिक सेवाओं के लिए आधिकारिक सरकारी पोर्टल (BSK, e-District 2.0, UMANG, India.gov.in, दुआरे सरकार, ServicePlus)।",
-
-    // Projects Section
+    "seva.all_categories_btn": "सभी 59 श्रेणियां देखें",
+    "seva.scam_center_btn": "साइबर सुरक्षा केंद्र",
+    "seva.master_portals_title": "सत्यापित सरकारी पोर्टल्स तक सीधी पहुंच",
+    "seva.master_portals_sub": "प्रत्यक्ष नागरिक सेवाओं के लिए प्रामाणिक आधिकारिक सरकारी पोर्टल।",
     "portfolio.badge": "केस स्टडी व पोर्टफोलियो",
     "portfolio.title": "हमारे प्रमुख तकनीकी प्रोजेक्ट्स",
     "portfolio.desc": "कृत्रिम बुद्धिमत्ता, स्वचालित वर्कफ़्लो पाइपलाइन्स और उच्च-प्रदर्शन वेब प्लेटफ़ॉर्म्स में हमारे विशेष कार्यों को देखें।",
@@ -1127,14 +991,10 @@ window.XESTUS_TRANSLATIONS = {
     "portfolio.filter_web": "वेब प्लेटफ़ॉर्म",
     "portfolio.filter_cad": "तकनीकी CAD",
     "portfolio.view_case_study": "केस स्टडी देखें",
-
-    // Innovation Lab
     "lab.badge": "अनुसंधान व नवाचार",
     "lab.title": "XESTUS इनोवेशन लैब",
     "lab.desc": "जहाँ हम भविष्य के बुद्धिमान सॉफ्टवेयर सिस्टम्स, प्रयोगात्मक AI प्रोटोकॉल्स और आधुनिक तकनीक का निरंतर विकास कर रहे हैं।",
     "lab.live_telemetry": "लाइव प्रोटोकॉल R&D टर्मिनल",
-
-    // Why XESTUS Section
     "why.badge": "XESTUS ही क्यों",
     "why.title": "उत्कृष्टता और विश्वसनीयता के लिए निर्मित",
     "why.desc": "हम गहन AI अनुसंधान, सटीक सॉफ्टवेयर इंजीनियरिंग और अटूट विश्वसनीयता के साथ तकनीकी बाधाओं को दूर करते हैं।",
@@ -1146,8 +1006,6 @@ window.XESTUS_TRANSLATIONS = {
     "why.p3_desc": "मजबूत एन्क्रिप्शन, डेटा सुरक्षा और बिना किसी रुकावट के चलने वाला क्लाउड सिस्टम।",
     "why.p4_title": "प्रत्यक्ष नेतृत्व व तकनीकी निष्ठा",
     "why.p4_desc": "अनुभवी नेतृत्व के साथ सीधे संवाद और बिना किसी सामान्य टेम्पलेट के कस्टम सिस्टम निर्माण।",
-
-    // Founder Section
     "founder.badge": "संस्थापक व नेतृत्व",
     "founder.title": "XESTUS की मूल दृष्टि और विचार",
     "founder.desc": "जटिल तकनीक को सरल बनाने और भविष्य के लिए तैयार सॉफ्टवेयर विकसित करने के प्रति समर्पित।",
@@ -1160,12 +1018,10 @@ window.XESTUS_TRANSLATIONS = {
     "founder.domain_mastery": "विशेष दक्षता:",
     "founder.connect_linkedin": "LinkedIn पर जुड़ें",
     "founder.direct_consultation": "प्रत्यक्ष परामर्श",
-
-    // Follow XESTUS Section & Modal
     "follow.badge": "जुड़े रहें",
     "follow.title_pre": "XESTUS से",
     "follow.title_post": "जुड़ें",
-    "follow.desc": "नई तकनीकों, AI नवाचारों, ओपन-सोर्स अपडेट्स और प्रमुख घोषणाओं की जानकारी सबसे पहले प्राप्त करें।",
+    "follow.desc": "नए सत्यापित सरकारी योजना गाइड, क्लाइंट-साइड ब्राउज़र टूल्स और चरण-दर-चरण ट्यूटोरियल प्रकाशित होने पर तुरंत अपडेट प्राप्त करें।",
     "follow.g1": "100% स्पैम-मुक्त",
     "follow.g2": "केवल महत्वपूर्ण अपडेट्स",
     "follow.g3": "कभी भी 1-क्लिक में अनफ़ॉलो",
@@ -1187,8 +1043,6 @@ window.XESTUS_TRANSLATIONS = {
     "follow.unfollow_btn": "अनफ़ॉलो करें / अपडेट बंद करें",
     "follow.toast_followed": "अब आप XESTUS के अपडेट्स फ़ॉलो कर रहे हैं!",
     "follow.toast_unfollowed": "आपने XESTUS को अनफ़ॉलो कर दिया है।",
-
-    // Contact Section
     "contact.badge": "प्रत्यक्ष परामर्श व पूछताछ",
     "contact.title": "अपनी नई तकनीकी संभावनाओं की शुरुआत करें",
     "contact.desc": "कस्टम AI सॉफ्टवेयर, ऑटोमेशन, डिजिटल सहायता या किसी भी तकनीकी चर्चा के लिए हमारी टीम से सीधे संपर्क करें।",
@@ -1216,13 +1070,6 @@ window.XESTUS_TRANSLATIONS = {
     "contact.msg_label": "प्रोजेक्ट या कार्य का विवरण *",
     "contact.msg_placeholder": "अपनी आवश्यकताओं, समय-सीमा या जिस ऑनलाइन सहायता की आवश्यकता है, उसका विवरण लिखें...",
     "contact.submit_btn": "संदेश भेजें",
-
-    // Navigation additions
-    "nav.products": "उत्पाद",
-    "nav.roadmap": "रोडमैप",
-    "nav.faq": "प्रश्नोत्तरी (FAQ)",
-
-    // Future Products Foundation
     "products.badge": "प्रोडक्ट पाइपलाइन",
     "products.title": "आगामी फ्लैगशिप सिस्टम",
     "products.desc": "अगली पीढ़ी के स्वायत्त सॉफ्टवेयर उत्पादों के लिए समर्पित आर्किटेक्चरल स्पेस, जो वर्तमान में शोध, अल्फा इंजीनियरिंग और निजी परीक्षण में हैं।",
@@ -1247,8 +1094,6 @@ window.XESTUS_TRANSLATIONS = {
     "products.target_runtime": "लक्षित रनटाइम:",
     "products.access_tier": "पहुँच स्तर:",
     "products.waitlist_btn": "प्रारंभिक पहुँच / वेटलिस्ट में शामिल हों",
-
-    // Technology Roadmap & Vision
     "roadmap.badge": "रणनीतिक दिशा",
     "roadmap.title": "प्रौद्योगिकी एवं कंपनी रोडमैप",
     "roadmap.desc": "बुनियादी आधार से लेकर वैश्विक स्वायत्त एजेंट क्लस्टर और वितरित एज कंप्यूटिंग तक हमारे बहु-चरणीय विकास की पारदर्शी समयरेखा।",
@@ -1280,29 +1125,25 @@ window.XESTUS_TRANSLATIONS = {
     "roadmap.ep4_m1": "बहु-क्षेत्रीय वितरित एजेंट क्लस्टर परिनियोजन",
     "roadmap.ep4_m2": "एंटरप्राइज ऑन-प्रिमाइसेस डेटा संप्रभुता समाधान",
     "roadmap.ep4_m3": "ओपन-सोर्स डेवलपर टूलकिट और कम्युनिटी प्लगइन्स",
-
-    // FAQ Knowledge Base
-    "faq.badge": "नॉलेज बेस",
+    "faq.badge": "सहायता व पारदर्शिता // FAQ",
     "faq.title": "अक्सर पूछे जाने वाले प्रश्न",
-    "faq.desc": "हमारे इंजीनियरिंग मानकों, बौद्धिक संपदा स्वामित्व, सुरक्षा प्रोटोकॉल और व्यावहारिक डिजिटल सहायता से संबंधित स्पष्ट व पारदर्शी उत्तर।",
+    "faq.desc": "टूल गोपनीयता, सरकारी स्रोत स्वतंत्रता, दस्तावेज़ आकार और गाइड अपडेट प्रक्रिया से जुड़े स्पष्ट उत्तर।",
     "faq.tab_all": "सभी प्रश्न",
     "faq.tab_engineering": "सॉफ्टवेयर व AI इंजीनियरिंग",
     "faq.tab_digital": "डिजिटल सहायता व फॉर्म भरना",
     "faq.tab_trust": "सुरक्षा व गोपनीयता",
-    "faq.q1": "कस्टम प्रोजेक्ट के सोर्स कोड और बौद्धिक संपदा का मालिक कौन होता है?",
-    "faq.a1": "आप। प्रोजेक्ट पूरा होने और अंतिम भुगतान के बाद, 100% कस्टम सोर्स कोड, दस्तावेज़ और आर्किटेक्चरल संपत्ति का पूर्ण स्वामित्व आपका या आपके संगठन का होता है।",
-    "faq.q2": "कस्टम सॉफ्टवेयर या ऑटोमेशन डिलीवरी में आमतौर पर कितना समय लगता है?",
-    "faq.a2": "समय जटिलता पर निर्भर करता है: केंद्रित ऑटोमेशन और वेब प्लेटफॉर्म 3–7 कार्यदिवसों में तैयार होते हैं, जबकि जटिल AI एजेंट सिस्टम में 2–4 सप्ताह लगते हैं।",
-    "faq.q3": "ऑनलाइन फॉर्म भरने और आवेदनों में XESTUS आम लोगों की मदद कैसे करता है?",
-    "faq.a3": "हम कॉलेज प्रवेश, छात्रवृत्ति, नौकरी के आवेदन, दस्तावेज़ संपीड़न व परीक्षा पंजीकरण में सटीक कदम-दर-कदम सहायता प्रदान करते हैं। अंतिम सबमिशन से पहले आप सब जांचते हैं।",
-    "faq.q4": "क्या डिजिटल सहायता छात्रों और आम लोगों के लिए सस्ती है?",
-    "faq.a4": "हाँ। हमारी डिजिटल सहायता सेवाएँ जानबूझकर बहुत ही किफायती व पारदर्शी दरों पर बिना किसी छुपे शुल्क के प्रदान की जाती हैं ताकि सभी को लाभ मिले।",
-    "faq.q5": "आप डेटा की गोपनीयता और सुरक्षा कैसे सुनिश्चित करते हैं?",
-    "faq.a5": "हम सभी प्रोजेक्ट विवरण और व्यक्तिगत दस्तावेजों को अत्यधिक गोपनीयता के साथ रखते हैं। संवेदनशील एंटरप्राइज प्रोजेक्ट्स हेतु हम NDA हस्ताक्षर करने के लिए तैयार हैं।",
-    "faq.q6": "XESTUS डेवलपमेंट लैब और होम सर्वर कैसे काम करते हैं?",
-    "faq.a6": "हमारी मुख्य वेबसाइट वैश्विक एज CDN पर 99.98% विश्वसनीयता के साथ चलती है। Samsung Galaxy F41 ARM64 लैब पूरी तरह से अलग आंतरिक अनुसंधान और टेस्टिंग के लिए है।",
-
-    // Interactive Project Estimator
+    "faq.q1": "क्या XESTUS पश्चिम बंगाल या केंद्र सरकार की आधिकारिक वेबसाइट है?",
+    "faq.a1": "नहीं। XESTUS (xestus.in) एक स्वतंत्र सूचना और वेब-यूटिलिटी पोर्टल है। हम अपने सर्वर पर कोई सरकारी आवेदन स्वीकार नहीं करते—गाइड पढ़ने के बाद उपयोगकर्ता सीधे असली .gov.in या .nic.in पोर्टल पर आवेदन करते हैं।",
+    "faq.q2": "क्या मेरी फोटो, हस्ताक्षर या PDF फाइलें किसी सर्वर पर अपलोड होती हैं?",
+    "faq.a2": "कभी नहीं। हमारे इमेज रिसाइज़र, PDF कंप्रेसर/मर्जर, रिज्यूमे मेकर और डेवलपर टूल्स 100% आपके ब्राउज़र मेमोरी में चलते हैं। आपके दस्तावेज़ केवल आपके अपने डिवाइस पर रहते हैं।",
+    "faq.q3": "परीक्षा के लिए फोटो व हस्ताक्षर 20KB–50KB में सटीक कैसे बदलें?",
+    "faq.a3": "हमारा Govt Exam Photo & Signature Resizer खोलें, अपनी परीक्षा (WBPSC, SSC, WBP, RRB) चुनें और Export दबाएं। टूल तुरंत सटीक पिक्सेल और KB सीमा में फोटो तैयार कर देगा।",
+    "faq.q4": "क्या गाइड पढ़ने या टूल्स उपयोग करने के लिए कोई शुल्क या लॉगिन जरूरी है?",
+    "faq.a4": "नहीं। XESTUS के किसी भी कैलकुलेटर, दस्तावेज़ कनवर्टर, ऑनलाइन कोड कंपाइलर या गाइड के लिए कोई पंजीकरण या शुल्क नहीं है।",
+    "faq.q5": "सरकारी योजनाओं की तिथियां और पात्रता जानकारी कितनी बार अपडेट की जाती हैं?",
+    "faq.a5": "हम साप्ताहिक रूप से आधिकारिक सूचनाओं के साथ तिथियां सत्यापित करते हैं और प्रत्येक गाइड पर स्पष्ट Last-Verified संदर्भ लिंक दिखाते हैं।",
+    "faq.q6": "त्रुटि, टूटे हुए लिंक की रिपोर्ट करने या नए टूल का अनुरोध करने के लिए क्या करें?",
+    "faq.a6": "नीचे दिए गए Contact फॉर्म के माध्यम से पेज का URL और विवरण भेजें, या सीधे ईमेल करें:",
     "estimator.badge": "इंटरैक्टिव स्कोप बिल्डर",
     "estimator.title": "प्रोजेक्ट एस्टीमेटर व स्कोप बिल्डर",
     "estimator.desc": "अपनी तकनीकी या डिजिटल सहायता आवश्यकताओं को चुनें ताकि तुरंत कार्य-क्षेत्र का आकलन हो सके और पूछताछ फॉर्म में विवरण स्वतः भर जाए।",
@@ -1330,8 +1171,6 @@ window.XESTUS_TRANSLATIONS = {
     "estimator.metric_sla_val": "24 घंटे में SLA",
     "estimator.deliverables_title": "मुख्य आर्किटेक्चरल परिणाम:",
     "estimator.transfer_btn": "यह विवरण पूछताछ फॉर्म में जोड़ें",
-
-    // Floating Assistant & Community Widget
     "assistant.launcher": "XESTUS AI से पूछें",
     "assistant.title": "XESTUS AI सहायक",
     "assistant.status": "ऑनलाइन • डिजिटल सहायक",
@@ -1345,20 +1184,24 @@ window.XESTUS_TRANSLATIONS = {
     "community.github_desc": "ओपन-सोर्स रिपॉजिटरी, AI एजेंट और टूल्स देखें।",
     "community.linkedin_desc": "कंपनी अपडेट, तकनीकी प्रगति और महत्वपूर्ण घोषणाएं।",
     "community.consult_desc": "सीधे हमारी इंजीनियरिंग टीम से संपर्क करें।",
-
-    // Digital Seva Hub
     "seva.iwant_title": "आपको किस प्रकार की सहायता चाहिए?",
     "seva.search_placeholder": "सेवा खोजें (जैसे: पासपोर्ट, छात्रवृत्ति, प्रवेश, राशन, ड्राइविंग लाइसेंस, PDF)...",
-    "seva.master_portals_title": "सत्यापित सरकारी पोर्टल्स तक सीधी पहुंच",
-    "seva.master_portals_sub": "प्रत्यक्ष नागरिक सेवाओं के लिए प्रामाणिक आधिकारिक सरकारी पोर्टल।",
-    "seva.all_categories_btn": "सभी 59 श्रेणियां देखें",
-    "seva.scam_center_btn": "साइबर सुरक्षा केंद्र",
-
-    // Footer
-    "footer.tagline": "स्वायत्त AI सिस्टम, आधुनिक वेब प्लेटफ़ॉर्म और सभी के लिए व्यावहारिक डिजिटल सहायता प्रदान करने वाली अग्रणी संस्था।",
+    "footer.tagline": "स्वतंत्र नागरिक सूचना पोर्टल और 100% ब्राउज़र-आधारित दैनिक मुफ्त डिजिटल टूलकिट।",
     "footer.rights": "सर्वाधिकार सुरक्षित।",
-    "footer.designed": "सटीक इंजीनियरिंग और बुद्धिमत्ता से निर्मित।"
+    "footer.designed": "सटीक इंजीनियरिंग और बुद्धिमत्ता से निर्मित।",
+    "deck.title": "XESTUS हब एक्सप्लोर करें",
+    "deck.badge": "सरल और मुफ्त",
+    "deck.item1_title": "डिजिटल सेवा व योजना गाइड",
+    "deck.item1_desc": "किसान आईडी, कृषक बंधु, बांगलारभूमि और परीक्षाओं के लिए चरण-दर-चरण चेकलिस्ट",
+    "deck.item2_title": "परीक्षा फोटो, PDF व फाइनेंस टूल्स",
+    "deck.item2_desc": "20–50KB फोटो रिसाइज, PDF कंप्रेस, EMI, GST और CGPA स्थानीय रूप से गणना करें",
+    "deck.item3_title": "ऑनलाइन कोड कंपाइलर",
+    "deck.item3_desc": "Python, JavaScript, C, C++, HTML का अभ्यास और चरण-दर-चरण मेमोरी ट्रेसिंग",
+    "deck.item4_title": "विस्तृत गाइड और नॉलेज हब",
+    "deck.item4_desc": "आधार DBT, ऑनलाइन फॉर्म त्रुटियों और गोपनीयता से जुड़े व्यावहारिक ट्यूटोरियल",
+    "deck.footer": "स्वतंत्र सूचना पोर्टल • किसी भी सरकारी संस्था से संबद्ध नहीं",
+    "showcase.title": "प्रमुख पश्चिम बंगाल और केंद्रीय नागरिक गाइड",
+    "showcase.subtitle": "आधिकारिक पोर्टल पर जाने से पहले XESTUS पर पात्रता नियम, आवश्यक दस्तावेज़, शुल्क और समाधान पढ़ें।"
   }
 };
-
 window.translations = window.XESTUS_TRANSLATIONS;

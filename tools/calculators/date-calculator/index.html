@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -197,18 +197,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -524,7 +524,46 @@ Calendar Months & Years = Chronological date subtraction accounting for Gregoria
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Calculating Exact Exam Cutoff Dates, Leap Years &amp; Working Business Days</h2>
+<div class="guide-content">
+<p>Subtracting calendar dates manually often causes subtle 1-day or 2-day errors due to uneven 28/29/30/31-day months and century leap-year exceptions (<code>2024</code> is a leap year; <code>1900</code> was not; <code>2000</code> was). Exact calendar duration arithmetic solves several daily practical workflows:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Government Recruitment Cutoffs:</strong> Commissions like WBPSC, SSC, and UPSC specify minimum and maximum age boundaries on fixed reference dates (for instance, *"candidate must be between 18 and 40 years as on 01.01.2026"*). Checking exact day intervals guarantees certainty before paying non-refundable application fees.</li>
+<li><strong>Contractual Notice Periods &amp; Bank FD Maturities:</strong> HR notice windows (30, 60, or 90 days), warranty expiration dates, and GST compliance due dates require exact calendar-day vs Monday–Friday business-day counting.</li>
+<li><strong>Certificate Validity Windows:</strong> Non-Creamy Layer OBC or EWS income/asset certificates carry financial-year or 6-month/1-year issue rules—verifying exact day spans ensures timely renewal before document verification.</li>
+</ul>
+<p>Looking specifically to break down age into Years, Months, and Days from Date of Birth? Open our dedicated <a href="../age-calculator/" style="color: var(--cyan-bright, #38bdf8);">Exact Age Calculator</a>.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Examples for Exam Age Limits, Leave Planning &amp; Warranty Expiry</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+In competitive Indian recruitment notifications, even a 1-day margin determines eligibility cleanly. Suppose an official notification specifies upper age ceiling <strong>30 years as on 01/01/2026</strong> (must not be born before 02/01/1996). Entering start date and target cutoff date reveals exact calendar days, elapsed leap days, and completed months without risky mental math across 30-day vs 31-day months or February 29 leap years.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Businesses, GST practitioners, and project managers also use net working-day counting (excluding Saturdays and Sundays) to schedule invoice due dates, notice periods, and public grievance reply SLAs cleanly without external spreadsheet plugins.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Day Counting Convention FAQ:</strong> Notice whether a legal notice or exam window states "inclusive of both start and end dates" versus strict elapsed calendar nights between dates—for example, from Dec 1 to Dec 10 inclusive spans 10 active days even though simple date subtraction (10 - 1) shows 9 elapsed nights. Checking both numbers prevents awkward deadline miscalculations across portals.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Cross-Timezone Consistency Note:</strong> Calendar date difference calculations rely strictly on date-month-year calendar boundaries rather than browser timezone offsets, avoiding off-by-one shifts near midnight UTC transitions across devices and travel zones.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Practical Planning Reminder:</strong> Bookmark this calculator when scheduling tax compliance filings, visa stay limits, project sprints, or passport/driving licence renewal notices so exact day counts remain accurate across every calendar year.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -547,8 +586,8 @@ Calendar Months & Years = Chronological date subtraction accounting for Gregoria
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -558,7 +597,8 @@ Calendar Months & Years = Chronological date subtraction accounting for Gregoria
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -568,7 +608,7 @@ Calendar Months & Years = Chronological date subtraction accounting for Gregoria
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

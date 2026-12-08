@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Theme Init -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Consent & GA4 -->
+    <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
+        })();
+    </script>
+
+    <title>Skip Hospital Morning Queues: WB Health HMIS Online OPD & ORS Citizen Guide | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Step-by-step civic navigation guide explaining how citizens book WB government hospital OPD slips via onlinehmis.wbhealth.gov.in and ors.gov.in cleanly.">
+    <meta name="keywords" content="WB govt hospital online OPD ticket booking, onlinehmis.wbhealth.gov.in guide, ORS gov in appointment, ABHA Scan and Share token">
+    <meta name="author" content="Sudip Khatua, XESTUS">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/blog/wb-hospital-online-opd-abha-scan-share-guide/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="XESTUS">
+    <meta property="og:url" content="https://xestus.in/blog/wb-hospital-online-opd-abha-scan-share-guide/">
+    <meta property="og:title" content="Skip Hospital Morning Queues: WB Health HMIS Online OPD & ORS Citizen Guide">
+    <meta property="og:description" content="Step-by-step civic navigation guide explaining how citizens book WB government hospital OPD slips via onlinehmis.wbhealth.gov.in and ors.gov.in cleanly.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
+    <link rel="apple-touch-icon" href="../../assets/images/xestus-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Skip Hospital Morning Queues: WB Health HMIS Online OPD & ORS Citizen Guide",
+      "description": "Step-by-step civic navigation guide explaining how citizens book WB government hospital OPD slips via onlinehmis.wbhealth.gov.in and ors.gov.in cleanly.",
+      "author": {
+        "@type": "Person",
+        "name": "Sudip Khatua",
+        "url": "https://www.linkedin.com/in/sudip-khatua-16bb07354"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "XESTUS",
+        "logo": { "@type": "ImageObject", "url": "https://xestus.in/assets/images/xestus-logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://xestus.in/blog/wb-hospital-online-opd-abha-scan-share-guide/"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog & Guides", "item": "https://xestus.in/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "WB Hospital OPD Guide", "item": "https://xestus.in/blog/wb-hospital-online-opd-abha-scan-share-guide/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Does this guide offer medical advice or diagnosis?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. XESTUS strictly explains administrative portal navigation (how to obtain OPD counter slips online via official government websites). Always consult licensed physicians for health matters."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What fee applies for WB Government Hospital online OPD booking?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Booking online on statutory onlinehmis.wbhealth.gov.in is free; standard nominal ₹2 state hospital OPD ticket charges apply per hospital counter procedure."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+    <header class="site-header" role="banner">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="../../index.html#home" class="logo" aria-label="XESTUS Home">
+                <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+                <span>XESTUS</span>
+            </a>
+
+            <ul class="nav-links" id="primaryNav">
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
+                <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+                <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+                <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-theme-strip">
+                    <span class="theme-strip-title"><i data-lucide="palette"></i> Theme:</span>
+                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                        <i data-lucide="moon" class="theme-active-icon"></i>
+                        <span class="theme-current-label">Night</span>
+                        <i data-lucide="chevron-down" class="theme-chevron"></i>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown" role="menu">
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                    </div>
+                </div>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="blog-main">
+        <div class="article-container">
+            <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span class="sep">/</span>
+                <a href="../index.html">Articles &amp; Guides</a>
+                <span class="sep">/</span>
+                <span>WB Hospital OPD Guide</span>
+            </nav>
+
+            <header class="article-header">
+                <div class="article-header-meta">
+                    <span class="blog-badge">Citizen Guides & Safety</span>
+                    <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                    <span style="color:var(--text-muted);">•</span>
+                    <time datetime="2026-12-08" style="color:var(--text-muted); font-size:12px;">December 8, 2026</time>
+                </div>
+                <h1 class="article-title">How to Book West Bengal Govt Hospital OPD Tickets Online (WB HMIS, ORS & ABHA Scan & Share)</h1>
+                <p class="article-lead">undefined</p>
+
+                <div class="article-author-bar">
+                    <div class="article-author-info">
+                        <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="article-author-avatar">
+                        <div class="article-author-details">
+                            <h4>Sudip Khatua</h4>
+                            <p>Founder &amp; Independent Publisher, XESTUS</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <article class="article-content">
+                
+            <p><em>Administrative Notice: This informational guide exclusively documents official government hospital appointment portal steps so families avoid early morning physical ticket queues. It provides zero medical, diagnostic, or clinical advice.</em></p>
+            <h2>1. Two Statutory Portals Every West Bengal Family Should Know</h2>
+            <p>Arriving outside major medical college hospitals across Kolkata and district headquarters at 5:00 AM just to stand in physical OPD registration lines places tremendous strain on elderly citizens and accompanying relatives. Both the West Bengal Department of Health &amp; Family Welfare and the Union Ministry of Health maintain official pre-registration systems completely free to use:</p>
+            <ul>
+                <li><strong>WB Health HMIS Portal (<code>onlinehmis.wbhealth.gov.in</code>):</strong> Covers participating West Bengal State Government Medical Colleges (such as SSKM, Medical College Kolkata, NRS, R.G. Kar, Burdwan, Midnapore, North Bengal Medical College) and district hospitals across Bengal.</li>
+                <li><strong>National ORS Portal (<code>ors.gov.in</code>):</strong> Serves central institutions such as AIIMS Kalyani, AIIMS Delhi, and linked central hospitals across India via mobile Aadhaar/ABHA OTP verification.</li>
+            </ul>
+
+            <h2>2. Step-by-Step WB HMIS OPD Ticket Pre-Booking</h2>
+            <ol>
+                <li>Visit <code>https://onlinehmis.wbhealth.gov.in/</code> directly in your mobile browser and click <strong>Online Ticket Booking</strong>.</li>
+                <li>Verify an active smartphone number through instant OTP (one phone can typically help reserve slips for elderly family members).</li>
+                <li>Select your target District, Hospital Name, preferred visit Date, and specific Department counter cleanly from live slot availability.</li>
+                <li>Enter accurate patient identity details matching Aadhaar/voter records (Name, Age, Address) and submit to download or print your advance confirmation slip (OPD Registration Receipt).</li>
+            </ol>
+
+            <h2>3. Using ABHA "Scan &amp; Share" Quick Token Counters &amp; Verified Helplines</h2>
+            <p>At participating digitized government hospitals featuring Ayushman Bharat Health Account (ABHA) QR standees near registration halls, scanning the official counter QR through a registered ABHA app lets visitors collect an express OPD token number without manual counter data entry delays. Always double-check these authentic public safety helplines when verifying emergencies or blood availability:</p>
+            <ul>
+                <li><strong>West Bengal Health Helpline (24×7 Toll Free):</strong> Dial <code>104</code> or <code>1800-313-444222</code>.</li>
+                <li><strong>Official Blood Availability Locator:</strong> Check live blood bank stock transparently on statutory <code>eraktkosh.mohfw.gov.in</code> rather than trusting unverified social media brokers.</li>
+                <li><strong>Warning Against Google Ads Fake Desk Scams:</strong> Never pay advance registration "deposits" onto random customer-care numbers listed inside unverified private ads claiming private hospital VIP appointments—always dial official switchboards listed strictly on verified hospital domains.</li>
+            </ul>
+            
+<div data-xestus-deep-blog="5c">
+
+        <h2>4. Complete Document Preparation &amp; Counter Arrival Checklist</h2>
+        <p>Booking an online OPD slip saves dawn queue standing, yet forgetting basic verification papers at the hospital counter still causes unnecessary re-queuing delays. Before leaving home for a West Bengal State Government Hospital or Medical College appointment, pack a neat folder containing:</p>
+        <ul>
+            <li><strong>Printed or Digital Copy of Online HMIS / ORS Booking Slip:</strong> Save the PDF screenshot returned immediately after OTP booking cleanly on your phone and print a quick sheet at home or neighborhood cyber cafe (note registration tracking ID clearly visible).</li>
+            <li><strong>Valid Photo Identity Proof (Aadhaar / Voter Card):</strong> Carry original Aadhaar matching exact age and name entered online so counter staff verify outpatient card matching smoothly.</li>
+            <li><strong>Swasthya Sathi Card / ABHA Health ID (If Applicable):</strong> Families eligible under state public health schemes should bring valid cards cleanly alongside past outpatient records or referral letters cleanly bundled via our <a href="../../tools/pdf/pdf-merge/">PDF Merger</a> for neat presentation without carrying loose sheets.</li>
+            <li><strong>Active Smartphone Used During OTP Registration:</strong> Keep the mobile number entered during portal slot booking powered on inside hospital premises in case counter SMS verification or Scan &amp; Share token QR scanning applies.</li>
+        </ul>
+        <h2>5. Understanding Official Citizen Resources Across India</h2>
+        <p>Beyond state hospital OPD ticketing (<code>onlinehmis.wbhealth.gov.in</code>) and National ORS appointments (<code>ors.gov.in</code>), families frequently benefit from bookmarking verified central public utility portals strictly for administrative access:</p>
+        <ul>
+            <li><strong>ABHA Health Account Creation (<code>abha.abdm.gov.in</code>):</strong> Create an optional 14-digit Ayushman Bharat Health Account freely online to access Express OPD "Scan &amp; Share" QR queues at participating hospitals without manual form writing.</li>
+            <li><strong>e-RaktKosh Live Blood Bank Availability (<code>eraktkosh.mohfw.gov.in</code>):</strong> Search district-wise licensed blood banks cleanly by blood group instead of relying on unverified social forwards or paid intermediaries.</li>
+            <li><strong>Jan Aushadhi Kendra Locator (janaushadhi.gov.in):</strong> Locate authorized government Pradhan Mantri Bhartiya Janaushadhi Kendras near hospitals cleanly by PIN code (<code>note: always follow your licensed doctor's prescription strictly</code>).</li>
+        </ul>
+        <h2>6. Strict Citizen Safety &amp; Scope Disclaimer</h2>
+        <p>To keep public portal guides 100% transparent and compliant, XESTUS documents exclusively administrative portal workflows, official helpline contacts, and anti-scam warnings—for any personal symptoms, test interpretations, or clinical care choices, always consult registered doctors directly inside authorized hospitals.</p>
+
+<div data-xestus-deep-blog="5d">
+
+        <h2>7. Frequently Asked Administrative Questions for Hospital Visitors</h2>
+        <p><strong>1. Do elderly citizens without personal smartphones need separate mobile numbers for online OPD booking?</strong> No. A single family caregiver smartphone can normally verify OTPs on <code>onlinehmis.wbhealth.gov.in</code> or <code>ors.gov.in</code> while carefully entering the senior patient's own legal name, age, and identity document details for the specific appointment slip.</p>
+        <p><strong>2. What timing works best when booking next-day West Bengal hospital OPD slots?</strong> New daily outpatient quota slots typically open cleanly in advance windows; booking the evening prior and printing the PDF receipt early prevents early-morning counter crowds and ensures you reach the respective department queue calmly well before doctor rounds begin.</p>
+        <p><strong>3. Can patients carry previous discharge papers digitally instead of risking lost originals?</strong> Carry original prescriptions alongside clean, merged PDF copies kept inside your phone (prepared locally via Image to PDF with zero cloud upload) so hospital clerks never misplace irreplaceable records.</p>
+</div>
+</div>
+</article>
+
+            <section class="related-tools-box">
+                <h3><i data-lucide="wrench" style="vertical-align:middle; margin-right:8px; color:var(--cyan-bright);"></i> Helpful XESTUS Tools &amp; References</h3>
+                <p>Prepare your documents locally before visiting official statutory portals:</p>
+                <div class="related-tools-grid">
+                    <a href="../../digital-seva/index.html" class="related-tool-item"><span>All Citizen Guides</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../tools/pdf/image-to-pdf/" class="related-tool-item"><span>Scan Reports to PDF</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../tools/image/image-compressor/" class="related-tool-item"><span>Compress Report Scans</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../contact.html" class="related-tool-item"><span>Report Link Change</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                </div>
+            </section>
+
+            <section class="author-bio-card">
+                <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
+                <div class="author-bio-content">
+                    <h3>About the Author: Sudip Khatua</h3>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
+                    <p>
+                        Sudip Khatua publishes step-by-step citizen literacy guides and client-side privacy utilities on XESTUS, focused on transparent .gov.in source verification and practical offline-friendly software for students and families.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-brand-section">
+                <div class="footer-brand-header">
+                    <a href="../../index.html#home" class="footer-logo">
+                        <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
+                        <span class="footer-brand-name">XESTUS</span>
+                    </a>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
+                </div>
+            </div>
+            <div class="footer-bottom-bar">
+                <div class="footer-copyright">
+                    <p>© 2026 XESTUS. All Rights Reserved. Independent Informational Portal.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../disclaimer.html" class="legal-link-btn">Disclaimer</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
+                </div>
+                <div class="footer-back-to-top">
+                    <a href="../index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← All Articles</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../../js/lucide.min.js?v=1.57.0"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) lucide.createIcons();
+            const themeKey = "xestus_theme";
+            const themeBtn = document.getElementById("themeBtn");
+            const themeSwitcher = document.getElementById("themeSwitcher");
+            const themeOpts = document.querySelectorAll(".theme-opt");
+            const mobileThemeBtns = document.querySelectorAll(".mobile-theme-btn");
+            const currentLabel = document.querySelector(".theme-current-label");
+            const activeIcon = document.querySelector(".theme-active-icon");
+            function setTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                try { localStorage.setItem(themeKey, theme); } catch (_) {}
+                const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
+                const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
+                if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
+                if (activeIcon) activeIcon.setAttribute("data-lucide", icons[theme] || "moon");
+                themeOpts.forEach(o => o.classList.toggle("active", o.getAttribute("data-theme") === theme));
+                mobileThemeBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-theme") === theme));
+                if (window.lucide) lucide.createIcons();
+            }
+            setTheme(localStorage.getItem(themeKey) || "night");
+            if (themeBtn && themeSwitcher) {
+                themeBtn.addEventListener("click", (e) => { e.stopPropagation(); themeSwitcher.classList.toggle("is-open"); });
+                document.addEventListener("click", (e) => { if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open"); });
+            }
+            themeOpts.forEach(opt => opt.addEventListener("click", () => { setTheme(opt.getAttribute("data-theme")); if (themeSwitcher) themeSwitcher.classList.remove("is-open"); }));
+            mobileThemeBtns.forEach(btn => btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme"))));
+            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const primaryNav = document.getElementById("primaryNav");
+            if (mobileBtn && primaryNav) mobileBtn.addEventListener("click", () => primaryNav.classList.toggle("is-active"));
+        });
+    </script>
+    <script src="../../js/security-shield.min.js?v=4.1.0"></script>
+</body>
+</html>

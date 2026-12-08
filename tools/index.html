@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -92,7 +92,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Core Stylesheets -->
-    <link rel="stylesheet" href="../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="./tools.min.css?v=4.6.0">
 
     <!-- Schema.org JSON-LD -->
@@ -154,9 +154,9 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../about.html" class="nav-link">About</a></li>
@@ -164,9 +164,9 @@
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../blog/" class="nav-link">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../about.html" class="nav-link">About</a></li>
@@ -408,91 +408,6 @@
             <!-- Populated dynamically via tools-registry.js -->
         </section>
 
-        <!-- Upcoming Tools Pipeline (Coming Soon) -->
-        <section style="margin-top: 60px;">
-            <div style="text-align: center; margin-bottom: 30px;">
-                <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 20px; background: rgba(0, 191, 255, 0.1); border: 1px solid rgba(0, 191, 255, 0.3); color: #00bfff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
-                    <i data-lucide="rocket" style="width: 14px; height: 14px;"></i> Upcoming Pipeline
-                </div>
-                <h2 style="font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">
-                    Tools Under Active Development
-                </h2>
-                <p style="color: var(--text-secondary); font-size: 15px; max-width: 620px; margin: 0 auto;">
-                    We are continuously building high-utility, zero-telemetry tools for daily developer, office, and financial tasks.
-                </p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
-                <!-- Pipeline Tool 1 -->
-                <div style="background: var(--bg-card); border: 1px dashed rgba(0, 191, 255, 0.35); border-radius: var(--radius-lg); padding: 22px; position: relative; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(0, 191, 255, 0.1); display: flex; align-items: center; justify-content: center; color: #00bfff;">
-                            <i data-lucide="file-stack" style="width: 20px; height: 20px;"></i>
-                        </div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: rgba(0, 191, 255, 0.15); color: #00bfff; border: 1px solid rgba(0, 191, 255, 0.3);">Q2 2026</span>
-                    </div>
-                    <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">PDF Merge &amp; Page Splitter</h3>
-                    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex-grow: 1; margin-bottom: 14px;">
-                        Combine multiple PDF documents into one or extract specific page ranges securely inside browser memory.
-                    </p>
-                    <span style="font-size: 12px; color: #00bfff; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                        <i data-lucide="clock" style="width: 13px; height: 13px;"></i> In Development
-                    </span>
-                </div>
-
-                <!-- Pipeline Tool 2 -->
-                <div style="background: var(--bg-card); border: 1px dashed rgba(0, 255, 136, 0.35); border-radius: var(--radius-lg); padding: 22px; position: relative; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(0, 255, 136, 0.1); display: flex; align-items: center; justify-content: center; color: #00ff88;">
-                            <i data-lucide="trending-up" style="width: 20px; height: 20px;"></i>
-                        </div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.3);">Q2 2026</span>
-                    </div>
-                    <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">SIP &amp; Wealth Growth Calculator</h3>
-                    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex-grow: 1; margin-bottom: 14px;">
-                        Calculate compounded returns on monthly Systematic Investment Plans (SIP) with inflation adjustment.
-                    </p>
-                    <span style="font-size: 12px; color: #00ff88; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                        <i data-lucide="clock" style="width: 13px; height: 13px;"></i> In Development
-                    </span>
-                </div>
-
-                <!-- Pipeline Tool 3 -->
-                <div style="background: var(--bg-card); border: 1px dashed rgba(255, 170, 0, 0.35); border-radius: var(--radius-lg); padding: 22px; position: relative; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 170, 0, 0.1); display: flex; align-items: center; justify-content: center; color: #ffaa00;">
-                            <i data-lucide="file-code-2" style="width: 20px; height: 20px;"></i>
-                        </div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: rgba(255, 170, 0, 0.15); color: #ffaa00; border: 1px solid rgba(255, 170, 0, 0.3);">Q3 2026</span>
-                    </div>
-                    <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Markdown Live Workspace</h3>
-                    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex-grow: 1; margin-bottom: 14px;">
-                        Real-time Markdown editor with live preview, word statistics, and one-click HTML / PDF export.
-                    </p>
-                    <span style="font-size: 12px; color: #ffaa00; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                        <i data-lucide="clock" style="width: 13px; height: 13px;"></i> Planned
-                    </span>
-                </div>
-
-                <!-- Pipeline Tool 4 -->
-                <div style="background: var(--bg-card); border: 1px dashed rgba(168, 85, 247, 0.35); border-radius: var(--radius-lg); padding: 22px; position: relative; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(168, 85, 247, 0.1); display: flex; align-items: center; justify-content: center; color: #a855f7;">
-                            <i data-lucide="palette" style="width: 20px; height: 20px;"></i>
-                        </div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: rgba(168, 85, 247, 0.15); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3);">Q3 2026</span>
-                    </div>
-                    <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Color Palette &amp; Contrast Checker</h3>
-                    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex-grow: 1; margin-bottom: 14px;">
-                        Generate harmonious color palettes and test WCAG 2.1 AA/AAA accessibility contrast compliance.
-                    </p>
-                    <span style="font-size: 12px; color: #a855f7; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                        <i data-lucide="clock" style="width: 13px; height: 13px;"></i> Planned
-                    </span>
-                </div>
-            </div>
-        </section>
-
         <!-- Privacy & Security Guarantee -->
         <section style="margin-top: 60px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 36px 30px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
             <div style="width: 56px; height: 56px; border-radius: var(--radius-lg); background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); display: flex; align-items: center; justify-content: center; color: #00ff88; flex-shrink: 0;">
@@ -586,7 +501,37 @@ Modern web workflows often require quick data transformations, calculations, and
       
       </section>
     
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title" style="font-size: 1.4rem; margin: 0 0 14px; color: var(--text-primary, #fff);">Why XESTUS Web Tools Execute 100% Inside Your Browser</h2>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 14px;">
+Many popular online PDF compressors, passport photo resizers, and financial utilities require uploading your sensitive Aadhaar scans, bank details, mark sheets, and signatures onto remote cloud servers before returning a processed file. Every time an identity document leaves your device, it risks temporary caching, third-party logging, or unauthorized retention. XESTUS follows a strict <strong>Zero-Upload Client-Side Architecture</strong>: mathematical calculations, image resizing canvases, cryptographic hashes, and PDF re-encoding execute locally inside your own phone or desktop browser memory without ever transmitting raw user files over the internet.
+</p>
+<h3 style="font-size: 1.15rem; margin: 18px 0 8px; color: var(--cyan-bright, #38bdf8);">Choosing the Right Tool for Students, Cyber Cafes &amp; Small Businesses</h3>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 16px;">
+<li><strong>Government Exam &amp; Scholarship Forms:</strong> Pair our <a href="image/image-resizer/" style="color: var(--cyan-bright, #38bdf8);">Exam Photo &amp; Sign Resizer</a> (pre-tuned for 20KB–50KB WBPSC, SSC, and RRB limits) with the <a href="pdf/pdf-compressor/" style="color: var(--cyan-bright, #38bdf8);">PDF Compressor</a> and <a href="calculators/age-calculator/" style="color: var(--cyan-bright, #38bdf8);">Age Cutoff Calculator</a> before opening an application portal.</li>
+<li><strong>College &amp; University Students:</strong> Estimate loan repayments via our <a href="calculators/student-credit-card/" style="color: var(--cyan-bright, #38bdf8);">WB Student Credit Card Calculator</a>, convert transcripts accurately in our <a href="student/cgpa-calculator/" style="color: var(--cyan-bright, #38bdf8);">CGPA Percentage Calculator</a>, and export clean bilingual A4 bio-data sheets using our <a href="office/resume-builder/" style="color: var(--cyan-bright, #38bdf8);">Resume &amp; Bio-Data Maker</a>.</li>
+<li><strong>Programmers &amp; Freelancers:</strong> Format API responses with the JSON Formatter, debug code execution line by line inside our interactive <a href="../compiler/" style="color: var(--cyan-bright, #38bdf8);">Online Code Compiler</a>, and prepare itemized client bills using the <a href="office/invoice-generator/" style="color: var(--cyan-bright, #38bdf8);">GST Invoice Generator</a>.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;"><strong>Zero Registration Policy:</strong> Every tool remains free to use across Android, iOS, Windows, and Linux browsers without watermarks or daily paywall caps.</p>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Zero-Latency Offline Readiness &amp; Daily Portal Preparation</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Because all heavy processing on XESTUS avoids round-trip cloud servers, rural applicants on unstable 3G/4G connections can load a calculator, image resizer, or PDF merger once and complete full form preparation smoothly without timeout errors or server queues. Cyber cafe operators and Bangla Sahayata Kendra (BSK) staff routinely keep XESTUS utilities pinned alongside government tabs so applicant photographs, caste certificates, and mark sheets comply on the very first upload attempt.
+</p>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">
+We strictly verify mathematical accuracy across financial calculators (CGST/SGST splits, compound amortization, MAKAUT DGPA conversion) and encourage educators or students to share missing formula requests via our <a href="../contact.html" style="color: var(--cyan-bright, #38bdf8);">Contact Desk</a>.
+</p>
+</div>
+</section>
+</main>
 
     <!-- Footer -->
     <footer class="stitch-footer" role="contentinfo">
@@ -609,7 +554,7 @@ Modern web workflows often require quick data transformations, calculations, and
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
-                    <a href="../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
+                    <a href="../privacy-policy.html" class="legal-link-btn">Privacy Policy</a><a href="../about.html" style="color: #94a3b8; text-decoration: none; margin-left: 14px;">About Us</a><a href="../contact.html" style="color: #94a3b8; text-decoration: none; margin-left: 14px;">Contact Us</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../terms.html" class="legal-link-btn">Terms of Service</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
@@ -770,6 +715,6 @@ Modern web workflows often require quick data transformations, calculations, and
         });
     </script>
     <script src="../js/security-shield.min.js?v=4.1.0"></script>
-    <script src="../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../js/nav-core.min.js?v=4.9.0"></script>
 </body>
 </html>

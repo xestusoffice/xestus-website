@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
 
     <style>
@@ -428,7 +428,23 @@
             </div>
         </div>
 
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Applying the 4% Safe Withdrawal Rule &amp; Indian Inflation Adjustments</h2>
+<div class="guide-content">
+<p>Achieving <strong>Financial Independence, Retire Early (FIRE)</strong> in India differs materially from US/European textbook templates because domestic consumer price inflation, healthcare costs, and post-tax debt yields behave differently. Keeping three calibration checks realistic makes retirement modeling dependable:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Adjusting for 6%–7% Indian Inflation:</strong> While a conservative global portfolio plans around 25× current annual expenses (the 4% Rule), Indian planners often target <strong>30× to 35× annual expenses</strong> (a safer 3%–3.3% initial withdrawal rate) so rising medical and household costs over a 40-year retirement horizon stay well buffered.</li>
+<li><strong>Real Rate of Return Matters Most:</strong> Never enter raw 12% nominal equity return expectations without adjusting for inflation. Computing wealth growth using <strong>Real Return</strong> (for instance, 11% blended portfolio return minus 6.5% inflation ≈ ~4.2% real compounding) keeps future purchasing power honest in today's rupees.</li>
+<li><strong>Build an Emergency Runway Outside FIRE Assets:</strong> Keeping 6–12 months of living expenses inside liquid FDs/savings alongside dedicated health insurance prevents forced equity selling during temporary market downturns.</li>
+</ul>
+<p>Disclaimer: Quantitative projections here educate long-term personal savings discipline and do not constitute personalized SEBI-registered investment advice.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Interactive Logic Script -->
     <script>
@@ -726,10 +742,12 @@
                 <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
                 <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
-            <div style="display: flex; gap: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                <a href="../../../about.html" style="color: #94a3b8; text-decoration: none;">About Us</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
                 <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
                 <a href="../../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
-                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+                <a href="../../../disclaimer.html" style="color: #94a3b8; text-decoration: none;">Disclaimer</a>
             </div>
         </div>
     </footer>

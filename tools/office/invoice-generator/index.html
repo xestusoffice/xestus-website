@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -527,7 +527,60 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Essential Indian GST Billing &amp; Small Business Invoice Checklist</h2>
+<div class="guide-content">
+<p>Cyber cafes, local shops, freelance web developers, tuition institutes, and independent service providers regularly need clean, numbered bills for clients without paying expensive monthly accounting subscriptions. Generating accurate GST and sub-total invoices locally protects customer data while preventing embarrassing arithmetic mistakes before sending a PDF receipt.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Mandatory Invoice Elements:</strong> Every professional invoice should clearly list Seller Name/Address (plus 15-digit GSTIN if GST-registered), Buyer Name, Unique Sequential Invoice Number, Invoice Date, itemized description with Quantity and Unit Price, applicable Tax Rate %, and clear Total Payable amount.</li>
+<li><strong>Intrastate (CGST + SGST) vs Interstate (IGST):</strong> Under Indian GST rules, sales within the same state split tax equally (for instance, 18% GST = 9% CGST + 9% SGST), whereas cross-state supplies apply full 18% IGST. Unregistered small composition/exempt shops below turnover limits must omit GST collection and issue simple Cash/Service Bills cleanly.</li>
+<li><strong>Payment Clarity Reduces Delays:</strong> Adding explicit bank transfer/UPI terms, due date, and authorized notes at the footer speeds up client settlement noticeably.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Are client names or billing totals uploaded to XESTUS servers?</strong> No. All item math and print-to-PDF rendering happen purely inside your local browser with zero telemetry or invoicing database retention.</p>
+<p><strong>Need quick GST exclusive/inclusive breakdowns beforehand?</strong> Verify base vs tax amounts in seconds via our companion <a href="../../calculators/gst-calculator/" style="color: var(--cyan-bright, #38bdf8);">GST Calculator</a>.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Practical Invoicing Tips for Small Shops, Freelancers &amp; Service Providers</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Clean itemized billing builds client trust and simplifies annual Income Tax or GST reconciliation. Follow four practical habits on every invoice you export:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Sequential Invoice Numbering:</strong> Always maintain strictly sequential yearly IDs (for example, <code>INV-2026-001</code>, <code>INV-2026-002</code>) without gaps or duplicates so quarterly accounting stays effortless.</li>
+<li><strong>Accurate Tax Split vs Exempt Billing:</strong> Registered dealers supplying goods or services within their home state divide applicable GST rate cleanly into equal <code>CGST</code> and <code>SGST</code> lines, whereas inter-state clients see single <code>IGST</code> billing. Unregistered composition/exempt small businesses below registration thresholds should keep tax set at <code>0%</code> on non-GST service bills.</li>
+<li><strong>Clear Item Descriptions &amp; Payment Terms:</strong> List tangible scope lines (such as "Form Typing &amp; Document Scan Package" or "Monthly Maintenance Retainer") alongside exact quantity, unit rate, due date, and official UPI ID / bank transfer reference details.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Use your browser Print Dialog (<em>Save as PDF</em> at A4 size with Background Graphics enabled) to issue crisp watermark-free bills instantly with full privacy.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Invoice Record-Keeping Reminder</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Save a cleanly dated PDF copy of every issued bill inside a dedicated monthly folder (for example <code>Invoices/2026-12/</code>) so year-end revenue reconciliation, client payment follow-ups, and tax filings remain organized without external accounting software lock-in.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Mobile Print Export Tip:</strong> On Android Chrome, tap Print/Download PDF, select "Save as PDF," switch paper size from Letter to <strong>ISO A4</strong>, and uncheck browser header/footer URLs so your client receives an executive clean invoice free of browser timestamps.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Clear GST &amp; Tax Transparency:</strong> Always verify HSN/SAC goods and service codes alongside registered billing state codes on tax invoices before filing monthly GST summaries so client input-tax credits reconcile seamlessly.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -550,8 +603,8 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -561,7 +614,8 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -571,7 +625,7 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -694,119 +748,6 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
 </script>
   
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Tool-specific Functional Logic
-      (function() {
-            try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
-            } catch (e) {}
-        })();
-
-window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EF3ZRR55YY');
-
-// Initialize Related Tools from Registry
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.XestusTools && window.XestusTools.renderRelatedTools) {
-        window.XestusTools.renderRelatedTools('invoice-generator', 'relatedToolsGrid');
-      }
-      if (window.MyXestus) {
-        window.MyXestus.initToolPage('invoice-generator', 'Simple Invoice & Bill Generator');
-      }
-      // FAQ Accordion Toggle
-      document.querySelectorAll('.faq-question').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ans = btn.nextElementSibling;
-          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', !isExpanded);
-          ans.style.display = isExpanded ? 'none' : 'block';
-        });
-      });
-      if (window.lucide) lucide.createIcons();
-    });
-
-(function() {
-      const items = [
-        { desc: 'Web Development & System Integration', qty: 1, rate: 25000, tax: 18 },
-        { desc: 'Cloud Infrastructure Setup', qty: 1, rate: 8000, tax: 18 }
-      ];
-
-      const tbody = document.getElementById('invItemsBody');
-      const currencySel = document.getElementById('invCurrency');
-      document.getElementById('invDate').valueAsDate = new Date();
-
-      function renderItems() {
-        tbody.innerHTML = '';
-        const sym = currencySel.value;
-        let subtotal = 0;
-        let taxTotal = 0;
-
-        items.forEach((item, idx) => {
-          const lineAmt = item.qty * item.rate;
-          const lineTax = lineAmt * (item.tax / 100);
-          subtotal += lineAmt;
-          taxTotal += lineTax;
-
-          const tr = document.createElement('tr');
-          tr.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
-          tr.innerHTML = `
-            <td style="padding: 6px;"><input type="text" class="calc-input item-desc" data-idx="${idx}" value="${item.desc}" style="width: 100%;"></td>
-            <td style="padding: 6px;"><input type="number" class="calc-input item-qty" data-idx="${idx}" value="${item.qty}" min="1" style="text-align: right; width: 100%;"></td>
-            <td style="padding: 6px;"><input type="number" class="calc-input item-rate" data-idx="${idx}" value="${item.rate}" min="0" step="any" style="text-align: right; width: 100%;"></td>
-            <td style="padding: 6px;"><input type="number" class="calc-input item-tax" data-idx="${idx}" value="${item.tax}" min="0" max="100" style="text-align: right; width: 100%;"></td>
-            <td style="padding: 6px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #fff;">${sym}${(lineAmt + lineTax).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-            <td style="padding: 6px; text-align: center;" class="invoice-ctrls">
-              <button type="button" class="btn-icon remove-item-btn" data-idx="${idx}" title="Remove" style="color: #ff5555;"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-
-        const grand = subtotal + taxTotal;
-        document.getElementById('invSubtotal').textContent = sym + subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-        document.getElementById('invTaxTotal').textContent = sym + taxTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-        document.getElementById('invGrandTotal').textContent = sym + grand.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-
-        if (window.lucide) lucide.createIcons();
-        attachListeners();
-      }
-
-      function attachListeners() {
-        document.querySelectorAll('.item-desc').forEach(el => el.addEventListener('input', e => { items[e.target.dataset.idx].desc = e.target.value; }));
-        document.querySelectorAll('.item-qty').forEach(el => el.addEventListener('input', e => { items[e.target.dataset.idx].qty = parseFloat(e.target.value) || 0; renderItems(); }));
-        document.querySelectorAll('.item-rate').forEach(el => el.addEventListener('input', e => { items[e.target.dataset.idx].rate = parseFloat(e.target.value) || 0; renderItems(); }));
-        document.querySelectorAll('.item-tax').forEach(el => el.addEventListener('input', e => { items[e.target.dataset.idx].tax = parseFloat(e.target.value) || 0; renderItems(); }));
-        document.querySelectorAll('.remove-item-btn').forEach(el => el.addEventListener('click', e => {
-          const idx = parseInt(el.closest('button').dataset.idx, 10);
-          items.splice(idx, 1);
-          renderItems();
-        }));
-      }
-
-      document.getElementById('invAddItemBtn').addEventListener('click', () => {
-        items.push({ desc: 'New Service / Item', qty: 1, rate: 1000, tax: 18 });
-        renderItems();
-      });
-
-      currencySel.addEventListener('change', renderItems);
-      document.getElementById('invPrintBtn').addEventListener('click', () => window.print());
-      document.getElementById('invResetBtn').addEventListener('click', () => {
-        if (confirm('Reset invoice items?')) {
-          items.length = 0;
-          items.push({ desc: 'Consulting / Service', qty: 1, rate: 5000, tax: 18 });
-          renderItems();
-        }
-      });
-
-      renderItems();
-    })();
-    });
-  </script>
-
-
+  
 </body>
 </html>

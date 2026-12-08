@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -460,7 +460,63 @@ Keyword Density (%) = (Keyword Occurrences / Total Words) × 100</pre>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Mastering Word Limits, Character Caps &amp; Reading Time Estimation</h2>
+<div class="guide-content">
+<p>Whether writing descriptive precis/essays for WBPSC/SSC examinations, checking strict meta-description lengths for SEO articles, or staying inside portal text-box character caps during online scholarship forms, accurate real-time text counting saves tedious manual editing.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Competitive Exam Precis &amp; Essay Precision:</strong> Descriptive examinations strictly penalize going over or under prescribed word brackets (such as writing a 150-word precis of a 450-word passage, or maintaining 150–200 words for a formal WBPSC Clerkship Part-II letter/report). Counting draft passages locally trains natural conciseness.</li>
+<li><strong>SEO &amp; Social Platform Limits:</strong> Search engines truncate page titles cleanly beyond ~55–60 characters and meta descriptions beyond ~150–160 characters. Meanwhile social bios, recruitment "Experience Summary" textareas, and SMS headers often enforce exact character counts including spaces.</li>
+<li><strong>Average Reading Speed Calculation:</strong> Standard reading-time estimators divide total prose word count by ~200–225 words per minute (WPM), while spoken presentation speeches typically pace around 130–150 WPM.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>How are hyphenated words and multiple spaces handled?</strong> Extra consecutive line breaks and trailing spaces are trimmed cleanly before counting word boundaries so pasted drafts from Microsoft Word or Google Docs report honest totals without inflated blank tokens.</p>
+<p><strong>Is pasted confidential text stored anywhere?</strong> No. Character, sentence, paragraph, and word counts update live in RAM solely inside your browser.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">How Journalists, Students &amp; Competitive Aspirants Use Word &amp; Character Analytics</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Precise text metrics serve three distinct everyday audiences: competitive examination candidates, academic researchers, and web content writers. Reviewing real-time breakdowns before submitting drafts prevents truncation, penalties, or verbose rambling:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Descriptive Exam Precis &amp; Essay Accuracy:</strong> In UPSC, WBCS, WBPSC Clerkship Part-II, and SSC Descriptive papers, candidates are frequently asked to write essays inside fixed <code>250–300 word</code> or <code>500 word</code> ceilings, or summarize passages down strictly to one-third length. Practicing timed typing drafts inside our editor helps internalize natural paragraph pacing before exam day.</li>
+<li><strong>Characters With vs Without Spaces:</strong> Online scholarship statements of purpose (SOP), job "Job Responsibilities" fields, and SEO meta descriptions count every space and punctuation mark toward hard database column caps (<code>150–160 chars</code> for Google snippets, <code>280 chars</code> for concise posts). Tracking both metrics simultaneously eliminates awkward cut-offs.</li>
+<li><strong>Improving Readability via Sentence Average:</strong> Keeping average sentence length near 15–22 words makes technical explanations and citizen guides dramatically easier to read on narrow smartphone viewports.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">No text pasted into XESTUS ever leaves your device browser—zero tracking, zero database retention.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Checklist for Clean Essay &amp; Web Copy Editing</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+During final proofreading, aim to eliminate filler adverbs, break overly dense paragraphs above 120 words into crisp scannable sections, and match portal word ceilings comfortably (~5% below hard database limits) so automatic web forms never chop off your concluding sentence or bio declaration unexpectedly. Also review estimated reading times when timing short speeches or interview introductions cleanly.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Multilingual Word Segmentation Note:</strong> Whether drafting articles in English or regional scripts like Bengali and Hindi, clear whitespace punctuation helps automated tokenizers and readability checkers calculate accurate word counts and speaking durations cleanly. Keeping short, active-voice paragraphs makes essays, client proposals, and digital application SOPs noticeably stronger to reviewers and automated grading rubrics alike.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Quick Formatting &amp; Case Consistency Check:</strong> Review repeated transition phrases, uniform capitalization in section subheadings, and concise executive summaries so college assignments, blog drafts, and official letters read sharply from opening paragraph to conclusion.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Competitive Descriptive Practice Tip:</strong> Set a 15-minute personal timer while drafting formal essays or summary paragraphs, review exact word count, trim repetitive phrasing cleanly, and aim for crisp clarity—this builds natural writing fluency quickly before examination day.</p>
+<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Regular practice checking character limits, word budgets, and sentence rhythm produces sharper formal letters, clearer web guides, and higher scoring competitive exam summaries consistently.</p>
+<p data-xestus-last4b="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Use keyboard shortcuts to paste drafts effortlessly, verify word limits cleanly before competitive portal timeouts, and refine every summary with crisp clarity.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -483,8 +539,8 @@ Keyword Density (%) = (Keyword Occurrences / Total Words) × 100</pre>
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -494,7 +550,8 @@ Keyword Density (%) = (Keyword Occurrences / Total Words) × 100</pre>
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -504,7 +561,7 @@ Keyword Density (%) = (Keyword Occurrences / Total Words) × 100</pre>
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

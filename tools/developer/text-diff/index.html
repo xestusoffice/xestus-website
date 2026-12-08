@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -72,7 +72,7 @@
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="description" content="Compare two text snippets or code files side-by-side or inline. Highlights additions, deletions, and line-by-line differences using Myers diff algorithm.">
     <meta name="keywords" content="text diff online, code diff checker, compare two texts, diff viewer tool">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://xestus.in/tools/developer/text-diff/">
     <link rel="manifest" href="../../../manifest.json">
 
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -189,18 +189,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -512,8 +512,8 @@ Find the minimum number of insertions and deletions to transform String A into S
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -523,7 +523,8 @@ Find the minimum number of insertions and deletions to transform String A into S
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -533,7 +534,7 @@ Find the minimum number of insertions and deletions to transform String A into S
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -562,25 +563,7 @@ Find the minimum number of insertions and deletions to transform String A into S
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Tool-specific Functional Logic
-      window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EF3ZRR55YY');
-
-document.addEventListener("DOMContentLoaded", () => {
-            
-                document.addEventListener("click", (e) => {
-                    if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open");
-                });
-            }
-
-            themeOpts.forEach(opt => {
-                opt.addEventListener("click", () => {
-                    setTheme(opt.getAttribute("data-theme"));
-                    if (themeSwitcher) themeSwitcher.classList.remove("is-open");
-                });
-            });
+      
 
             // LCS Diff Algorithm
             const textOriginal = document.getElementById("textOriginal");
@@ -687,10 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 diffResultContainer.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-dim); padding: 40px 0;">Enter or paste text into both panels above and click "Compare Differences".</div>';
                 diffStats.textContent = "Ready";
             });
-        });
     });
   </script>
-
-
 </body>
 </html>

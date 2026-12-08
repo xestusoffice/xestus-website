@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -363,6 +363,20 @@
             <input type="checkbox" id="brightenBgCheckbox">
             <span>💡 Brighten &amp; Clear Gray Background</span>
           </label>
+          <label style="display: flex; align-items: center; gap: 0.4rem; color: #38bdf8; cursor: pointer; font-size: 12.5px; font-weight: 600;">
+            <input type="checkbox" id="dopStripCheckbox">
+            <span>📅 Add Name &amp; Date on Photo (SSC/WBP Strip)</span>
+          </label>
+        </div>
+        <div id="dopFieldsRow" style="display: none; margin-top: 10px; padding: 12px 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <div style="flex: 1; min-width: 180px;">
+            <label for="dopNameInput" style="display:block; font-size:11.5px; color:#94a3b8; margin-bottom:4px;">Candidate Name (Optional)</label>
+            <input type="text" id="dopNameInput" class="calc-input" placeholder="e.g. SUDIP KHATUA" maxlength="32" style="width:100%; padding:6px 10px; font-size:13px;">
+          </div>
+          <div style="flex: 1; min-width: 150px;">
+            <label for="dopDateInput" style="display:block; font-size:11.5px; color:#94a3b8; margin-bottom:4px;">Date of Photo (DOP)</label>
+            <input type="text" id="dopDateInput" class="calc-input" placeholder="e.g. 08-12-2026" maxlength="16" style="width:100%; padding:6px 10px; font-size:13px;">
+          </div>
         </div>
 
         <!-- Preview comparison -->
@@ -540,7 +554,50 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Complete 2026 Indian Government Exam Photo &amp; Signature Size Chart</h2>
+<div class="guide-content">
+<p>Every major central and state recruitment commission rejects blurry, stretched, or oversized photographs during online form submission. Matching both pixel width/height and strict KB size thresholds manually on generic editors is time-consuming. Below are the exact specification targets supported cleanly by our client-side presets:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>WBPSC (Clerkship, WBCS, IDO, Miscellaneous):</strong> Color photograph sized around <code>138 × 177 px</code> (3.5 × 4.5 cm equivalent) kept strictly under <code>20 KB – 50 KB</code> (or 100 KB per latest OTR rules) and black-ink signature on clean white paper under <code>10 KB – 20 KB</code>.</li>
+<li><strong>SSC (CGL, CHSL, MTS, GD Constable):</strong> Clear frontal photograph against white/light background at <code>3.5 cm × 4.5 cm</code> within <code>20 KB – 50 KB</code>, avoiding caps, spectacles glare, or cropped ears; signature sized around <code>4.0 cm × 2.0 cm</code> within <code>10 KB – 20 KB</code>.</li>
+<li><strong>WBP Police Constable &amp; SI (WBPRB):</strong> Clean white-background color portrait (<code>20 KB – 50 KB</code>) and sharp horizontal signature strip (<code>10 KB – 30 KB</code>). Use our built-in <em>Whiten Paper &amp; Darken Signature</em> toggle above when photographing hand-signed white sheets under indoor bulbs.</li>
+<li><strong>RRB Railway &amp; IBPS Banking Forms:</strong> Passport portrait generally within <code>20 KB – 50 KB</code> (<code>200 × 230 px</code> for IBPS) and signature strip within <code>10 KB – 20 KB</code> (<code>140 × 60 px</code>).</li>
+</ul>
+<h3>Step-by-Step Troubleshooting for Uploaded Photos</h3>
+<p><strong>1. Why does a grey mobile camera signature get rejected?</strong> Mobile cameras under tube lights turn white paper dull grey. Enable our <em>Whiten Paper &amp; Darken Signature</em> enhancer so the white margin clamps to bright <code>#FFFFFF</code> while the pen strokes remain crisp dark ink.</p>
+<p><strong>2. Does resizing reduce facial proportions?</strong> Keeping <em>Smart Face/Center Fit</em> checked prevents accidental stretching while resizing to strict rectangular portal dimensions.</p>
+<p><strong>3. Privacy Guarantee:</strong> All Canvas pixel resampling runs inside your browser RAM; zero personal photographs touch XESTUS servers.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Common Online Form Photo Rejection Causes &amp; How to Prevent Them</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Automated validation scripts used by WBPSC, SSC, RRB, and Police Recruitment boards scan more than just file size. Even a crisp 35 KB photograph gets flagged during scrutiny if background shadows create dark blotches behind your shoulders, if spectacles reflect overhead flash glare across the iris, or if aspect ratios stretch facial proportions horizontally. Taking three simple precautions guarantees clean approval: stand facing soft natural daylight in front of a plain white wall, keep both ears clearly visible with a neutral expression, and always inspect the resized preview canvas above before downloading.
+</p>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">
+For black-ink signatures, always sign cleanly inside an unruled white strip—ruled notebook lines often remain visible as noisy horizontal artifacts under low-KB compression and reduce automated scanner confidence.
+</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Final Verification Step</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Confirm your downloaded JPG matches your commission circular's exact pixel height/width and sits safely inside the 20 KB–50 KB bracket before uploading to psc.wb.gov.in or ssc.gov.in portals.
+</p>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -563,8 +620,8 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -574,7 +631,8 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -584,7 +642,7 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -630,6 +688,14 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
       const smartCrop = document.getElementById('smartCropCheckbox');
       const enhanceSign = document.getElementById('enhanceSignCheckbox');
       const brightenBg = document.getElementById('brightenBgCheckbox');
+      const dopStrip = document.getElementById('dopStripCheckbox');
+      const dopFieldsRow = document.getElementById('dopFieldsRow');
+      const dopNameInput = document.getElementById('dopNameInput');
+      const dopDateInput = document.getElementById('dopDateInput');
+      if (dopDateInput && !dopDateInput.value) {
+        const now = new Date();
+        dopDateInput.value = String(now.getDate()).padStart(2, '0') + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + now.getFullYear();
+      }
       const formatSel = document.getElementById('outputFormat');
       const canvas = document.getElementById('previewCanvas');
       const ctx = canvas.getContext('2d');
@@ -756,6 +822,43 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
             }
           }
           ctx.putImageData(imgData, 0, 0);
+        }
+
+        // Optional SSC / WBP Name & Date-of-Photo (DOP) White Footer Strip
+        if (dopStrip && dopStrip.checked) {
+          const nm = (dopNameInput && dopNameInput.value ? dopNameInput.value.trim().toUpperCase() : '');
+          const dt = (dopDateInput && dopDateInput.value ? dopDateInput.value.trim() : '');
+          const lines = [];
+          if (nm) lines.push(nm);
+          if (dt) lines.push('DOP: ' + dt);
+          if (lines.length) {
+            const stripRatio = lines.length === 2 ? 0.24 : 0.16;
+            const stripH = Math.max(24, Math.round(h * stripRatio));
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, h - stripH, w, stripH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h - stripH);
+            ctx.lineTo(w, h - stripH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const baseFontPx = Math.max(9, Math.min(20, Math.floor((stripH / lines.length) * 0.62)));
+            ctx.font = '700 ' + baseFontPx + 'px Arial, sans-serif';
+            const lineStep = stripH / lines.length;
+            lines.forEach((txt, idx) => {
+              let fpx = baseFontPx;
+              ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
+              while (ctx.measureText(txt).width > w - 8 && fpx > 7) {
+                fpx--;
+                ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
+              }
+              ctx.fillText(txt, w / 2, h - stripH + lineStep * (idx + 0.5));
+            });
+          }
         } else if (brightenBg && brightenBg.checked) {
           const imgData = ctx.getImageData(0, 0, w, h);
           const d = imgData.data;
@@ -765,6 +868,43 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
             d[i+2] = Math.min(255, Math.round(d[i+2] * 1.12 + 10));
           }
           ctx.putImageData(imgData, 0, 0);
+        }
+
+        // Optional SSC / WBP Name & Date-of-Photo (DOP) White Footer Strip
+        if (dopStrip && dopStrip.checked) {
+          const nm = (dopNameInput && dopNameInput.value ? dopNameInput.value.trim().toUpperCase() : '');
+          const dt = (dopDateInput && dopDateInput.value ? dopDateInput.value.trim() : '');
+          const lines = [];
+          if (nm) lines.push(nm);
+          if (dt) lines.push('DOP: ' + dt);
+          if (lines.length) {
+            const stripRatio = lines.length === 2 ? 0.24 : 0.16;
+            const stripH = Math.max(24, Math.round(h * stripRatio));
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, h - stripH, w, stripH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h - stripH);
+            ctx.lineTo(w, h - stripH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const baseFontPx = Math.max(9, Math.min(20, Math.floor((stripH / lines.length) * 0.62)));
+            ctx.font = '700 ' + baseFontPx + 'px Arial, sans-serif';
+            const lineStep = stripH / lines.length;
+            lines.forEach((txt, idx) => {
+              let fpx = baseFontPx;
+              ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
+              while (ctx.measureText(txt).width > w - 8 && fpx > 7) {
+                fpx--;
+                ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
+              }
+              ctx.fillText(txt, w / 2, h - stripH + lineStep * (idx + 0.5));
+            });
+          }
         }
 
         const fmt = formatSel.value;
@@ -828,6 +968,12 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
       if (smartCrop) smartCrop.addEventListener('change', drawResized);
       if (enhanceSign) enhanceSign.addEventListener('change', drawResized);
       if (brightenBg) brightenBg.addEventListener('change', drawResized);
+      if (dopStrip) dopStrip.addEventListener('change', () => {
+        if (dopFieldsRow) dopFieldsRow.style.display = dopStrip.checked ? 'flex' : 'none';
+        drawResized();
+      });
+      if (dopNameInput) dopNameInput.addEventListener('input', drawResized);
+      if (dopDateInput) dopDateInput.addEventListener('input', drawResized);
 
       widthInput.addEventListener('input', () => {
         if (lockAspect.checked && originalWidth > 0) {

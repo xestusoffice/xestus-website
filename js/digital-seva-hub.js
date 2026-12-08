@@ -420,23 +420,23 @@
         switch (status) {
             case "officially_verified":
                 return `
-                    <span class="seva-badge badge-verified" title="Officially verified on statutory government domain">
+                    <span class="seva-badge badge-verified" title="Referenced to an official statutory government portal">
                         <span class="badge-dot dot-verified" aria-hidden="true"></span>
-                        <span>🟢 Officially Verified</span>
+                        <span>📄 Public Portal Guide</span>
                     </span>
                 `;
             case "private_platform":
                 return `
-                    <span class="seva-badge badge-private" title="Legitimate private platform — non-government">
+                    <span class="seva-badge badge-private" title="Informational utility guide">
                         <span class="badge-dot dot-private" aria-hidden="true"></span>
-                        <span>🔵 Private Platform</span>
+                        <span>📌 Utility Guide</span>
                     </span>
                 `;
             default:
                 return `
-                    <span class="seva-badge badge-source" title="Verified statutory source">
+                    <span class="seva-badge badge-source" title="Statutory reference cited">
                         <span class="badge-dot dot-source" aria-hidden="true"></span>
-                        <span>🟡 Verified Source</span>
+                        <span>📌 Source Referenced</span>
                     </span>
                 `;
         }
@@ -515,29 +515,25 @@
                     <span class="fee-value">${escapeHTML(feeText)}</span>
                 </div>
 
-                <!-- 3 Action Buttons -->
+                <!-- Guide-First Action Buttons (Reference links secondary) -->
                 <div class="seva-card-actions-3col">
-                    <button type="button" class="btn-card-action btn-card-guide" data-service-id="${s.service_id}" title="View comprehensive guide and required documents checklist">
+                    ${s.dedicated_page_url ? `
+                        <a href="${escapeHTML(s.dedicated_page_url)}" class="btn-card-action btn-card-dedicated" title="Open comprehensive step-by-step guide and eligibility details">
+                            <i data-lucide="book-open" aria-hidden="true"></i>
+                            <span>${lang === 'bn' ? 'বিস্তারিত গাইড পড়ুন' : (lang === 'hi' ? 'पूरा गाइड पढ़ें' : 'Read Full Guide')}</span>
+                        </a>
+                    ` : ''}
+                    <button type="button" class="btn-card-action btn-card-guide" data-service-id="${s.service_id}" title="View document checklist and process summary">
                         <i data-lucide="file-text" aria-hidden="true"></i>
-                        <span>${lang === 'bn' ? 'গাইড ও চেকলিস্ট' : lang === 'hi' ? 'गाइड व चेकलिस्ट' : 'View Guide & Checklist'}</span>
+                        <span>${lang === 'bn' ? 'নথি ও চেকলিস্ট' : lang === 'hi' ? 'दस्तावेज़ व प्रक्रिया' : 'Checklist &amp; Steps'}</span>
                     </button>
+                    <button type="button" class="btn-card-action btn-card-share" data-service-id="${s.service_id}" data-service-title="${escapeHTML(name)}" title="Share direct link to this guide"><i data-lucide="share-2" aria-hidden="true"></i><span>${lang === 'bn' ? 'শেয়ার' : lang === 'hi' ? 'शेयर' : 'Share'}</span></button>
                     ${officialLink ? `
-                        <a href="${escapeHTML(officialLink)}" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-card-portal" title="Open authentic official statutory portal">
-                            <span>${lang === 'bn' ? 'অফিসিয়াল পোর্টাল' : lang === 'hi' ? 'आधिकारिक पोर्टल' : 'Open Portal'}</span>
+                        <a href="${escapeHTML(officialLink)}" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-card-portal" title="Visit statutory source portal as external reference">
+                            <span>${lang === 'bn' ? 'সূত্র: অফিশিয়াল পোর্টাল' : lang === 'hi' ? 'स्रोत: आधिकारिक पोर्टल' : 'Official Reference'}</span>
                             <i data-lucide="external-link" aria-hidden="true"></i>
                         </a>
                     ` : ''}
-                    ${s.dedicated_page_url ? `
-                        <a href="${escapeHTML(s.dedicated_page_url)}" class="btn-card-action btn-card-dedicated" title="Open comprehensive guide and portal details">
-                            <i data-lucide="book-open" aria-hidden="true"></i>
-                            <span>${lang === 'bn' ? 'গাইড পেজ ↗' : (lang === 'hi' ? 'गाइड पेज ↗' : 'Guide Page ↗')}</span>
-                        </a>
-                    ` : ''}
-                    <button type="button" class="btn-card-action btn-card-share" data-service-id="${s.service_id}" data-service-title="${escapeHTML(name)}" title="Share direct link to this service"><i data-lucide="share-2" aria-hidden="true"></i><span>${lang === 'bn' ? 'শেয়ার' : lang === 'hi' ? 'शेयर' : 'Share'}</span></button>
-                    <button type="button" class="btn-card-action btn-card-assist" data-service-name="${escapeHTML(name)}" title="Request XESTUS assisted typing or checklist support">
-                        <i data-lucide="handshake" aria-hidden="true"></i>
-                        <span>${lang === 'bn' ? 'সাহায্য চান' : lang === 'hi' ? 'मदद चाहिए' : 'Request Help'}</span>
-                    </button>
                 </div>
             </div>
         `;

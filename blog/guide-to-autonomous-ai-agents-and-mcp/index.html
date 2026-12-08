@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -169,18 +169,17 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/index.html" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/index.html" class="nav-link">Tools Directory</a></li>
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -381,7 +380,22 @@
                 <p>
                     LangChain is a library of utility wrappers for LLM calls. LangGraph is a specialized orchestrator designed for <em>cyclic, stateful agent graphs</em> with built-in multi-agent branching and persistence.
                 </p>
-            </article>
+            
+<div data-xestus-blog-topup="1">
+
+<h2 id="practical-safety-guardrails">6. Safety Boundaries, Deterministic Audit Trails &amp; Human Review</h2>
+<p>
+Deploying autonomous agent workflows safely in real software environments requires strict guardrails beyond clever prompting. Reliable systems enforce read-only sandboxes for exploratory research steps, validate tool payloads against strict JSON schemas, preserve auditable execution transcripts, and gate irreversible external mutations (such as production deployments or database writes) behind explicit human sign-off. Understanding these architectural boundaries helps developers separate flashy prototype demos from resilient, transparent tools that respect user privacy and system constraints cleanly. Test protocol schemas reliably offline via our <a href="../../tools/developer/json-formatter/" style="color:var(--cyan-bright);">JSON Formatter</a> and <a href="../../compiler/" style="color:var(--cyan-bright);">Online Code Studio</a>.
+</p>
+<p data-xestus-blog-topup2="1">Finally, transparent logging lets developers inspect every tool parameter, rate limit, and failure boundary deterministically. Building modular systems with strict verification gates outperforms fragile monolithic prompt chains consistently in production environments, giving both engineering teams and end users repeatable predictable execution paths they can audit independently.</p>
+</div>
+
+<div data-xestus-deep-blog="5c">
+
+        <h3>Production Checklist Before Shipping Agentic Tool Loops</h3>
+        <p>Before deploying multi-step tool orchestration inside real business or developer workflows, teams verify four essential resilience rules: enforce idempotent tool retries cleanly whenever network APIs time out, cap recursive planning loops with strict iteration budgets, isolate untrusted prompt text from file-write system credentials, and maintain structured human confirmation checkpoints before triggering external state mutations or financial transactions. Applying those concrete guardrails converts unpredictable experimental agents into dependable productivity tools.</p>
+</div>
+</article>
 
             <!-- Related Tools Box -->
             <section class="related-tools-box">
@@ -400,7 +414,7 @@
                         <span>Base64 Data Converter</span>
                         <i data-lucide="binary" style="width:16px; height:16px;"></i>
                     </a>
-                    <a href="../../index.html#lab" class="related-tool-item">
+                    <a href="../../blog/" class="related-tool-item">
                         <span>XESTUS Innovation Lab</span>
                         <i data-lucide="sparkles" style="width:16px; height:16px;"></i>
                     </a>
@@ -412,7 +426,7 @@
                 <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
                 <div class="author-bio-content">
                     <h3>About the Author: Sudip Khatua</h3>
-                    <div class="author-bio-role">Founder, CEO &amp; Lead Systems Architect at XESTUS</div>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
                     <p>
                         Sudip Khatua specializes in multi-agent orchestration, Model Context Protocol implementations, and neural search systems. He architects high-throughput autonomous swarms that solve real-world enterprise automation challenges.
                     </p>
@@ -464,6 +478,10 @@
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>

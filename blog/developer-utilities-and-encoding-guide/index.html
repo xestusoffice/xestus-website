@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -169,18 +169,17 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/index.html" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/index.html" class="nav-link">Tools Directory</a></li>
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -394,7 +393,27 @@ const regex = /^([a-zA-Z0-9]+)+@([a-zA-Z0-9]+)+$/;
                 <p>
                     No. The parser runs strictly within your browser's local JavaScript runtime. No text or payload data is ever logged, transmitted, or saved.
                 </p>
-            </article>
+            
+<div data-xestus-blog-topup="1">
+
+<h2 id="production-debugging-checklist">6. Quick Browser-Local Security Checklist for API Debugging</h2>
+<p>
+Debugging modern webhooks and authentication APIs often leads developers to paste live bearer JWTs, Base64 API credentials, or HMAC payloads into random search-engine debug tools. Avoid exposing production tokens to remote access logs by enforcing a strict local-first rule: validate syntax trees inside client-side <a href="../../tools/developer/json-formatter/" style="color:var(--cyan-bright);">JSON Formatter</a>, inspect token claims safely via our zero-upload <a href="../../tools/developer/jwt-decoder/" style="color:var(--cyan-bright);">JWT Decoder</a>, and verify integrity checksums locally via Web Crypto <a href="../../tools/developer/hash-generator/" style="color:var(--cyan-bright);">SHA-256 Hash Generator</a> so sensitive secrets never leave your workstation memory.
+</p>
+<p data-xestus-blog-topup2="1">Understanding character encodings, hexadecimal hash digests, and strict JSON RFC validation empowers junior engineers to solve real integration bugs smoothly within browser developer consoles without guesswork or risky unvetted external debugging endpoints on sensitive work machines.</p>
+</div>
+
+<div data-xestus-deep-blog="5c">
+
+        <h2>7. Practical Troubleshooting Comparison: Choosing the Right Client-Side Utility</h2>
+        <p>During full-stack web debugging, picking the matching browser tool saves significant context switching across command-line scripts and heavy IDE plugins:</p>
+        <ul>
+            <li><strong>Inspecting OAuth2 Access Claims:</strong> Decode header and payload segments offline inside our <a href="../../tools/developer/jwt-decoder/">JWT Decoder</a> to inspect expiry windows (<code>exp</code>) and issuer domains without forwarding active session tokens across external endpoints.</li>
+            <li><strong>Verifying Binary Payloads &amp; Data URLs:</strong> Convert multi-byte UTF-8 JSON or inline icon strings cleanly with our <a href="../../tools/developer/base64-encode-decode/">Base64 Encoder / Decoder</a> while remembering Base64 adds ~33% byte size overhead without encrypting plaintext secrets.</li>
+            <li><strong>Auditing Configuration Syntax &amp; Release Checksums:</strong> Catch trailing commas and escaping bugs cleanly in the <a href="../../tools/developer/json-formatter/">JSON Formatter</a>, then confirm build artifacts locally via Web Crypto SHA-256 digests cleanly offline.</li>
+        </ul>
+</div>
+</article>
 
             <!-- Related Tools Box -->
             <section class="related-tools-box">
@@ -425,7 +444,7 @@ const regex = /^([a-zA-Z0-9]+)+@([a-zA-Z0-9]+)+$/;
                 <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
                 <div class="author-bio-content">
                     <h3>About the Author: Sudip Khatua</h3>
-                    <div class="author-bio-role">Founder, CEO &amp; Lead Systems Architect at XESTUS</div>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
                     <p>
                         Sudip Khatua is a full-stack engineer and distributed systems architect. He builds high-reliability developer tooling, automated API workflows, and secure client-side computing utilities for engineers worldwide.
                     </p>
@@ -477,6 +496,10 @@ const regex = /^([a-zA-Z0-9]+)+@([a-zA-Z0-9]+)+$/;
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>

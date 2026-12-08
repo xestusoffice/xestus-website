@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -70,7 +70,7 @@
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://xestus.in/tools/developer/code-visualizer/">
+    <meta property="og:url" content="https://xestus.in/compiler/">
     <meta property="og:title" content="Online Compiler &amp; Interactive Code Playground | XESTUS">
     <meta property="og:description" content="Write, run, and step through Python, JavaScript, C++, and Java code online. Real-time terminal output, live memory inspection, and syntax error diagnosis.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../tools/tools.min.css?v=4.8.1">
 
     <!-- Progressive In-Browser Python Runtime (Skulpt) -->
@@ -1125,10 +1125,35 @@
                 </div>
             </div>
 
+
+            <div data-xestus-tool-guide="4c2a" style="margin-top: 28px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 14px; padding: 26px;">
+
+<h3 style="margin: 0 0 10px; color: #38bdf8; font-size: 1.25rem;">Practical Coding Practice, Complexity Basics &amp; Common Compilation Traps</h3>
+<p style="margin: 0 0 12px; color: #cbd5e1; font-size: 14px; line-height: 1.75;">
+Writing clean algorithms inside an interactive browser compiler accelerates conceptual mastery far faster than reading static textbook pages alone. Whether preparing for MAKAUT semester lab viva exams, campus placement coding rounds, or GATE/DSA interview problem-solving, learning how memory frames, loop boundaries, and asymptotic time complexities interact saves hours of guesswork:
+</p>
+<ul style="margin: 0 0 12px; color: #94a3b8; font-size: 13.5px; line-height: 1.85; padding-left: 20px;">
+<li><strong>Off-by-One Loop Errors:</strong> Always inspect boundary conditions carefully (<code>i < n</code> vs <code>i <= n</code>) using the built-in <strong>Visual Execution</strong> stepper above to verify exact array indices before reading unallocated memory or hitting <code>IndexError</code>.</li>
+<li><strong>Time &amp; Space Complexity Awareness:</strong> Nested <code>O(n²)</code> loops pass cleanly for 100 items during small lab demos, but scale poorly beyond 10,000 elements; switching to hash-map lookups (<code>dict</code> / <code>Map</code> / <code>unordered_map</code>) drops runtime to linear <code>O(n)</code> immediately.</li>
+<li><strong>Debugging With Error Doctor:</strong> Whenever syntax brackets, missing semicolons, or Python indentation mismatches interrupt compilation, open the <strong>Error Doctor</strong> output tab to pinpoint the line number and fix root causes independently.</li>
+</ul>
+            </div>
         </section>
         </div>
 
     </div>
+
+    
+    <footer style="margin: 40px auto 0; max-width: 1200px; padding: 24px 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: #94a3b8; font-size: 13px;">
+        <div><strong>XESTUS</strong> &copy; 2026 — Client-Side Online Compiler &amp; Independent Utility Portal.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+            <a href="../about.html" style="color: #94a3b8; text-decoration: none;">About Us</a>
+            <a href="../contact.html" style="color: #94a3b8; text-decoration: none;">Contact Us</a>
+            <a href="../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+            <a href="../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
+            <a href="../disclaimer.html" style="color: #94a3b8; text-decoration: none;">Disclaimer</a>
+        </div>
+    </footer>
 
     <!-- Toast Notification -->
     <div id="toastMsg" class="toast-msg">Copied to clipboard!</div>

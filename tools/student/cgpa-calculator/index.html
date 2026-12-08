@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -495,7 +495,57 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Official Indian University &amp; Board CGPA to Percentage Conversion Formulas</h2>
+<div class="guide-content">
+<p>When applying for WBPSC, SSC, Railway, IBPS, or PSU jobs, online forms require entering exact <strong>Aggregate Percentage Marks (%)</strong> up to two decimal places even if your university semester mark sheet only prints <strong>SGPA / DGPA / CGPA</strong> on a 10-point scale. Multiplying blindly by 10 is frequently wrong and can trigger strict document-verification mismatch notices! Always apply your exact university or board gazette rule:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>MAKAUT / WBUT (West Bengal B.Tech / BCA / BBA):</strong> Official Maulana Abul Kalam Azad University of Technology conversion formula subtracts 0.75 first: <code>Percentage = (DGPA or CGPA - 0.75) × 10</code>. For example, a <code>8.25 DGPA</code> converts cleanly to <code>(8.25 - 0.75) × 10 = 75.00%</code>.</li>
+<li><strong>CBSE Class 10 / 12 Grading Rule:</strong> Central Board of Secondary Education uses an official multiplier of 9.5: <code>Percentage = CGPA × 9.5</code>. Thus a <code>9.0 CGPA</code> equals <code>85.50%</code>.</li>
+<li><strong>Calcutta University, Vidyasagar University &amp; Burdwan University (CBCS):</strong> Check the back page of your consolidated final transcript—under standard UGC 10-point CBCS guidelines without subtraction clauses, universities either define <code>CGPA × 10</code> or follow institutional conversion tables. Always attach a photocopy of the transcript back-side conversion notice at Document Verification.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Should I round 74.98% up to 75% on government job forms?</strong> Never round percentages upward artificially when a form asks for two decimal places—enter the exact formula output (<code>74.98%</code>) matching your university conversion circular.</p>
+<p><strong>Are semester grades uploaded to XESTUS servers?</strong> No—every calculation runs locally inside your browser tab.</p>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Worked Examples &amp; Document Verification Precautions for University Transcripts</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Let us trace real transcript scenarios frequently seen during West Bengal campus placements and government document verification camps so you never enter disputed figures:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Worked Example 1 (MAKAUT Engineering / BCA):</strong> Suppose your final 8-semester consolidated mark sheet shows <code>DGPA = 7.85</code>. Applying the official MAKAUT formula <code>(DGPA - 0.75) × 10</code> gives <code>(7.85 - 0.75) × 10 = 71.00%</code>. Do not enter 78.5%—verification boards require matching institutional formulas strictly.</li>
+<li><strong>Worked Example 2 (CBSE Class 10 Board):</strong> If your CBSE CGPA stands at <code>8.6</code>, multiplying by statutory factor <code>9.5</code> yields <code>8.6 × 9.5 = 81.70%</code>. Note that individual subject marks are also calculated similarly using subject grade points × 9.5 where printed.</li>
+<li><strong>Credit-Weighted Cumulative Calculation:</strong> Whenever semesters carry unequal total credits (e.g., Semester 1 has 20 credits while Semester 6 has 24 credits), true CGPA equals <code>Σ(SGPA_i × Credits_i) / Σ(Credits_i)</code> rather than a simple unweighted average. Enter exact credit weights above whenever computing cumulative totals across semesters.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Need to calculate loan EMIs for higher education next? Try our <a href="../../calculators/student-credit-card/" style="color: var(--cyan-bright, #38bdf8);">WB Student Credit Card EMI Calculator</a>.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Transcript Verification Reminder</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Always retain an official digital/printed copy of your university grading-scheme circular whenever converting SGPA or DGPA grades on competitive examination portals so verification officers can validate your exact multiplier formula effortlessly.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Tip on Rounding Rules:</strong> Whenever application instructions do not specify integer rounding, input exact decimals down to two places (such as <code>76.45%</code>) directly from your official conversion formula.
+</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -518,8 +568,8 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -529,7 +579,8 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -539,7 +590,7 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

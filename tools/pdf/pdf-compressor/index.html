@@ -80,7 +80,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -244,16 +244,16 @@
 
             <ul class="nav-links" id="primaryNav">
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link active">Tools Hub</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact Us</a></li>
             </ul>
@@ -508,12 +508,66 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Practical Guide to Compressing PDFs Under 200KB–2MB for Official Portals</h2>
+<div class="guide-content">
+<p>Government portals including West Bengal e-District, BanglarBhumi, Swami Vivekananda Scholarship (SVMCM), and central university counselling dashboards regularly cap supporting PDF uploads (income certificates, mark sheets, cast certificates, or land deeds) strictly between <strong>200 KB and 2 MB</strong>. Scanning a 3-page document on a printer or phone scanner at 300 DPI frequently generates a bulky 6 MB–15 MB file that times out during submission.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Optimize Embedded Page Streams &amp; Streams:</strong> Client-side PDF optimization strips redundant object metadata, unused font subsets, and bloated image wrappers while preserving clear, legible text and official stamps.</li>
+<li><strong>Handling Mixed Mobile Scans:</strong> Before converting mobile camera photos into a PDF, crop away unnecessary bedsheet or wooden table margins—excess background area wastes up to 40% of compressed PDF budget.</li>
+<li><strong>Prevent Over-Compression Rejection:</strong> Never shrink dense 4-page land deeds down to unreadable blurry specks just to force 50 KB. Aim for the maximum safe portal allowance (for instance, aim for ~180 KB when the portal cap is 200 KB, or ~450 KB when the cap is 500 KB) so verification officers can read every registration number effortlessly.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Is it safe to compress confidential certificates here?</strong> Yes. Unlike cloud PDF sites that upload bank passbooks and Aadhaar PDFs onto third-party servers, this utility processes raw PDF byte buffers purely inside your browser memory using client-side JavaScript (`pdf-lib`).</p>
+<p><strong>What if a digitally signed Aadhaar e-PDF has a password lock?</strong> Unlock protected PDFs locally or export via Print-to-PDF first only if permitted by portal rules; encrypted password-locked streams cannot be re-compressed without decryption.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Troubleshooting Oversized PDF Rejections on Scholarship &amp; e-District Portals</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Students filling Swami Vivekananda Merit-cum-Means (SVMCM) scholarships, e-District domicile/income applications, or college admission uploads often hit the strict <strong>400 KB or 2 MB PDF limit</strong> right after scanning multi-page transcripts at 300–600 DPI. Here is how to get sharp, approved PDFs consistently:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Step 1 — Strip Redundant Streams:</strong> Run the PDF through our local browser compressor first to discard bloated printer XMP metadata, duplicate font streams, and uncompressed wrappers while keeping text crisp.</li>
+<li><strong>Step 2 — Pre-Optimize Source Scans:</strong> If your PDF consists of five high-resolution 12-megapixel phone photos simply wrapped inside a PDF container, resize or compress the photos down to ~150 KB each via our <a href="../../image/image-compressor/" style="color: var(--cyan-bright, #38bdf8);">Image Compressor</a> first, then rebuild cleanly with <a href="../image-to-pdf/" style="color: var(--cyan-bright, #38bdf8);">Image to PDF</a>.</li>
+<li><strong>Step 3 — Verify Final Legibility:</strong> Always open the downloaded compressed PDF at 100% zoom and read tiny certificate serial numbers, QR codes, and officer signatures clearly before uploading to a statutory portal.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Every byte transformation remains completely inside your device memory—ideal for bank passbooks, IT returns, and Aadhaar-linked proofs.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Compliance Note Before Final Upload</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Always verify final compressed byte weight directly inside your device file manager alongside target portal limits (200 KB, 400 KB, or 2 MB) so submissions upload cleanly on rural mobile networks without connection timeouts or partial packet errors.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Cyber Cafe Backup Tip:</strong> Always retain one uncompressed original master copy of your academic certificates, birth certificate, and land deeds safely offline before generating multiple size-tuned uploads for different portals.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Document Upload Etiquette for Public Portals:</strong> Name your finished compressed file without spaces or special symbols (for example <code>Income_Certificate_2026.pdf</code>), avoiding <code>%</code> or <code>&</code> characters which strict legacy government portals sometimes reject.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Mobile Upload Verification:</strong> Confirm compressed pages retain crisp stamps before clearing camera originals cleanly.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-bottom" style="text-align: center; padding: 24px; color: #94a3b8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06);">
-            <p>&copy; 2026 XESTUS. All rights reserved. • <a href="../../../privacy-policy.html" style="color: #94a3b8;">Privacy Policy</a> • <a href="../../../terms.html" style="color: #94a3b8;">Terms</a> • <a href="../../../disclaimer.html" style="color: #94a3b8;">Disclaimer</a> • <a href="../../../cookie-policy.html" style="color: #94a3b8;">Cookie Policy</a></p>
+            <p>&copy; 2026 XESTUS. All rights reserved. • <a href="../../../privacy-policy.html" style="color: #94a3b8;">Privacy Policy</a><a href="../../../about.html" style="color: #94a3b8; text-decoration: none; margin-left: 14px;">About Us</a><a href="../../../contact.html" style="color: #94a3b8; text-decoration: none; margin-left: 14px;">Contact Us</a> • <a href="../../../terms.html" style="color: #94a3b8;">Terms</a> • <a href="../../../disclaimer.html" style="color: #94a3b8;">Disclaimer</a> • <a href="../../../cookie-policy.html" style="color: #94a3b8;">Cookie Policy</a></p>
         </div>
     </footer>
 
@@ -888,7 +942,7 @@
         }
     })();
     </script>
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
 </body>
 </html>

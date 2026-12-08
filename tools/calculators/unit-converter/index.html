@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -197,18 +197,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -504,7 +504,49 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Metric, Imperial &amp; Indian Land Measurement Reference Guide</h2>
+<div class="guide-content">
+<p>Converting cleanly between scientific SI units, daily kitchen/workshop measures, and Indian land area standards eliminates costly estimation mistakes across engineering homework, construction budgeting, and property checks:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Length &amp; Engineering Standards:</strong> <code>1 Inch = 2.54 cm</code> (exact statutory definition), <code>1 Foot = 0.3048 m</code>, and <code>1 Kilometer ≈ 0.62137 Miles</code>. Carpenters, AutoCAD drafters, and students frequently convert millimeters to inches when reading hardware specifications.</li>
+<li><strong>West Bengal Property &amp; Land Conversion Ratios (Square Feet / Satak / Katha):</strong> While <code>1 Acre = 43,560 sq.ft = 100 Satak (Decimal)</code> universally across India, local Bengal records commonly quote <code>1 Satak = 435.6 sq.ft</code>, <code>1 Katha (WB Standard) = 720 sq.ft = 16 Chatak</code>, and <code>1 Bigha (WB Standard) = 20 Katha = 14,400 sq.ft ≈ 33.06 Satak</code>. Always verify regional municipal vs rural mouza scales against your BanglarBhumi Certified Porcha.</li>
+<li><strong>Temperature Scales:</strong> Convert Celsius to Fahrenheit instantly via <code>(°C × 9/5) + 32</code>, or shift to thermodynamic Kelvin by adding <code>273.15</code>.</li>
+</ul>
+<p>Check West Bengal plot Khatian steps cleanly in our companion <a href="../../../digital-seva/banglarbhumi/" style="color: var(--cyan-bright, #38bdf8);">BanglarBhumi Citizen Guide</a>.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Everyday Conversion Shortcuts &amp; Agricultural / Civil Engineering Precision</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+Civil engineers, students, carpenters, and rural landowners rely on fast error-free unit conversions when blueprints mix metric (meters, kilograms, liters) with imperial (feet, pounds, gallons) or local land measures. For structural and construction estimates, remember <strong>1 Cubic Meter = 35.3147 Cubic Feet</strong>, while standard brick/tile work quotes floor area in square feet (1 sq.m ≈ 10.764 sq.ft).
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+In West Bengal land documentation, verify local mouza records carefully: while statutory revenue portals express areas in Decimal/Satak and Acre (1 Acre = 100 Decimal), local buyers frequently negotiate plots using Bigha and Katha (1 WB Bigha = 20 Katha = 33.0578 Decimal = 14,400 sq.ft). Converting both directions prevents expensive mispricing during deed drafting or bank valuation checks.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Need to convert temperatures across cooking or science lab assignments? Double-check critical reference points: water freezes at 0°C / 32°F / 273.15 K and boils at standard pressure at 100°C / 212°F / 373.15 K.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Engineering &amp; Measurement Consistency FAQ:</strong> Always retain full precision floating digits inside intermediate physics, chemistry, or construction quantity worksheets before rounding final material estimates. For instance, rounding 1 Acre = 4046.86 m² prematurely down to 4000 m² creates noticeable area discrepancies across multi-acre agricultural plot valuations or site layout estimates. Verify converted area figures offline before finalizing property agreements.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Mobile Readiness for Field Surveys &amp; Classes:</strong> Bookmark this converter in Chrome or install XESTUS as an offline-friendly web app so students, masons, contractors, and farmers access unit ratios smoothly even on low-signal rural highways.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Practical Planning Reminder:</strong> Always double-check whether architectural drawings specify nominal inches or exact millimeters (<code>25.4 mm = 1 inch</code>) before cutting sheet metal, timber, or PVC framing.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -527,8 +569,8 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -538,7 +580,8 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -548,7 +591,7 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

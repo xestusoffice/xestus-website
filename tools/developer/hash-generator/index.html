@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -197,18 +197,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -534,7 +534,49 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Cryptographic Hash Functions (SHA-256 vs SHA-512 vs MD5) &amp; Checksum Integrity</h2>
+<div class="guide-content">
+<p>A cryptographic hash function acts as a deterministic mathematical blender: feed any text string or file inside, and it produces a fixed-length hexadecimal digest (fingerprint). Changing even a single comma or lowercase letter flips roughly 50% of output bits cleanly—a property cryptographers term the <strong>Avalanche Effect</strong>.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Why SHA-256 &amp; SHA-512 Remain Industry Standards:</strong> Governed by NIST FIPS 180-4 and accelerated natively via the browser <code>Web Crypto API (crypto.subtle.digest)</code>, SHA-256 outputs a collision-resistant 256-bit digest (<code>64 hex chars</code>) trusted across Git commits, TLS certificates, Linux ISO checksum verification, and webhook HMAC signatures.</li>
+<li><strong>Legacy Algorithms Warning (MD5 &amp; SHA-1):</strong> Never store user login passwords using bare MD5 or SHA-1 hashes! Modern GPUs collide or brute-force weak legacy hashes effortlessly. Production authentication systems must instead use salted adaptive key-stretching algorithms like <code>Argon2id</code> or <code>bcrypt</code>.</li>
+<li><strong>Hashing Is Strictly One-Way:</strong> Unlike Base64 or AES encryption, a valid SHA-256 digest cannot be "decrypted" back to original text.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Checksum Verification &amp; Webhook HMAC Signature Debugging</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+Whenever downloading open-source installers, firmware images, or large CSV datasets, comparing the file's locally generated <code>SHA-256</code> digest against the publisher's published checksum confirms bit-for-bit integrity against corrupted downloads or man-in-the-middle tampering. Similarly, payment gateways and webhook providers verify payload authenticity using <code>SHA-256</code> hashes computed deterministically over request bodies and shared secret strings.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Because computation delegates strictly to your browser's hardware-accelerated <code>window.crypto.subtle.digest</code> engine, strings containing API tokens, salts, or private config snippets stay 100% inside your own device memory with zero network traffic.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Understanding Salt vs Pepper in Authentication:</strong> Storing identical passwords across two users produces identical bare SHA-256 digests, allowing precomputed rainbow-table attacks if database rows leak. Production backend engineers generate a unique random per-user cryptographic salt alongside iterative key stretching (Argon2id / PBKDF2), reserving fast SHA-256 exclusively for verifying immutable file checksums, Git tree hashes, and signed API integrity digests.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">
+<strong>Trailing Space Alert:</strong> Double-check pasted strings for hidden trailing spaces or CRLF (\r\n) vs LF (\n) line endings—changing one invisible newline character outputs a completely different hexadecimal digest!
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Comparing Large Release Binaries &amp; API Payloads Safely:</strong> Developers verifying open-source Docker digests, CI artifacts, or API secret key rotations rely on deterministic local SHA-256 verification without sending sensitive staging payloads across external servers.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>API Security Checklist:</strong> Rotate HMAC webhook verification keys quarterly and compare signatures using constant-time byte equality helpers (such as <code>crypto.timingSafeEqual</code> on Node.js servers) to eliminate subtle timing side-channel leaks in production services.</p>
+<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Keep generated verification hashes saved inside release changelogs or README checksum blocks so teammates downloading shared installers confirm zero byte corruption across proxies and mobile connections.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -557,8 +599,8 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -568,7 +610,8 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -578,7 +621,7 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

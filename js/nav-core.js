@@ -385,26 +385,58 @@
         });
     }
 
+    // 4. Universal FAQ Accordion Fallback (only when page has no inline FAQ or script.js handler)
+    function initFaqAccordions() {
+        if (document.querySelector('script[src*="script.min.js"]')) return;
+        const hasInlineFaq = Array.from(document.scripts).some(
+            (s) => !s.src && s.textContent && s.textContent.indexOf("faq-question") !== -1
+        );
+        if (hasInlineFaq) return;
+
+        document.querySelectorAll(".faq-question").forEach((btn) => {
+            if (btn.getAttribute("data-faq-bound")) return;
+            btn.setAttribute("data-faq-bound", "1");
+            btn.addEventListener("click", () => {
+                const item = btn.closest(".faq-item");
+                const ans = btn.nextElementSibling;
+                const isExpanded = btn.getAttribute("aria-expanded") === "true";
+                btn.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+                if (item) item.classList.toggle("is-open", !isExpanded);
+                if (ans && ans.classList && ans.classList.contains("faq-answer")) {
+                    ans.style.display = isExpanded ? "none" : "block";
+                }
+            });
+        });
+    }
+
     // Run on DOM ready
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
             applyStoredTheme();
             initNavigation();
             initPwaEngine();
+            initFaqAccordions();
         });
     } else {
         applyStoredTheme();
         initNavigation();
         initPwaEngine();
+        initFaqAccordions();
     }
 
-    // Auto-load Spotlight Command Search Engine
+    // Auto-load Spotlight Command Search Engine & Citizen Voice Reader
     try {
-        if (!window.XestusSpotlight && !document.querySelector('script[src*="spotlight-search.js"]')) {
+        if (!window.XestusSpotlight && !document.querySelector('script[src*="spotlight-search"]')) {
             const spotlightScript = document.createElement('script');
             spotlightScript.src = (window.location.origin || '') + '/js/spotlight-search.min.js?v=4.1.0';
             spotlightScript.defer = true;
             document.head.appendChild(spotlightScript);
+        }
+        if (/\/(digital-seva|blog)\/[^/]+/.test(window.location.pathname || '') && !document.querySelector('script[src*="voice-reader"]')) {
+            const vrScript = document.createElement('script');
+            vrScript.src = (window.location.origin || '') + '/js/voice-reader.min.js?v=4.9.0';
+            vrScript.defer = true;
+            document.head.appendChild(vrScript);
         }
     } catch (_) {}
 })();

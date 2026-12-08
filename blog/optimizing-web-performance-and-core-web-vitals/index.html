@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -169,18 +169,17 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/index.html" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/index.html" class="nav-link">Tools Directory</a></li>
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -322,7 +321,7 @@
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 
 &lt;!-- 2. Preload primary latin WOFF2 font with high priority --&gt;
-&lt;link rel="preload" as="font" type="font/woff2" href="/assets/fonts/poppins-latin-400.woff2" crossorigin&gt;
+&lt;link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2" crossorigin&gt;
                 </div>
                 <p>
                     By instructing the browser to fetch the primary typography binary concurrently with the HTML stream, the text paints instantaneously without the dreaded "Flash of Unstyled Text" (FOUT) or "Flash of Invisible Text" (FOIT).
@@ -383,7 +382,22 @@
                 <p>
                     Use Chrome DevTools Performance panel, click "Record", and interact with buttons or inputs on the page. Look for "Long Tasks" exceeding 50ms on the main thread track.
                 </p>
-            </article>
+            
+<div data-xestus-blog-topup="1">
+
+<h2 id="mobile-4g-optimization">6. Testing Real Performance on Budget Android Devices &amp; Rural Networks</h2>
+<p>
+Optimizing exclusively on fast office Wi-Fi hides real bottlenecks experienced by mobile users across semi-urban and rural India. Throttling Chrome DevTools cleanly down to "Slow 4G" alongside a 4× CPU slowdown reveals blocking third-party scripts, un-cached layout shifts, and oversized hero canvases immediately. Shipping zero heavy 3D animations above the fold, deferring secondary scripts until interaction or idle callbacks, and reserving explicit image dimensions preserves crisp sub-second first paints while lowering cellular data usage for everyday readers. Measure your local connection stability anytime with our <a href="../../tools/productivity/speed-test/" style="color:var(--cyan-bright);">Instant Speed Test</a>.
+</p>
+<p data-xestus-blog-topup2="1">Measuring field CrUX percentiles alongside synthetic Lighthouse profiles quarterly helps catch silent third-party regressions early, ensuring mobile readers across slower 4G towers read helpful articles and launch utility calculators without frustrating white screens or accidental button shifts during ad slot hydration.</p>
+</div>
+
+<div data-xestus-deep-blog="5c">
+
+        <h3>Pre-Deployment Core Web Vitals Checklist for Content Publishers</h3>
+        <p>Before shipping new pages to production, verify that hero headline fonts swap immediately without invisible text timeouts, large background particle loops disable gracefully on battery-saving or low-end Android CPUs, third-party analytics and advertising tags hydrate strictly after first meaningful paint or interaction timeouts, and responsive images specify explicit width/height attributes so mobile content stays rock-solid with zero layout shifts while scrolling articles.</p>
+</div>
+</article>
 
             <!-- Related Tools Box -->
             <section class="related-tools-box">
@@ -414,7 +428,7 @@
                 <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
                 <div class="author-bio-content">
                     <h3>About the Author: Sudip Khatua</h3>
-                    <div class="author-bio-role">Founder, CEO &amp; Lead Systems Architect at XESTUS</div>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
                     <p>
                         Sudip Khatua is a performance engineer and web architect. He specializes in low-overhead frontend systems, rendering optimizations, and edge-first web platforms that deliver native-app speeds across modern web standards.
                     </p>
@@ -466,6 +480,10 @@
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>

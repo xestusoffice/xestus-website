@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Theme Init -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Consent & GA4 -->
+    <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
+        })();
+    </script>
+
+    <title>Fixing Pending Welfare Payments: NPCI Aadhaar DBT Seeding & Bank e-KYC Guide | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Step-by-step troubleshooting guide to resolve pending Lakshmir Bhandar, Krishak Bandhu, PM-KISAN, and scholarship DBT transfers caused by missing NPCI Aadhaar mapping.">
+    <meta name="keywords" content="NPCI Aadhaar mapper check, DBT seeding bank account, Lakshmir Bhandar payment failed, Krishak Bandhu Aadhaar link, myaadhaar bank seeding status">
+    <meta name="author" content="Sudip Khatua, XESTUS">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://xestus.in/blog/npci-aadhaar-dbt-seeding-status-fix-guide/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="XESTUS">
+    <meta property="og:url" content="https://xestus.in/blog/npci-aadhaar-dbt-seeding-status-fix-guide/">
+    <meta property="og:title" content="Fixing Pending Welfare Payments: NPCI Aadhaar DBT Seeding & Bank e-KYC Guide">
+    <meta property="og:description" content="Step-by-step troubleshooting guide to resolve pending Lakshmir Bhandar, Krishak Bandhu, PM-KISAN, and scholarship DBT transfers caused by missing NPCI Aadhaar mapping.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
+    <link rel="apple-touch-icon" href="../../assets/images/xestus-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Fixing Pending Welfare Payments: NPCI Aadhaar DBT Seeding & Bank e-KYC Guide",
+      "description": "Step-by-step troubleshooting guide to resolve pending Lakshmir Bhandar, Krishak Bandhu, PM-KISAN, and scholarship DBT transfers caused by missing NPCI Aadhaar mapping.",
+      "author": {
+        "@type": "Person",
+        "name": "Sudip Khatua",
+        "url": "https://www.linkedin.com/in/sudip-khatua-16bb07354"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "XESTUS",
+        "logo": { "@type": "ImageObject", "url": "https://xestus.in/assets/images/xestus-logo.png" }
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://xestus.in/blog/npci-aadhaar-dbt-seeding-status-fix-guide/"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog & Guides", "item": "https://xestus.in/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "NPCI Aadhaar DBT Fix", "item": "https://xestus.in/blog/npci-aadhaar-dbt-seeding-status-fix-guide/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is the difference between Aadhaar KYC and NPCI DBT Mapping?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Basic bank Aadhaar KYC simply attaches your ID card to your customer profile, whereas NPCI DBT Mapping activates your account inside the National Payments Corporation central routing bridge so government ministries know where to deposit welfare transfers."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can two bank accounts receive DBT transfers simultaneously?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Under NPCI rules, only your latest seeded bank account acts as the active default DBT destination at any given time."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How long does bank NPCI seeding take after submitting the branch form?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Typically 3 to 7 working days once your bank branch staff submit the NPCI consent mandate into their core banking CBS system."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+    <header class="site-header" role="banner">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="../../index.html#home" class="logo" aria-label="XESTUS Home">
+                <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+                <span>XESTUS</span>
+            </a>
+
+            <ul class="nav-links" id="primaryNav">
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
+                <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+                <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+                <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-theme-strip">
+                    <span class="theme-strip-title"><i data-lucide="palette"></i> Theme:</span>
+                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                        <i data-lucide="moon" class="theme-active-icon"></i>
+                        <span class="theme-current-label">Night</span>
+                        <i data-lucide="chevron-down" class="theme-chevron"></i>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown" role="menu">
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                    </div>
+                </div>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="blog-main">
+        <div class="article-container">
+            <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span class="sep">/</span>
+                <a href="../index.html">Articles &amp; Guides</a>
+                <span class="sep">/</span>
+                <span>NPCI Aadhaar DBT Fix</span>
+            </nav>
+
+            <header class="article-header">
+                <div class="article-header-meta">
+                    <span class="blog-badge">Citizen Guides & Safety</span>
+                    <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                    <span style="color:var(--text-muted);">•</span>
+                    <time datetime="2026-12-08" style="color:var(--text-muted); font-size:12px;">December 8, 2026</time>
+                </div>
+                <h1 class="article-title">Why Welfare Payments Get Stuck: How NPCI Aadhaar DBT Mapping Works & How to Fix It</h1>
+                <p class="article-lead">undefined</p>
+
+                <div class="article-author-bar">
+                    <div class="article-author-info">
+                        <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="article-author-avatar">
+                        <div class="article-author-details">
+                            <h4>Sudip Khatua</h4>
+                            <p>Founder &amp; Independent Publisher, XESTUS</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <article class="article-content">
+                
+            <h2>1. Why Approved Applications Still Show "Payment Failed" or Zero Deposit</h2>
+            <p>Thousands of applicants across West Bengal successfully submit applications for Lakshmir Bhandar, Krishak Bandhu, Swami Vivekananda Scholarship, or PM-KISAN and even receive SMS confirmation that their forms passed BDO/block verification—yet when state or central installment batches release, no money arrives in their savings passbook. Instead, portal status messages report frustrating errors such as <em>"Aadhaar Not Seeded,"</em> <em>"NPCI Inactive,"</em> or <em>"Account Validation Pending."</em></p>
+            <p>Understanding how India's Direct Benefit Transfer (DBT) payment rail routes money immediately reveals both the root cause and the exact fix at your bank branch.</p>
+
+            <h2>2. Aadhaar e-KYC vs NPCI DBT Seeding: The Critical Difference</h2>
+            <p>Many citizens mistakenly believe that showing their Aadhaar card when opening a bank passbook—or withdrawing cash via an AEPS biometric kiosk—automatically enables government scheme deposits. In reality, modern government transfers rely on the <strong>NPCI Aadhaar Mapper Bridge</strong> (now transitioning cleanly alongside Aadhaar Payment Bridge System / APBS):</p>
+            <ul>
+                <li><strong>Bank CIF KYC Link:</strong> Proves who owns the account inside that specific bank's internal software (allows ATM cards, passbook printing, and basic transfers).</li>
+                <li><strong>NPCI DBT Mapper Flag:</strong> Registers your specific Bank IIN code inside the central National Payments Corporation registry as your <strong>one active destination bank</strong> whenever a ministry sends money using only your 12-digit Aadhaar number rather than typing IFSC and account numbers.</li>
+            </ul>
+            <p>If your bank staff performed simple KYC but forgot to check the <em>"Enable DBT / NPCI Mapper Consent"</em> checkbox—or if an old dormant Jan Dhan account opened years ago overwrote your active bank link—disbursements either fail completely or land silently in a forgotten unused account!</p>
+
+            <h2>3. How to Check Which Bank Account Holds Your Active NPCI Mapping</h2>
+            <p>Before queuing at a bank counter, confirm your live status independently on statutory portals using your Aadhaar-linked mobile number:</p>
+            <ol>
+                <li>Visit the official UIDAI Resident Portal (<code>myaadhaar.uidai.gov.in</code>) directly in your browser.</li>
+                <li>Log in securely using your 12-digit Aadhaar Number and registered mobile OTP (never enter Aadhaar OTPs on third-party sites).</li>
+                <li>Select the <strong>Bank Seeding Status</strong> tile on your resident dashboard.</li>
+                <li>The screen immediately prints your linked <strong>Bank Name</strong>, <strong>Mapping Status (Active/Inactive)</strong>, and <strong>Last Updated Date</strong>.</li>
+            </ol>
+
+            <h2>4. Four Common Mistakes &amp; Step-by-Step Bank Branch Fix</h2>
+            <ul>
+                <li><strong>Joint Account Rejection:</strong> Women applying for Lakshmir Bhandar or students claiming SVMCM scholarships must submit an <strong>individual single-holder savings account</strong>. Joint accounts held alongside husbands or parents frequently trigger bank validation failures.</li>
+                <li><strong>Dormant / Inoperative Account Freeze:</strong> If an account sees zero customer-initiated transactions for over 24 months, RBI KYC rules mark it dormant/inactive, causing inward DBT credits to bounce. Deposit or withdraw ₹100 once after updating fresh Aadhaar/PAN KYC.</li>
+                <li><strong>Name Spelling Discrepancies:</strong> Ensure your Aadhaar full name matches bank records letter for letter (e.g. Kumar vs Kr. discrepancies block automated NACH name-match validations).</li>
+                <li><strong>Submitting the Official NPCI Aadhaar Seeding Mandate:</strong> Visit your desired active home branch carrying original Aadhaar card, PAN card, and Passbook; ask specifically for the <em>"NPCI / DBT Aadhaar Mapper Seeding Consent Form"</em> (also verify if biometric e-KYC thumbprint update is required), obtain a stamped receiving slip, and re-verify on <code>myaadhaar.uidai.gov.in</code> after 5 working days.</li>
+            </ul>
+            
+<div data-xestus-deep-blog="5c">
+
+        <h2>5. Real Beneficiary Case Study: Why Payments Land in an Unchecked Old Bank Account</h2>
+        <p>A frequent surprise across rural districts occurs when an applicant submits State Bank of India passbook details on a scholarship or Krishak Bandhu application form, yet later finds the money deposited inside a forgotten Post Office (IPPB) or rural cooperative savings account opened years earlier. Under Aadhaar Payment Bridge System (APBS) routing, welfare systems route transfers strictly toward whichever bank sits marked as your <strong>most recently updated active destination</strong> inside the NPCI Mapper—regardless of which passbook photocopy you stapled to an older form!</p>
+        <h2>6. Step-by-Step Resolution Checklist Before Visiting the Bank Counter</h2>
+        <ol>
+            <li>Check exact active mapping first on <code>myaadhaar.uidai.gov.in</code> ➔ <em>Bank Seeding Status</em> so you know clearly whether status shows <strong>Inactive</strong>, <strong>No Record</strong>, or points to an unintended old account.</li>
+            <li>Carry physical photocopies of your Aadhaar card, PAN card, active Savings Passbook front page, and a clear passport photo—ask the clerk specifically for an <strong>NPCI DBT / APBS Seeding Override Consent Form</strong> targeting your primary active account.</li>
+            <li>Ensure at least one small deposit or withdrawal happens inside the target savings account every 6 months so bank automated rules never mark it Dormant/KYC-Paused (Re-KYC hold) right before quarterly installment batches.</li>
+            <li>Avoid opening multiple zero-balance promotional wallets or dormant passbooks carelessly without confirming whether DBT consent boxes are checked inside consent slips.</li>
+        </ol>
+        <h2>7. Quick Frequently Asked Verification Notes</h2>
+        <p><strong>Does India Post Payments Bank (IPPB) work cleanly for government DBT welfare credits?</strong> Yes. Many citizens who struggle with long bank queues open a biometric IPPB account via local post offices to refresh NPCI DBT mapping smoothly—just remember doing so automatically redirects future Aadhaar-based DBT deposits across all linked schemes to that IPPB account unless switched later.</p>
+
+<div data-xestus-deep-blog="5d">
+
+        <h2>8. Frequently Asked Questions on Blocked DBT Installments</h2>
+        <p><strong>If my bank branch updates NPCI Aadhaar seeding today, will older missed welfare installments arrive automatically?</strong> Once active NPCI APBS mapping turns green across the central clearing bridge, state treasury systems usually re-queue failed payment lots in subsequent disbursement cycles—or you can check pending grievance options directly inside your scheme portal status screen using your registered application ID.</p>
+        <p><strong>Should I carry a physical printout of my UIDAI Bank Seeding screen to the bank?</strong> Yes. Printing or showing the live <code>myaadhaar.uidai.gov.in</code> seeding status clearly saves lengthy desk explanations whenever bank staff initially assume your savings KYC link automatically covers government DBT mapping.</p>
+</div>
+</div>
+</article>
+
+            <section class="related-tools-box">
+                <h3><i data-lucide="wrench" style="vertical-align:middle; margin-right:8px; color:var(--cyan-bright);"></i> Helpful XESTUS Tools &amp; References</h3>
+                <p>Prepare your documents locally before visiting official statutory portals:</p>
+                <div class="related-tools-grid">
+                    <a href="../../digital-seva/lakshmir-bhandar/" class="related-tool-item"><span>Lakshmir Bhandar Guide</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../digital-seva/krishak-bandhu/" class="related-tool-item"><span>Krishak Bandhu Status</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../digital-seva/farmer-id/" class="related-tool-item"><span>WB Farmer Registry ID</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                    <a href="../../tools/pdf/image-to-pdf/" class="related-tool-item"><span>Passbook Image to PDF</span><i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                </div>
+            </section>
+
+            <section class="author-bio-card">
+                <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
+                <div class="author-bio-content">
+                    <h3>About the Author: Sudip Khatua</h3>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
+                    <p>
+                        Sudip Khatua publishes step-by-step citizen literacy guides and client-side privacy utilities on XESTUS, focused on transparent .gov.in source verification and practical offline-friendly software for students and families.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-brand-section">
+                <div class="footer-brand-header">
+                    <a href="../../index.html#home" class="footer-logo">
+                        <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
+                        <span class="footer-brand-name">XESTUS</span>
+                    </a>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
+                </div>
+            </div>
+            <div class="footer-bottom-bar">
+                <div class="footer-copyright">
+                    <p>© 2026 XESTUS. All Rights Reserved. Independent Informational Portal.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../disclaimer.html" class="legal-link-btn">Disclaimer</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
+                </div>
+                <div class="footer-back-to-top">
+                    <a href="../index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← All Articles</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="../../js/lucide.min.js?v=1.57.0"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) lucide.createIcons();
+            const themeKey = "xestus_theme";
+            const themeBtn = document.getElementById("themeBtn");
+            const themeSwitcher = document.getElementById("themeSwitcher");
+            const themeOpts = document.querySelectorAll(".theme-opt");
+            const mobileThemeBtns = document.querySelectorAll(".mobile-theme-btn");
+            const currentLabel = document.querySelector(".theme-current-label");
+            const activeIcon = document.querySelector(".theme-active-icon");
+            function setTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                try { localStorage.setItem(themeKey, theme); } catch (_) {}
+                const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
+                const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
+                if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
+                if (activeIcon) activeIcon.setAttribute("data-lucide", icons[theme] || "moon");
+                themeOpts.forEach(o => o.classList.toggle("active", o.getAttribute("data-theme") === theme));
+                mobileThemeBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-theme") === theme));
+                if (window.lucide) lucide.createIcons();
+            }
+            setTheme(localStorage.getItem(themeKey) || "night");
+            if (themeBtn && themeSwitcher) {
+                themeBtn.addEventListener("click", (e) => { e.stopPropagation(); themeSwitcher.classList.toggle("is-open"); });
+                document.addEventListener("click", (e) => { if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open"); });
+            }
+            themeOpts.forEach(opt => opt.addEventListener("click", () => { setTheme(opt.getAttribute("data-theme")); if (themeSwitcher) themeSwitcher.classList.remove("is-open"); }));
+            mobileThemeBtns.forEach(btn => btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme"))));
+            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const primaryNav = document.getElementById("primaryNav");
+            if (mobileBtn && primaryNav) mobileBtn.addEventListener("click", () => primaryNav.classList.toggle("is-active"));
+        });
+    </script>
+    <script src="../../js/security-shield.min.js?v=4.1.0"></script>
+</body>
+</html>

@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -169,18 +169,17 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/index.html" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/index.html" class="nav-link">Tools Directory</a></li>
+                <!-- Mobile Drawer -->
+                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Online Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../index.html" class="nav-link active">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -428,7 +427,15 @@ Monthly Principal Portion = EMI - Monthly Interest Portion
                 <p>
                     Generally, no. Paying off debt demonstrates financial responsibility. However, ensure your lender issues a formal No Objection Certificate (NOC) and updates the credit bureaus within 30 to 45 days.
                 </p>
-            </article>
+            
+<div data-xestus-blog-topup="1">
+
+<h2 id="student-education-loans">6. Special Case: Subsidized Education Loans &amp; Prepayment Discipline</h2>
+<p>
+For college students financing degrees through schemes such as the <a href="../../tools/calculators/student-credit-card/" style="color:var(--cyan-bright);">West Bengal Student Credit Card</a> (4% subsidized simple interest rate), early voluntary interest servicing during study years locks in a 1% rebate while slashing capitalized post-graduation EMI burdens. Similarly, homeowners carrying long-tenure housing debt can redirect annual increments directly toward principal reduction rather than buying idle short-term credit. Model exact monthly schedules locally using our <a href="../../tools/calculators/emi-calculator/" style="color:var(--cyan-bright);">Loan EMI Calculator</a> before finalizing bank tenure letters.
+</p>
+</div>
+</article>
 
             <!-- Related Tools Box -->
             <section class="related-tools-box">
@@ -459,7 +466,7 @@ Monthly Principal Portion = EMI - Monthly Interest Portion
                 <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="author-bio-avatar">
                 <div class="author-bio-content">
                     <h3>About the Author: Sudip Khatua</h3>
-                    <div class="author-bio-role">Founder, CEO &amp; Lead Systems Architect at XESTUS</div>
+                    <div class="author-bio-role">Founder &amp; Independent Publisher at XESTUS (West Bengal, India)</div>
                     <p>
                         Sudip Khatua designs quantitative tools, high-precision mathematical calculation engines, and automated AI software. He advocates for consumer financial transparency through open, unbiased mathematical education.
                     </p>
@@ -511,6 +518,10 @@ Monthly Principal Portion = EMI - Monthly Interest Portion
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>

@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -72,7 +72,7 @@
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="description" content="Generate RFC 4122 compliant Version-4 Universally Unique Identifiers (UUID / GUID) in single or bulk batches using Web Crypto CSPRNG.">
     <meta name="keywords" content="uuid generator, guid generator, random uuid v4, bulk uuid generator">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://xestus.in/tools/developer/uuid-generator/">
     <link rel="manifest" href="../../../manifest.json">
 
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -349,7 +349,7 @@
             <div class="guide-content">
               The <strong>XESTUS UUID Generator</strong> produces RFC 4122 compliant <strong>Version-4 Universally Unique Identifiers (UUIDs)</strong> and Microsoft Globally Unique Identifiers (GUIDs).
 
-UUID v4 generation relies on cryptographically secure pseudorandom numbers. With 122 bits of pure entropy, the probability of generating a duplicate UUID is so infinitesimal ($1 	ext{ in } 2^{122}$) that collisions are practically impossible across distributed systems.
+UUID v4 generation relies on cryptographically secure pseudorandom numbers. With 122 bits of pure entropy, the probability of generating a duplicate UUID is so infinitesimal (roughly 1 in 5.3 undecillion, or 2^122) that collisions are practically impossible across distributed systems.
             </div>
           </div>
 
@@ -499,8 +499,8 @@ Where:
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -510,7 +510,8 @@ Where:
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -520,7 +521,7 @@ Where:
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -542,6 +543,74 @@ Where:
         });
       });
       if (window.lucide) lucide.createIcons();
+
+      // UUID v4 CSPRNG Generator Engine (RFC 4122)
+      const quantitySelect = document.getElementById('quantitySelect');
+      const chkUppercase = document.getElementById('chkUppercase');
+      const chkHyphens = document.getElementById('chkHyphens');
+      const chkBraces = document.getElementById('chkBraces');
+      const btnGenerate = document.getElementById('btnGenerate');
+      const btnCopy = document.getElementById('btnCopy');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const btnDownload = document.getElementById('btnDownload');
+      const uuidOutput = document.getElementById('uuidOutput');
+      const uuidCountStats = document.getElementById('uuidCountStats');
+      const statusBox = document.getElementById('statusBox');
+      const statusMsg = document.getElementById('statusMsg');
+
+      function makeUuidV4() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        const bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
+      }
+
+      function generateBatch() {
+        const count = Math.min(100, Math.max(1, parseInt(quantitySelect.value, 10) || 5));
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          let id = makeUuidV4();
+          if (!chkHyphens.checked) id = id.replace(/-/g, '');
+          if (chkUppercase.checked) id = id.toUpperCase();
+          if (chkBraces.checked) id = '{' + id + '}';
+          list.push(id);
+        }
+        uuidOutput.value = list.join('\n');
+        uuidCountStats.textContent = count + (count === 1 ? ' UUID generated' : ' UUIDs generated');
+        statusBox.className = 'tool-status-box show success';
+        statusMsg.textContent = 'Generated ' + count + ' cryptographically secure RFC 4122 UUID(s).';
+      }
+
+      btnGenerate.addEventListener('click', generateBatch);
+      [quantitySelect, chkUppercase, chkHyphens, chkBraces].forEach(el => {
+        el.addEventListener('change', generateBatch);
+      });
+
+      btnCopy.addEventListener('click', () => {
+        if (!uuidOutput.value) return;
+        navigator.clipboard.writeText(uuidOutput.value).then(() => {
+          if (copyBtnText) copyBtnText.textContent = 'Copied!';
+          setTimeout(() => { if (copyBtnText) copyBtnText.textContent = 'Copy All'; }, 2000);
+        });
+      });
+
+      btnDownload.addEventListener('click', () => {
+        if (!uuidOutput.value) return;
+        const blob = new Blob([uuidOutput.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'xestus-uuids-v4.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      generateBatch();
     });
   </script>
   

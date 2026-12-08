@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -459,7 +459,60 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">How Smart Image Compression Works Without Destroying Document Legibility</h2>
+<div class="guide-content">
+<p>Online exam portals, scholarship dashboards, and KYC verification pages routinely impose strict upper limits (such as 50 KB, 100 KB, or 200 KB) even though modern smartphone cameras produce 4 MB to 12 MB JPEG images. Naive quality crunching often makes roll numbers, marks, and signatures unreadable. Understanding how resolution scaling works alongside JPEG quantization delivers sharp files at less than 3% of the original disk footprint:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Chroma Subsampling &amp; DCT Quantization:</strong> JPEG compression discards subtle color variations the human eye rarely notices while preserving luminance sharpness around dark text and black-ink signatures.</li>
+<li><strong>Optimal Quality Window (0.65 – 0.85):</strong> Compressing a standard mark sheet or passport photo within the 65% to 82% quality slider typically cuts file weight by 70%–85% before visible block artifacts appear around printed numbers.</li>
+<li><strong>JPG vs PNG vs WebP Tradeoffs:</strong> Always choose <code>JPEG</code> for camera photographs and scanned color certificates (high compression ratio), reserve <code>PNG</code> strictly for sharp flat diagrams/logos requiring lossless sharp edges or transparent backgrounds, and select <code>WebP</code> when optimizing personal blogs for fast Core Web Vitals.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>Can compressing an already blurred image make text clearer?</strong> No—compression reduces byte size by simplifying frequency data. Always capture source document scans outdoors or under bright indirect white lighting at flat angles first, then compress safely inside your browser.</p>
+<p><strong>Are my Aadhaar or Mark Sheet scans saved after compression?</strong> Never. Compression uses the native HTML5 <code>canvas.toBlob()</code> API directly inside your browser tab memory and vanishes the moment you close the window.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Recommended File Size Brackets Across Indian Portals &amp; Web Workflows</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Balancing readability against tight upload byte limits is key when submitting documents online. Rather than guessing compression strength repeatedly, match your output to verified category targets:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Passport Portraits (20 KB – 50 KB):</strong> Ideal for WBPSC, SSC, Bank IBPS, and university exam portals. Start at Quality <code>0.78</code>; if weight still exceeds 50 KB, first resize dimensions down below 600 px rather than crushing quality below <code>0.40</code>.</li>
+<li><strong>Scanned ID Proofs &amp; Certificates (80 KB – 200 KB):</strong> Land deeds, Aadhaar front-back scans, and income certificates carry fine registration numbers. Keep text crisp around 1000 px–1400 px width and <code>0.72 – 0.85</code> quality so inspectors read every seal cleanly.</li>
+<li><strong>Blog &amp; E-Commerce Product Images (60 KB – 150 KB WebP):</strong> Compressing hero thumbnails cleanly improves Google Core Web Vitals Largest Contentful Paint (LCP) noticeably on 4G mobile devices.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;"><strong>Zero-Trace Guarantee:</strong> Close the browser tab and temporary object URLs are instantly freed by your operating system with zero remote server logs.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Pre-Upload Quality Checklist for Mobile Scanners</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Before exporting final JPEG outputs for scholarships or exam uploads, inspect compressed previews at 100% zoom to confirm Aadhaar QR modules, application roll numbers, and inked signatures remain sharp and dark. If text begins graying at very tight KB targets (under 30 KB), scale pixel resolution down moderately first (for example 800 px width) before lowering quality below 0.65—this preserves edge crispness dramatically better than extreme low-quality JPEG quantization alone.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Tip on Transparent PNG Logos:</strong> Note that compressing transparent icons as JPEG automatically fills transparent background regions white; preserve transparent alpha edges strictly inside PNG/WebP formats when preparing UI badges or digital letterheads cleanly.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Why Chrome/Edge Mobile Rendering Excels:</strong> Modern hardware-accelerated smartphone canvases resample megapixel captures down cleanly under strict exam KB limits within under half a second offline without eating precious 4G/5G mobile data quotas.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -482,8 +535,8 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -493,7 +546,8 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -503,7 +557,7 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -189,18 +189,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -489,7 +489,55 @@ This decoder breaks down any standard compact JWT into its three constituent seg
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">JSON Web Token (JWT) Structure (<code>Header.Payload.Signature</code>) &amp; Security Best Practices</h2>
+<div class="guide-content">
+<p>JSON Web Tokens carry compact, URL-safe authentication claims between web clients, OAuth2 identity providers, and stateless API microservices. Each token contains three Base64Url-encoded segments separated strictly by two dots (<code>.</code>):</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>1. Header:</strong> Identifies signing algorithm (<code>HS256</code>, <code>RS256</code>, <code>ES256</code>) and token type (<code>JWT</code>).</li>
+<li><strong>2. Payload Claims:</strong> Holds user metadata alongside standard registered time/identity claims including <code>sub</code> (Subject ID), <code>iss</code> (Issuer), <code>iat</code> (Issued At Unix timestamp), and critical <code>exp</code> (Expiration timestamp).</li>
+<li><strong>3. Cryptographic Signature:</strong> Computed over encoded Header + Payload using the server's secret key or private RSA/ECDSA key so attackers cannot forge tampered admin roles undetected.</li>
+</ul>
+<h3>Never Paste Production JWTs Onto Server-Logged Decoders</h3>
+<p>Remember: JWT Payload segments are merely Base64Url encoded—NOT encrypted! And pasting live production tokens onto server-side debugging websites risks handing session tokens to third-party access logs. Inspect tokens strictly offline inside XESTUS client-side browser memory, and never decode secrets in shared screen-recordings.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Troubleshooting Common JWT Validation Errors (exp, nbf, Clock Skew &amp; alg:none)</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:12px;">
+Authentication failures (401 Unauthorized) in single-page React/Next.js frontends and mobile apps almost always trace back to stale or mismatched JWT payload claims:
+</p>
+<ul style="line-height:1.85; padding-left:20px; margin:0 0 12px;">
+<li><strong>Token Expiration (exp) &amp; System Clock Drift:</strong> Unix timestamps inside JWTs count seconds since Jan 1, 1970 UTC (not milliseconds!). Inspect the decoded human-readable expiration timestamp cleanly to spot expired access tokens or local container clock skew immediately.</li>
+<li><strong>Audience (aud) &amp; Issuer (iss) Mismatches:</strong> Staging microservices often reject tokens minted by development OAuth tenants when strict aud URL validation enforces exact trailing-slash matches.</li>
+<li><strong>Never Trust Unsigned (alg: "none") Tokens in Backend Middleware:</strong> Always verify signatures server-side using pinned explicit verification algorithms (HS256 or RS256) rather than blindly trusting whatever alg header a client supplies.</li>
+</ul>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">All Base64Url decoding happens locally in your browser without sending sensitive bearer headers across third-party servers.</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Access Token vs Refresh Token Lifetimes:</strong> Best security architecture keeps stateless JWT access tokens intentionally short-lived (5 to 15 minutes) inside memory while rotating HttpOnly SameSite-Strict refresh tokens securely server-side. Whenever debugging 403 Forbidden permission failures inside API gateways, inspect both the decoded scope / roles claim array and exp timestamp locally inside XESTUS without sending live user sessions across third-party web endpoints.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">
+<strong>Signature Checking Clarification:</strong> Decoding reveals readable Header and Payload JSON; cryptographic verification always requires your backend's secret or JWKS public key.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Handling Nested Microservice Roles Cleanly:</strong> Modern IAM systems (Keycloak, Auth0, Firebase Auth, Cognito) embed nested permission claims (<code>realm_access.roles</code>, <code>org_id</code>, <code>email_verified</code>) directly inside decoded payloads—inspecting claims cleanly saves hours when wiring role-based route guards.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Debugging Clock Skew Across Containers:</strong> Whenever deploying microservices across Docker containers or serverless workers, allow a small 30-second <code>clockTolerance</code> leeway cleanly during signature verification so minor NTP time drift never triggers spurious logout waves for active web visitors.</p>
+<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Pair token inspection cleanly with strict server-side key verification and HTTPS transport so session tokens remain protected against replay attacks or accidental leakage across public Wi-Fi routers.</p>
+<p data-xestus-last4b="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Bookmark this local decoder cleanly for fast OAuth2 PKCE token inspection, claim expiry checks, and staging API troubleshooting offline anytime.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -512,8 +560,8 @@ This decoder breaks down any standard compact JWT into its three constituent seg
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -523,7 +571,8 @@ This decoder breaks down any standard compact JWT into its three constituent seg
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -533,7 +582,7 @@ This decoder breaks down any standard compact JWT into its three constituent seg
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -561,27 +610,7 @@ This decoder breaks down any standard compact JWT into its three constituent seg
   
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Tool-specific Functional Logic
-      window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EF3ZRR55YY');
-
-document.addEventListener("DOMContentLoaded", () => {
-            
-                document.addEventListener("click", (e) => {
-                    if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open");
-                });
-            }
-
-            themeOpts.forEach(opt => {
-                opt.addEventListener("click", () => {
-                    setTheme(opt.getAttribute("data-theme"));
-                    if (themeSwitcher) themeSwitcher.classList.remove("is-open");
-                });
-            });
-
+    document.addEventListener("DOMContentLoaded", () => {
             // JWT Logic
             const jwtInput = document.getElementById("jwtInput");
             const jwtOutputBox = document.getElementById("jwtOutputBox");
@@ -691,7 +720,6 @@ document.addEventListener("DOMContentLoaded", () => {
             jwtInput.addEventListener("input", () => {
                 tokenStats.textContent = `${jwtInput.value.length} chars`;
             });
-        });
     });
   </script>
 

@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -83,7 +83,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="blog.min.css?v=1.0.1">
 
     <!-- Schema.org CollectionPage & BreadcrumbList -->
@@ -134,22 +134,16 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="../tools/index.html" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
 
-                <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../index.html#lab" class="nav-link">Innovation Lab</a></li>
-                <li class="mobile-nav-item"><a href="../tools/index.html" class="nav-link">Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../tools/" class="nav-link">Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="index.html" class="nav-link active">Articles &amp; Guides</a></li>
                 <li class="mobile-nav-item"><a href="../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -212,7 +206,8 @@
 
             <!-- Filter Categories -->
             <div class="blog-filters" role="tablist">
-                <button type="button" class="blog-filter-btn active" data-filter="all"><i data-lucide="layers"></i> All Articles</button>
+                <button type="button" class="blog-filter-btn active" data-filter="all"><i data-lucide="layers"></i> All Articles (11)</button>
+                <button type="button" class="blog-filter-btn" data-filter="citizen"><i data-lucide="landmark"></i> Citizen Guides &amp; Safety</button>
                 <button type="button" class="blog-filter-btn" data-filter="privacy"><i data-lucide="shield-check"></i> Security &amp; Privacy</button>
                 <button type="button" class="blog-filter-btn" data-filter="finance"><i data-lucide="calculator"></i> Calculators &amp; Finance</button>
                 <button type="button" class="blog-filter-btn" data-filter="ai"><i data-lucide="bot"></i> AI &amp; Architecture</button>
@@ -221,6 +216,138 @@
 
             <!-- Articles Grid -->
             <div class="blog-grid" id="blogGrid">
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="wb-bharsha-prakalpa-gazette-verification-guide/" style="text-decoration:none; color:inherit;">WB BHARSHA Scheme (Gazette 1277/DYS/1S-03/2026): Official Domain, BDO Re-Verification & Scam Alert</a>
+                        </h2>
+                        <p class="blog-card-excerpt">Clear breakdown of the Nov 25 Gazette 1277/DYS/1S-03/2026 rules, why Dec 5 BDO camps cover past beneficiaries only, and how to spot private .co.in traps.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="wb-bharsha-prakalpa-gazette-verification-guide/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="npci-aadhaar-dbt-seeding-status-fix-guide/" style="text-decoration:none; color:inherit;">Why Welfare Payments Get Stuck: How NPCI Aadhaar DBT Mapping Works & How to Fix It</a>
+                        </h2>
+                        <p class="blog-card-excerpt">Learn why linking Aadhaar only for bank KYC differs from active NPCI DBT seeding, and how to restore blocked government benefit transfers.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="npci-aadhaar-dbt-seeding-status-fix-guide/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="banglarbhumi-khatian-plot-search-errors-guide/" style="text-decoration:none; color:inherit;">How to Search West Bengal Land Records (BanglarBhumi) Without Errors & Understand RS/LR Khatian</a>
+                        </h2>
+                        <p class="blog-card-excerpt">Fix common District/Block/Mouza lookup failures on banglarbhumi.gov.in and convert Bigha, Katha, and Satak accurately.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="banglarbhumi-khatian-plot-search-errors-guide/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="ssc-wbpsc-photo-signature-dpi-kb-guide/" style="text-decoration:none; color:inherit;">How to Prepare Rejection-Proof Photos (20–50KB) & White Signatures for Govt Exam Forms</a>
+                        </h2>
+                        <p class="blog-card-excerpt">Exact dimension tables, lighting fixes for dull paper signatures, and offline browser resizing rules for WBPSC, SSC, and RRB candidates.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="ssc-wbpsc-photo-signature-dpi-kb-guide/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="wb-hospital-online-opd-abha-scan-share-guide/" style="text-decoration:none; color:inherit;">How to Book West Bengal Govt Hospital OPD Tickets Online (WB HMIS, ORS & ABHA Scan & Share)</a>
+                        </h2>
+                        <p class="blog-card-excerpt">Administrative portal navigation steps to book West Bengal state and central hospital OPD tickets beforehand and avoid dawn counter queues.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="wb-hospital-online-opd-abha-scan-share-guide/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-category="citizen">
+                    <div>
+                        <div class="blog-card-meta">
+                            <span class="blog-badge">Citizen Guides & Safety</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                        </div>
+                        <h2 class="blog-card-title">
+                            <a href="fake-govt-scheme-website-scam-prevention/" style="text-decoration:none; color:inherit;">Spot Fake Govt Scheme Websites & APK Frauds Immediately: Complete Citizen Cyber Defense Guide</a>
+                        </h2>
+                        <p class="blog-card-excerpt">A clear 5-point visual verification checklist separating legitimate .gov.in portals from dangerous phishing traps, plus instant reporting channels.</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <div class="blog-author">
+                            <img src="../assets/images/xestus-logo.png" alt="Sudip Khatua" class="blog-author-img">
+                            <span class="blog-author-name">Sudip Khatua</span>
+                        </div>
+                        <a href="fake-govt-scheme-website-scam-prevention/" class="blog-card-cta">
+                            Read Guide <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                        </a>
+                    </div>
+                </article>
                 <!-- Article 1: Privacy & Zero Upload -->
                 <article class="blog-card" data-category="privacy">
                     <div>
@@ -408,7 +535,26 @@
                 </p>
             </div>
         </div>
+    
+        <div data-xestus-blog-hub-ext="1" style="margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-secondary); line-height: 1.8; font-size: 14.5px;">
+            <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 10px;">How to Use the XESTUS Knowledge Hub Effectively</h3>
+            <p style="margin-bottom: 12px;">
+                Our publication spans two tightly integrated practical pillars: <strong>Citizen Literacy &amp; Public Safety Guides</strong> (covering West Bengal Digital Seva steps, NPCI Aadhaar DBT mapping fixes, BanglarBhumi land measurement conversion, WB hospital OPD portal booking, and anti-phishing education against misleading .co.in blogs) alongside <strong>Transparent Web &amp; Financial Engineering Deep-Dives</strong> (documenting exact EMI reducing-balance formulas, Base64/SHA-256 cryptography, Core Web Vitals optimizations, and zero-upload HTML5 Canvas privacy).
+            </p>
+            <p style="margin-bottom: 0;">
+                Every written guide links straight to corresponding zero-upload browser utilities—letting students, cyber cafes, and everyday readers apply insights safely on their own devices within seconds. Spot an outdated circular or want to request a new tutorial? Contact founder Sudip Khatua cleanly through our <a href="../contact.html" style="color: var(--cyan-bright);">Editorial Correction Desk</a>.
+            </p>
+        </div>
     </section>
+<section data-xestus-bloghub-deep="5c" style="max-width:1100px; margin:20px auto 40px; padding:24px; background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:16px; color:var(--text-secondary); line-height:1.8;">
+            <h3 style="color:#fff; margin-bottom:10px;">Editorial Verification Schedule &amp; Reader Privacy Pledge</h3>
+            <p style="margin-bottom:10px;">
+                Every citizen tutorial and technical guide listed above is reviewed regularly against updated statutory portals, banking rules, and browser security specifications. We never aggregate copied snippets or publish sensational rumor headlines—when a scheme timeline remains pending official activation (such as post-gazette enrollment cycles), XESTUS explicitly documents the exact circular reference alongside protective anti-scam verification steps.
+            </p>
+            <p style="margin:0;">
+                Readers exploring articles on mobile networks receive clean static HTML markup with zero paywalls, zero mandatory newsletter sign-ups, and optional three-theme typography (Day, Night, Eye Protect) stored purely in local browser memory.
+            </p>
+        </section>
 </main>
 
     <!-- Footer -->
@@ -428,6 +574,10 @@
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../terms.html" class="legal-link-btn">Terms of Service</a>

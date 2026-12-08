@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -727,13 +727,68 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Writing an Effective Job Resume vs Government Contractual Bio-Data (EN/BN)</h2>
+<div class="guide-content">
+<p>Freshers, contractual exam candidates, and private-sector job seekers in West Bengal often mix up standard <strong>Corporate ATS Resumes</strong> with structured <strong>Government / BSK / Panchayat Bio-Data Forms</strong>. Using the wrong format wastes key space or misses mandatory legal declarations required during walk-in interviews and verification camps.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>When to Choose Government Bio-Data Mode:</strong> District contractual recruitments, Data Entry Operator (DEO) walk-ins, Asha/Anganwadi applications, and college verifications expect explicit structured rows covering Father's/Spouse's Name, Date of Birth, Category, Permanent Address, Academic Table (Madhyamik, HS, Graduation Board/Year/%), and a formal signed <em>Declaration</em> alongside your passport photograph.</li>
+<li><strong>When to Choose Clean Corporate Resume Mode:</strong> Private IT, sales, banking, and campus placement roles prioritize concise Career Summary, measurable work/project bullet points, quantified technical skills, and clean ATS-readable single-column text without unnecessary personal marital/caste details.</li>
+<li><strong>Bilingual Bengali Support &amp; Local Autosave:</strong> Switch cleanly between English and Bengali labels (`btnLangBn`) for local verification desks, while your typed draft stays safely autosaved inside local browser storage with zero cloud account required.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>How do I save the finished bio-data cleanly as a sharp A4 PDF?</strong> Click <strong>Print / Download A4 PDF</strong>, choose <em>Save as PDF</em> as destination in your browser print dialog, set Paper Size to <strong>A4</strong> and Margins to <strong>None / Default</strong> (disable Headers &amp; Footers), and save cleanly.</p>
+<p><strong>Does XESTUS store my personal address or phone number?</strong> Never—all form inputs stay exclusively inside your local browser memory.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Step-by-Step Section Checklist &amp; Interview Readiness Guide</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Hiring managers and government verification officers typically scan a bio-data or CV in under 15 seconds. Formatting clarity separates shortlisted candidates from cluttered rejections:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Consistent Reverse-Chronological Education:</strong> List your highest completed qualification first (Graduation / Master's), followed cleanly by Higher Secondary (12th / HS) and Secondary (Madhyamik / 10th) alongside exact passing years, board/university names, and accurate percentage marks.</li>
+<li><strong>Verifiable Computer &amp; Language Skills:</strong> Specify practical workplace competencies accurately—such as MS Excel formulas, Tally Prime billing, English/Bengali typing speeds (WPM), HTML/Python coding, or customer service fluency—rather than generic buzzwords.</li>
+<li><strong>Formal Photograph &amp; Declaration Block:</strong> Switching into Govt Bio-Data mode adds the statutory age, category, father/guardian, and signed Declaration table required across Panchayat, BSK, DEO, and contractual district boards in West Bengal.</li>
+<li><strong>Export Clean Single-Page or Two-Page PDFs:</strong> Avoid overflowing just 2 lines onto a nearly blank third page; adjust objective wording slightly so everything sits balanced inside clean A4 borders.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Your profile details stay saved locally inside <code>localStorage</code> so returning later to update a phone number or latest qualification takes seconds without re-typing everything.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Proofreading Tips Before Sending or Printing</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Verify phone numbers, email spelling, passing years, and board abbreviations (WBBSE / WBCHSE / MAKAUT / CU) twice before exporting your A4 PDF—small typo mistakes on contact details are the #1 reason qualified candidates miss interview calls. Also keep a neat studio passport photo uploaded inside Govt Bio-Data mode cleanly matching formal interview dress code.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>File Naming Standard:</strong> Name exported PDFs cleanly using FirstName-LastName-Resume-2026.pdf instead of generic document(1).pdf so recruiters and district HR panels locate your bio-data immediately inside download folders.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Keeping Bio-Data Up to Date Semester by Semester:</strong> Update internship completions, new skill certifications, and fresh contact details cleanly anytime—saved local browser drafts preserve your progress until you click Clear All or print fresh A4 sheets.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
         <div class="footer-container">
             <p>&copy; 2026 XESTUS. Engineered with precision for privacy, productivity, and essential digital empowerment.</p>
             <p><a href="../../../">Home</a> • <a href="../../">Tools Hub</a> • <a href="../../../index.html#digital-services">Digital Seva</a> • <a href="../../../privacy-policy.html">Privacy</a></p>
+            <p style="margin-top: 8px; font-size: 13px;"><a href="../../../about.html">About Us</a> • <a href="../../../contact.html">Contact Us</a> • <a href="../../../privacy-policy.html">Privacy Policy</a> • <a href="../../../terms.html">Terms</a> • <a href="../../../disclaimer.html">Disclaimer</a></p>
         </div>
     </footer>
 

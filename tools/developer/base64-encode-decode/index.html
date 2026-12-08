@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -197,18 +197,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -520,7 +520,45 @@ Unlike online tools that upload your text or credentials to a remote server, XES
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Inside Radix-64 Encoding: Why Base64 Grows Payload Size by ~33% &amp; UTF-8 Pitfalls</h2>
+<div class="guide-content">
+<p>Base64 converts raw arbitrary binary bytes into a safe 64-character ASCII alphabet (<code>A–Z</code>, <code>a–z</code>, <code>0–9</code>, <code>+</code>, '/') padded cleanly with '=' characters so binary data survives JSON payloads, HTTP Authorization headers, HTML Data URLs, and email MIME attachments without character corruption.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Why File Size Expands by 33%:</strong> Every group of <code>3</code> raw 8-bit bytes (<code>24 bits</code>) splits mathematically into <code>4</code> printable 6-bit Base64 symbols (<code>4 × 6 = 24 bits</code>). Therefore encoded Base64 text consistently measures ~33.3% larger than original raw binary data—important to remember before embedding large PNG photos inside Data URIs!</li>
+<li><strong>Handling Non-ASCII Bengali/Hindi/Emoji Characters:</strong> Legacy browser <code>btoa()</code> throws <code>InvalidCharacterError</code> on multi-byte Unicode text (<code>বাংলা</code>, <code>हिन्दी</code>). Our utility converts Unicode cleanly through <code>TextEncoder UTF-8</code> streams first so multilingual strings encode and decode flawlessly every time.</li>
+<li><strong>Base64 is NOT Encryption:</strong> Anyone can reverse Base64 back to readable plain text instantaneously. Never rely on Base64 alone to hide passwords, Aadhaar IDs, or private API keys.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Base64URL Variant (-_) vs Standard Base64 (+/) in Web APIs &amp; Cookies</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+When passing tokens inside URL query parameters or HTTP cookies, standard Base64 symbols +, /, and padding = clash with URL query delimiters unless percent-encoded (%2B, %2F, %3D). That is why OAuth2, PKCE code verifiers, and JWT tokens adopt the <strong>Base64URL (RFC 4648 §5)</strong> alphabet, replacing + cleanly with -, / with _, and trimming optional = padding.
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Always inspect decoded payloads offline inside client-side browser tabs so debug API keys, user IDs, or Bengali/Hindi webhook test payloads never enter external server logs.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Debugging Webhooks &amp; HTTP Basic Auth Safely:</strong> HTTP Basic Authentication headers combine username:password encoded into Base64 after the Basic  prefix. During API staging tests, verify whitespace and trailing newline trimming carefully (\n inside an un-trimmed terminal copy flips output suffix bytes completely!). Running conversions directly inside local browser tabs keeps internal test credentials strictly off third-party logging tools.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Troubleshooting Corrupt Padded Strings:</strong> Base64 byte length must remain divisible by four; missing trailing <code>=</code> characters or pasted terminal line breaks (<code>\n</code>) trigger invalid padding exceptions inside strict decoders, which our whitespace sanitizer repairs smoothly offline.</p>
+<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Testing Tip:</strong> Remember JSON REST endpoints accepting raw file uploads typically prefer multipart binary payloads over Base64 strings wherever bandwidth efficiency matters on 3G/4G connections, reserving inline Base64 primarily for small icons and OAuth tokens.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -543,8 +581,8 @@ Unlike online tools that upload your text or credentials to a remote server, XES
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -554,7 +592,8 @@ Unlike online tools that upload your text or credentials to a remote server, XES
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -564,7 +603,7 @@ Unlike online tools that upload your text or credentials to a remote server, XES
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     
@@ -586,6 +625,115 @@ Unlike online tools that upload your text or credentials to a remote server, XES
         });
       });
       if (window.lucide) lucide.createIcons();
+
+      // Base64 Encoder & Decoder Engine (100% Client-Side UTF-8 & URL-Safe)
+      const baseInput = document.getElementById('baseInput');
+      const baseOutput = document.getElementById('baseOutput');
+      const chkUrlSafe = document.getElementById('chkUrlSafe');
+      const btnEncode = document.getElementById('btnEncode');
+      const btnDecode = document.getElementById('btnDecode');
+      const btnCopy = document.getElementById('btnCopy');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const btnDownload = document.getElementById('btnDownload');
+      const btnClear = document.getElementById('btnClear');
+      const inputStats = document.getElementById('inputStats');
+      const outputStats = document.getElementById('outputStats');
+      const statusBox = document.getElementById('statusBox');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusMsg = document.getElementById('statusMsg');
+
+      function updateStats() {
+        inputStats.textContent = baseInput.value.length + ' chars • ' + new Blob([baseInput.value]).size + ' bytes';
+        outputStats.textContent = baseOutput.value.length + ' chars • ' + new Blob([baseOutput.value]).size + ' bytes';
+      }
+
+      function setStatus(msg, type) {
+        statusBox.className = 'tool-status-box show ' + (type || 'success');
+        statusMsg.textContent = msg;
+        if (statusIcon) {
+          statusIcon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle');
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        let b64 = btoa(bin);
+        if (chkUrlSafe && chkUrlSafe.checked) {
+          b64 = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        return b64;
+      }
+
+      function base64ToUtf8(b64) {
+        let clean = b64.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+        while (clean.length % 4 !== 0) clean += '=';
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      }
+
+      btnEncode.addEventListener('click', () => {
+        if (!baseInput.value) {
+          setStatus('Enter text or data to encode first.', 'error');
+          return;
+        }
+        try {
+          baseOutput.value = utf8ToBase64(baseInput.value);
+          updateStats();
+          setStatus(chkUrlSafe.checked ? 'Encoded to URL-Safe Base64.' : 'Encoded to standard Base64 (UTF-8).', 'success');
+        } catch (err) {
+          setStatus('Encoding failed: ' + err.message, 'error');
+        }
+      });
+
+      btnDecode.addEventListener('click', () => {
+        if (!baseInput.value.trim()) {
+          setStatus('Paste a valid Base64 string to decode.', 'error');
+          return;
+        }
+        try {
+          baseOutput.value = base64ToUtf8(baseInput.value.trim());
+          updateStats();
+          setStatus('Decoded Base64 back to UTF-8 text.', 'success');
+        } catch (err) {
+          setStatus('Invalid Base64 string: check padding or illegal characters.', 'error');
+        }
+      });
+
+      btnCopy.addEventListener('click', () => {
+        if (!baseOutput.value) return;
+        navigator.clipboard.writeText(baseOutput.value).then(() => {
+          if (copyBtnText) copyBtnText.textContent = 'Copied!';
+          setStatus('Copied output to clipboard.', 'success');
+          setTimeout(() => { if (copyBtnText) copyBtnText.textContent = 'Copy Output'; }, 2000);
+        });
+      });
+
+      btnDownload.addEventListener('click', () => {
+        if (!baseOutput.value) return;
+        const blob = new Blob([baseOutput.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'xestus-base64-output.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnClear.addEventListener('click', () => {
+        baseInput.value = '';
+        baseOutput.value = '';
+        statusBox.className = 'tool-status-box';
+        statusMsg.textContent = 'Ready';
+        updateStats();
+      });
+
+      baseInput.addEventListener('input', updateStats);
+      updateStats();
     });
   </script>
   

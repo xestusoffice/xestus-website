@@ -157,60 +157,6 @@
         <priority>0.95</priority>
     </url>
     <url>
-        <loc>https://xestus.in/tools/calculators/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/office/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/image/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/pdf/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/student/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/security/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/ai/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/productivity/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.90</priority>
-    </url>
-    <url>
         <loc>https://xestus.in/tools/calculators/age-calculator/</loc>
         <lastmod>2026-10-12</lastmod>
         <changefreq>weekly</changefreq>
@@ -301,12 +247,6 @@
         <priority>0.85</priority>
     </url>
     <url>
-        <loc>https://xestus.in/tools/developer/json-validator/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
         <loc>https://xestus.in/tools/developer/jwt-decoder/</loc>
         <lastmod>2026-10-12</lastmod>
         <changefreq>weekly</changefreq>
@@ -314,36 +254,6 @@
     </url>
     <url>
         <loc>https://xestus.in/tools/developer/password-generator/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/regex-tester/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/text-diff/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/timestamp-converter/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/url-encode-decode/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/developer/uuid-generator/</loc>
         <lastmod>2026-10-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
@@ -362,18 +272,6 @@
     </url>
     <url>
         <loc>https://xestus.in/tools/image/jpg-to-png/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/office/case-converter/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/office/character-counter/</loc>
         <lastmod>2026-10-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
@@ -416,18 +314,6 @@
     </url>
     <url>
         <loc>https://xestus.in/tools/student/cgpa-calculator/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/student/pomodoro-timer/</loc>
-        <lastmod>2026-10-12</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.85</priority>
-    </url>
-    <url>
-        <loc>https://xestus.in/tools/student/stopwatch/</loc>
         <lastmod>2026-10-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
@@ -487,4 +373,46 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+    <url>
+        <loc>https://xestus.in/blog/wb-bharsha-prakalpa-gazette-verification-guide/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/blog/npci-aadhaar-dbt-seeding-status-fix-guide/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/blog/banglarbhumi-khatian-plot-search-errors-guide/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/blog/ssc-wbpsc-photo-signature-dpi-kb-guide/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/blog/wb-hospital-online-opd-abha-scan-share-guide/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/blog/fake-govt-scheme-website-scam-prevention/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    <url>
+        <loc>https://xestus.in/tools/student/omr-practice/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.90</priority>
+    </url>
 </urlset>

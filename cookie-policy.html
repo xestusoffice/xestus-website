@@ -12,8 +12,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -91,7 +91,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="style.min.css?v=4.8.0">
+    <link rel="stylesheet" href="style.min.css?v=4.9.0">
 
     <!-- Schema.org WebPage JSON-LD -->
     <script type="application/ld+json">
@@ -116,22 +116,21 @@
 
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="about.html" class="nav-link ">About</a></li>
                 <li class="desktop-nav-item"><a href="contact.html" class="nav-link ">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="index.html#lab" class="nav-link">Innovation Lab</a></li>
-                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Tools Directory</a></li>
-                <li class="mobile-nav-item"><a href="about.html" class="nav-link">About</a></li>
-                <li class="mobile-nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="nav-link ">About Us</a></li>
+                <li class="mobile-nav-item"><a href="contact.html" class="nav-link ">Contact Us</a></li>
+                <li class="mobile-nav-item"><a href="disclaimer.html" class="nav-link ">Disclaimer</a></li>
 
                 <!-- Mobile Theme Selector Strip -->
                 <li class="mobile-theme-strip" aria-label="Select Theme Mode">
@@ -250,7 +249,19 @@
             </div>
 
             <div class="policy-section">
-                <h2><i data-lucide="sliders"></i> 3. How to Manage and Revoke Your Cookie Consent</h2>
+                <h2><i data-lucide="shield"></i> 3. How to Disable Cookies in Major Browsers &amp; Ad Settings</h2>
+                <p>
+                    Beyond our built-in Consent Mode v2 controls below, every modern browser lets you view, restrict, or delete stored cookies at any time. Clearing browser cookies will reset site preferences including saved theme selection and consent choices:
+                </p>
+                <ul>
+                    <li><strong>Google Chrome &amp; Microsoft Edge:</strong> Open <em>Settings → Privacy and security → Third-party cookies / Site data</em> to block or clear stored site cookies.</li>
+                    <li><strong>Mozilla Firefox:</strong> Open <em>Settings → Privacy &amp; Security → Cookies and Site Data</em> and choose Standard, Strict, or Custom tracking protection.</li>
+                    <li><strong>Google Ads Personalization Opt-Out:</strong> Visitors worldwide can opt out of personalized advertising across Google properties via <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan-bright);">Google My Ad Center / Ad Settings</a>.</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="sliders"></i> 4. Manage XESTUS Consent Preferences Directly</h2>
                 <p>
                     You have complete authority over your cookie preferences on XESTUS:
                 </p>
@@ -299,21 +310,25 @@
                         <img src="assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
                 <div class="footer-copyright">
-                    <p>© 2026 XESTUS. All Rights Reserved.</p>
+                    <p>© 2026 XESTUS. All Rights Reserved. Independent Informational Portal.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="terms.html" class="legal-link-btn">Terms of Service</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="disclaimer.html" class="legal-link-btn">Disclaimer</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
-                    <a href="cookie-policy.html" class="legal-link-btn" style="color:var(--cyan-bright);font-weight:600;">Cookie Policy</a>
+                    <a href="cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
                 </div>
                 <div class="footer-back-to-top">
                     <a href="index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← Back to Home</a>
@@ -368,6 +383,6 @@
         });
     </script>
     <script src="js/security-shield.min.js?v=4.1.0"></script>
-    <script src="js/nav-core.min.js?v=4.1.0"></script>
+    <script src="js/nav-core.min.js?v=4.9.0"></script>
 </body>
 </html>

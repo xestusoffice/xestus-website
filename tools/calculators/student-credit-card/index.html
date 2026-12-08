@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
 
     <style>
@@ -587,7 +587,44 @@
             </div>
         </div>
 
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">West Bengal Student Credit Card (WBSCC) Interest, Moratorium &amp; Repayment Guide</h2>
+<div class="guide-content">
+<p>Launched by the Higher Education Department, Government of West Bengal (<code>wbscc.wb.gov.in</code>), the <strong>Student Credit Card Scheme</strong> empowers Bengal residents studying Class 10 onwards (including undergraduate, postgraduate, engineering, medical, and competitive coaching courses in India or abroad) to avail collateral-free education loans up to <strong>₹10,00,000</strong>.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Subsidized 4% Simple Annual Interest Rate:</strong> Students bear an effective subsidized interest rate of just <code>4% per annum</code> thanks to state government interest subvention support. Moreover, paying full due interest proactively during the study period qualifies for an extra <strong>1% interest concession</strong> (dropping net rate toward 3% effectively!).</li>
+<li><strong>Moratorium Period Advantage:</strong> Repayments do not force financial strain while sitting in classrooms—eligible loans include a study-period moratorium plus one additional year after course completion (up to 15 years total repayment tenure depending on sanction schedule).</li>
+<li><strong>Eligible Expenses Covered:</strong> Institution tuition fees, hostel charges, prescribed textbooks, laptops/equipment, and approved living expenses up to ₹10 Lakh cumulative cap.</li>
+</ul>
+<h3>Application Verification Tip</h3>
+<p>Ensure your co-borrower PAN, Aadhaar, admission fee demand letter, and Domicile proofs (10+ years West Bengal residence) match accurately before submitting online via statutory <code>wbscc.wb.gov.in</code>. Use XESTUS purely to estimate future EMIs offline before bank sanction.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Bank Sanction Checklist &amp; Zero-Processing-Fee Tips</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+Wait before signing bank disbursement papers: keep your institution's official Fee Structure Letter (printed on college letterhead showing registration/bank mandate details), Student PAN, Co-borrower (Parent/Legal Guardian) Aadhaar &amp; PAN, and residential domicile proof ready. Loans up to ₹4,00,000 normally sanction smoothly without collateral, while West Bengal's state subvention support keeps your effective annual burden near 4% (and 3% if due interest during the study moratorium is serviced proactively).
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Use the amortization rows above to test how repaying across 5 years vs 10 years alters total cumulative interest once your post-study employment begins.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Post-Approval Banking Tip:</strong> Keep receipts of all approved academic tuition transfers neatly filed; banks release subsequent semester fees directly to the recognized college/institute account rather than cash withdrawals, ensuring seamless compliance until final course completion.
+</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Amortization / Year-by-Year Schedule Section -->
     <section style="max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;">
@@ -829,10 +866,12 @@
                 <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
                 <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
-            <div style="display: flex; gap: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                <a href="../../../about.html" style="color: #94a3b8; text-decoration: none;">About Us</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
                 <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
                 <a href="../../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
-                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+                <a href="../../../disclaimer.html" style="color: #94a3b8; text-decoration: none;">Disclaimer</a>
             </div>
         </div>
     </footer>

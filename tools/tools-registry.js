@@ -548,6 +548,28 @@ window.XESTUS_TOOLS_REGISTRY = {
               "age-calculator",
               "cgpa-calculator"
         ]
+  },
+  {
+        "slug": "omr-practice",
+        "title": "Digital OMR Practice Sheet & Exam Timer",
+        "category": "student",
+        "icon": "check-circle",
+        "badge": "🎯 Exam Mock",
+        "description": "Practice offline mock tests on an interactive A/B/C/D OMR bubble sheet with a live exam countdown timer and instant negative-marking score evaluation.",
+        "keywords": [
+              "digital omr sheet",
+              "online omr practice timer",
+              "wbpsc mock omr",
+              "ssc omr practice",
+              "neet omr timer",
+              "negative marking scorer"
+        ],
+        "url": "/tools/student/omr-practice/",
+        "related": [
+              "age-calculator",
+              "cgpa-calculator",
+              "image-resizer"
+        ]
   }
   ]
 };

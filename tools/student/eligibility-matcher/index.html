@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
 
     <style>
@@ -397,7 +397,33 @@
             </div>
         </div>
 
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">How Age Cutoffs, Category Relaxations &amp; Educational Tiers Determine Exam Eligibility</h2>
+<div class="guide-content">
+<p>Students graduating from schools and colleges across West Bengal often miss dozens of suitable central and state opportunities simply because official PDF notifications express age rules in confusing cutoff dates (such as *"not born earlier than 02.01.1999"* or *"upper age limit as on 01.01.2026"*). Understanding the three baseline filters eliminates guesswork:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>1. Qualification Mapping:</strong> Central and State exams segment sharply across <strong>10th Pass (Madhyamik)</strong> for MTS/GD/Group-D, <strong>12th Pass (HS)</strong> for Clerkship/CHSL/Constable, and <strong>Any Graduate</strong> for WBCS/CGL/IBPS/SI—plus specialized ITI/Diploma tracks for Technician &amp; Apprentice drives.</li>
+<li><strong>2. Standard Category Upper-Age Relaxations:</strong> While General/Unreserved ceilings typically range between 27 and 40 years depending on the commission, statutory upper-age relaxations generally grant <strong>+3 years for OBC (OBC-A / OBC-B in WB state exams; OBC-NCL in Central exams)</strong> and <strong>+5 years for SC / ST candidates</strong>, subject strictly to valid category certificates issued prior to form closing.</li>
+<li><strong>3. Women &amp; EWS Reservation Nuances:</strong> Several state welfare schemes prioritize women applicants (25–60 years under Lakshmir Bhandar) and economically weaker certificates (valid financial-year Income &amp; Asset Certificate for EWS).</li>
+</ul>
+<h3>Verify Before Applying</h3>
+<p>After shortlisting matching categories above, verify exact birth-date cutoff math using our <a href="../../calculators/age-calculator/" style="color: var(--cyan-bright, #38bdf8);">Age Calculator</a> and review complete process checklists on our <a href="../../../digital-seva/wb-govt-jobs/" style="color: var(--cyan-bright, #38bdf8);">WB &amp; Central Govt Jobs Hub</a>.</p>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Preparation Strategy After Matching Suitable Government Exams &amp; Schemes</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Checking eligibility is step one—converting eligibility into selection requires aligning overlapping syllabi smartly instead of chasing every unrelated exam blindly. Aspirants in West Bengal notice nearly 70% overlap across WBPSC Clerkship, SSC CHSL, RRB NTPC, and WB Police Constable core subjects (Arithmetic, General Awareness, Reasoning, and English Basics). Once our matcher identifies qualifying exams and scholarships for your age and academic qualification, verify exact cutoff dates inside official notifications on statutory <code>.gov.in</code> domains and build a reusable document kit (Aadhaar-linked mobile, 20–50 KB photo, black-ink signature, academic PDFs under 400 KB) so every upcoming portal form takes minutes rather than hours.
+</p>
+</div>
+</section>
+</main>
 
     <!-- Interactive Matching Logic -->
     <script>
@@ -656,10 +682,12 @@
                 <strong style="color: #fff; font-size: 16px;">XESTUS</strong> — ভারতের নির্ভরযোগ্য নাগরিক তথ্য ও ইউটিলিটি প্ল্যাটফর্ম।
                 <p style="margin: 6px 0 0; font-size: 13px; color: #64748b;">© 2026 XESTUS. সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
-            <div style="display: flex; gap: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                <a href="../../../about.html" style="color: #94a3b8; text-decoration: none;">About Us</a>
+                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
                 <a href="../../../privacy-policy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
                 <a href="../../../terms.html" style="color: #94a3b8; text-decoration: none;">Terms</a>
-                <a href="../../../contact.html" style="color: #94a3b8; text-decoration: none;">Contact</a>
+                <a href="../../../disclaimer.html" style="color: #94a3b8; text-decoration: none;">Disclaimer</a>
             </div>
         </div>
     </footer>

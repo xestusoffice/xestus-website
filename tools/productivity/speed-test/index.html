@@ -14,8 +14,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -83,7 +83,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -638,6 +638,48 @@
             </div>
         </div>
     </section>
+
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Understanding Download Speed, Upload Speed, Ping Latency &amp; Jitter</h2>
+<div class="guide-content">
+<p>Before submitting time-sensitive government forms, attending proctored online exams, or pushing large builds over broadband or 4G/5G mobile hotspots, knowing the real stability of your connection prevents mid-payment session failures. Numbers shown on an internet speed test represent four distinct network metrics:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Download Speed (Mbps):</strong> Measures how quickly web pages, PDFs, lectures, and HD video streams reach your device. Note that <strong>Megabits per second (Mbps)</strong> is 8× smaller than <strong>Megabytes per second (MB/s)</strong>—so a 40 Mbps fiber line downloads files at roughly 5 MB/s peak.</li>
+<li><strong>Upload Speed (Mbps):</strong> Crucial when uploading multi-page PDF certificates onto BSK/portal dashboards, sending WhatsApp videos, or sharing camera/screen streams during remote interviews.</li>
+<li><strong>Ping (Latency in ms) &amp; Jitter:</strong> Ping measures round-trip response delay in milliseconds (`< 40 ms` feels snappy for video calls &amp; terminal apps), whereas <strong>Jitter</strong> reflects how wildly ping fluctuates between packets. High jitter causes voice stutters and broken portal OTP timeouts even when raw Mbps looks fast.</li>
+</ul>
+<h3>Quick Fixes When Speed Drops</h3>
+<p>Switch dual-band routers from crowded 2.4 GHz Wi-Fi onto cleaner 5 GHz channels near your desk, pause background OS/cloud sync updates before taking tests, and re-run two quick measurements for an accurate baseline.</p>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Interpreting Real Broadband &amp; 4G/5G Performance Beyond Marketing Numbers</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Internet Service Providers advertise peak headline speeds (such as "100 Mbps Fiber" or "Unlimited 5G"), yet real-world browsing often feels sluggish during evening peak hours when packet latency spikes. Measuring throughput directly from your active browser tab highlights actual end-to-end delivery quality:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Government Portal Upload Reliability:</strong> Even a modest <code>5–10 Mbps</code> symmetrical download/upload connection handles form submissions smoothly if <strong>Ping stays under 60 ms</strong> and packet jitter remains steady; severe upload drops below 1 Mbps cause large PDF attachment timeouts.</li>
+<li><strong>Streaming, Cloud Coding &amp; Video Calls:</strong> Standard 1080p Full HD streaming requires ~5–8 Mbps steady download, whereas smooth Zoom/Google Meet screen sharing relies heavily on stable 3+ Mbps upload throughput without burst packet loss.</li>
+<li><strong>Why Wi-Fi Router Placement Matters:</strong> Concrete walls and microwave ovens severely attenuate high-speed 5 GHz bands. Testing once right beside your router versus inside your bedroom immediately reveals whether slow speed stems from ISP congestion or indoor Wi-Fi signal attenuation.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Zero ad popups or tracking SDKs clutter measurement accuracy—test cleanly across mobile and desktop anytime.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Baseline Recording Tip</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Compare morning vs evening measurements cleanly if experiencing slow portal loads—consistent peak-hour slowdowns below 2 Mbps warrant switching networks before uploading final admission fees or PDF packets.
+</p>
+</div>
+</section>
 </main>
 
     <!-- Global Footer -->
@@ -645,6 +687,7 @@
         <div class="footer-container">
             <p>&copy; 2026 XESTUS. Engineered with precision for privacy, productivity, and essential digital empowerment.</p>
             <p><a href="../../../">Home</a> • <a href="../../">Tools Hub</a> • <a href="../../../index.html#digital-services">Digital Seva</a> • <a href="../../../privacy-policy.html">Privacy</a></p>
+            <p style="margin-top: 8px; font-size: 13px;"><a href="../../../about.html">About Us</a> • <a href="../../../contact.html">Contact Us</a> • <a href="../../../privacy-policy.html">Privacy Policy</a> • <a href="../../../terms.html">Terms</a> • <a href="../../../disclaimer.html">Disclaimer</a></p>
         </div>
     </footer>
 

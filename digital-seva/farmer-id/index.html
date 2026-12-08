@@ -93,7 +93,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.8.1">
+    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../tools/tools.min.css?v=4.8.1">
     <script defer src="../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -556,18 +556,18 @@
             <ul class="nav-links" id="primaryNav">
                 <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link active">Digital
                         Help</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
                 <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital
                         Help</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -835,158 +835,12 @@
                                 <div class="step-item">
                                     <div class="step-number">1</div>
                                     <div class="step-body">
-                                        <h3>Step 1: Open Official WBFR Portal</h3>
-                                        <p>Visit <a href="https://wbfr.agristack.gov.in/farmer-registry-wb/#/"
-                                                target="_blank" rel="noopener noreferrer"
-                                                style="color: #34d399; font-weight:600;">wbfr.agristack.gov.in/farmer-registry-wb/#/</a>.
-                                            Click on <strong>"Farmer Registration / Login"</strong> from the top
-                                            navigation.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step-item">
-                                    <div class="step-number">2</div>
-                                    <div class="step-body">
-                                        <h3>Step 2: Mobile Authentication (OTP)</h3>
-                                        <p>Enter your 10-digit mobile number linked to Aadhaar. Solve the visual
-                                            security captcha and enter the 6-digit OTP received via SMS.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step-item">
-                                    <div class="step-number">3</div>
-                                    <div class="step-body">
-                                        <h3>Step 3: Aadhaar e-KYC Verification</h3>
-                                        <p>Enter the farmer's 12-digit Aadhaar Card number. Choose Aadhaar OTP or
-                                            Biometric authentication. Demographic details (Name, DOB, Gender, Address)
-                                            will auto-populate from UIDAI.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step-item">
-                                    <div class="step-number">4</div>
-                                    <div class="step-body">
-                                        <h3>Step 4: Fetch Land Records (Banglarbhumi)</h3>
-                                        <p>Select your District (জেলা), Block (ব্লক), and Mouza (মৌজা). Enter your
-                                            Khatian (খতিয়ান) number and Dag (দাগ/প্লট) details. The system queries
-                                            Banglarbhumi land records in real time.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step-item">
-                                    <div class="step-number">5</div>
-                                    <div class="step-body">
-                                        <h3>Step 5: Bank &amp; Scheme Verification</h3>
-                                        <p>Review your Aadhaar-seeded bank account for Direct Benefit Transfer (DBT).
-                                            Map your Krishak Bandhu / PM-KISAN identification number if available.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step-item">
-                                    <div class="step-number">6</div>
-                                    <div class="step-body">
-                                        <h3>Step 6: Submit &amp; Download Digital Farmer Card</h3>
-                                        <p>Review the application summary and confirm submission. You will instantly
-                                            receive your unique <strong>Farmer ID</strong> and a downloadable PDF
-                                            identity card containing a secure QR code.</p>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin:0; display:flex; align-items:center; gap:8px;">
+                                <i data-lucide="check-square" style="color: #38bdf8;"></i> Document Checklist
+                            </h3>
+                            <span id="farmerDocProgress" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.3);">2 / 5 Ready</span>
                         </div>
-                    </div>
-
-                    <!-- FAQs Section -->
-                    <div class="guide-card">
-                        <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions (সাধারণ
-                            প্রশ্নোত্তর)</h2>
-                        <div class="guide-content">
-                            <div class="faq-accordion">
-                                <div class="faq-item">
-                                    <button class="faq-question" aria-expanded="true">
-                                        <span>Farmer ID না বানালে কি PM-KISAN বা কৃষক বন্ধু টাকা বন্ধ হয়ে যাবে?</span>
-                                        <i data-lucide="chevron-down"></i>
-                                    </button>
-                                    <div class="faq-answer" style="display: block;">
-                                        <p>হ্যাঁ, কেন্দ্রীয় ও রাজ্য সরকারের নির্দেশিকা অনুসারে আগামী কিস্তিগুলির জন্য
-                                            (যেমন PM-KISAN এর ১৯তম/২০তম কিস্তি এবং কৃষক বন্ধুর অনুদান) AgriStack Farmer
-                                            ID তৈরি বাধ্যতামূলক করা হচ্ছে যাতে শুধুমাত্র প্রকৃত কৃষকদের অ্যাকাউন্টে
-                                            সরাসরি টাকা পৌঁছায়।</p>
-                                    </div>
-                                </div>
-
-                                <div class="faq-item">
-                                    <button class="faq-question" aria-expanded="false">
-                                        <span>আমার নিজের জমি নেই, কিন্তু ভাগচাষী (Bargadar)। আমি কি Farmer ID বানাতে
-                                            পারব?</span>
-                                        <i data-lucide="chevron-down"></i>
-                                    </button>
-                                    <div class="faq-answer" style="display: none;">
-                                        <p>হ্যাঁ, যে সমস্ত ভাগচাষী পশ্চিমবঙ্গ সরকারের রেকর্ডে নথিভুক্ত (Recorded
-                                            Bargadar), তারা জমির বিবরণ দেওয়ার সময় 'ভাগচাষী/Bargadar' ক্যাটাগরি বেছে
-                                            নিয়ে আবেদন করতে পারবেন।</p>
-                                    </div>
-                                </div>
-
-                                <div class="faq-item">
-                                    <button class="faq-question" aria-expanded="false">
-                                        <span>আধার কার্ডে মোবাইল নম্বর লিঙ্ক না থাকলে কীভাবে আবেদন করব?</span>
-                                        <i data-lucide="chevron-down"></i>
-                                    </button>
-                                    <div class="faq-answer" style="display: none;">
-                                        <p>আধার ওটিপির জন্য আধার লিঙ্কযুক্ত মোবাইল নম্বর দরকার। যদি আপনার মোবাইলে ওটিপি
-                                            না আসে, তবে আপনি নিকটবর্তী বাংলা সহায়তা কেন্দ্র (BSK) বা অনুমোদিত CSC
-                                            কেন্দ্রে গিয়ে বায়োমেট্রিক (আঙ্গুলের ছাপ বা আইরিশ স্ক্যান) দিয়ে e-KYC করতে
-                                            পারেন।</p>
-                                    </div>
-                                </div>
-
-                                <div class="faq-item">
-                                    <button class="faq-question" aria-expanded="false">
-                                        <span>আবেদনের জন্য কি কোনো সরকারি ফি দিতে হয়?</span>
-                                        <i data-lucide="chevron-down"></i>
-                                    </button>
-                                    <div class="faq-answer" style="display: none;">
-                                        <p>না, সরকারি পোর্টালে (wbfr.agristack.gov.in) আবেদন সম্পূর্ণ বিনামূল্যে (Free
-                                            of Cost)। কোনো সাইবার ক্যাফে বা সিএসসি থেকে আবেদন করলে তারা কেবল তাদের
-                                            স্ক্যান ও কম্পিউটার অপারেটর সার্ভিস চার্জ নিতে পারে।</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Sidebar Column -->
-                <div class="farmer-sidebar-col">
-                    <!-- Benefits Box -->
-                    <div class="benefits-card">
-                        <h3
-                            style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; display:flex; align-items:center; gap:8px;">
-                            <i data-lucide="gift" style="color: #34d399;"></i> Key Benefits (সুবিধাসমূহ)
-                        </h3>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary, #94a3b8); margin-bottom: 12px;">
-                            ফার্মার আইডি তৈরি করলে যেসব সুবিধা নিশ্চিত হবে:
-                        </p>
-                        <ul class="benefits-list">
-                            <li><i data-lucide="check-circle-2"></i> <strong>PM-KISAN:</strong> ₹6,000 বাৎসরিক কিস্তি
-                                সরাসরি অ্যাকাউন্টে।</li>
-                            <li><i data-lucide="check-circle-2"></i> <strong>কৃষকবন্ধু (Krishak Bandhu):</strong>
-                                ₹10,000 পর্যন্ত সরকারি আর্থিক সাহায্য।</li>
-                            <li><i data-lucide="check-circle-2"></i> <strong>বাংলা শস্য বিমা (BSB):</strong> বন্যা বা
-                                খরায় ফসলের ক্ষতিপূরণ বীমা।</li>
-                            <li><i data-lucide="check-circle-2"></i> <strong>ধান বিক্রয় (MSP Mandi):</strong> সরকারি
-                                সহায়ক মূল্যে খাদ্য দপ্তরে ধান বিক্রির সুযোগ।</li>
-                            <li><i data-lucide="check-circle-2"></i> <strong>ভর্তুকিযুক্ত বীজ ও সার:</strong> সরকারি
-                                কো-অপারেটিভ থেকে কম মূল্যে সার ও যন্ত্রপাতি।</li>
-                        </ul>
-                    </div>
-
-                    <!-- Document Verification Checklist -->
-                    <div class="checklist-container">
-                        <h3
-                            style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 8px; display:flex; align-items:center; gap:8px;">
-                            <i data-lucide="check-square" style="color: #38bdf8;"></i> Document Checklist
-                        </h3>
                         <p style="font-size: 0.85rem; color: var(--text-secondary, #94a3b8); margin-bottom: 14px;">
                             আবেদন করার আগে এই নথিগুলি আপনার কাছে রাখুন:
                         </p>
@@ -1071,13 +925,30 @@
                             <i data-lucide="arrow-right"></i>
                         </a>
                         <a href="../../index.html#digital-services" class="related-link">
-                            <span>All 97+ Digital Seva Portals</span>
+                            <span>All Digital Seva Guides</span>
                             <i data-lucide="arrow-right"></i>
                         </a>
                     </div>
                 </div>
             </div>
         </div>
+        <section style="max-width: 1180px; margin: 32px auto 0; padding: 0 20px;" aria-label="Detailed AgriStack Troubleshooting and Land Record Verification Guide">
+            <div style="background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 26px;">
+                <h2 style="margin: 0 0 12px; font-size: 1.3rem; color: #38bdf8;">Complete Field Troubleshooting: Resolving AgriStack RoR, Khatian &amp; e-KYC Blocks in West Bengal</h2>
+                <p style="line-height: 1.75; color: var(--text-secondary, #cbd5e1); margin: 0 0 12px;">
+                    During Farmer ID enrollment at Bangla Sahayata Kendra (BSK) counters, Duare Sarkar camps, or CSC kiosks on <code>wbfr.agristack.gov.in</code>, over 70% of application delays occur because of minor mismatches between Aadhaar demographic records, active mobile linkages, and inherited land Khatian entries in the BanglarBhumi database. Preparing these four checks before leaving your village saves repeated queue visits and prevents pending rejection holds:
+                </p>
+                <ul style="line-height: 1.8; color: var(--text-secondary, #cbd5e1); margin: 0 0 14px; padding-left: 20px;">
+                    <li><strong>1. Missing Individual Khatian (Bargadar vs. Pattadar / Co-Sharers):</strong> AgriStack Farmer ID generates fastest when cultivated land stands directly in your own recorded name inside the mouza LR Khatian. If land remains jointly registered under an ancestor or late parent (<em>Warihson</em> pending mutation), collect your updated LR Porcha from BanglarBhumi or consult your Block Land &amp; Land Reforms Office (BL&amp;LRO) before starting Farmer Registry e-KYC so plot shares calculate properly without mismatch errors.</li>
+                    <li><strong>2. Aadhaar Mobile OTP vs. Biometric Fallback:</strong> Always confirm whether your 12-digit Aadhaar card connects cleanly to your current active SIM card. When village network latency blocks repeated SMS OTP delivery, authorized CSC VLE operators and BSK staff can complete instant e-KYC verification using an RD-certified fingerprint scanner, eliminating OTP failure loops.</li>
+                    <li><strong>3. Name Spelling &amp; Guardian Mismatch Between Land Record &amp; Passbook:</strong> Minor middle-initial differences between Bengali-transliterated Khatian sheets and English bank passbooks do not always halt generation if the Aadhaar seeding maps cleanly via NPCI Direct Benefit Transfer (DBT). Verify that your bank branch has activated NPCI Aadhaar mapper status for PM-KISAN, Krishak Bandhu, and Bangla Shasya Bima crop insurance payouts.</li>
+                    <li><strong>4. Keeping the 11-Digit Unique Farmer ID Safely Stored:</strong> Once BSK/Agriculture officer approval triggers SMS confirmation, download and laminate your digital AgriStack Farmer ID certificate alongside your Khatian sheet. Because central agricultural subsidies, Fasal Bima premium waivers, and Kisan Credit Card renewals now link directly to this 11-digit registry number, safeguarding the reference slip guarantees uninterrupted installment credit year-round.</li>
+                </ul>
+                <p style="line-height: 1.75; color: var(--text-secondary, #cbd5e1); margin: 0;">
+                    Need to reduce scanned LR Khatian PDFs below portal limits or calculate agricultural decimal-to-bigha land area first? Open our <a href="../banglarbhumi/" style="color: #34d399;">BanglarBhumi Khatian &amp; Land Converter</a> or <a href="../../tools/pdf/pdf-compressor/" style="color: #38bdf8;">Client-Side PDF Compressor (&le;200KB)</a> right inside your browser with zero file uploads.
+                </p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -1119,7 +990,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../js/my-xestus.min.js?v=4.1.0"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1193,10 +1064,25 @@
                     localStorage.setItem(FAV_KEY, JSON.stringify(favs));
                 } catch (e) { }
                 updateBookmarkUI();
+            const fChks = ['chk1', 'chk2', 'chk3', 'chk4', 'chk5'].map(id => document.getElementById(id)).filter(Boolean);
+            const fProg = document.getElementById('farmerDocProgress');
+            function syncFarmerChks() {
+                if (!fProg || !fChks.length) return;
+                const ready = fChks.filter(ch => ch.checked).length;
+                fProg.textContent = ready + ' / ' + fChks.length + (ready === fChks.length ? ' All Set ✓' : ' Ready');
+                fProg.style.color = ready === fChks.length ? '#00ff88' : '#34d399';
+            }
+            fChks.forEach(ch => ch.addEventListener('change', syncFarmerChks));
+            syncFarmerChks();
                 showToast(isFav ? '⭐ পোর্টালটি বুকমার্কে সেভ করা হয়েছে!' : 'বুকমার্ক থেকে সরানো হয়েছে');
             });
 
             updateBookmarkUI();
+            const fChks = ['chk1', 'chk2', 'chk3', 'chk4', 'chk5'].map(id => document.getElementById(id)).filter(Boolean);
+            const fProg = document.getElementById('farmerDocProgress');
+            function syncFChk() { if (!fProg || !fChks.length) return; const r = fChks.filter(c => c.checked).length; fProg.textContent = r + ' / ' + fChks.length + (r === fChks.length ? ' All Set ✓' : ' Ready'); fProg.style.color = r === fChks.length ? '#00ff88' : '#34d399'; }
+            fChks.forEach(c => c.addEventListener('change', syncFChk));
+            syncFChk();
 
             // FAQ Accordion toggles
             document.querySelectorAll('.faq-question').forEach(btn => {

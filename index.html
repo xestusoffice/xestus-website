@@ -11,8 +11,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -81,42 +81,49 @@
                 ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
                     window.addEventListener(ev, loadAdSense, { once: true, passive: true });
                 });
+                setTimeout(loadAdSense, 3500);
             }
         })();
     </script>
 
 
-    <!-- Primary Page Metadata -->
-    <title>XESTUS | Intelligence Beyond Limits — AI Software, Autonomous Systems &amp; Web Development</title>
-    <meta name="description" content="XESTUS engineers autonomous AI agent swarms, Model Context Protocol (MCP) integrations, high-performance web platforms, and mission-critical enterprise workflow automation.">
-    <meta name="keywords" content="XESTUS, AI Software, Autonomous Agent Swarms, LangGraph, Model Context Protocol, MCP, RAG, Web Development, FastAPI, Workflow Automation, Cloud Infrastructure, India, Sudip Khatua">
+    <!-- Primary Meta Tags & Verification -->
+    <title>XESTUS | Free Web Tools, Online Code Compiler &amp; Digital Seva Guides</title>
+    <meta name="description" content="XESTUS is a free, privacy-first utility and informational portal featuring 25+ client-side browser tools, an interactive online code compiler, and step-by-step West Bengal &amp; Indian citizen service guides.">
+    <meta name="keywords" content="XESTUS, free web tools, online code compiler, exam photo resizer, salary calculator, GST calculator, West Bengal digital seva guides, Krishak Bandhu, Farmer ID, BanglarBhumi, WB govt job guides">
     <meta name="author" content="Sudip Khatua, XESTUS">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" id="robotsMeta" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <script>
+        (function() {
+            try {
+                if (typeof URLSearchParams !== 'undefined' && new URLSearchParams(window.location.search).has('lang')) {
+                    var rm = document.getElementById('robotsMeta');
+                    if (rm) rm.setAttribute('content', 'noindex, follow');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="theme-color" content="#070c18">
 
-    <!-- Canonical & International Alternate URLs -->
+    <!-- Canonical URL (Query variants like ?lang= are marked noindex above) -->
     <link rel="canonical" href="https://xestus.in/">
-    <link rel="alternate" hreflang="x-default" href="https://xestus.in/">
-    <link rel="alternate" hreflang="en" href="https://xestus.in/">
-    <link rel="alternate" hreflang="bn" href="https://xestus.in/?lang=bn">
-    <link rel="alternate" hreflang="hi" href="https://xestus.in/?lang=hi">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="XESTUS">
     <meta property="og:url" content="https://xestus.in/">
-    <meta property="og:title" content="XESTUS | Intelligence Beyond Limits — AI Software, Autonomous Systems &amp; Web Development">
-    <meta property="og:description" content="Engineering autonomous AI systems, high-performance web platforms, and mission-critical workflow automation pipelines for modern enterprises.">
+    <meta property="og:title" content="XESTUS | Free Web Utilities, Code Compiler &amp; Citizen Digital Seva Guides">
+    <meta property="og:description" content="25+ browser-side tools, online multi-language compiler, and verified public scheme &amp; exam guides—100% free with zero file uploads.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
-    <meta property="og:image:alt" content="XESTUS — Intelligence Beyond Limits">
+    <meta property="og:image:alt" content="XESTUS — Practical Web Utilities & Citizen Guides">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://xestus.in/">
-    <meta name="twitter:title" content="XESTUS | Intelligence Beyond Limits">
-    <meta name="twitter:description" content="AI Software, Autonomous Agent Swarms, Web Platforms &amp; Enterprise Automation.">
+    <meta name="twitter:title" content="XESTUS | Free Web Utilities &amp; Citizen Digital Seva Guides">
+    <meta name="twitter:description" content="Client-side image/PDF tools, online compiler, calculators, and step-by-step citizen guidance.">
     <meta name="twitter:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Favicon & PWA Metadata -->
@@ -185,129 +192,85 @@
     </style>
 
     <!-- Core Stylesheet (Minified Production Bundle) -->
-    <link rel="preload" as="style" href="style.min.css?v=4.8.1">
-    <link rel="stylesheet" href="style.min.css?v=4.8.1">
+    <link rel="preload" as="style" href="style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="style.min.css?v=4.9.0">
     <link rel="manifest" href="manifest.json">
 
 
     <!-- Unified Structured Data / JSON-LD -->
     <script type="application/ld+json">
     {
-"@context":"https://schema.org",
-"@graph": [
- {
-"@type":"Organization",
-"@id":"https://xestus.in/#organization",
-"name":"XESTUS",
-"url":"https://xestus.in/",
-"logo":"https://xestus.in/assets/images/xestus-logo.png",
-"description":"Enterprise technology and AI software engineering company developing autonomous agent swarms, web platforms, and workflow automation.",
-"slogan":"Intelligence Beyond Limits",
-"founder": {
-"@type":"Person",
-"name":"Sudip Khatua",
-"jobTitle":"Founder, CEO & Lead Product Architect",
-"sameAs":"https://www.linkedin.com/in/sudip-khatua-16bb07354"
- },
-"email":"mailto:xestus.office@gmail.com",
-"sameAs": [
-"https://github.com/xestusoffice",
-"https://www.linkedin.com/in/sudip-khatua-16bb07354"
- ],
-"knowsAbout": [
-"Autonomous AI Agents",
-"Model Context Protocol",
-"RAG Neural Search",
-"FastAPI Microservices",
-"Workflow Automation",
-"Cloud Infrastructure"
- ]
- },
- {
-"@type":"WebSite",
-"@id":"https://xestus.in/#website",
-"url":"https://xestus.in/",
-"name":"XESTUS",
-"publisher": {
-"@id":"https://xestus.in/#organization"
- },
-"inLanguage":"en-US"
- },
- {
-"@type":"ProfessionalService",
-"@id":"https://xestus.in/#service",
-"name":"XESTUS Software & AI Architecture",
-"url":"https://xestus.in/",
-"logo":"https://xestus.in/assets/images/xestus-logo.png",
-"priceRange":"$$$",
-"telephone":"+91-xestus",
-"areaServed":"Worldwide",
-"serviceType": [
-"AI & Intelligent Agents Development",
-"Custom Web Architecture & Platforms",
-"Event-Driven Workflow Automation",
-"Cloud Infrastructure & Reverse Proxies",
-"Technical CAD Drafting"
- ]
- },
- {
-"@type":"FAQPage",
-"@id":"https://xestus.in/#faq",
-"mainEntity": [
- {
-"@type":"Question",
-"name":"Who owns the intellectual property and source code of custom projects?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"You do. Upon project completion and final settlement, 100% of the custom source code, documentation, architectural schemas, and deployed assets belong exclusively to you or your organization under clear contractual ownership."
- }
- },
- {
-"@type":"Question",
-"name":"What is the typical turnaround timeline for custom software or automation?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"Turnaround times depend on system complexity: focused automation workflows and landing platforms typically take 3–7 business days, while custom AI agent swarms and enterprise RAG systems take 2–4 weeks with continuous milestone demos."
- }
- },
- {
-"@type":"Question",
-"name":"How does XESTUS help ordinary people with online form filling and applications?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"We provide personalized, step-by-step assistance in accurately filling college admissions, scholarship forms, job applications, document compression/formatting, and exam registrations. You review all details before final submission."
- }
- },
- {
-"@type":"Question",
-"name":"Is digital form assistance affordable for students and individuals?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"Yes. Our digital assistance services are intentionally priced at accessible, transparent rates with zero hidden fees. We believe practical digital help should be easily reachable for everyone."
- }
- },
- {
-"@type":"Question",
-"name":"How do you ensure data confidentiality and privacy?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"We treat all client briefs, technical schemas, and personal application documents under strict confidentiality. We are ready to execute Non-Disclosure Agreements (NDAs) before discussing sensitive enterprise architectures."
- }
- },
- {
-"@type":"Question",
-"name":"How does the XESTUS development lab and edge hardware operate?",
-"acceptedAnswer": {
-"@type":"Answer",
-"text":"Our public website runs with 99.98% reliability on global edge CDNs, completely decoupled from local experiments. Our Samsung Galaxy F41 ARM64 Linux node serves strictly as an internal development, micro-server, and cybersecurity research lab."
- }
- }
- ]
- }
- ]
- }
- </script>
-</head>
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://xestus.in/#organization",
+          "name": "XESTUS",
+          "url": "https://xestus.in/",
+          "logo": "https://xestus.in/assets/images/xestus-logo.png",
+          "description": "Independent civic information and free client-side browser utility publisher led by Sudip Khatua.",
+          "founder": {
+            "@type": "Person",
+            "name": "Sudip Khatua",
+            "jobTitle": "Founder & Independent Publisher",
+            "sameAs": "https://www.linkedin.com/in/sudip-khatua-16bb07354"
+          },
+          "email": "mailto:xestus.office@gmail.com",
+          "sameAs": [
+            "https://github.com/xestusoffice",
+            "https://www.linkedin.com/in/sudip-khatua-16bb07354"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://xestus.in/#website",
+          "url": "https://xestus.in/",
+          "name": "XESTUS",
+          "publisher": { "@id": "https://xestus.in/#organization" },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://xestus.in/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is XESTUS an official government website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. XESTUS is an independent informational guide and browser-utility platform. All official government portal links point strictly to statutory .gov.in and .nic.in domains for citizen verification."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are uploaded photos and PDF files stored on XESTUS servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Tools such as the Exam Photo Resizer, Image Compressor, PDF Merger, and PDF Compressor execute 100% locally inside your web browser memory via HTML5 Canvas and JavaScript with zero server uploads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to create an account or pay to use XESTUS utilities?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All calculators, document utilities, the online code compiler, and Digital Seva guides are free to read and use without account registration."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I report an outdated scheme rule or broken official link?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can use our Contact page or email xestus.office@gmail.com with the page URL and reference notice so our editorial team can verify and update the guide promptly."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head></head>
 
 <body>
  <!-- Skip to Main Content Accessibility Landmark -->
@@ -329,12 +292,11 @@
 
     <ul class="nav-links" id="primaryNav">
         <!-- Desktop Primary Navigation (Clean Hierarchy) -->
-        <li class="desktop-nav-item"><a href="#digital-services" class="nav-link" data-i18n="nav.digital_services">Digital Help</a></li>
-        <li class="desktop-nav-item"><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
-        <li class="desktop-nav-item"><a href="#portfolio" class="nav-link" data-i18n="nav.projects">Projects</a></li>
-        <li class="desktop-nav-item"><a href="#lab" class="nav-link" data-i18n="nav.lab">Innovation</a></li>
-        <li class="desktop-nav-item"><a href="#tools" class="nav-link">Tools</a></li>
+        <li class="desktop-nav-item"><a href="#digital-services" class="nav-link" data-i18n="nav.digital_services">Digital Guides</a></li>
+        <li class="desktop-nav-item"><a href="#tools" class="nav-link">Free Tools</a></li>
+        <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
         <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
+        <li class="desktop-nav-item"><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
 
         <!-- Desktop More Dropdown -->
         <li class="nav-item-dropdown desktop-nav-item" id="navMoreDropdown">
@@ -343,50 +305,42 @@
                 <i data-lucide="chevron-down" class="nav-dropdown-chevron" aria-hidden="true"></i>
             </button>
             <div class="nav-dropdown-menu" id="navMoreMenu" role="menu" aria-label="More Navigation">
+                <a href="tools/" class="nav-dropdown-item" role="menuitem">
+                    <i data-lucide="wrench" aria-hidden="true"></i>
+                    <span>All 25+ Web Tools</span>
+                </a>
                 <a href="blog/" class="nav-dropdown-item" role="menuitem">
                     <i data-lucide="book-open" aria-hidden="true"></i>
-                    <span>Articles &amp; Guides</span>
-                </a>
-                <a href="#about" class="nav-dropdown-item" role="menuitem">
-                    <i data-lucide="info" aria-hidden="true"></i>
-                    <span data-i18n="nav.about">About</span>
+                    <span>Knowledge Hub &amp; Blog</span>
                 </a>
                 <a href="#faq" class="nav-dropdown-item" role="menuitem">
                     <i data-lucide="help-circle" aria-hidden="true"></i>
                     <span data-i18n="nav.faq">FAQ</span>
                 </a>
-                <a href="#internship" class="nav-dropdown-item" role="menuitem">
-                    <i data-lucide="graduation-cap" aria-hidden="true"></i>
-                    <span data-i18n="nav.internship">Internship &amp; Training</span>
+                <a href="about.html" class="nav-dropdown-item" role="menuitem">
+                    <i data-lucide="info" aria-hidden="true"></i>
+                    <span>About &amp; Editorial Policy</span>
                 </a>
-                <a href="#roadmap" class="nav-dropdown-item" role="menuitem">
-                    <i data-lucide="milestone" aria-hidden="true"></i>
-                    <span data-i18n="nav.roadmap">Roadmap</span>
+                <a href="disclaimer.html" class="nav-dropdown-item" role="menuitem">
+                    <i data-lucide="shield-alert" aria-hidden="true"></i>
+                    <span>Non-Govt Disclaimer</span>
                 </a>
-                <a href="#products" class="nav-dropdown-item" role="menuitem">
-                    <i data-lucide="layers" aria-hidden="true"></i>
-                    <span data-i18n="nav.products">Products Pipeline</span>
-                </a>
-                <a href="#contact" class="nav-dropdown-item" role="menuitem">
+                <a href="contact.html" class="nav-dropdown-item" role="menuitem">
                     <i data-lucide="mail" aria-hidden="true"></i>
-                    <span data-i18n="nav.contact">Contact</span>
+                    <span data-i18n="nav.contact">Contact Us</span>
                 </a>
             </div>
         </li>
 
         <!-- Mobile Drawer Direct Links (Hidden on Desktop) -->
-        <li class="mobile-nav-item"><a href="#digital-services" class="nav-link" data-i18n="nav.digital_services">Digital Help</a></li>
-        <li class="mobile-nav-item"><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
-        <li class="mobile-nav-item"><a href="#portfolio" class="nav-link" data-i18n="nav.projects">Projects</a></li>
-        <li class="mobile-nav-item"><a href="#lab" class="nav-link" data-i18n="nav.lab">Innovation Lab</a></li>
-        <li class="mobile-nav-item"><a href="#tools" class="nav-link">Tools Directory</a></li>
+        <li class="mobile-nav-item"><a href="#digital-services" class="nav-link" data-i18n="nav.digital_services">Digital Guides</a></li>
+        <li class="mobile-nav-item"><a href="#tools" class="nav-link">Free Tools Directory</a></li>
+        <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Online Code Compiler</a></li>
         <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
-        <li class="mobile-nav-item"><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
         <li class="mobile-nav-item"><a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a></li>
-        <li class="mobile-nav-item"><a href="#internship" class="nav-link">Internship &amp; Training</a></li>
-        <li class="mobile-nav-item"><a href="#roadmap" class="nav-link" data-i18n="nav.roadmap">Roadmap</a></li>
-        <li class="mobile-nav-item"><a href="#products" class="nav-link" data-i18n="nav.products">Products Pipeline</a></li>
-        <li class="mobile-nav-item"><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        <li class="mobile-nav-item"><a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a></li>
+        <li class="mobile-nav-item"><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact Us</a></li>
+        <li class="mobile-nav-item"><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
 
         <!-- Mobile Language Selector Strip -->
         <li class="mobile-lang-strip" aria-label="Select Language">
@@ -410,8 +364,8 @@
 
         <!-- Mobile Drawer CTA Button -->
         <li class="mobile-nav-item" style="margin-top: 10px;">
-            <a href="#contact" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
-                <span data-i18n="common.start_project">Start a Project</span>
+            <a href="#digital-services" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                <span>Explore Digital Guides</span>
             </a>
         </li>
 
@@ -521,9 +475,7 @@
   <main id="main-content" role="main">
   <section class="hero" id="home">
     <div class="hero-backdrop" aria-hidden="true">
-        <canvas id="heroStarfieldCanvas" class="hero-starfield-canvas"></canvas>
         <div class="hero-ambient-glow hero-glow-1"></div>
-        <div class="hero-ambient-glow hero-glow-2"></div>
         <div class="hero-grid-overlay"></div>
     </div>
 
@@ -531,192 +483,132 @@
         <div class="hero-content">
             <div class="hero-pill-badge">
                 <span class="badge-pulse"></span>
-                <span data-i18n="hero.badge">INTELLIGENCE BEYOND LIMITS</span>
+                <span>PUBLIC UTILITIES &amp; CITIZEN KNOWLEDGE PORTAL</span>
             </div>
 
             <h1 class="hero-headline">
                 <span class="hero-brand">XESTUS</span>
-                <span class="hero-subtitle" data-i18n="hero.headline_sub">Intelligence Beyond Limits</span>
+                <span class="hero-subtitle">Practical Web Tools &amp; Citizen Guides</span>
             </h1>
 
-            <p class="hero-description" data-i18n="hero.description">
-                We engineer autonomous AI agent swarms, high-performance web platforms, and mission-critical enterprise automation pipelines. Where high-caliber engineering meets human utility.
+            <p class="hero-description">
+                Fast, privacy-first browser utilities, an interactive code compiler, and step-by-step West Bengal &amp; Indian public scheme guides—100% free with zero file uploads.
             </p>
 
             <div class="hero-cta-group">
-                <a href="#contact" class="btn-primary hero-btn-primary magnetic-btn">
-                    <span data-i18n="common.start_your_project">Start Your Project</span>
+                <a href="#digital-services" class="btn-primary hero-btn-primary magnetic-btn">
+                    <span>Browse Digital Seva Guides</span>
                     <i data-lucide="arrow-right" class="cta-arrow"></i>
                 </a>
 
-                <a href="tools/" class="btn-secondary hero-btn-secondary magnetic-btn" style="border-color: rgba(0, 255, 136, 0.4); color: #00ff88;">
-                    <i data-lucide="sparkles" style="width: 16px; height: 16px; vertical-align: middle;"></i>
-                    <span>Explore 30+ Free Web Tools</span>
+                <a href="tools/" class="btn-secondary hero-btn-secondary magnetic-btn">
+                    <i data-lucide="wrench" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                    <span>Open 25+ Free Tools</span>
                 </a>
             </div>
 
             <!-- Trending Free Tools Fast-Launcher (High CTR / High Mobile Engagement) -->
-            <div style="margin: 1.5rem 0 0.5rem; padding: 12px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(0, 255, 136, 0.2); border-radius: 12px; backdrop-filter: blur(8px);">
-                <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #00ff88; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #00ff88; display: inline-block; box-shadow: 0 0 8px #00ff88;"></span>
-                    Trending Free Tools (100% In-Browser • No Sign-Up)
+            <div style="margin: 1.5rem 0 0.5rem; padding: 12px 16px; background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px;">
+                <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan-bright); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+                    Popular Client-Side Tools (No Sign-Up)
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <a href="tools/student/omr-practice/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(6, 182, 212, 0.12); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>Digital OMR Mock Sheet</span>
+                    </a>
                     <a href="tools/image/image-resizer/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(168, 85, 247, 0.12); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>🎯 Govt Exam Photo/Sign Resizer (20-50KB)</span>
+                        <span>Exam Photo/Sign Resizer (20-50KB)</span>
                     </a>
-                    <a href="tools/calculators/salary-calculator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(0, 255, 136, 0.12); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>💼 In-Hand Salary Calculator (2026)</span>
+                    <a href="tools/calculators/salary-calculator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>In-Hand Salary Calculator</span>
                     </a>
-                    <a href="tools/calculators/gst-calculator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(0, 191, 255, 0.12); color: #38bdf8; border: 1px solid rgba(0, 191, 255, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>📊 Global GST &amp; VAT Calculator</span>
+                    <a href="tools/calculators/gst-calculator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(2, 132, 199, 0.12); color: var(--cyan-bright); border: 1px solid var(--cyan-border); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>GST Calculator</span>
                     </a>
-                    <a href="tools/office/invoice-generator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(251, 146, 60, 0.12); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>🧾 Free Invoice &amp; Bill Maker</span>
+                    <a href="tools/office/invoice-generator/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(234, 88, 12, 0.12); color: #fb923c; border: 1px solid rgba(234, 88, 12, 0.3); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>Invoice Maker</span>
                     </a>
-                    <a href="tools/office/resume-builder/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(0, 240, 255, 0.12); color: var(--cyan-bright); border: 1px solid rgba(0, 240, 255, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>📄 Smart Resume &amp; Bio-Data Maker</span>
+                    <a href="tools/office/resume-builder/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(14, 165, 233, 0.12); color: var(--cyan-bright); border: 1px solid var(--cyan-border); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>Resume &amp; Bio-Data Maker</span>
                     </a>
-                    <a href="tools/productivity/speed-test/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(234, 179, 8, 0.12); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); display: inline-flex; align-items: center; gap: 6px;">
-                        <span>⚡ Instant Speed Test</span>
+                    <a href="tools/productivity/speed-test/" style="text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(202, 138, 4, 0.12); color: #facc15; border: 1px solid rgba(202, 138, 4, 0.3); display: inline-flex; align-items: center; gap: 6px;">
+                        <span>Internet Speed Test</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Truthful Core Commitments Cards -->
-            <div class="stitch-kpi-grid" aria-label="XESTUS Core Commitments">
+            <!-- Transparent Core Platform Principles -->
+            <div class="stitch-kpi-grid" aria-label="XESTUS Platform Principles">
                 <div class="stitch-kpi-card">
                     <span class="stitch-kpi-val">Client-Side</span>
-                    <span class="stitch-kpi-lbl">Privacy-First In-Browser Utilities</span>
+                    <span class="stitch-kpi-lbl">Files Processed Locally in Browser</span>
                 </div>
                 <div class="stitch-kpi-card">
-                    <span class="stitch-kpi-val">Edge CDN</span>
-                    <span class="stitch-kpi-lbl">Resilient Global Infrastructure</span>
+                    <span class="stitch-kpi-val">Public Guides</span>
+                    <span class="stitch-kpi-lbl">Referenced to Official .gov.in Sources</span>
                 </div>
                 <div class="stitch-kpi-card kpi-accent">
-                    <span class="stitch-kpi-val">Direct SLA</span>
-                    <span class="stitch-kpi-lbl">Senior Engineering Collaboration</span>
-                </div>
-            </div>
-
-            <!-- XESTUS Live Stats / Social Proof Component -->
-            <div class="hero-live-stats" id="heroLiveStats" aria-label="XESTUS Live Activity and Follower Stats">
-                <div class="stats-pill">
-                    <div class="stats-pill-meta">
-                        <div class="stats-live-pulse" aria-hidden="true">
-                            <span class="pulse-dot"></span>
-                        </div>
-                        <span class="stats-live-tag" data-i18n="stats.live_badge">LIVE STATS</span>
-                    </div>
-
-                    <div class="stats-pill-metrics" id="statsPillMetrics">
-                        <!-- Skeleton loader while fetching -->
-                        <div class="stats-skeleton" id="statsSkeleton" aria-hidden="true">
-                            <span class="skeleton-pill"></span>
-                            <span class="skeleton-pill skeleton-small"></span>
-                        </div>
-
-                        <!-- Active real metrics (rendered dynamically when valid telemetry received) -->
-                        <div class="stats-active-data" id="statsActiveData" style="display: none;">
-                            <div class="stat-bubble">
-                                <span class="stat-num" id="heroVisitsCount">--</span>
-                                <span class="stat-lbl" id="heroVisitsLabel" data-i18n="stats.visits">Visits</span>
-                            </div>
-                            <span class="stat-divider" aria-hidden="true">·</span>
-                            <div class="stat-bubble">
-                                <span class="stat-num" id="heroFollowersCount">--</span>
-                                <span class="stat-lbl" id="heroFollowersLabel" data-i18n="stats.followers">Followers</span>
-                            </div>
-                        </div>
-
-                        <!-- Graceful fallback message if endpoint unconfigured / syncing -->
-                        <div class="stats-syncing-fallback" id="statsSyncingFallback">
-                            <span class="stats-sync-text" data-i18n="stats.syncing">Telemetry Syncing with Node</span>
-                        </div>
-                    </div>
-
-                    <button type="button" class="btn-stats-inspect" id="btnStatsInspect" aria-haspopup="dialog" aria-controls="statsModal" aria-label="View Activity Breakdown" title="View detailed rolling activity statistics">
-                        <span data-i18n="stats.view_activity">View Activity</span>
-                        <i data-lucide="arrow-up-right" class="stats-inspect-icon" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="hero-capability-strip">
-                <div class="capability-item">
-                    <div class="capability-icon"><i data-lucide="brain" aria-hidden="true"></i></div>
-                    <div class="capability-text">
-                        <span class="capability-value" data-i18n="hero.cap1_val">AI Software</span>
-                        <span class="capability-label" data-i18n="hero.cap1_lbl">Custom Intelligent Apps</span>
-                    </div>
-                </div>
-                <div class="capability-sep"></div>
-                <div class="capability-item">
-                    <div class="capability-icon"><i data-lucide="cpu" aria-hidden="true"></i></div>
-                    <div class="capability-text">
-                        <span class="capability-value" data-i18n="hero.cap2_val">Automation</span>
-                        <span class="capability-label" data-i18n="hero.cap2_lbl">Intelligent Workflows</span>
-                    </div>
-                </div>
-                <div class="capability-sep"></div>
-                <div class="capability-item">
-                    <div class="capability-icon"><i data-lucide="cloud" aria-hidden="true"></i></div>
-                    <div class="capability-text">
-                        <span class="capability-value" data-i18n="hero.cap3_val">Cloud &amp; Web</span>
-                        <span class="capability-label" data-i18n="hero.cap3_lbl">Scalable Systems</span>
-                    </div>
-                </div>
-                <div class="capability-trusted">
-                    <span class="trusted-text" data-i18n="hero.trusted">Trusted by innovators</span>
-                    <div class="trusted-glow-bar"><span class="trusted-glow-dot"></span></div>
+                    <span class="stitch-kpi-val">Zero Login</span>
+                    <span class="stitch-kpi-lbl">Free Utilities &amp; Open Guides</span>
                 </div>
             </div>
         </div>
 
-        <!-- XESTUS 3D INNOVATION CORE -->
+        <!-- Clean Minimalist Quick-Start Command Deck (Replaces Legacy 3D Orb) -->
         <div class="hero-visual-wrapper">
-            <div class="innovation-core-container" id="innovationCoreContainer">
-                <canvas id="heroInnovationCoreCanvas" class="hero-innovation-core-canvas"></canvas>
-
-                <!-- Floating 3D Ambient HUD Tags -->
-                <div class="hero-hud-tags" aria-hidden="true">
-                    <!-- HUD Tag 1: AI & ML (Top Left) -->
-                    <div class="hud-tag hud-tag-1">
-                        <div class="hud-tag-icon"><i data-lucide="brain"></i></div>
-                        <div class="hud-tag-info">
-                            <span class="hud-tag-title" data-i18n="hud.aiml">AI &amp; ML</span>
-                            <span class="hud-tag-sub" data-i18n="hud.aiml_sub">Smarter Solutions</span>
-                        </div>
-                    </div>
-
-                    <!-- HUD Tag 2: Cloud (Top Right) -->
-                    <div class="hud-tag hud-tag-2">
-                        <div class="hud-tag-icon"><i data-lucide="cloud"></i></div>
-                        <div class="hud-tag-info">
-                            <span class="hud-tag-title" data-i18n="hud.cloud">Cloud</span>
-                            <span class="hud-tag-sub" data-i18n="hud.cloud_sub">Scalable &amp; Secure</span>
-                        </div>
-                    </div>
-
-                    <!-- HUD Tag 3: Development (Bottom Left) -->
-                    <div class="hud-tag hud-tag-3">
-                        <div class="hud-tag-icon"><i data-lucide="code-2"></i></div>
-                        <div class="hud-tag-info">
-                            <span class="hud-tag-title" data-i18n="hud.dev">Development</span>
-                            <span class="hud-tag-sub" data-i18n="hud.dev_sub">Build What Matters</span>
-                        </div>
-                    </div>
-
-                    <!-- HUD Tag 4: IoT (Bottom Right) -->
-                    <div class="hud-tag hud-tag-4">
-                        <div class="hud-tag-icon"><i data-lucide="network"></i></div>
-                        <div class="hud-tag-info">
-                            <span class="hud-tag-title" data-i18n="hud.iot">IoT</span>
-                            <span class="hud-tag-sub" data-i18n="hud.iot_sub">Connected Future</span>
-                        </div>
-                    </div>
+            <aside class="hero-quick-deck" aria-label="Quick Start Navigation">
+                <div class="hero-deck-header">
+                    <span class="hero-deck-title">
+                        <i data-lucide="compass" aria-hidden="true"></i>
+                        <span data-i18n="deck.title">Explore XESTUS Hub</span>
+                    </span>
+                    <span class="hero-deck-badge" data-i18n="deck.badge">Clean &amp; Free</span>
                 </div>
-            </div>
+
+                <div class="hero-deck-list">
+                    <a href="#digital-services" class="hero-deck-item">
+                        <div class="hero-deck-icon"><i data-lucide="landmark" aria-hidden="true"></i></div>
+                        <div class="hero-deck-info">
+                            <h3 data-i18n="deck.item1_title">Digital Seva &amp; Scheme Guides</h3>
+                            <p data-i18n="deck.item1_desc">Step-by-step checklists for Farmer ID, Krishak Bandhu, BanglarBhumi &amp; WB Exams</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="hero-deck-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="tools/" class="hero-deck-item">
+                        <div class="hero-deck-icon"><i data-lucide="sliders" aria-hidden="true"></i></div>
+                        <div class="hero-deck-info">
+                            <h3 data-i18n="deck.item2_title">Exam Photo, PDF &amp; Finance Tools</h3>
+                            <p data-i18n="deck.item2_desc">Resize photos (20–50KB), compress PDFs, calculate EMI, GST &amp; CGPA locally</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="hero-deck-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="compiler/" class="hero-deck-item">
+                        <div class="hero-deck-icon"><i data-lucide="terminal" aria-hidden="true"></i></div>
+                        <div class="hero-deck-info">
+                            <h3 data-i18n="deck.item3_title">Online Code Compiler</h3>
+                            <p data-i18n="deck.item3_desc">Practice Python, JavaScript, C, C++, HTML &amp; trace execution step by step</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="hero-deck-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="blog/" class="hero-deck-item">
+                        <div class="hero-deck-icon"><i data-lucide="book-open" aria-hidden="true"></i></div>
+                        <div class="hero-deck-info">
+                            <h3 data-i18n="deck.item4_title">In-Depth Guides &amp; Knowledge Hub</h3>
+                            <p data-i18n="deck.item4_desc">Troubleshooting tutorials for Aadhaar DBT, online forms, privacy &amp; web math</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="hero-deck-arrow" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="hero-deck-footer">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span data-i18n="deck.footer">Independent informational portal • Not affiliated with any government body</span>
+                </div>
+            </aside>
         </div>
     </div>
   </section>
@@ -1032,10 +924,6 @@
             <i data-lucide="building-2" aria-hidden="true"></i>
             <span>Business &amp; MSME</span>
         </button>
-        <button type="button" class="digital-filter-btn seva-filter-pill" data-filter-type="govLevel" data-value="Private" aria-pressed="false">
-            <i data-lucide="zap" aria-hidden="true"></i>
-            <span>Private Services</span>
-        </button>
         <button type="button" class="digital-filter-btn btn-catalog-trigger" id="btnViewAllCategories">
             <i data-lucide="grid" aria-hidden="true"></i>
             <span data-i18n="seva.all_categories_btn">All 59 Categories ↗</span>
@@ -1054,6 +942,50 @@
         </div>
         <div class="seva-master-portals-grid" id="sevaMasterPortalsGrid">
             <!-- Dynamically populated by js/digital-seva-hub.js -->
+        </div>
+    </div>
+
+    <!-- Static HTML Featured Citizen Guides (Readable with or without JavaScript / Ctrl+U) -->
+    <div class="seva-static-showcase" aria-label="Featured Digital Seva Guides">
+        <div class="seva-static-showcase-header">
+            <div>
+                <h3 data-i18n="showcase.title">Featured West Bengal &amp; Central Citizen Guides</h3>
+                <p data-i18n="showcase.subtitle">Read detailed eligibility rules, required documents, fee structures, and troubleshooting steps directly on XESTUS before visiting statutory portals.</p>
+            </div>
+        </div>
+        <div class="seva-static-grid">
+            <a href="digital-seva/farmer-id/" class="seva-static-card">
+                <h4>WB Farmer Registry &amp; Krishak ID</h4>
+                <p>Complete Khatian verification steps, Aadhaar e-KYC preparation, and AgriStack enrollment guide for Bengal farmers.</p>
+            </a>
+            <a href="digital-seva/krishak-bandhu/" class="seva-static-card">
+                <h4>Krishak Bandhu Payment &amp; Status</h4>
+                <p>Understand Kharif/Rabi installment eligibility, Aadhaar-seeded DBT bank checks, and land record matching rules.</p>
+            </a>
+            <a href="digital-seva/lakshmir-bhandar/" class="seva-static-card">
+                <h4>Lakshmir Bhandar Scheme Guide</h4>
+                <p>Eligibility criteria, Swasthya Sathi &amp; Aadhaar-bank linkage steps, and application error resolution.</p>
+            </a>
+            <a href="digital-seva/wb-bharosa-prakalpa/" class="seva-static-card">
+                <h4>WB BHARSHA / Yuva Sathi Fact-Check</h4>
+                <p>Gazette Notification 1277/DYS/1S-03/2026 verification, official domain checks, and fake .co.in portal scam alerts.</p>
+            </a>
+            <a href="digital-seva/banglarbhumi/" class="seva-static-card">
+                <h4>BanglarBhumi Khatian &amp; Plot Info</h4>
+                <p>Guide to checking Dag/RS-LR plot records, mutation status, and certified Porcha application requirements.</p>
+            </a>
+            <a href="digital-seva/wb-panchayat-recruitment/" class="seva-static-card">
+                <h4>WB Gram Panchayat Recruitment</h4>
+                <p>District-wise vacancy categories, OTMS registration preparation, age limits, and document format rules.</p>
+            </a>
+            <a href="digital-seva/svmcm-scholarship/" class="seva-static-card">
+                <h4>Swami Vivekananda Scholarship</h4>
+                <p>Income certificate requirements, percentage cutoffs, fresh/renewal steps, and institute verification checklist.</p>
+            </a>
+            <a href="digital-seva/wb-govt-jobs/" class="seva-static-card">
+                <h4>WB &amp; Central Exam Directory</h4>
+                <p>Consolidated preparation guides for WBPSC, WBP Constable, SSC, RRB, and banking recruitment cycles.</p>
+            </a>
         </div>
     </div>
 
@@ -1087,25 +1019,6 @@
             <h4>No matching services found</h4>
             <p>Try searching for a different keyword (e.g. Caste Certificate, Scholarship, Banglarbhumi, Parivahan, Aadhaar) or explore our 59-category catalog.</p>
             <button type="button" class="btn-secondary" id="btnClearAllFilters">Reset All Filters</button>
-        </div>
-    </div>
-
-    <!-- Separated Private Services & Digital Utilities Section -->
-    <div class="private-services-section" id="privateServicesSection">
-        <div class="private-services-banner">
-            <div class="private-banner-content">
-                <div class="private-banner-badge">
-                    <span class="badge-dot-private" aria-hidden="true"></span>
-                    <span>COMMERCIAL &amp; PRIVATE DIGITAL PLATFORMS</span>
-                </div>
-                <h3>Private Services, Banking &amp; Digital Utilities</h3>
-                <p>
-                    Verified links to legitimate private platforms for net banking, UPI payments, e-commerce, career portals, and telecom. These are independent commercial entities and are strictly separated from government portals.
-                </p>
-            </div>
-        </div>
-        <div class="private-services-grid" id="sevaPrivateServicesGrid">
-            <!-- Dynamically populated by js/digital-seva-hub.js for Private platforms -->
         </div>
     </div>
 
@@ -1174,46 +1087,33 @@
         <div class="xestus-tools-category-header">
             <div class="xestus-tools-category-icon"><i data-lucide="file-text"></i></div>
             <h3 class="xestus-tools-category-title">PDF &amp; Documents</h3>
-            <span class="xestus-tools-category-badge">5 Tools</span>
+            <span class="xestus-tools-category-badge">3 Live Tools</span>
         </div>
         <div class="xestus-tools-grid">
             <!-- PDF Compressor -->
-            <div class="xestus-tools-card" data-name="PDF Compressor" data-desc="Reduce PDF file size quickly without losing clarity." data-tags="pdf compress shrink document size">
+            <div class="xestus-tools-card" data-name="PDF Compressor" data-desc="Reduce PDF file size quickly in your browser for exam and portal uploads." data-tags="pdf compress shrink document size">
                 <div>
                     <div class="xestus-tools-card-top">
                         <div class="xestus-tools-card-icon"><i data-lucide="file-minus"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
+                        <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">PDF Compressor</h4>
-                    <p class="xestus-tools-card-desc">Reduce PDF file size quickly without losing document clarity.</p>
+                    <p class="xestus-tools-card-desc">Reduce PDF file size quickly without uploading sensitive certificates to any server.</p>
                 </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
+                <a href="tools/pdf/pdf-compressor/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
 
             <!-- PDF Merger -->
-            <div class="xestus-tools-card" data-name="PDF Merger" data-desc="Combine multiple PDF documents into a single organized file." data-tags="pdf merge combine join attach">
+            <div class="xestus-tools-card" data-name="PDF Merger" data-desc="Combine multiple PDF documents into a single organized file locally." data-tags="pdf merge combine join attach">
                 <div>
                     <div class="xestus-tools-card-top">
                         <div class="xestus-tools-card-icon"><i data-lucide="files"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
+                        <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">PDF Merger</h4>
-                    <p class="xestus-tools-card-desc">Combine multiple PDF documents into a single organized file.</p>
+                    <p class="xestus-tools-card-desc">Combine multiple PDF documents and mark sheets into a single organized file.</p>
                 </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
-            </div>
-
-            <!-- PDF Splitter -->
-            <div class="xestus-tools-card" data-name="PDF Splitter" data-desc="Extract specific pages or split large PDF files into smaller documents." data-tags="pdf split extract pages divide">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="scissors"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">PDF Splitter</h4>
-                    <p class="xestus-tools-card-desc">Extract specific pages or split large PDF files into smaller documents.</p>
-                </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
+                <a href="tools/pdf/pdf-merge/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
 
             <!-- JPG to PDF -->
@@ -1224,22 +1124,9 @@
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">JPG to PDF</h4>
-                    <p class="xestus-tools-card-desc">Convert single or batch images into clean, multi-page PDF documents.</p>
+                    <p class="xestus-tools-card-desc">Convert single or batch images into clean, multi-page A4 PDF documents.</p>
                 </div>
                 <a href="tools/pdf/image-to-pdf/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
-            </div>
-
-            <!-- PDF to JPG -->
-            <div class="xestus-tools-card" data-name="PDF to JPG" data-desc="Export high-resolution JPG image pages from any PDF file." data-tags="pdf to jpg pdf to image convert photo extract">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="image"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">PDF to JPG</h4>
-                    <p class="xestus-tools-card-desc">Export high-resolution JPG image pages from any PDF file.</p>
-                </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
             </div>
         </div>
     </div>
@@ -1249,7 +1136,7 @@
         <div class="xestus-tools-category-header">
             <div class="xestus-tools-category-icon"><i data-lucide="image"></i></div>
             <h3 class="xestus-tools-category-title">Image Tools</h3>
-            <span class="xestus-tools-category-badge">5 Tools</span>
+            <span class="xestus-tools-category-badge">3 Live Tools</span>
         </div>
         <div class="xestus-tools-grid">
             <!-- Image Compressor -->
@@ -1260,20 +1147,20 @@
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">Image Compressor</h4>
-                    <p class="xestus-tools-card-desc">Compress JPG, PNG, and WebP images to reduce file size instantly.</p>
+                    <p class="xestus-tools-card-desc">Compress JPG, PNG, and WebP images to target KB sizes in browser memory.</p>
                 </div>
                 <a href="tools/image/image-compressor/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
 
             <!-- Image Resizer -->
-            <div class="xestus-tools-card" data-name="Image Resizer" data-desc="Resize image dimensions by width, height, or percentage." data-tags="image resize dimensions scale crop photo pixel">
+            <div class="xestus-tools-card" data-name="Image Resizer" data-desc="Resize image dimensions for WBPSC, SSC, RRB, and Passport forms." data-tags="image resize dimensions scale crop photo pixel">
                 <div>
                     <div class="xestus-tools-card-top">
                         <div class="xestus-tools-card-icon"><i data-lucide="scaling"></i></div>
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
-                    <h4 class="xestus-tools-card-name">Image Resizer</h4>
-                    <p class="xestus-tools-card-desc">Resize image dimensions by width, height, or custom aspect ratio.</p>
+                    <h4 class="xestus-tools-card-name">Exam Photo &amp; Sign Resizer</h4>
+                    <p class="xestus-tools-card-desc">Resize photos and signatures with exact pixel and 20KB–50KB form presets.</p>
                 </div>
                 <a href="tools/image/image-resizer/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
@@ -1285,36 +1172,10 @@
                         <div class="xestus-tools-card-icon"><i data-lucide="file-output"></i></div>
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
-                    <h4 class="xestus-tools-card-name">JPG to PNG</h4>
-                    <p class="xestus-tools-card-desc">Convert JPG photographs to lossless PNG format in the browser.</p>
+                    <h4 class="xestus-tools-card-name">JPG / PNG Format Converter</h4>
+                    <p class="xestus-tools-card-desc">Convert between JPG and lossless PNG formats cleanly on your device.</p>
                 </div>
                 <a href="tools/image/jpg-to-png/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
-            </div>
-
-            <!-- PNG to JPG -->
-            <div class="xestus-tools-card" data-name="PNG to JPG" data-desc="Convert PNG images to lightweight JPG format with adjustable quality." data-tags="png to jpg convert format image photo">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="file-input"></i></div>
-                        <span class="xestus-tools-badge live">Live Tool</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">PNG to JPG</h4>
-                    <p class="xestus-tools-card-desc">Convert PNG images to lightweight JPG format with adjustable quality.</p>
-                </div>
-                <a href="tools/image/jpg-to-png/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
-            </div>
-
-            <!-- Image Cropper -->
-            <div class="xestus-tools-card" data-name="Image Cropper" data-desc="Crop images to custom aspect ratios for social media and profiles." data-tags="crop image cut framing aspect ratio avatar">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="crop"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">Image Cropper</h4>
-                    <p class="xestus-tools-card-desc">Crop images to custom aspect ratios for social media and profiles.</p>
-                </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
             </div>
         </div>
     </div>
@@ -1324,9 +1185,22 @@
         <div class="xestus-tools-category-header">
             <div class="xestus-tools-category-icon"><i data-lucide="calculator"></i></div>
             <h3 class="xestus-tools-category-title">Calculators</h3>
-            <span class="xestus-tools-category-badge">6 Tools</span>
+            <span class="xestus-tools-category-badge">6 Live Tools</span>
         </div>
         <div class="xestus-tools-grid">
+            <!-- Salary Calculator -->
+            <div class="xestus-tools-card" data-name="In-Hand Salary Calculator" data-desc="Calculate gross vs take-home salary, PF, HRA, and tax estimates." data-tags="salary calculator ctc in-hand tax pf ropa">
+                <div>
+                    <div class="xestus-tools-card-top">
+                        <div class="xestus-tools-card-icon"><i data-lucide="briefcase"></i></div>
+                        <span class="xestus-tools-badge live">Live Tool</span>
+                    </div>
+                    <h4 class="xestus-tools-card-name">In-Hand Salary Calculator</h4>
+                    <p class="xestus-tools-card-desc">Compute take-home pay, CTC breakdown, and deduction schedules clearly.</p>
+                </div>
+                <a href="tools/calculators/salary-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
+            </div>
+
             <!-- Percentage Calculator -->
             <div class="xestus-tools-card" data-name="Percentage Calculator" data-desc="Calculate percent value, percentage increase, decrease, and fractions." data-tags="percentage calculator math fraction discount ratio">
                 <div>
@@ -1335,22 +1209,9 @@
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">Percentage Calculator</h4>
-                    <p class="xestus-tools-card-desc">Calculate percent value, percentage increase, decrease, and fractions.</p>
+                    <p class="xestus-tools-card-desc">Calculate percent value, percentage increase, decrease, and marks percentages.</p>
                 </div>
                 <a href="tools/calculators/percentage-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
-            </div>
-
-            <!-- Discount Calculator -->
-            <div class="xestus-tools-card" data-name="Discount Calculator" data-desc="Calculate final sale price, savings amount, and double discounts." data-tags="discount calculator shopping sale savings price offer">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="tag"></i></div>
-                        <span class="xestus-tools-badge live">Live Tool</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">Discount Calculator</h4>
-                    <p class="xestus-tools-card-desc">Calculate final sale price, savings amount, and double discounts.</p>
-                </div>
-                <a href="tools/calculators/discount-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
 
             <!-- GST Calculator -->
@@ -1366,28 +1227,15 @@
                 <a href="tools/calculators/gst-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
 
-            <!-- Profit Calculator -->
-            <div class="xestus-tools-card" data-name="Profit Calculator" data-desc="Calculate gross profit, net profit margin, and markup percentage." data-tags="profit calculator margin markup revenue business shop">
-                <div>
-                    <div class="xestus-tools-card-top">
-                        <div class="xestus-tools-card-icon"><i data-lucide="trending-up"></i></div>
-                        <span class="xestus-tools-badge coming-soon">Coming Soon</span>
-                    </div>
-                    <h4 class="xestus-tools-card-name">Profit Calculator</h4>
-                    <p class="xestus-tools-card-desc">Calculate gross profit, net profit margin, and markup percentage.</p>
-                </div>
-                <button type="button" class="xestus-tools-card-action disabled-btn" disabled>Coming Soon</button>
-            </div>
-
             <!-- Age Calculator -->
-            <div class="xestus-tools-card" data-name="Age Calculator" data-desc="Calculate exact age in years, months, weeks, days, hours, and minutes." data-tags="age calculator dob date of birth birthday days">
+            <div class="xestus-tools-card" data-name="Age Calculator" data-desc="Calculate exact age in years, months, and days for exam eligibility cutoffs." data-tags="age calculator dob date of birth cutoff days">
                 <div>
                     <div class="xestus-tools-card-top">
                         <div class="xestus-tools-card-icon"><i data-lucide="calendar"></i></div>
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">Age Calculator</h4>
-                    <p class="xestus-tools-card-desc">Calculate exact age in years, months, weeks, days, hours, and minutes.</p>
+                    <p class="xestus-tools-card-desc">Check exact age on exam cutoff dates in years, months, and days.</p>
                 </div>
                 <a href="tools/calculators/age-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
@@ -1400,9 +1248,22 @@
                         <span class="xestus-tools-badge live">Live Tool</span>
                     </div>
                     <h4 class="xestus-tools-card-name">EMI Calculator</h4>
-                    <p class="xestus-tools-card-desc">Calculate monthly loan EMI, total interest, and amortization schedule.</p>
+                    <p class="xestus-tools-card-desc">Calculate monthly loan EMI, total interest, and amortization schedules.</p>
                 </div>
                 <a href="tools/calculators/emi-calculator/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
+            </div>
+
+            <!-- Student Credit Card Calculator -->
+            <div class="xestus-tools-card" data-name="WB Student Credit Card EMI" data-desc="Estimate WB Student Credit Card interest, moratorium period, and repayment schedule." data-tags="student credit card education loan emi wb">
+                <div>
+                    <div class="xestus-tools-card-top">
+                        <div class="xestus-tools-card-icon"><i data-lucide="graduation-cap"></i></div>
+                        <span class="xestus-tools-badge live">Live Tool</span>
+                    </div>
+                    <h4 class="xestus-tools-card-name">Student Credit Card Calc</h4>
+                    <p class="xestus-tools-card-desc">Model WB Student Credit Card loan interest and monthly repayment plans.</p>
+                </div>
+                <a href="tools/calculators/student-credit-card/" class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i data-lucide="arrow-right"></i></a>
             </div>
         </div>
     </div>
@@ -1668,14 +1529,14 @@
 
 
 <!-- ==========================================================================
-     FOUNDER & LEADERSHIP PROFILE SECTION (DIRECTLY AFTER DIGITAL SEVA)
+     ABOUT THE PUBLISHER & EDITORIAL STANDARDS
      ========================================================================== -->
 <section class="founder" id="founder">
     <div class="section-title reveal-item">
-        <span data-i18n="founder.badge">FOUNDER &amp; LEADERSHIP</span>
-        <h2 data-i18n="founder.title">The Vision Driving XESTUS</h2>
-        <p data-i18n="founder.desc">
-            Dedicated to engineering intelligent software systems that empower organizations, automate complexity, and build future-proof technology.
+        <span>PUBLISHER &amp; EDITORIAL STANDARDS</span>
+        <h2>Built for Accuracy &amp; Practical Digital Utility</h2>
+        <p>
+            Created and maintained independently by Sudip Khatua to help students, job applicants, and families access clear guides and privacy-respecting browser tools without middleman confusion.
         </p>
     </div>
 
@@ -1687,58 +1548,50 @@
                     <source srcset="assets/images/founder.webp" type="image/webp">
                     <img
                         src="assets/images/founder.jpg"
-                        alt="Sudip Khatua - Founder, CEO & Lead Product Architect at XESTUS"
+                        alt="Sudip Khatua - Founder and Independent Publisher at XESTUS"
                         width="400"
                         height="500"
                         loading="lazy"
                         decoding="async">
                 </picture>
-                <div class="founder-verified-badge">
-                    <i data-lucide="check-circle-2"></i>
-                    <span data-i18n="founder.verified">Verified Founder &amp; CEO</span>
-                </div>
             </div>
         </div>
 
-        <!-- Founder Details & Philosophy -->
+        <!-- Editorial Transparency Details -->
         <div class="founder-info">
-            <div class="founder-role-badge" data-i18n="founder.profile_badge">LEADERSHIP PROFILE</div>
+            <div class="founder-role-badge">INDEPENDENT PUBLISHER</div>
             <h3>Sudip Khatua</h3>
-            <h4>Founder, CEO &amp; Lead Product Architect</h4>
+            <h4>Software Developer &amp; Citizen Utility Creator</h4>
 
             <div class="founder-quote-box">
                 <i data-lucide="quote" class="quote-icon"></i>
-                <p data-i18n="founder.quote">
-                    "At XESTUS, our philosophy is simple: Technology should not merely support a business—it should multiply its intelligence. We engineer high-leverage software architectures that bridge cutting-edge AI research with real-world enterprise execution."
+                <p>
+                    "Everyday citizens shouldn't get lost in fake domains or confusing forms. Every utility on XESTUS runs privately in your browser, and every Digital Seva guide points back to primary official government sources."
                 </p>
             </div>
 
-            <p class="founder-bio" data-i18n="founder.bio">
-                Leading product strategy, full-stack architecture, and autonomous AI systems at XESTUS. Dedicated to engineering fast, resilient, and intelligent software that solves operational bottlenecks and scales businesses globally.
+            <p class="founder-bio">
+                All citizen guides published on XESTUS are cross-checked against statutory <code>.gov.in</code> notifications, official gazettes, and public portal circulars. XESTUS has zero affiliation with any central or state government department.
             </p>
 
             <div class="founder-competencies">
-                <span class="competency-title" data-i18n="founder.domain_mastery">Domain Mastery:</span>
+                <span class="competency-title">Editorial Commitments:</span>
                 <div class="founder-skills">
-                    <span>Autonomous AI &amp; RAG</span>
-                    <span>Full-Stack Web Systems</span>
-                    <span>Event-Driven Automation</span>
-                    <span>Cloud &amp; Micro-Servers</span>
-                    <span>AutoCAD Technical Design</span>
+                    <span>Zero-Upload Browser Tools</span>
+                    <span>Statutory .gov.in Citations</span>
+                    <span>Plain Language Checklists</span>
+                    <span>Prompt Correction Policy</span>
                 </div>
             </div>
 
             <div class="founder-actions">
-                <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-primary magnetic-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    <span data-i18n="founder.connect_linkedin">Connect on LinkedIn</span>
+                <a href="about.html" class="btn-primary magnetic-btn">
+                    <i data-lucide="info" aria-hidden="true"></i>
+                    <span>Read Editorial Policy &amp; About Us</span>
                 </a>
-                <a href="#contact" class="btn-secondary">
-                    <i data-lucide="mail"></i>
-                    <span data-i18n="founder.direct_consultation">Direct Consultation</span>
+                <a href="contact.html" class="btn-secondary">
+                    <i data-lucide="mail" aria-hidden="true"></i>
+                    <span>Report Correction / Contact</span>
                 </a>
             </div>
         </div>
@@ -1746,1674 +1599,89 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 02 // AI SOFTWARE & CONSULTING
-     ========================================================================== -->
-<section class="services" id="services">
-    <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 02 // AI SOFTWARE &amp; CONSULTING</span>
-        <h2 class="stitch-section-title">AI SOFTWARE &amp; CONSULTING</h2>
-        <p class="stitch-section-desc">
-            End-to-end engineering for enterprise intelligent automation, autonomous agents, custom agentic workflows, and mission-critical knowledge infrastructure.
-        </p>
-    </div>
-
-    <!-- 3 Featured Stitch Architecture Cards -->
-    <div class="stitch-cards-row reveal-item" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 42px;">
-        <!-- Card 1: Custom Autonomous Agent Swarms -->
-        <div class="stitch-card">
-            <div class="stitch-card-top">
-                <span class="stitch-card-tag">AGENTIC AI</span>
-                <span class="stitch-card-status"><i data-lucide="zap"></i> ACTIVE ENGINE</span>
-            </div>
-            <h3 class="stitch-card-title">Custom Autonomous Agent Swarms</h3>
-            <p class="stitch-card-desc">
-                Multi-agent networks orchestrated on directed acyclic graphs with self-correcting validation loops for autonomous enterprise execution.
-            </p>
-            <div class="stitch-card-checklist">
-                <span><i data-lucide="check"></i> Multi-Agent LangGraph Orchestration</span>
-                <span><i data-lucide="check"></i> Model Context Protocol (MCP) Tool Integration</span>
-            </div>
-            <div class="stitch-card-actions">
-                <a href="#contact" class="btn-stitch-primary" data-service-select="AI & Autonomous Agents">
-                    <span>Explore Architecture →</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Card 2: Autonomous Workflow Automation -->
-        <div class="stitch-card">
-            <div class="stitch-card-top">
-                <span class="stitch-card-tag">AUTOMATION</span>
-                <span class="stitch-card-status"><i data-lucide="zap"></i> ZERO LATENCY</span>
-            </div>
-            <h3 class="stitch-card-title">Autonomous Workflow Automation</h3>
-            <p class="stitch-card-desc">
-                Event-driven distributed webhook ingestion pipelines syncing CRMs, databases, and microservices with automated schema reconciliation.
-            </p>
-            <div class="stitch-card-checklist">
-                <span><i data-lucide="check"></i> Zero-Loss Webhook Queue Clusters</span>
-                <span><i data-lucide="check"></i> Multi-App Enterprise Data Sync</span>
-            </div>
-            <div class="stitch-card-actions">
-                <a href="#contact" class="btn-stitch-primary" data-service-select="Workflow Automation">
-                    <span>Automate Workflows →</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Card 3: Enterprise Document Intelligence -->
-        <div class="stitch-card">
-            <div class="stitch-card-top">
-                <span class="stitch-card-tag">RAG &amp; SEARCH</span>
-                <span class="stitch-card-status"><i data-lucide="zap"></i> ZERO HALLUCINATION</span>
-            </div>
-            <h3 class="stitch-card-title">Enterprise Document Intelligence</h3>
-            <p class="stitch-card-desc">
-                Hybrid vector RAG neural search engines connecting multi-source corporate documentation with verified citation grounding.
-            </p>
-            <div class="stitch-card-checklist">
-                <span><i data-lucide="check"></i> Sub-Second Vector Retrieval (pgvector)</span>
-                <span><i data-lucide="check"></i> Strict Verifiable Citation Linking</span>
-            </div>
-            <div class="stitch-card-actions">
-                <a href="#contact" class="btn-stitch-primary" data-service-select="AI & Autonomous Agents">
-                    <span>Deploy Neural Search →</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- XESTUS Digital Utilities Platform Spotlight -->
-    <div class="outlier-spotlight-card reveal-item" id="xestus-tools-spotlight">
-        <div class="outlier-spotlight-glow" aria-hidden="true" style="background: radial-gradient(circle, rgba(0,255,136,0.15) 0%, transparent 70%);"></div>
-        <div class="outlier-spotlight-inner" style="border-color: rgba(0, 255, 136, 0.3);">
-            <div class="outlier-spotlight-header">
-                <div class="outlier-header-meta">
-                    <span class="outlier-pill-badge" style="background: rgba(0,255,136,0.12); border-color: rgba(0,255,136,0.3); color: #00ff88;">
-                        <span class="outlier-live-dot" style="background: #00ff88; box-shadow: 0 0 8px #00ff88;" aria-hidden="true"></span>
-                        <span>100% IN-BROWSER PRIVACY &amp; UTILITIES</span>
-                    </span>
-                    <span class="outlier-status-tag" style="background: rgba(0,255,136,0.15); color: #00ff88; border-color: rgba(0,255,136,0.3);"><i data-lucide="zap" aria-hidden="true"></i> 30+ TOOLS LIVE</span>
-                </div>
-                <div class="outlier-brand-tag" style="color: #00ff88;">
-                    <i data-lucide="sparkles" aria-hidden="true"></i>
-                    <span>XESTUS Suite</span>
-                </div>
-            </div>
-
-            <div class="outlier-spotlight-main">
-                <h3 class="outlier-spotlight-title">Practical Digital Utilities for Developers, Businesses &amp; Students</h3>
-                <p class="outlier-spotlight-desc">
-                    Engineered with zero-server telemetry, native WebAssembly, and HTML5 Canvas processing. Resize job application photos to exact 20-50KB limits, compute 2026 In-Hand Salary under New Tax Regime, calculate multi-currency GST, and generate GST invoices directly on your device with complete privacy.
-                </p>
-
-                <div class="outlier-spotlight-features">
-                    <div class="outlier-feat-item">
-                        <i data-lucide="shield-check" style="color: #00ff88;" aria-hidden="true"></i>
-                        <div>
-                            <strong>Zero Server Uploads</strong>
-                            <span>All calculations &amp; images process 100% locally</span>
-                        </div>
-                    </div>
-                    <div class="outlier-feat-item">
-                        <i data-lucide="crop" style="color: #c084fc;" aria-hidden="true"></i>
-                        <div>
-                            <strong>Govt Exam Photo &amp; Sign Presets</strong>
-                            <span>Exact 20-50KB compression for SSC, UPSC &amp; Police</span>
-                        </div>
-                    </div>
-                    <div class="outlier-feat-item">
-                        <i data-lucide="banknote" style="color: #38bdf8;" aria-hidden="true"></i>
-                        <div>
-                            <strong>In-Hand Salary &amp; Tax Engine</strong>
-                            <span>Budget 2026 New vs Old Regime comparison</span>
-                        </div>
-                    </div>
-                    <div class="outlier-feat-item">
-                        <i data-lucide="receipt" style="color: #fb923c;" aria-hidden="true"></i>
-                        <div>
-                            <strong>Multi-Currency Tax &amp; Invoices</strong>
-                            <span>Print &amp; download PDF receipts with zero watermark</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="outlier-spotlight-actions">
-                <div class="outlier-verified-note">
-                    <i data-lucide="check-circle-2" style="color: #00ff88;" aria-hidden="true"></i>
-                    <span>100% Free • No Sign-Up • Open to Worldwide Users</span>
-                </div>
-                <a href="tools/" class="btn-primary magnetic-btn" style="text-decoration: none;" title="Open All 30+ Free Web Tools">
-                    <span>Explore Tools Directory</span>
-                    <i data-lucide="arrow-right" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Core Engineering Capabilities Grid -->
-    <div class="services-container">
-        <!-- Service 1: AI Software -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="brain"></i></div>
-            <h3 data-i18n="services.s1_title">AI Software</h3>
-            <p data-i18n="services.s1_desc">
-                Custom AI-powered software, intelligent assistants, and custom LLM applications tailored to streamline business decision-making.
-            </p>
-            <div class="service-tags">
-                <span>Python</span><span>OpenAI</span><span>Gemini API</span><span>Claude</span><span>FastAPI</span><span>LangChain</span><span>RAG</span><span>AI Agents</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s1_cta">Discuss AI Project</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 2: Automation -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="cpu"></i></div>
-            <h3 data-i18n="services.s2_title">Automation</h3>
-            <p data-i18n="services.s2_desc">
-                Eliminate repetitive manual bottlenecks and synchronize enterprise workflows across platforms with automated pipelines.
-            </p>
-            <div class="service-tags">
-                <span>n8n</span><span>Make</span><span>Zapier</span><span>REST APIs</span><span>Python</span><span>Webhooks</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s2_cta">Automate Workflows</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 3: Web Development -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="globe"></i></div>
-            <h3 data-i18n="services.s3_title">Web Development</h3>
-            <p data-i18n="services.s3_desc">
-                Modern, high-performance web applications and responsive corporate websites engineered for speed, conversion, and global scale.
-            </p>
-            <div class="service-tags">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>SEO Architecture</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s3_cta">Build Web Platform</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 4: Cloud Solutions -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="cloud"></i></div>
-            <h3 data-i18n="services.s4_title">Cloud Solutions</h3>
-            <p data-i18n="services.s4_desc">
-                Secure, containerized infrastructure, reverse proxy configurations, and cloud deployment pipelines for modern applications.
-            </p>
-            <div class="service-tags">
-                <span>AWS</span><span>Azure</span><span>Docker</span><span>Linux</span><span>Nginx</span><span>Firebase</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s4_cta">Deploy Infrastructure</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 5: UI/UX Design -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="palette"></i></div>
-            <h3 data-i18n="services.s5_title">UI / UX Design</h3>
-            <p data-i18n="services.s5_desc">
-                Futuristic, intuitive interface designs and design systems that maximize user engagement and elevate digital brand presence.
-            </p>
-            <div class="service-tags">
-                <span>Figma</span><span>Design Systems</span><span>Wireframing</span><span>Prototypes</span><span>Branding</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s5_cta">Design Interface</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 6: AI Consulting -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="chart-column"></i></div>
-            <h3 data-i18n="services.s6_title">AI Consulting</h3>
-            <p data-i18n="services.s6_desc">
-                Strategic technical audits and feasibility roadmaps to identify high-ROI AI integration points across business operations.
-            </p>
-            <div class="service-tags">
-                <span>AI Readiness Audit</span><span>Solution Roadmap</span><span>Data Architecture</span><span>Scaling Strategy</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s6_cta">Request AI Audit</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 7: Training & Internship -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="graduation-cap"></i></div>
-            <h3 data-i18n="services.s7_title">Internship &amp; Training</h3>
-            <p data-i18n="services.s7_desc">
-                Practical technical mentorship programs designed to build real-world software engineering, AI, and cloud competency.
-            </p>
-            <div class="service-tags">
-                <span>Python</span><span>AI/ML</span><span>Web Dev</span><span>Automation</span><span>Real Projects</span><span>Mentorship</span>
-            </div>
-            <a href="#internship" class="service-cta">
-                <span data-i18n="services.s7_cta">Apply / Inquire</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Service 8: AutoCAD & Technical Design -->
-        <div class="service-card reveal-item">
-            <div class="service-icon"><i data-lucide="ruler"></i></div>
-            <h3 data-i18n="services.s8_title">AutoCAD &amp; Technical Design</h3>
-            <p data-i18n="services.s8_desc">
-                Professional 2D drafting, CAD drawings, and technical drafting solutions for engineering and architectural specifications.
-            </p>
-            <div class="service-tags">
-                <span>AutoCAD</span><span>2D Drafting</span><span>Technical Drawings</span><span>CAD Schematics</span><span>Engineering Plans</span>
-            </div>
-            <a href="#contact" class="service-cta">
-                <span data-i18n="services.s8_cta">Discuss CAD Project</span>
-                <i data-lucide="arrow-right"></i>
-            </a>
-        </div>
-    </div>
-
-    <!-- 5-Step AI Consulting & Delivery Roadmap Pipeline -->
-    <div class="stitch-pipeline-section reveal-item">
-        <div class="stitch-pipeline-header">
-            <h3>AI CONSULTING &amp; DELIVERY ROADMAP</h3>
-            <a href="#contact" class="btn-stitch-primary" style="flex: initial;" data-service-select="AI Consulting">
-                <span>Book Consultation →</span>
-            </a>
-        </div>
-        <div class="stitch-pipeline-grid">
-            <div class="stitch-pipeline-step">
-                <span class="stitch-step-num">01 / DISCOVER</span>
-                <h4 class="stitch-step-title">Discover</h4>
-                <p class="stitch-step-desc">Audit operational workflows, evaluate data readiness, and establish ROI metrics.</p>
-            </div>
-            <div class="stitch-pipeline-step">
-                <span class="stitch-step-num">02 / PLAN</span>
-                <h4 class="stitch-step-title">Plan</h4>
-                <p class="stitch-step-desc">Design custom agent topologies, model selection blueprints, and privacy architecture.</p>
-            </div>
-            <div class="stitch-pipeline-step">
-                <span class="stitch-step-num">03 / BUILD</span>
-                <h4 class="stitch-step-title">Build</h4>
-                <p class="stitch-step-desc">Develop production-grade DAG pipelines, vector stores, and custom MCP tool bridges.</p>
-            </div>
-            <div class="stitch-pipeline-step">
-                <span class="stitch-step-num">04 / INTEGRATE</span>
-                <h4 class="stitch-step-title">Integrate</h4>
-                <p class="stitch-step-desc">Connect enterprise API mesh, webhook queues, and cloud container infrastructure.</p>
-            </div>
-            <div class="stitch-pipeline-step">
-                <span class="stitch-step-num">05 / OPTIMIZE</span>
-                <h4 class="stitch-step-title">Optimize</h4>
-                <p class="stitch-step-desc">Continuous token efficiency profiling, evaluation metrics, and latency reduction.</p>
-            </div>
-    </div>
-</section>
-
-<!-- =========================
- BUSINESS SOLUTIONS SECTION
-========================= -->
-<section class="solutions" id="solutions">
-
- <div class="section-title reveal-item">
- <span data-i18n="solutions.badge">ENTERPRISE SOLUTIONS</span>
- <h2 data-i18n="solutions.title">Tailored Systems for Modern Enterprises</h2>
- <p data-i18n="solutions.desc">
- Purpose-built software architectures addressing operational scale, intelligence, and business automation.
- </p>
- </div>
-
- <div class="solutions-container">
- <!-- Solution 1: AI Business Systems -->
- <div class="solution-card reveal-item">
- <div class="solution-header">
- <div class="solution-icon">
- <i data-lucide="bot"></i>
- </div>
- <div class="solution-badge" data-i18n="solutions.sol1_badge">AI Systems</div>
- </div>
- <h3 data-i18n="solutions.sol1_title">AI Business Systems & Agents</h3>
- <p data-i18n="solutions.sol1_desc">
- Custom autonomous AI agents and retrieval-augmented systems that connect internal company knowledge with LLM reasoning for high-speed analysis and execution.
- </p>
- <ul class="solution-features">
- <li><i data-lucide="check-circle-2"></i> Retrieval-Augmented Generation (RAG)</li>
- <li><i data-lucide="check-circle-2"></i> Custom Knowledge Base Connectors</li>
- <li><i data-lucide="check-circle-2"></i> Automated Document Analysis</li>
- </ul>
- <div class="solution-tech">
- <span>Python</span>
- <span>FastAPI</span>
- <span>RAG</span>
- <span>Vector DB</span>
- <span>LangChain</span>
- </div>
- <a href="#contact" class="btn-secondary solution-cta">
- <span data-i18n="solutions.sol1_cta">Discuss Architecture</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
-
- <!-- Solution 2: Workflow Automation -->
- <div class="solution-card reveal-item">
- <div class="solution-header">
- <div class="solution-icon">
- <i data-lucide="workflow"></i>
- </div>
- <div class="solution-badge" data-i18n="solutions.sol2_badge">Automation</div>
- </div>
- <h3 data-i18n="solutions.sol2_title">End-to-End Workflow Engines</h3>
- <p data-i18n="solutions.sol2_desc">
- Autonomous event-driven pipelines that connect CRMs, databases, messaging channels, and payment systems to eliminate manual sync latency.
- </p>
- <ul class="solution-features">
- <li><i data-lucide="check-circle-2"></i> Webhook & API Orchestration</li>
- <li><i data-lucide="check-circle-2"></i> Automated Lead Routing & CRM Sync</li>
- <li><i data-lucide="check-circle-2"></i> Multi-App Data Integrity Verification</li>
- </ul>
- <div class="solution-tech">
- <span>n8n</span>
- <span>Make</span>
- <span>Python</span>
- <span>REST APIs</span>
- <span>Webhooks</span>
- </div>
- <a href="#contact" class="btn-secondary solution-cta">
- <span data-i18n="solutions.sol2_cta">Automate Operations</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
-
- <!-- Solution 3: Custom Web Platforms -->
- <div class="solution-card reveal-item">
- <div class="solution-header">
- <div class="solution-icon">
- <i data-lucide="layout"></i>
- </div>
- <div class="solution-badge" data-i18n="solutions.sol3_badge">Digital Platforms</div>
- </div>
- <h3 data-i18n="solutions.sol3_title">Custom Web Platforms & Portals</h3>
- <p data-i18n="solutions.sol3_desc">
- High-speed digital platforms and customer portals engineered with modern frontend architecture, robust security standards, and responsive performance.
- </p>
- <ul class="solution-features">
- <li><i data-lucide="check-circle-2"></i> High-Speed Modern UI Architecture</li>
- <li><i data-lucide="check-circle-2"></i> Scalable Cloud-Ready Deployment</li>
- <li><i data-lucide="check-circle-2"></i> Search Engine & Security Optimization</li>
- </ul>
- <div class="solution-tech">
- <span>React</span>
- <span>Node.js</span>
- <span>JavaScript</span>
- <span>Cloud Hosting</span>
- <span>SEO</span>
- </div>
- <a href="#contact" class="btn-secondary solution-cta">
- <span data-i18n="solutions.sol3_cta">Build Platform</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
-
- <!-- Solution 4: Intelligent Dashboards -->
- <div class="solution-card reveal-item">
- <div class="solution-header">
- <div class="solution-icon">
- <i data-lucide="gauge"></i>
- </div>
- <div class="solution-badge" data-i18n="solutions.sol4_badge">Analytics</div>
- </div>
- <h3 data-i18n="solutions.sol4_title">Intelligent Dashboards & Telemetry</h3>
- <p data-i18n="solutions.sol4_desc">
- Unified control centers and real-time analytics portals that aggregate operational data into clear, actionable visual intelligence for leadership teams.
- </p>
- <ul class="solution-features">
- <li><i data-lucide="check-circle-2"></i> Real-Time Operational KPI Monitoring</li>
- <li><i data-lucide="check-circle-2"></i> Automated Business Intelligence Reports</li>
- <li><i data-lucide="check-circle-2"></i> Role-Based Administrative Access</li>
- </ul>
- <div class="solution-tech">
- <span>FastAPI</span>
- <span>PostgreSQL</span>
- <span>Chart.js</span>
- <span>Docker</span>
- <span>Linux</span>
- </div>
- <a href="#contact" class="btn-secondary solution-cta">
- <span data-i18n="solutions.sol4_cta">Explore Dashboards</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
-
-</section>
-
-<section class="portfolio" id="portfolio">
-
-    <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 03 // FEATURED PROJECTS &amp; PROTOTYPES</span>
-        <h2 class="stitch-section-title">FEATURED PROJECTS &amp; PROTOTYPES</h2>
-        <p class="stitch-section-desc" data-i18n="portfolio.desc">
-            Explore our specialized work in autonomous AI agents, enterprise workflow automation, high-performance web platforms, and telemetry architectures.
-        </p>
-    </div>
-
- <!-- Category Filter Controls -->
- <div class="project-filters" role="tablist" aria-label="Filter Projects by Category">
- <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
- <span data-i18n="portfolio.filter_all">All Projects</span>
- </button>
- <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">
- <span data-i18n="portfolio.filter_ai">AI &amp; Agents</span>
- </button>
- <button type="button" class="filter-btn" data-filter="automation" role="tab" aria-selected="false">
- <span data-i18n="portfolio.filter_automation">Automation</span>
- </button>
- <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">
- <span data-i18n="portfolio.filter_web">Web Platforms</span>
- </button>
- <button type="button" class="filter-btn" data-filter="data" role="tab" aria-selected="false">
- <span>Data &amp; Cloud</span>
- </button>
- <button type="button" class="filter-btn" data-filter="cad" role="tab" aria-selected="false">
- <span data-i18n="portfolio.filter_cad">CAD &amp; Design</span>
- </button>
- </div>
-
- <div class="portfolio-container" id="projectsGrid">
-
- <!-- Project 1: Synapse AI -->
- <article class="project-card tilt-card reveal-item" data-category="ai" data-project-id="synapse-ai">
- <div class="project-header-bar">
- <span class="project-category-badge">AI &amp; Agents</span>
- <span class="project-status-badge status-lab">Lab Architecture</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/synapse-ai.svg" alt="Synapse AI Enterprise Knowledge Agent Architecture" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>Synapse AI: Enterprise Knowledge Agent</h3>
- <p class="project-tagline">
- Autonomous retrieval-augmented AI agent connecting multi-source enterprise docs with LLM reasoning.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Fragmented company documentation causing slow internal query resolution.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Hybrid vector RAG pipeline with custom chunking and citation validation.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="zap"></i>
- <span>Sub-second vector retrieval • 0% doc hallucination</span>
- </div>
-
- <div class="project-tech">
- <span>Python</span>
- <span>FastAPI</span>
- <span>LangChain</span>
- <span>pgvector</span>
- <span>Docker</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="synapse-ai">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- <!-- Project 2: FlowSync Automation -->
- <article class="project-card tilt-card reveal-item" data-category="automation" data-project-id="flowsync-automation">
- <div class="project-header-bar">
- <span class="project-category-badge">Automation</span>
- <span class="project-status-badge status-prod">Production Engine</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/flowsync-automation.svg" alt="FlowSync Omnichannel Automation Pipeline" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>FlowSync: Omnichannel Automation Pipeline</h3>
- <p class="project-tagline">
- Event-driven orchestration engine syncing CRMs, databases, and webhook triggers with automated error fallback.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Manual lead routing and dropped inquiries across multi-app handoffs.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Zero-loss webhook queue clusters with instant notification dispatch.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="workflow"></i>
- <span>100% automated handoff • 0.00% event drop rate</span>
- </div>
-
- <div class="project-tech">
- <span>n8n</span>
- <span>Python</span>
- <span>REST APIs</span>
- <span>Webhooks</span>
- <span>Redis</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="flowsync-automation">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- <!-- Project 3: XESTUS Platform -->
- <article class="project-card tilt-card reveal-item" data-category="web" data-project-id="nexus-platform">
- <div class="project-header-bar">
- <span class="project-category-badge">Web Platforms</span>
- <span class="project-status-badge status-prod">Production Platform</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/nexus-platform.svg" alt="XESTUS Corporate Digital Platform" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>XESTUS: Intelligent Corporate Platform</h3>
- <p class="project-tagline">
- Ultra-fast corporate web architecture engineered for premium brand positioning and automated lead conversion.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Legacy corporate site with high bounce rates and weak technical SEO hierarchy.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Modular HTML5/CSS3 design system with edge delivery and EmailJS integration.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="gauge"></i>
- <span>100/100 Lighthouse speed • CLS: 0.00 • Edge CDN</span>
- </div>
-
- <div class="project-tech">
- <span>HTML5</span>
- <span>CSS3</span>
- <span>JavaScript ES6+</span>
- <span>EmailJS</span>
- <span>SEO</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="nexus-platform">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- <!-- Project 4: PulseMetrics -->
- <article class="project-card tilt-card reveal-item" data-category="data" data-project-id="pulse-metrics">
- <div class="project-header-bar">
- <span class="project-category-badge">Data &amp; Analytics</span>
- <span class="project-status-badge status-sys">System Architecture</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/pulse-metrics.svg" alt="PulseMetrics Real-Time Telemetry Hub" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>PulseMetrics: Operational Telemetry Hub</h3>
- <p class="project-tagline">
- Unified analytics and telemetry portal streaming operational throughput, cluster health, and business KPIs.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Fragmented server logs and unmonitored service bottlenecks across distributed apps.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Real-time WebSocket telemetry ingestion with dynamic chart filtering and threshold alerts.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="activity"></i>
- <span>42ms response telemetry • Real-time anomaly alerts</span>
- </div>
-
- <div class="project-tech">
- <span>FastAPI</span>
- <span>Chart.js</span>
- <span>PostgreSQL</span>
- <span>WebSockets</span>
- <span>Docker</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="pulse-metrics">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- <!-- Project 5: CloudGate Infrastructure -->
- <article class="project-card tilt-card reveal-item" data-category="data" data-project-id="cloudgate-infra">
- <div class="project-header-bar">
- <span class="project-category-badge">Cloud Infrastructure</span>
- <span class="project-status-badge status-devops">DevOps Architecture</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/cloudgate-infra.svg" alt="CloudGate Reverse Proxy and Gateway Architecture" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>CloudGate: Reverse Proxy &amp; Gateway</h3>
- <p class="project-tagline">
- Hardened containerized edge proxy with automated TLS provisioning, IP rate limiting, and microservice routing.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Unsecured backend microservices exposed directly to edge connection spikes.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Automated Nginx reverse proxy bridge with TLS 1.3, Let's Encrypt bot, and rate limiting.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="shield-check"></i>
- <span>A+ SSL rating • Sub-millisecond routing • 99.99% SLA</span>
- </div>
-
- <div class="project-tech">
- <span>Docker</span>
- <span>Nginx</span>
- <span>Linux</span>
- <span>Bash</span>
- <span>TLS 1.3</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="cloudgate-infra">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- <!-- Project 6: AeroPlan CAD Drafting -->
- <article class="project-card tilt-card reveal-item" data-category="cad" data-project-id="aeroplan-cad">
- <div class="project-header-bar">
- <span class="project-category-badge">Technical Design</span>
- <span class="project-status-badge status-cad">Engineering Portfolio</span>
- </div>
-
- <div class="project-image">
- <img src="assets/images/projects/aeroplan-cad.svg" alt="AeroPlan Precision Technical CAD Schematics" width="800" height="450" loading="lazy">
- <div class="project-image-overlay"></div>
- </div>
-
- <div class="project-content">
- <h3>AeroPlan: Precision CAD Schematics</h3>
- <p class="project-tagline">
- Layer-standardized 2D architectural blueprints, geometric dimensioning, and fabrication-ready drafting.
- </p>
-
- <div class="project-story-box">
- <div class="story-item">
- <span class="story-label">Challenge</span>
- <span class="story-desc">Inconsistent CAD layer conventions and unvalidated dimensional tolerances.</span>
- </div>
- <div class="story-item">
- <span class="story-label">Solution</span>
- <span class="story-desc">Standardized AutoCAD template suites with multi-sheet plotting and parametric validation.</span>
- </div>
- </div>
-
- <div class="project-metric-pill">
- <i data-lucide="ruler"></i>
- <span>1:50 precision drafting • Zero dimension variance</span>
- </div>
-
- <div class="project-tech">
- <span>AutoCAD 2D</span>
- <span>Technical Drafting</span>
- <span>CAD Schematics</span>
- <span>Engineering Plans</span>
- </div>
-
- <div class="project-actions">
- <button type="button" class="btn-primary btn-case-study" data-open-modal="aeroplan-cad">
- <span>View Case Study</span>
- <i data-lucide="file-text"></i>
- </button>
- <a href="#contact" class="btn-secondary btn-project-discuss">
- <span>Discuss Project</span>
- <i data-lucide="arrow-up-right"></i>
- </a>
- </div>
- </div>
- </article>
-
- </div>
-
-</section>
-
-<!-- ==========================================================================
-     FUTURE PRODUCTS FOUNDATION SHOWCASE
-     ========================================================================== -->
-<section class="products" id="products" aria-labelledby="productsTitle">
-    <div class="section-title reveal-item">
-        <span data-i18n="products.badge">PRODUCT PIPELINE</span>
-        <h2 id="productsTitle" data-i18n="products.title">Upcoming Flagship Systems</h2>
-        <p data-i18n="products.desc">
-            Architectural space for next-generation autonomous software products currently undergoing research, alpha engineering, and private benchmarking.
-        </p>
-    </div>
-
-    <div class="products-container">
-        <!-- Product 1: XESTUS FlowAgent -->
-        <div class="product-card tilt-card reveal-item">
-            <div class="product-card-header reveal-item">
-                <div class="product-icon-frame">
-                    <i data-lucide="bot"></i>
-                </div>
-                <span class="product-status-pill status-alpha" data-i18n="products.p1_status">Alpha / Active R&amp;D</span>
-            </div>
-            <h3>XESTUS FlowAgent</h3>
-            <div class="product-tagline" data-i18n="products.p1_tagline">Autonomous Multi-Step Reasoning Engine</div>
-            <p data-i18n="products.p1_desc">
-                An intelligent multi-agent orchestration runtime combining Model Context Protocol (MCP) dynamic tool execution with structured DAG verification loops for enterprise problem solving.
-            </p>
-            <ul class="product-features-list">
-                <li><i data-lucide="check"></i> <span data-i18n="products.p1_f1">Dynamic MCP Tool Discovery &amp; Execution</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p1_f2">Token-Efficient Context Compaction</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p1_f3">Self-Correcting Critic-in-the-Loop Architecture</span></li>
-            </ul>
-            <div class="product-specs-box">
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.target_runtime">Target Runtime:</span>
-                    <span class="spec-val">Python / FastAPI / LangGraph</span>
-                </div>
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.access_tier">Access Tier:</span>
-                    <span class="spec-val">Private Developer Preview</span>
-                </div>
-            </div>
-            <div class="product-card-actions reveal-item">
-                <a href="#contact" class="btn-primary btn-product-waitlist" data-service-select="AI & Autonomous Agents">
-                    <span data-i18n="products.waitlist_btn">Request Early Access / Waitlist</span>
-                    <i data-lucide="arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Product 2: XESTUS DataSync -->
-        <div class="product-card tilt-card reveal-item">
-            <div class="product-card-header reveal-item">
-                <div class="product-icon-frame">
-                    <i data-lucide="refresh-cw"></i>
-                </div>
-                <span class="product-status-pill status-beta" data-i18n="products.p2_status">Private Beta</span>
-            </div>
-            <h3>XESTUS DataSync</h3>
-            <div class="product-tagline" data-i18n="products.p2_tagline">Zero-Loss Event Mesh &amp; Webhook Router</div>
-            <p data-i18n="products.p2_desc">
-                High-throughput distributed webhook ingestion engine and omnichannel data synchronization pipeline engineered for real-time CRM and ERP consistency.
-            </p>
-            <ul class="product-features-list">
-                <li><i data-lucide="check"></i> <span data-i18n="products.p2_f1">Sub-10ms Payload Deduplication &amp; Routing</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p2_f2">Automated Schema Reconciliation &amp; Fallback</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p2_f3">Zero-Loss Redis Queue Architecture</span></li>
-            </ul>
-            <div class="product-specs-box">
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.target_runtime">Target Runtime:</span>
-                    <span class="spec-val">Node.js / Redis / Cloudflare Workers</span>
-                </div>
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.access_tier">Access Tier:</span>
-                    <span class="spec-val">Closed Enterprise Testing</span>
-                </div>
-            </div>
-            <div class="product-card-actions reveal-item">
-                <a href="#contact" class="btn-primary btn-product-waitlist" data-service-select="Workflow Automation">
-                    <span data-i18n="products.waitlist_btn">Request Early Access / Waitlist</span>
-                    <i data-lucide="arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Product 3: XESTUS EdgeNode -->
-        <div class="product-card tilt-card reveal-item">
-            <div class="product-card-header reveal-item">
-                <div class="product-icon-frame">
-                    <i data-lucide="server"></i>
-                </div>
-                <span class="product-status-pill status-concept" data-i18n="products.p3_status">Hardware Lab</span>
-            </div>
-            <h3>XESTUS EdgeNode</h3>
-            <div class="product-tagline" data-i18n="products.p3_tagline">Headless ARM64 Micro-Server OS</div>
-            <p data-i18n="products.p3_desc">
-                Ultra-compact, low-power Linux runtime and container stack designed to convert surplus ARM hardware (including Galaxy F41 test nodes) into edge micro-servers and IoT hubs.
-            </p>
-            <ul class="product-features-list">
-                <li><i data-lucide="check"></i> <span data-i18n="products.p3_f1">Zero-Cloud Egress On-Device AI Inference</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p3_f2">Tailscale Encrypted Mesh Networking</span></li>
-                <li><i data-lucide="check"></i> <span data-i18n="products.p3_f3">24/7 Low-Power Thermal Throttling Safety</span></li>
-            </ul>
-            <div class="product-specs-box">
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.target_runtime">Target Runtime:</span>
-                    <span class="spec-val">ARM64 Linux / Docker / WebAssembly</span>
-                </div>
-                <div class="spec-line">
-                    <span class="spec-name" data-i18n="products.access_tier">Access Tier:</span>
-                    <span class="spec-val">Open Hardware Blueprint</span>
-                </div>
-            </div>
-            <div class="product-card-actions reveal-item">
-                <a href="#contact" class="btn-primary btn-product-waitlist" data-service-select="Cloud & Edge Infrastructure">
-                    <span data-i18n="products.waitlist_btn">Request Early Access / Waitlist</span>
-                    <i data-lucide="arrow-right"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-
-
-<!-- ==========================================================================
- INNOVATION LAB & R&D SECTION
- ========================================================================== -->
-<section class="lab" id="lab" aria-labelledby="labTitle">
-    <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 05 // INNOVATION LAB &amp; NEUROCODE</span>
-        <h2 class="stitch-section-title" id="labTitle">INNOVATION LAB &amp; NEUROCODE RESEARCH</h2>
-        <p class="stitch-section-desc">
-            Pioneering the frontiers of autonomous agent swarms, Model Context Protocol (MCP), on-device Edge SLMs, neural code auditing, and distributed micro-server infrastructure.
-        </p>
-    </div>
-
- <!-- Lab Telemetry Ribbon -->
- <div class="lab-metrics-ribbon">
- <div class="lab-metric-card">
- <span class="lab-metric-num">6+</span>
- <span class="lab-metric-title">Active R&amp;D Tracks</span>
- <span class="lab-metric-sub">Agents, MCP, Edge &amp; DistSys</span>
- </div>
- <div class="lab-metric-card">
- <span class="lab-metric-num">&lt; 50ms</span>
- <span class="lab-metric-title">Edge SLM Latency</span>
- <span class="lab-metric-sub">Quantized 4-bit On-Device</span>
- </div>
- <div class="lab-metric-card">
- <span class="lab-metric-num">100%</span>
- <span class="lab-metric-title">Model Context Protocol</span>
- <span class="lab-metric-sub">Dynamic Tool &amp; Context Mesh</span>
- </div>
- <div class="lab-metric-card">
- <span class="lab-metric-num">ARM64</span>
- <span class="lab-metric-title">Home Lab Cluster</span>
- <span class="lab-metric-sub">Continuous Micro-Server R&amp;D</span>
- </div>
- </div>
-
- <!-- Interactive Lab Terminal / Protocol Inspector -->
- <div class="lab-interactive-module">
- <div class="lab-terminal-header">
- <div class="terminal-dots">
- <span class="dot red"></span>
- <span class="dot yellow"></span>
- <span class="dot green"></span>
- </div>
- <div class="terminal-tabs" role="tablist" aria-label="Lab Telemetry Streams">
- <button type="button" class="terminal-tab active" data-tab="mcp" role="tab" aria-selected="true">
- <i data-lucide="cpu"></i> <span>MCP Tool Broker</span>
- </button>
- <button type="button" class="terminal-tab" data-tab="swarm" role="tab" aria-selected="false">
- <i data-lucide="network"></i> <span>Agent Swarm DAG</span>
- </button>
- <button type="button" class="terminal-tab" data-tab="edge" role="tab" aria-selected="false">
- <i data-lucide="server"></i> <span>Edge Cluster Telemetry</span>
- </button>
- </div>
- <div class="terminal-status-badge">
- <span class="pulse-indicator"></span> <span>LIVE PROTOCOL</span>
- </div>
- </div>
-
- <div class="lab-terminal-body" id="labTerminalContent">
- <!-- Dynamic terminal content populated by script.js -->
- </div>
- </div>
-
- <!-- Active Research Tracks Grid -->
- <div class="lab-grid">
- <!-- Track 1: MCP & Dynamic Tool Routing -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">MCP PROTOCOL</span>
- <span class="lab-status-pill status-active">Active R&amp;D</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="plug-zap"></i>
- </div>
- <h3>Model Context Protocol (MCP) Mesh</h3>
- <p>
- Standardizing agent-to-tool integration via bidirectional JSON-RPC streams, dynamic capability discovery, and secure execution boundaries across distributed services.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">Dynamic runtime schema synthesis &amp; sub-10ms tool routing</span>
- </div>
- <div class="lab-tech-tags">
- <span>MCP Spec</span>
- <span>FastAPI</span>
- <span>JSON-RPC</span>
- <span>Tool Discovery</span>
- </div>
- </div>
-
- <!-- Track 2: Autonomous Agent Swarms -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">AGENTIC AI</span>
- <span class="lab-status-pill status-active">Active R&amp;D</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="network"></i>
- </div>
- <h3>Multi-Agent Swarm Orchestration</h3>
- <p>
- Hierarchical multi-agent networks operating on Directed Acyclic Graphs (DAGs), where planner, researcher, coder, and critic agents coordinate autonomously.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">Consensus verification loops &amp; token-efficient context compression</span>
- </div>
- <div class="lab-tech-tags">
- <span>LangGraph</span>
- <span>Python</span>
- <span>Agent Swarms</span>
- <span>DAG Pipelines</span>
- </div>
- </div>
-
- <!-- Track 3: Edge AI & Quantized SLMs -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">EDGE AI</span>
- <span class="lab-status-pill status-alpha">Alpha Prototype</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="cpu"></i>
- </div>
- <h3>On-Device Quantized SLMs</h3>
- <p>
- Local, zero-cloud inference using 4-bit quantized Small Language Models (SLMs) compiled to WebAssembly and ONNX Runtime for privacy-first enterprise offline execution.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">Zero cloud egress &amp; 38 tok/sec on consumer edge hardware</span>
- </div>
- <div class="lab-tech-tags">
- <span>ONNX</span>
- <span>WebAssembly</span>
- <span>GGUF 4-bit</span>
- <span>Local Inference</span>
- </div>
- </div>
-
- <!-- Track 4: Self-Healing Automation -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">AUTOMATION R&amp;D</span>
- <span class="lab-status-pill status-alpha">Alpha Prototype</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="shield-alert"></i>
- </div>
- <h3>Self-Healing Closed-Loop Pipelines</h3>
- <p>
- Self-recovering automation graphs that autonomously diagnose upstream webhook schema changes, parse breaking API signatures, and generate patch adapters in real time.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">Automated AST schema reconciliation without human intervention</span>
- </div>
- <div class="lab-tech-tags">
- <span>n8n Custom Nodes</span>
- <span>Schema Validation</span>
- <span>Auto-Retry</span>
- <span>AST Analysis</span>
- </div>
- </div>
-
- <!-- Track 5: Neural Code Auditing -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">STATIC ANALYSIS</span>
- <span class="lab-status-pill status-concept">Concept &amp; POC</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="file-code-2"></i>
- </div>
- <h3>Neural Code &amp; Security Auditing</h3>
- <p>
- Deep AST semantic pattern matching combined with fine-tuned vulnerability models to detect race conditions, authentication bypasses, and memory leaks in web services.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">Context-aware taint analysis &amp; automated test generation</span>
- </div>
- <div class="lab-tech-tags">
- <span>Tree-sitter</span>
- <span>AST Graph</span>
- <span>Security Analysis</span>
- <span>Static Auditing</span>
- </div>
- </div>
-
- <!-- Track 6: Galaxy F41 Edge Lab Cluster -->
- <div class="lab-card reveal-item">
- <div class="lab-card-header reveal-item">
- <span class="lab-track-badge">HARDWARE LAB</span>
- <span class="lab-status-pill status-active">Active R&amp;D</span>
- </div>
- <div class="lab-card-icon reveal-item">
- <i data-lucide="server"></i>
- </div>
- <h3>ARM64 Edge Server Infrastructure</h3>
- <p>
- Repurposing energy-efficient ARM hardware (Samsung Galaxy F41 Linux node) into a persistent headless micro-server cluster for local task runners, staging APIs, and IoT telemetry.
- </p>
- <div class="lab-benchmark-box">
- <span class="benchmark-label">Research Focus:</span>
- <span class="benchmark-val">24/7 low-power container runtime with thermal throttling control</span>
- </div>
- <div class="lab-tech-tags">
- <span>ARM64 Linux</span>
- <span>Docker Edge</span>
- <span>Tailscale Mesh</span>
- <span>Node.js / FastAPI</span>
- </div>
- </div>
- </div>
-
- <!-- Lab CTA Banner -->
- <div class="lab-footer-banner">
- <div class="lab-footer-content">
- <div class="lab-footer-icon">
- <i data-lucide="sparkles"></i>
- </div>
- <div>
- <h3>Collaborate on Next-Gen R&amp;D</h3>
- <p>Have an ambitious AI agent, on-device model, or custom automation challenge? Let's build a prototype together.</p>
- </div>
- </div>
- <a href="#contact" class="btn-primary magnetic-btn">
- <span>Inquire About Lab Prototypes</span>
- <i data-lucide="arrow-right"></i>
- </a>
- </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 06 // INTERNSHIP & TECHNICAL MENTORSHIP (LEARN. BUILD. GROW.)
-     ========================================================================== -->
-<section class="stitch-internship-section" id="internship" aria-labelledby="internshipTitle">
-    <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 06 // INTERNSHIP &amp; MENTORSHIP</span>
-        <h2 class="stitch-section-title" id="internshipTitle">LEARN. BUILD. GROW.</h2>
-        <p class="stitch-section-desc">
-            Practical engineering mentorship designed to transform passionate students and developers into world-class software and AI practitioners through real-world production projects.
-        </p>
-    </div>
-
-    <div class="stitch-internship-grid reveal-item">
-        <!-- Phase 1: Learn -->
-        <div class="stitch-internship-card">
-            <span class="stitch-step-num">01 / LEARN</span>
-            <h3 class="stitch-step-title">Engineering Foundations</h3>
-            <p class="stitch-step-desc">
-                Master Python, modern async JavaScript, LLM reasoning, RAG architectures, and scalable API design through rigorous guided blueprints.
-            </p>
-            <div style="margin-top: 14px; font-family: var(--stitch-mono); font-size: 11px; color: var(--stitch-yellow);">
-                <span>✓ CORE PRINCIPLES</span>
-            </div>
-        </div>
-
-        <!-- Phase 2: Build -->
-        <div class="stitch-internship-card">
-            <span class="stitch-step-num">02 / BUILD</span>
-            <h3 class="stitch-step-title">Production Systems</h3>
-            <p class="stitch-step-desc">
-                Build real-world multi-agent DAGs, pgvector neural search pipelines, event-driven webhooks, and modern glassmorphic web portals.
-            </p>
-            <div style="margin-top: 14px; font-family: var(--stitch-mono); font-size: 11px; color: var(--stitch-yellow);">
-                <span>✓ LIVE REPOSITORIES</span>
-            </div>
-        </div>
-
-        <!-- Phase 3: Deploy -->
-        <div class="stitch-internship-card">
-            <span class="stitch-step-num">03 / DEPLOY</span>
-            <h3 class="stitch-step-title">Edge &amp; Infrastructure</h3>
-            <p class="stitch-step-desc">
-                Ship to global edge CDNs, manage Docker containers, configure Nginx reverse proxies, and deploy on ARM64 Linux micro-server clusters.
-            </p>
-            <div style="margin-top: 14px; font-family: var(--stitch-mono); font-size: 11px; color: var(--stitch-yellow);">
-                <span>✓ DEVOPS MASTERY</span>
-            </div>
-        </div>
-
-        <!-- Phase 4: Grow -->
-        <div class="stitch-internship-card">
-            <span class="stitch-step-num">04 / GROW</span>
-            <h3 class="stitch-step-title">Career Acceleration</h3>
-            <p class="stitch-step-desc">
-                Direct 1-on-1 mentorship with senior leadership, resume and portfolio code audits, interview mastery, and verified recommendation credentials.
-            </p>
-            <div style="margin-top: 14px; font-family: var(--stitch-mono); font-size: 11px; color: var(--stitch-yellow);">
-                <span>✓ INDUSTRY IMPACT</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Internship Application Action -->
-    <div style="text-align: center; margin-top: 36px;" class="reveal-item">
-        <a href="#contact" class="btn-stitch-primary" data-service-select="Training & Internship" style="display: inline-flex; padding: 14px 28px; font-size: 14px;">
-            <span>Apply for Technical Internship →</span>
-        </a>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 07 // HOW WE HELP (ENGAGEMENT WORKFLOW)
-     ========================================================================== -->
-<section class="stitch-how-section" id="how-we-help" aria-labelledby="howWeHelpTitle">
-    <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 07 // ENGAGEMENT WORKFLOW</span>
-        <h2 class="stitch-section-title" id="howWeHelpTitle">HOW WE HELP</h2>
-        <p class="stitch-section-desc">
-            A transparent, collaborative, and friction-free process designed to turn complex business needs and individual requirements into delivered reality.
-        </p>
-    </div>
-
-    <div class="stitch-how-grid reveal-item">
-        <!-- Step 1 -->
-        <div class="stitch-how-card">
-            <span class="how-step-badge">STEP 01 // SELECT &amp; INITIATE</span>
-            <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0 0 10px 0;">Discovery &amp; Scope</h3>
-            <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0;">
-                Select your service domain, use our interactive project estimator, or explore verified citizen digital assistance. Submit a brief in under 60 seconds.
-            </p>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="stitch-how-card">
-            <span class="how-step-badge">STEP 02 // ARCHITECT &amp; EXECUTE</span>
-            <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0 0 10px 0;">Rapid Technical Review</h3>
-            <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0;">
-                Direct review by senior engineering leadership within 24 hours. Clear contractual NDA, milestones, and rapid agile development sprints.
-            </p>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="stitch-how-card">
-            <span class="how-step-badge">STEP 03 // DELIVER &amp; SUPPORT</span>
-            <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0 0 10px 0;">Production Deployment</h3>
-            <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0;">
-                Receive 100% intellectual property ownership, zero vendor lock-in, hardened edge deployment, and continuous telemetry monitoring.
-            </p>
-        </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 36px;" class="reveal-item">
-        <a href="#contact" class="btn-stitch-primary" style="display: inline-flex; padding: 14px 28px; font-size: 14px;">
-            <span>Initiate Project Consultation →</span>
-        </a>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     INTERACTIVE TECHNOLOGY ROADMAP & COMPANY VISION
-     ========================================================================== -->
-<section class="roadmap" id="roadmap" aria-labelledby="roadmapTitle">
-    <div class="section-title reveal-item">
-        <span data-i18n="roadmap.badge">STRATEGIC TRAJECTORY</span>
-        <h2 id="roadmapTitle" data-i18n="roadmap.title">Technology &amp; Company Roadmap</h2>
-        <p data-i18n="roadmap.desc">
-            A transparent architectural timeline detailing our multi-phase evolution from core foundations to global autonomous agent clusters and distributed edge computing.
-        </p>
-    </div>
-
-    <div class="roadmap-timeline">
-        <!-- Epoch 01: Core Architecture & Foundations -->
-        <div class="roadmap-epoch">
-            <div class="epoch-node" aria-hidden="true"><div class="epoch-node-inner"></div></div>
-            <div class="epoch-card reveal-item">
-                <div class="epoch-header">
-                    <span class="epoch-badge" data-i18n="roadmap.ep1_badge">EPOCH 01 • ESTABLISHED</span>
-                    <span class="epoch-status current" data-i18n="roadmap.ep1_status">Completed / Active</span>
-                </div>
-                <h3 data-i18n="roadmap.ep1_title">Architectural Foundation &amp; Digital Services</h3>
-                <p data-i18n="roadmap.ep1_desc">
-                    Deploying ultra-fast static edge delivery on GitHub Pages, establishing the tokenized design system, launching dual-track client engineering, and delivering accessible digital assistance for ordinary citizens.
-                </p>
-                <ul class="epoch-milestones">
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep1_m1">Decoupled static edge CDN platform with sub-second rendering</span></li>
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep1_m2">Trilingual internationalization (English, Bengali, Hindi)</span></li>
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep1_m3">Zero-compromise privacy-first aggregate live telemetry</span></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Epoch 02: Autonomous Intelligence & Lab -->
-        <div class="roadmap-epoch">
-            <div class="epoch-node" aria-hidden="true"><div class="epoch-node-inner"></div></div>
-            <div class="epoch-card reveal-item">
-                <div class="epoch-header">
-                    <span class="epoch-badge" data-i18n="roadmap.ep2_badge">EPOCH 02 • ACTIVE R&amp;D</span>
-                    <span class="epoch-status current" data-i18n="roadmap.ep2_status">In Progress (2026)</span>
-                </div>
-                <h3 data-i18n="roadmap.ep2_title">Autonomous Agent Swarms &amp; Edge Lab</h3>
-                <p data-i18n="roadmap.ep2_desc">
-                    Pioneering Model Context Protocol (MCP) tool meshes, multi-agent hierarchical DAGs with LangGraph, and deploying the Samsung Galaxy F41 ARM64 Linux personal development server cluster.
-                </p>
-                <ul class="epoch-milestones">
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep2_m1">Bidirectional JSON-RPC MCP server mesh integration</span></li>
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep2_m2">On-device 4-bit quantized SLM inference prototypes</span></li>
-                    <li><i data-lucide="check-circle-2"></i> <span data-i18n="roadmap.ep2_m3">Persistent ARM64 Linux node with Tailscale mesh security</span></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Epoch 03: Productization & Scaled Cloud -->
-        <div class="roadmap-epoch">
-            <div class="epoch-node" aria-hidden="true"><div class="epoch-node-inner"></div></div>
-            <div class="epoch-card reveal-item">
-                <div class="epoch-header">
-                    <span class="epoch-badge" data-i18n="roadmap.ep3_badge">EPOCH 03 • UPCOMING</span>
-                    <span class="epoch-status" data-i18n="roadmap.ep3_status">Target: Q3-Q4 2026</span>
-                </div>
-                <h3 data-i18n="roadmap.ep3_title">Product Launches &amp; Dedicated API Backend</h3>
-                <p data-i18n="roadmap.ep3_desc">
-                    Rolling out XESTUS FlowAgent Alpha, XESTUS DataSync Beta, and transitioning the public website to connect with an authenticated FastAPI microservices cluster and automated subscriber dispatch engines.
-                </p>
-                <ul class="epoch-milestones">
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep3_m1">Public launch of FlowAgent reasoning workbench</span></li>
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep3_m2">Production FastAPI backend with PostgreSQL &amp; Redis</span></li>
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep3_m3">Automated email &amp; browser web push dispatch pipeline</span></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Epoch 04: Global Ecosystem & Hardware Mesh -->
-        <div class="roadmap-epoch">
-            <div class="epoch-node" aria-hidden="true"><div class="epoch-node-inner"></div></div>
-            <div class="epoch-card reveal-item">
-                <div class="epoch-header">
-                    <span class="epoch-badge" data-i18n="roadmap.ep4_badge">EPOCH 04 • VISION</span>
-                    <span class="epoch-status" data-i18n="roadmap.ep4_status">Future Horizon</span>
-                </div>
-                <h3 data-i18n="roadmap.ep4_title">Global Intelligent Mesh &amp; Enterprise AI</h3>
-                <p data-i18n="roadmap.ep4_desc">
-                    Building a decentralized network of autonomous software systems, IoT telemetry hubs, and edge micro-servers serving global clients and enterprise organizations.
-                </p>
-                <ul class="epoch-milestones">
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep4_m1">Multi-region distributed agent cluster deployments</span></li>
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep4_m2">Enterprise on-premise AI sovereignty appliances</span></li>
-                    <li><i data-lucide="circle-dashed"></i> <span data-i18n="roadmap.ep4_m3">Open-source developer toolkits and community plugins</span></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
- WHY XESTUS / CORE PILLARS SECTION
- ========================================================================== -->
-<section class="why-us" id="about">
-
- <div class="section-title reveal-item">
- <span data-i18n="why.badge">WHY XESTUS</span>
- <h2 data-i18n="why.title">Engineered for Operational Superiority</h2>
- <p data-i18n="why.desc">
- We combine deep artificial intelligence research, high-performance software engineering, and mission-critical reliability to eliminate operational limits.
- </p>
- </div>
-
- <div class="why-container">
-
- <!-- Pillar 1: Speed & Architecture -->
- <div class="why-card reveal-item">
- <div class="why-icon">
- <i data-lucide="zap"></i>
- </div>
- <h3 data-i18n="why.p1_title">Architectural Rigor &amp; Speed</h3>
- <p data-i18n="why.p1_desc">
- Pure semantic engineering with zero framework bloat, sub-second edge asset delivery, and maximum conversion efficiency across all viewports.
- </p>
- </div>
-
- <!-- Pillar 2: Autonomous Intelligence -->
- <div class="why-card reveal-item">
- <div class="why-icon">
- <i data-lucide="brain"></i>
- </div>
- <h3 data-i18n="why.p2_title">Autonomous Intelligence &amp; RAG</h3>
- <p data-i18n="why.p2_desc">
- Connecting enterprise knowledge bases with advanced LLM reasoning, vector embeddings, and Model Context Protocol (MCP) tool execution.
- </p>
- </div>
-
- <!-- Pillar 3: Reliability & Defense -->
- <div class="why-card reveal-item">
- <div class="why-icon">
- <i data-lucide="shield-check"></i>
- </div>
- <h3 data-i18n="why.p3_title">Enterprise Reliability &amp; Defense</h3>
- <p data-i18n="why.p3_desc">
- Closed-loop self-healing automation, defense-in-depth security principles, automated TLS encryption, and zero-loss webhook queues.
- </p>
- </div>
-
- <!-- Pillar 4: Direct Leadership & Craftsmanship -->
- <div class="why-card reveal-item">
- <div class="why-icon">
- <i data-lucide="handshake"></i>
- </div>
- <h3 data-i18n="why.p4_title">Direct Leadership &amp; Craftsmanship</h3>
- <p data-i18n="why.p4_desc">
- Direct collaboration with senior engineering leadership, transparent roadmaps, and custom systems built without generic templates.
- </p>
- </div>
-
- </div>
-
-</section>
-
-<!-- ==========================================================================
- ENTERPRISE TECHNOLOGY STACK & STANDARDS
- ========================================================================== -->
-<section class="technologies" id="technologies">
-
- <div class="section-title reveal-item">
- <span>ENGINEERING STANDARDS</span>
- <h2>Enterprise Technology Stack</h2>
- <p>
- Production-tested frameworks, protocols, and infrastructure powering our intelligent applications and edge deployments.
- </p>
- </div>
-
- <div class="tech-stack-grid">
-
- <!-- Stack 1: AI & Reasoning -->
- <div class="tech-stack-card reveal-item">
- <div class="tech-stack-header">
- <i data-lucide="brain"></i>
- <h3>AI &amp; Reasoning</h3>
- </div>
- <div class="tech-pills">
- <span>Python</span>
- <span>FastAPI</span>
- <span>OpenAI / Gemini API</span>
- <span>LangChain</span>
- <span>LangGraph</span>
- <span>pgvector</span>
- <span>MCP Protocol</span>
- </div>
- </div>
-
- <!-- Stack 2: Web & Edge Delivery -->
- <div class="tech-stack-card reveal-item">
- <div class="tech-stack-header">
- <i data-lucide="globe"></i>
- <h3>Web &amp; Modern Edge</h3>
- </div>
- <div class="tech-pills">
- <span>HTML5 Semantic</span>
- <span>Vanilla CSS3 Tokens</span>
- <span>JavaScript ES6+</span>
- <span>Edge CDN</span>
- <span>WebSockets</span>
- <span>WebAssembly</span>
- </div>
- </div>
-
- <!-- Stack 3: Workflow Automation -->
- <div class="tech-stack-card reveal-item">
- <div class="tech-stack-header">
- <i data-lucide="workflow"></i>
- <h3>Workflow Automation</h3>
- </div>
- <div class="tech-pills">
- <span>n8n Orchestration</span>
- <span>Make</span>
- <span>REST APIs</span>
- <span>Webhooks</span>
- <span>Redis Queues</span>
- <span>Data Pipelines</span>
- </div>
- </div>
-
- <!-- Stack 4: Cloud & Infrastructure -->
- <div class="tech-stack-card reveal-item">
- <div class="tech-stack-header">
- <i data-lucide="server"></i>
- <h3>Cloud &amp; Infrastructure</h3>
- </div>
- <div class="tech-pills">
- <span>Docker</span>
- <span>Nginx Reverse Proxy</span>
- <span>Linux ARM64 / x86</span>
- <span>TLS 1.3 / SSL</span>
- <span>Git / GitHub</span>
- <span>Tailscale Mesh</span>
- </div>
- </div>
-
- </div>
-
-</section>
-
-<!-- ==========================================================================
- PERFORMANCE COMMITMENTS & STANDARDS
- ========================================================================== -->
-<section class="stats" id="stats">
-
- <div class="stats-container">
-
- <div class="stat-card reveal-item">
- <h2>100%</h2>
- <p>Code Ownership &amp; Custom Architecture</p>
- </div>
-
- <div class="stat-card reveal-item">
- <h2>&lt; 50ms</h2>
- <p>Target Edge SLM &amp; Proxy Latency</p>
- </div>
-
- <div class="stat-card reveal-item">
- <h2>99.98%</h2>
- <p>Architecture Uptime SLA Standard</p>
- </div>
-
- <div class="stat-card reveal-item">
- <h2>24/7</h2>
- <p>System Telemetry &amp; Support</p>
- </div>
-
- </div>
-
-</section>
-
-<!-- ==========================================================================
-     ENTERPRISE & DIGITAL ASSISTANCE FAQ KNOWLEDGE BASE
+     FREQUENTLY ASKED QUESTIONS (UTILITIES & GUIDANCE)
      ========================================================================== -->
 <section class="faq-section" id="faq" aria-labelledby="faqTitle">
     <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 08 // FREQUENTLY ASKED QUESTIONS</span>
-        <h2 class="stitch-section-title" id="faqTitle">FREQUENTLY ASKED QUESTIONS</h2>
+        <span class="stitch-tag-mono" data-i18n="faq.badge">HELP &amp; TRANSPARENCY // FAQ</span>
+        <h2 class="stitch-section-title" id="faqTitle" data-i18n="faq.title">FREQUENTLY ASKED QUESTIONS</h2>
         <p class="stitch-section-desc" data-i18n="faq.desc">
-            Clear, transparent answers regarding our engineering standards, intellectual property ownership, security protocols, and practical digital assistance.
+            Clear answers regarding tool privacy, government source independence, document sizes, and how we keep Digital Seva guides updated.
         </p>
     </div>
 
     <div class="faq-container">
-        <!-- Category Filter Tabs -->
-        <div class="faq-category-tabs" role="tablist" aria-label="FAQ Categories">
-            <button type="button" class="faq-tab-btn active" data-faq-cat="all" role="tab" aria-selected="true" data-i18n="faq.tab_all">All Questions</button>
-            <button type="button" class="faq-tab-btn" data-faq-cat="engineering" role="tab" aria-selected="false" data-i18n="faq.tab_engineering">Software &amp; AI Engineering</button>
-            <button type="button" class="faq-tab-btn" data-faq-cat="digital" role="tab" aria-selected="false" data-i18n="faq.tab_digital">Digital Help &amp; Form Assistance</button>
-            <button type="button" class="faq-tab-btn" data-faq-cat="trust" role="tab" aria-selected="false" data-i18n="faq.tab_trust">Security &amp; Confidentiality</button>
-        </div>
-
         <div class="faq-accordion" id="faqAccordion">
-            <!-- FAQ 1: Code Ownership & IP -->
-            <div class="faq-item reveal-item" data-faq-cat="engineering">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q1">Who owns the intellectual property and source code of custom projects?</span>
+                    <span data-i18n="faq.q1">Is XESTUS an official West Bengal or Central Government website?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
                     <p data-i18n="faq.a1">
-                        You do. Upon project completion and final settlement, 100% of the custom source code, documentation, architectural schemas, and deployed assets belong exclusively to you or your organization under clear contractual ownership.
+                        No. XESTUS (xestus.in) is strictly an independent informational portal and web-utility platform. We never process government applications on our own servers—after reading our guides and document checklists, users submit applications directly on authentic statutory <code>.gov.in</code> or <code>.nic.in</code> portals.
                     </p>
                 </div>
             </div>
 
-            <!-- FAQ 2: Project Delivery Timeline -->
-            <div class="faq-item reveal-item" data-faq-cat="engineering">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q2">What is the typical turnaround timeline for custom software or automation?</span>
+                    <span data-i18n="faq.q2">Are my photos, signatures, or PDFs uploaded to any server?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
                     <p data-i18n="faq.a2">
-                        Turnaround times depend on system complexity: focused automation workflows and landing platforms typically take 3–7 business days, while custom AI agent swarms and enterprise RAG systems take 2–4 weeks with continuous milestone demos.
+                        Never. Our Image Resizer, Image Compressor, PDF Merger, PDF Compressor, Resume Maker, and JSON/Text utilities execute 100% client-side inside your web browser memory. Your documents remain solely on your own phone or computer.
                     </p>
                 </div>
             </div>
 
-            <!-- FAQ 3: How Digital Assistance Works -->
-            <div class="faq-item reveal-item" data-faq-cat="digital">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q3">How does XESTUS help ordinary people with online form filling and applications?</span>
+                    <span data-i18n="faq.q3">How can I resize my exam photo &amp; signature to 20KB–50KB accurately?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p data-i18n="faq.a3">
-                        We provide personalized, step-by-step assistance in accurately filling college admissions, scholarship forms, job applications, document compression/formatting, and exam registrations. You review all details before final submission.
+                    <p>
+                        <span data-i18n="faq.a3">Open the Govt Exam Photo &amp; Signature Resizer in our Tools Hub, choose your exam preset (such as WBPSC, SSC, WBP, or RRB), and click Export. The tool scales exact pixel dimensions and compresses to the official KB limits immediately.</span>
+                        <a href="tools/image/image-resizer/">(Open Resizer &rarr;)</a>
                     </p>
                 </div>
             </div>
 
-            <!-- FAQ 4: Digital Pricing Transparency -->
-            <div class="faq-item reveal-item" data-faq-cat="digital">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q4">Is digital form assistance affordable for students and individuals?</span>
+                    <span data-i18n="faq.q4">Do I need to pay or create an account to read guides or use tools?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
                     <p data-i18n="faq.a4">
-                        Yes. Our digital assistance services are intentionally priced at accessible, transparent rates with zero hidden fees. We believe practical digital help should be easily reachable for everyone.
+                        No registration or payment is required for any XESTUS web calculator, document converter, online code compiler, or written guide. The site is supported responsibly through non-intrusive advertising.
                     </p>
                 </div>
             </div>
 
-            <!-- FAQ 5: Data Confidentiality & NDA -->
-            <div class="faq-item reveal-item" data-faq-cat="trust">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q5">How do you ensure data confidentiality and privacy?</span>
+                    <span data-i18n="faq.q5">How often are government scheme dates and eligibility details updated?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
                     <p data-i18n="faq.a5">
-                        We treat all client briefs, technical schemas, and personal application documents under strict confidentiality. We are ready to execute Non-Disclosure Agreements (NDAs) before discussing sensitive enterprise architectures.
+                        We review major circulars and active recruitment deadlines weekly against official notices. Because government dates can extend without prior warning, we also display clear Last-Verified notices and reference links on every guide page.
                     </p>
                 </div>
             </div>
 
-            <!-- FAQ 6: Home Server & Production Independence -->
-            <div class="faq-item reveal-item" data-faq-cat="engineering">
+            <div class="faq-item reveal-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span data-i18n="faq.q6">How does the XESTUS development lab and edge hardware operate?</span>
+                    <span data-i18n="faq.q6">How do I report an error, broken government URL, or request a new utility?</span>
                     <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p data-i18n="faq.a6">
-                        Our public website runs with 99.98% reliability on global edge CDNs, completely decoupled from local experiments. Our Samsung Galaxy F41 ARM64 Linux node serves strictly as an internal development, micro-server, and cybersecurity research lab.
+                    <p>
+                        <span data-i18n="faq.a6">Write directly via the Contact form below with the page URL and exact correction details, or email</span>
+                        <a href="mailto:xestus.office@gmail.com">xestus.office@gmail.com</a>.
                     </p>
                 </div>
             </div>
@@ -3422,128 +1690,23 @@
 </section>
 
 <!-- ==========================================================================
-     INTERACTIVE PROJECT ESTIMATOR & SCOPE BUILDER
-     ========================================================================== -->
-<section class="estimator" id="estimator" aria-labelledby="estimatorTitle">
-    <div class="section-title reveal-item">
-        <span data-i18n="estimator.badge">INTERACTIVE SCOPE BUILDER</span>
-        <h2 id="estimatorTitle" data-i18n="estimator.title">Project Estimator &amp; Scope Builder</h2>
-        <p data-i18n="estimator.desc">
-            Configure your technical requirements or digital assistance needs to generate an architectural scope and automatically populate your inquiry.
-        </p>
-    </div>
-
-    <div class="estimator-wrapper">
-        <div class="estimator-builder">
-            <!-- Step 1: Service Category -->
-            <div class="estimator-step">
-                <div class="step-header">
-                    <span class="step-num">1</span>
-                    <h3 class="step-title" data-i18n="estimator.step1_title">Select Service Domain</h3>
-                </div>
-                <div class="estimator-options-grid" id="estimatorServiceOptions">
-                    <button type="button" class="estimator-opt-btn active" data-service-key="ai" data-service-label="AI &amp; Autonomous Agents">
-                        <span class="opt-title" data-i18n="estimator.opt_ai_title">AI &amp; Autonomous Agents</span>
-                        <span class="opt-desc" data-i18n="estimator.opt_ai_desc">RAG, MCP Tools &amp; LangGraph</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-service-key="web" data-service-label="Full-Stack Web Architecture">
-                        <span class="opt-title" data-i18n="estimator.opt_web_title">Web Platform / Portal</span>
-                        <span class="opt-desc" data-i18n="estimator.opt_web_desc">High-Speed Modern Architecture</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-service-key="auto" data-service-label="Workflow Automation">
-                        <span class="opt-title" data-i18n="estimator.opt_auto_title">Workflow Automation</span>
-                        <span class="opt-desc" data-i18n="estimator.opt_auto_desc">Event Pipelines, n8n &amp; APIs</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-service-key="digital" data-service-label="Digital Services &amp; Online Form Assistance">
-                        <span class="opt-title" data-i18n="estimator.opt_digital_title">Digital Help / Online Forms</span>
-                        <span class="opt-desc" data-i18n="estimator.opt_digital_desc">Admissions, Schemes &amp; Forms</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-service-key="cad" data-service-label="AutoCAD 2D Technical Drafting">
-                        <span class="opt-title" data-i18n="estimator.opt_cad_title">AutoCAD 2D Drafting</span>
-                        <span class="opt-desc" data-i18n="estimator.opt_cad_desc">Precision Engineering Schematics</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Step 2: System Scale / Complexity -->
-            <div class="estimator-step">
-                <div class="step-header">
-                    <span class="step-num">2</span>
-                    <h3 class="step-title" data-i18n="estimator.step2_title">Project Scale &amp; Complexity</h3>
-                </div>
-                <div class="estimator-options-grid" id="estimatorScaleOptions">
-                    <button type="button" class="estimator-opt-btn active" data-scale-key="starter">
-                        <span class="opt-title" data-i18n="estimator.scale_starter_title">Starter / Essential</span>
-                        <span class="opt-desc" data-i18n="estimator.scale_starter_desc">Single module, focused deliverable</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-scale-key="pro">
-                        <span class="opt-title" data-i18n="estimator.scale_pro_title">Professional / Multi-Step</span>
-                        <span class="opt-desc" data-i18n="estimator.scale_pro_desc">Integrated multi-service system</span>
-                    </button>
-                    <button type="button" class="estimator-opt-btn" data-scale-key="enterprise">
-                        <span class="opt-title" data-i18n="estimator.scale_ent_title">Enterprise / Full Cluster</span>
-                        <span class="opt-desc" data-i18n="estimator.scale_ent_desc">High-throughput, custom SLA</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Estimator Live Output / Summary Panel -->
-        <div class="estimator-summary-panel">
-            <div class="summary-badge">
-                <i data-lucide="zap"></i>
-                <span data-i18n="estimator.summary_badge">DYNAMIC SCOPE SPECIFICATION</span>
-            </div>
-            <h3 class="summary-title" id="summaryDomainTitle">Autonomous AI &amp; Agent Swarm</h3>
-            <p class="summary-subtitle" id="summaryDomainDesc">
-                Custom retrieval-augmented LLM reasoning, Model Context Protocol integration, and high-performance vector retrieval.
-            </p>
-
-            <div class="summary-metrics-box">
-                <div class="summary-metric-row">
-                    <span class="summary-metric-label" data-i18n="estimator.metric_turnaround">Estimated Turnaround:</span>
-                    <span class="summary-metric-val" id="summaryTurnaroundVal">2–3 Weeks</span>
-                </div>
-                <div class="summary-metric-row">
-                    <span class="summary-metric-label" data-i18n="estimator.metric_sla">Engineering Review:</span>
-                    <span class="summary-metric-val" data-i18n="estimator.metric_sla_val">&lt; 24 Hours SLA</span>
-                </div>
-            </div>
-
-            <div class="summary-deliverables-box">
-                <div class="deliverables-title" data-i18n="estimator.deliverables_title">Core Architectural Deliverables:</div>
-                <ul class="deliverables-list" id="summaryDeliverablesList">
-                    <li><i data-lucide="check"></i> <span>Custom Vector Database &amp; Chunking Pipeline</span></li>
-                    <li><i data-lucide="check"></i> <span>MCP Tool Discovery &amp; JSON-RPC Integration</span></li>
-                    <li><i data-lucide="check"></i> <span>100% Code Ownership &amp; Deployment Documentation</span></li>
-                </ul>
-            </div>
-
-            <button type="button" class="btn-primary btn-transfer-inquiry magnetic-btn" id="btnTransferToInquiry">
-                <span data-i18n="estimator.transfer_btn">Transfer Scope to Inquiry Form</span>
-                <i data-lucide="arrow-down"></i>
-            </button>
-        </div>
-    </div>
-</section>
-
-
-<!-- ==========================================================================
+ SECTION 09 // CONTACT & INQUIRY SYSTEM SECTION
+ ========================================================================== --><!-- ==========================================================================
  SECTION 09 // CONTACT & INQUIRY SYSTEM SECTION
  ========================================================================== -->
 <section class="contact" id="contact" aria-labelledby="contactTitle">
 
     <div class="stitch-section-header reveal-item">
-        <span class="stitch-tag-mono">SECTION 09 // CONTACT &amp; CONSULTATION</span>
-        <h2 class="stitch-section-title" id="contactTitle">HAVE AN IDEA? <span class="stitch-highlight-box">LET'S BUILD IT.</span></h2>
-        <p class="stitch-section-desc" data-i18n="contact.desc">
-            Whether you require an autonomous AI agent swarm, a high-throughput microservice architecture, an enterprise workflow automation pipeline, or practical digital assistance—our engineering team is ready to architect your solution.
+        <span class="stitch-tag-mono">SUPPORT &amp; CORRECTIONS</span>
+        <h2 class="stitch-section-title" id="contactTitle">CONTACT &amp; <span class="stitch-highlight-box">FEEDBACK</span></h2>
+        <p class="stitch-section-desc">
+            Found an outdated portal link, noticed an error in a Digital Seva guide, or want to suggest a helpful browser tool? Reach out to the XESTUS editorial team directly.
         </p>
     </div>
 
  <div class="contact-container">
 
- <!-- Left Column: Direct Channels & SLA Commitments -->
+ <!-- Left Column: Direct Channels -->
  <div class="contact-info-panel">
 
  <div class="contact-card-group">
@@ -3554,7 +1717,7 @@
  <i data-lucide="mail"></i>
  </div>
  <div class="channel-details">
- <span class="channel-label" data-i18n="contact.email_label">Direct Corporate Email</span>
+ <span class="channel-label">Official Support Email</span>
  <a href="mailto:xestus.office@gmail.com" class="channel-value" id="corpEmailLink">xestus.office@gmail.com</a>
  </div>
  <button type="button" class="btn-copy-email" id="copyEmailBtn" aria-label="Copy Email Address to Clipboard" title="Copy Email">
@@ -3563,13 +1726,13 @@
  </button>
  </div>
 
- <!-- Executive Leadership Channel -->
+ <!-- Publisher Channel -->
  <div class="contact-channel-card reveal-item">
  <div class="channel-icon">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
  </div>
  <div class="channel-details">
- <span class="channel-label" data-i18n="founder.role">Founder &amp; Lead Architect</span>
+ <span class="channel-label">Publisher &amp; Maintainer</span>
  <span class="channel-value">Sudip Khatua</span>
  </div>
  <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354"
@@ -3584,15 +1747,14 @@
 
  </div>
 
- <!-- Engineering Commitments & SLAs -->
  <div class="contact-sla-box">
  <div class="sla-item">
  <div class="sla-icon">
  <i data-lucide="clock"></i>
  </div>
  <div class="sla-content">
- <h3 data-i18n="contact.sla_title">&lt; 24-Hour Response SLA</h3>
- <p data-i18n="contact.sla_desc">Every enterprise inquiry is directly reviewed by senior engineering leadership with a technical assessment within 24 business hours.</p>
+ <h3>Editorial &amp; Correction Reviews</h3>
+ <p>All factual corrections, broken statutory links, and user suggestions are reviewed by our editorial desk and updated cleanly.</p>
  </div>
  </div>
 
@@ -3601,33 +1763,32 @@
  <i data-lucide="shield-check"></i>
  </div>
  <div class="sla-content">
- <h4>Confidentiality &amp; NDA Ready</h4>
- <p>We respect your intellectual property. All project briefs, architecture requirements, and data schemas are held under strict confidentiality.</p>
+ <h4>Zero Credential Policy</h4>
+ <p>Never send Aadhaar numbers, bank OTPs, passwords, or private documents through contact forms. We never collect confidential IDs.</p>
  </div>
  </div>
 
  <div class="sla-item">
  <div class="sla-icon">
- <i data-lucide="globe"></i>
+ <i data-lucide="book-open"></i>
  </div>
  <div class="sla-content">
- <h3>Global Edge Delivery</h3>
- <p>Remote-first operations with edge micro-servers and distributed systems serving clients across global time zones.</p>
+ <h3>Independent Utility Portal</h3>
+ <p>Check our <a href="disclaimer.html">Disclaimer</a> &amp; <a href="privacy-policy.html">Privacy Policy</a> for complete platform transparency.</p>
  </div>
  </div>
  </div>
 
  </div>
 
- <!-- Right Column: Glassmorphic Inquiry Form -->
+ <!-- Right Column: Simple Contact Form -->
  <div class="contact-form-wrapper reveal-item">
 
-        <!-- Stitch 4-Category Quick Inquiry Tabs -->
-        <div class="stitch-inquiry-tabs" role="tablist" aria-label="Inquiry Service Quick Selector">
-            <button type="button" class="stitch-inquiry-tab active" data-inquiry-service="AI &amp; Autonomous Agents" role="tab" aria-selected="true">AI Software</button>
-            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Workflow Automation" role="tab" aria-selected="false">Automation</button>
-            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Full-Stack Web Architecture" role="tab" aria-selected="false">Web Platform</button>
-            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Digital Services &amp; Online Form Assistance" role="tab" aria-selected="false">Digital Help</button>
+        <div class="stitch-inquiry-tabs" role="tablist" aria-label="Message Category">
+            <button type="button" class="stitch-inquiry-tab active" data-inquiry-service="Guide Correction / Broken Link" role="tab" aria-selected="true">Correction</button>
+            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Web Tool Bug Report" role="tab" aria-selected="false">Tool Bug</button>
+            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Digital Seva Guidance Question" role="tab" aria-selected="false">Scheme Question</button>
+            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="General Support" role="tab" aria-selected="false">General</button>
         </div>
 
     <form class="contact-form" id="contactForm" novalidate autocomplete="off">
@@ -3636,7 +1797,7 @@
         <div class="form-row">
             <div class="form-group">
                 <label for="name" class="form-label">
-                    <span data-i18n="contact.name_label">Your Name / Organization</span>
+                    <span data-i18n="contact.name_label">Your Name</span>
                     <span class="required-star">*</span>
                 </label>
                 <div class="input-container">
@@ -3646,8 +1807,7 @@
                         name="name"
                         type="text"
                         class="form-input"
-                        placeholder="e.g. Alex Mercer"
-                        data-i18n-placeholder="contact.name_placeholder"
+                        placeholder="Enter your full name"
                         maxlength="100"
                         required
                         autocomplete="off"
@@ -3658,7 +1818,7 @@
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    <span data-i18n="contact.email_field_label">Business Email</span>
+                    <span>Email Address</span>
                     <span class="required-star">*</span>
                 </label>
                 <div class="input-container">
@@ -3668,8 +1828,7 @@
                         name="email"
                         type="email"
                         class="form-input"
-                        placeholder="e.g. alex@company.com"
-                        data-i18n-placeholder="contact.email_field_placeholder"
+                        placeholder="you@example.com"
                         maxlength="150"
                         required
                         autocomplete="off"
@@ -3681,18 +1840,16 @@
 
         <div class="form-group">
             <label for="service" class="form-label">
-                <span data-i18n="contact.service_label">Area of Interest / Service Required</span>
+                <span>Topic / Category</span>
             </label>
             <div class="input-container select-container">
                 <i data-lucide="layers" class="input-icon"></i>
                 <select id="service" name="service" class="form-input form-select">
-                    <option value="AI & Autonomous Agents" data-i18n="contact.service_opt_ai">AI &amp; Autonomous Agent Swarms (RAG / MCP)</option>
-                    <option value="Full-Stack Web Architecture" data-i18n="contact.service_opt_web">Full-Stack Web Architecture &amp; Platforms</option>
-                    <option value="Digital Services & Online Form Assistance" data-i18n="contact.service_opt_digital">Digital Help &amp; Online Application Assistance</option>
-                    <option value="Workflow Automation" data-i18n="contact.service_opt_auto">Event-Driven Workflow Automation &amp; Pipelines</option>
-                    <option value="Cloud & Edge Infrastructure" data-i18n="contact.service_opt_cloud">Cloud Infrastructure, Reverse Proxies &amp; Edge</option>
-                    <option value="AutoCAD 2D Technical Drafting" data-i18n="contact.service_opt_cad">AutoCAD 2D Technical Drafting</option>
-                    <option value="General Technical Inquiry" data-i18n="contact.service_opt_other">General Technical Consultation</option>
+                    <option value="Guide Correction / Broken Link">Guide Correction or Broken Govt Link</option>
+                    <option value="Web Tool Bug Report">Browser Utility / Tool Feedback</option>
+                    <option value="Digital Seva Guidance Question">Digital Seva Process Question</option>
+                    <option value="New Tool Suggestion">Suggest a New Free Utility</option>
+                    <option value="General Support">General Support &amp; Inquiries</option>
                 </select>
                 <i data-lucide="chevron-down" class="select-chevron"></i>
             </div>
@@ -3700,7 +1857,7 @@
 
         <div class="form-group">
             <label for="message" class="form-label">
-                <span data-i18n="contact.msg_label">Project Brief &amp; Technical Requirements</span>
+                <span>Message Details (Do NOT include Aadhaar, OTPs, or passwords)</span>
                 <span class="required-star">*</span>
             </label>
             <div class="input-container textarea-container">
@@ -3709,8 +1866,7 @@
                     id="message"
                     name="message"
                     class="form-input form-textarea"
-                    placeholder="Describe your system requirements, target deliverables, or architectural challenge..."
-                    data-i18n-placeholder="contact.msg_placeholder"
+                    placeholder="Share the page URL, issue description, or your suggestion..."
                     rows="4"
                     maxlength="2500"
                     required
@@ -3721,13 +1877,13 @@
 
         <div class="form-submit-row">
             <button type="submit" class="btn-primary btn-submit-inquiry magnetic-btn" id="submitBtn">
-                <span class="btn-text" data-i18n="contact.submit_btn">Submit Inquiry</span>
+                <span class="btn-text" data-i18n="contact.submit_btn">Send Message</span>
                 <i data-lucide="arrow-right" class="btn-arrow"></i>
                 <span class="btn-spinner" aria-hidden="true"></span>
             </button>
             <div class="form-privacy-guarantee">
                 <i data-lucide="lock"></i>
-                <span>Encrypted transmission • Direct engineering review</span>
+                <span>Privacy-first submission • No spam</span>
             </div>
         </div>
 
@@ -3753,21 +1909,21 @@
             <div class="follow-content">
                 <div class="follow-pill-badge">
                     <span class="badge-pulse" aria-hidden="true"></span>
-                    <span data-i18n="follow.badge">STAY IN THE LOOP</span>
+                    <span>STAY UPDATED</span>
                 </div>
 
                 <h2 id="followSectionTitle" class="follow-headline">
-                    Follow <span class="text-cyan">XESTUS</span> Updates
+                    Follow <span class="text-cyan">XESTUS</span> Guides
                 </h2>
 
-                <p class="follow-description" data-i18n="follow.desc">
-                    Be the first to know when we launch meaningful innovations, new AI agent swarms, open-source R&amp;D breakthroughs, and enterprise platforms.
+                <p class="follow-description">
+                    Get notified whenever we publish verified West Bengal public scheme guides, new client-side browser utilities, or step-by-step troubleshooting articles.
                 </p>
 
                 <div class="follow-guarantees">
-                    <span class="guarantee-item"><i data-lucide="shield-check" aria-hidden="true"></i> <span data-i18n="follow.g1">100% Spam-Free</span></span>
-                    <span class="guarantee-item"><i data-lucide="bell" aria-hidden="true"></i> <span data-i18n="follow.g2">Meaningful Launches Only</span></span>
-                    <span class="guarantee-item"><i data-lucide="user-x" aria-hidden="true"></i> <span data-i18n="follow.g3">1-Click Unfollow Anytime</span></span>
+                    <span class="guarantee-item"><i data-lucide="shield-check" aria-hidden="true"></i> <span>100% Spam-Free</span></span>
+                    <span class="guarantee-item"><i data-lucide="bell" aria-hidden="true"></i> <span>Verified Updates Only</span></span>
+                    <span class="guarantee-item"><i data-lucide="user-x" aria-hidden="true"></i> <span>1-Click Unfollow Anytime</span></span>
                 </div>
             </div>
 
@@ -3776,16 +1932,7 @@
                     <i data-lucide="bell" class="follow-btn-icon" aria-hidden="true"></i>
                     <span class="follow-btn-text" data-i18n="common.follow_xestus">Follow XESTUS</span>
                 </button>
-
-                <!-- Truthful Telemetry / Activity Dialog Trigger -->
-                <button type="button" class="btn-followers-count" id="btnFollowersCount" aria-haspopup="dialog" aria-controls="statsModal" aria-label="Telemetry &amp; Activity - verified system telemetry" title="Click to view verified activity breakdown">
-                    <span class="count-pulse-dot" aria-hidden="true"></span>
-                    <i data-lucide="activity" class="count-icon" aria-hidden="true"></i>
-                    <span class="count-text">Telemetry &amp; Activity</span>
-                    <i data-lucide="arrow-up-right" class="count-arrow" aria-hidden="true"></i>
-                </button>
-
-                <span class="follow-subtext" data-i18n="follow.subtext">Direct notification via Browser &amp; Network</span>
+                <span class="follow-subtext">Zero spam or third-party data sharing</span>
             </div>
         </div>
     </div>
@@ -3794,13 +1941,13 @@
  </main>
 
 <!-- ==========================================================================
- FOOTER & BRAND REINFORCEMENT
+ FOOTER & COMPLIANCE NAVIGATION
  ========================================================================== -->
 <footer class="site-footer" role="contentinfo">
 
  <div class="footer-container">
 
- <!-- Top Row: Brand Statement & Connect Channels -->
+ <!-- Top Row: Clear Publisher Mission & Channels -->
  <div class="footer-brand-section">
 
  <div class="footer-brand-header">
@@ -3811,11 +1958,11 @@
  </picture>
  <span class="footer-brand-name">XESTUS</span>
  </a>
- <span class="footer-tagline" data-i18n="common.tagline">Intelligence Beyond Limits</span>
+ <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
  </div>
 
- <p class="footer-mission-text" data-i18n="footer.tagline">
- Engineering autonomous AI systems, high-performance web platforms, and mission-critical workflow automation pipelines for forward-thinking enterprises.
+ <p class="footer-mission-text">
+ XESTUS is an independent informational portal providing free client-side browser utilities, an online code compiler, and verified guides for public citizen services. Not affiliated with any government agency.
  </p>
 
  <div class="footer-channels-row">
@@ -3824,7 +1971,7 @@
  target="_blank"
  rel="noopener noreferrer"
  class="footer-social-btn"
- aria-label="Connect with Founder Sudip Khatua on LinkedIn"
+ aria-label="Connect with Sudip Khatua on LinkedIn"
  title="LinkedIn">
  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
  </a>
@@ -3843,84 +1990,77 @@
  <i data-lucide="mail"></i>
  </a>
  </div>
-
- <div class="footer-status-pill">
- <span class="status-live-dot"></span>
- <span>Edge Systems Online • 99.98% SLA</span>
- </div>
  </div>
 
  </div>
 
-    <!-- Middle Row: 4-Column Navigation Architecture -->
+    <!-- Middle Row: 4-Column Clean Publisher Navigation -->
     <nav class="footer-nav-grid" aria-label="Footer Navigation">
 
-    <!-- Column 1: Capabilities -->
     <div class="footer-nav-col">
-    <h3 class="footer-col-title" data-i18n="nav.services">// 01 CAPABILITIES</h3>
+    <h3 class="footer-col-title">// 01 CITIZEN GUIDES</h3>
     <ul class="footer-links-list">
-    <li><a href="#services">AI &amp; Autonomous Agents</a></li>
-    <li><a href="#digital-services" data-i18n="nav.digital_services">Digital Help &amp; Form Assistance</a></li>
-    <li><a href="#services">Custom Web Platforms</a></li>
-    <li><a href="#services">Workflow Automation</a></li>
-    <li><a href="#services">Cloud Infrastructure</a></li>
-    <li><a href="#services">AutoCAD 2D Drafting</a></li>
+    <li><a href="digital-seva/">Digital Seva Hub</a></li>
+    <li><a href="digital-seva/farmer-id/">WB Farmer ID Guide</a></li>
+    <li><a href="digital-seva/krishak-bandhu/">Krishak Bandhu Status</a></li>
+    <li><a href="digital-seva/lakshmir-bhandar/">Lakshmir Bhandar Guide</a></li>
+    <li><a href="digital-seva/banglarbhumi/">BanglarBhumi Land Records</a></li>
+    <li><a href="digital-seva/wb-govt-jobs/">WB Govt Exam Guides</a></li>
     </ul>
     </div>
 
-    <!-- Column 2: Projects & Solutions -->
     <div class="footer-nav-col">
-    <h3 class="footer-col-title" data-i18n="nav.projects">// 02 PROJECTS &amp; SOLUTIONS</h3>
+    <h3 class="footer-col-title">// 02 FREE WEB TOOLS</h3>
     <ul class="footer-links-list">
-    <li><a href="#portfolio">Featured Case Studies</a></li>
-    <li><a href="#solutions">Enterprise Solutions Matrix</a></li>
-    <li><a href="#products">Product Pipeline &amp; FlowAgent</a></li>
-    <li><a href="#portfolio">Synapse AI Agent</a></li>
-    <li><a href="#portfolio">FlowSync Pipeline</a></li>
-    <li><a href="#estimator">Interactive Scope Estimator</a></li>
+    <li><a href="tools/">All Web Tools Directory</a></li>
+    <li><a href="tools/image/image-resizer/">Exam Photo Resizer</a></li>
+    <li><a href="tools/pdf/pdf-compressor/">PDF Size Compressor</a></li>
+    <li><a href="tools/calculators/salary-calculator/">In-Hand Salary Calculator</a></li>
+    <li><a href="tools/calculators/gst-calculator/">GST &amp; EMI Calculators</a></li>
+    <li><a href="compiler/">Online Code Compiler</a></li>
     </ul>
     </div>
 
-    <!-- Column 3: Innovation Lab & Tools -->
     <div class="footer-nav-col">
-    <h3 class="footer-col-title" data-i18n="nav.lab">// 03 LAB &amp; TOOLS</h3>
+    <h3 class="footer-col-title">// 03 KNOWLEDGE HUB</h3>
     <ul class="footer-links-list">
-    <li><a href="#tools">XESTUS Tools Directory</a></li>
-    <li><a href="tools/">Complete Tools Hub (24+)</a></li>
-    <li><a href="blog/">Knowledge Hub &amp; Guides</a></li>
-    <li><a href="#lab">Innovation Lab &amp; R&amp;D</a></li>
-    <li><a href="#lab">Model Context Protocol (MCP)</a></li>
-    <li><a href="#internship">Learn. Build. Grow. Internship</a></li>
-    <li><a href="#roadmap">Strategic Technology Roadmap</a></li>
+    <li><a href="blog/">All Articles &amp; Guides</a></li>
+    <li><a href="blog/understanding-client-side-privacy/">Client-Side Privacy Guide</a></li>
+    <li><a href="blog/how-compound-interest-and-emi-work/">EMI &amp; Compound Interest</a></li>
+    <li><a href="blog/optimizing-web-performance-and-core-web-vitals/">Core Web Vitals Guide</a></li>
+    <li><a href="blog/developer-utilities-and-encoding-guide/">Data Formats &amp; Encoding</a></li>
     </ul>
     </div>
 
-    <!-- Column 4: Company & Engagement -->
     <div class="footer-nav-col">
-    <h3 class="footer-col-title" data-i18n="nav.about">// 04 COMPANY &amp; ENGAGEMENT</h3>
+    <h3 class="footer-col-title">// 04 TRANSPARENCY &amp; LEGAL</h3>
     <ul class="footer-links-list">
-    <li><a href="#about">Why XESTUS &amp; Pillars</a></li>
-    <li><a href="#founder">Founder &amp; Leadership</a></li>
-    <li><a href="#how-we-help">How We Help Workflow</a></li>
-    <li><a href="#faq">Frequently Asked Questions</a></li>
-    <li><a href="#updates">Follow XESTUS</a></li>
-    <li><a href="#contact">Initiate Consultation</a></li>
+    <li><a href="about.html">About Us &amp; Editorial Policy</a></li>
+    <li><a href="contact.html">Contact Us &amp; Corrections</a></li>
+    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+    <li><a href="disclaimer.html">Non-Govt Disclaimer</a></li>
+    <li><a href="cookie-policy.html">Cookie Policy</a></li>
     </ul>
     </div>
 
     </nav>
 
- <!-- Bottom Row: Copyright, Legal & Back-To-Top -->
+ <!-- Bottom Row: Copyright, Required 5+ Legal Links & Back-To-Top -->
  <div class="footer-bottom-bar">
 
  <div class="footer-copyright">
- <p data-i18n="footer.rights">© 2026 XESTUS. All Rights Reserved. Engineered for Operational Superiority.</p>
+ <p>© 2026 XESTUS. All Rights Reserved. Independent Informational &amp; Browser Utility Portal.</p>
  </div>
 
  <div class="footer-legal-links">
- <a href="privacy-policy.html" class="legal-link-btn" data-legal-modal="privacy">Privacy Notice</a>
+ <a href="about.html" class="legal-link-btn">About Us</a>
  <span class="legal-sep" aria-hidden="true">•</span>
- <a href="terms.html" class="legal-link-btn" data-legal-modal="terms">Terms of Service</a>
+ <a href="contact.html" class="legal-link-btn">Contact Us</a>
+ <span class="legal-sep" aria-hidden="true">•</span>
+ <a href="privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
+ <span class="legal-sep" aria-hidden="true">•</span>
+ <a href="terms.html" class="legal-link-btn">Terms of Service</a>
  <span class="legal-sep" aria-hidden="true">•</span>
  <a href="disclaimer.html" class="legal-link-btn">Disclaimer</a>
  <span class="legal-sep" aria-hidden="true">•</span>
@@ -3984,81 +2124,6 @@
     </div>
 </div>
 
-<!-- =========================
-     XESTUS LIVE STATS MODAL
-========================= -->
-<div id="statsModal" class="case-study-modal stats-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="statsModalTitle">
-    <div class="case-study-backdrop" id="statsModalBackdrop"></div>
-    <div class="case-study-dialog stats-modal-dialog" role="document">
-        <button type="button" class="modal-close-btn" id="statsModalCloseBtn" aria-label="Close Live Activity Dialog">
-            <i data-lucide="x" aria-hidden="true"></i>
-        </button>
-
-        <div class="stats-modal-header">
-            <div class="stats-modal-badge">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="stats.live_telemetry">REAL-TIME ACTIVITY TELEMETRY</span>
-            </div>
-            <h2 id="statsModalTitle" data-i18n="stats.modal_title">XESTUS Live Activity</h2>
-            <p class="stats-modal-sub" data-i18n="stats.modal_sub">
-                Verified aggregate platform engagement and active follower metrics across rolling timeframes.
-            </p>
-        </div>
-
-        <div class="stats-modal-body">
-            <!-- Telemetry Matrix Table -->
-            <div class="stats-table-wrapper" role="region" aria-label="Activity Table" tabindex="0">
-                <table class="stats-table">
-                    <thead>
-                        <tr>
-                            <th scope="col" data-i18n="stats.period_header">Time Window</th>
-                            <th scope="col" id="colWebsiteHeader" data-i18n="stats.website_header">Website Visits</th>
-                            <th scope="col" id="colFollowersHeader" data-i18n="stats.followers_header">Confirmed Followers</th>
-                        </tr>
-                    </thead>
-                    <tbody id="statsTableBody">
-                        <tr>
-                            <th scope="row" class="period-cell" data-i18n="stats.period_24h">Last 24 Hours</th>
-                            <td class="val-cell" id="statWeb24h"><span class="table-fallback-dash">--</span></td>
-                            <td class="val-cell" id="statFollow24h"><span class="table-fallback-dash">--</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row" class="period-cell" data-i18n="stats.period_7d">Last 7 Days</th>
-                            <td class="val-cell" id="statWeb7d"><span class="table-fallback-dash">--</span></td>
-                            <td class="val-cell" id="statFollow7d"><span class="table-fallback-dash">--</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row" class="period-cell" data-i18n="stats.period_30d">Last 30 Days</th>
-                            <td class="val-cell" id="statWeb30d"><span class="table-fallback-dash">--</span></td>
-                            <td class="val-cell" id="statFollow30d"><span class="table-fallback-dash">--</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row" class="period-cell" data-i18n="stats.period_12m">Last 12 Months</th>
-                            <td class="val-cell" id="statWeb12m"><span class="table-fallback-dash">--</span></td>
-                            <td class="val-cell" id="statFollow12m"><span class="table-fallback-dash">--</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Syncing notice / privacy guarantee -->
-            <div class="stats-telemetry-notice" id="statsTelemetryNotice">
-                <i data-lucide="shield-check" class="notice-icon" aria-hidden="true"></i>
-                <div class="notice-content">
-                    <strong data-i18n="stats.privacy_title">Privacy &amp; Data Integrity Guarantee:</strong>
-                    <span data-i18n="stats.privacy_note">All statistics represent verified aggregate metrics. We never track individual IP addresses, cookies, or expose subscriber identities.</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="stats-modal-footer">
-            <button type="button" class="btn-primary stats-modal-done magnetic-btn" id="btnStatsDone">
-                <span data-i18n="stats.close">Close Breakdown</span>
-            </button>
-        </div>
-    </div>
-</div>
-
 <!-- ==========================================================================
      COMMUNITY & FOLLOW MODAL DIALOG
      ========================================================================== -->
@@ -4075,14 +2140,14 @@
                     <span class="digital-tag">CONNECT &amp; ENGAGE</span>
                 </div>
                 <h3 class="modal-title" id="communityModalTitle" data-i18n="community.title">Join the XESTUS Community</h3>
-                <p class="modal-summary" data-i18n="community.sub">Follow our verified engineering updates, open-source releases, and digital empowerment initiatives across official channels.</p>
+                <p class="modal-summary">Follow XESTUS utility releases, scheme guide updates, and helpful web articles across our official channels.</p>
             </div>
             <div class="community-channels-grid">
                 <a href="https://github.com/xestusoffice" target="_blank" rel="noopener noreferrer" class="community-channel-card">
                     <div class="channel-icon github-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></div>
                     <div class="channel-info">
                         <h4>GitHub</h4>
-                        <p data-i18n="community.github_desc">Explore open-source repositories, agent architectures &amp; tools.</p>
+                        <p>Explore open-source web utilities, calculators, and technical documentation.</p>
                     </div>
                     <i data-lucide="arrow-up-right" class="channel-arrow"></i>
                 </a>
@@ -4426,7 +2491,7 @@
 
 <!-- Core App Script & Interactive Controllers (All Minified Bundles) -->
 <script defer src="script.min.js?v=4.8.2"></script>
-<script defer src="js/nav-core.min.js?v=4.1.0"></script>
+<script defer src="js/nav-core.min.js?v=4.9.0"></script>
 <script defer src="js/xestus-tools.min.js?v=4.2.0"></script>
 
 <!-- Progressive AI Assistant Loader (Loads on interaction or idle) -->

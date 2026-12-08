@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
@@ -181,18 +181,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -486,7 +486,60 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">How to Create Reliable, High-Scan QR Codes for Links, Wi-Fi &amp; UPI</h2>
+<div class="guide-content">
+<p>Quick Response (QR) matrices encode text, website URLs, Wi-Fi login credentials, or merchant UPI payment strings inside two-dimensional finder patterns readable within milliseconds by standard smartphone cameras. Yet poorly generated QR codes often fail to scan under shop lighting or expire unexpectedly when created using paid "dynamic redirect" generators.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Static Direct QR Codes Never Expire:</strong> Unlike tracking-heavy third-party QR websites that force monthly subscriptions or disable your printed poster after 14 days, our browser utility encodes your exact direct string (`https://...` or `upi://pay?...`) cleanly inside a permanent static matrix—working indefinitely offline and online.</li>
+<li><strong>Contrast &amp; Quiet Zone Rules:</strong> Always preserve crisp dark modules against pure white padding (`#FFFFFF` quiet zone around all four edges). Never invert colors into light-yellow on white or squeeze text directly against the square border, or mobile cameras will struggle to lock focus.</li>
+<li><strong>Test Before Bulk Printing:</strong> After downloading your QR PNG/SVG image, scan the screen preview using two different phones (Android + iPhone camera) to verify destination text accurately before printing posters or visiting cards.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<p><strong>What UPI string format works across Google Pay, PhonePe, Paytm, and BHIM?</strong> Standard NPCI deep links use the syntax `upi://pay?pa=yourid@bank&pn=ShopName&cu=INR`—and always test a small ₹1 transfer first after printing shop standees.</p>
+<p><strong>Is my Wi-Fi password sent over the internet?</strong> Never—QR matrix encoding runs strictly in client-side JavaScript inside your own device.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Real-World QR Code Error Correction, Sizing &amp; Security Checks</h3>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
+Whether printing table tent cards for a neighborhood shop, embedding direct portal links inside tuition handouts, or sharing guest Wi-Fi access without reading long passwords aloud, well-formed QR geometry makes scanning effortless across low-end smartphone cameras:
+</p>
+<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
+<li><strong>Minimum Print Physical Size:</strong> For shop counters and handouts scanned from ~1–2 feet away, export high-resolution QR graphics and print at least <code>3 cm × 3 cm</code> (never shrink dense long-URL QR codes onto tiny 1 cm corners where modules blur together).</li>
+<li><strong>Keep URLs Concise When Possible:</strong> Longer text strings force denser dot grids that require steadier hands to focus; concise direct HTTPS links (<code>https://xestus.in/tools/</code>) produce clean spacious blocks that scan instantly even under dim evening lighting.</li>
+<li><strong>Verify Authentic Payment Destinations:</strong> Before pasting printed UPI standees at cash counters, always verify that scanning shows your exact verified merchant/bank payee name cleanly, protecting shopkeepers from counterfeit QR sticker tampering.</li>
+</ul>
+<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Unlike ad-gated tracker generators, XESTUS produces zero third-party short-link hops—every scan reads your exact payload directly.</p>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Fast Print &amp; Digital Sharing Tips</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+When embedding downloaded QR codes inside tuition flyers, resumes, or shop posters, avoid placing decorative text icons inside the corner alignment squares—those three corner patterns let mobile cameras orient upside-down or tilted scans reliably within milliseconds under any lighting condition.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>Long-Term Display Checklist:</strong> Laminate printed UPI payment QR posters with matte clear film rather than glossy reflective sleeves whenever mounting near bright sunlight or tube lamps—glossy reflections blind older camera sensors during quick countertop scans.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Cross-Platform Camera Compatibility:</strong> Every QR matrix generated here complies strictly with ISO/IEC 18004 standards, guaranteeing instant scanning across Android Google Lens, Apple iOS Camera, Paytm, PhonePe, and desktop webcam scanners cleanly.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -509,8 +562,8 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
           <h4>Platform</h4>
           <ul class="footer-links">
             <li><a href="../../../tools/">All Daily Tools</a></li>
-            <li><a href="../../../index.html#services">Services & Engineering</a></li>
-            <li><a href="../../../index.html#portfolio">Live Portfolio</a></li>
+            <li><a href="../../../about.html">About Us</a></li>
+            <li><a href="../../../compiler/">Online Compiler</a></li>
             <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
           </ul>
         </div>
@@ -520,7 +573,8 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
             <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../../../terms.html">Terms of Service</a></li>
             <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../../contact.html">Support & Inquiries</a></li>
+            <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../../../contact.html">Contact Us</a></li>
           </ul>
         </div>
       </div>
@@ -530,7 +584,7 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
     

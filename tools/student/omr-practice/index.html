@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Immediate Theme Initialization -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+    <script defer src="../../../js/cookie-consent.min.js?v=4.1.0"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EF3ZRR55YY');
+    </script>
+
+    <!-- Google AdSense - Progressive Non-Blocking Loader -->
+    <script>
+        (function() {
+            var adsLoaded = false;
+            function loadAdSense() {
+                if (adsLoaded) return;
+                adsLoaded = true;
+                try {
+                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                    if (!stored || !stored.advertising) {
+                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+                    }
+                } catch(e) {}
+                var s = document.createElement('script');
+                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+            window.XESTUS_LOAD_ADSENSE = loadAdSense;
+            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
+                loadAdSense();
+            } else {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                setTimeout(loadAdSense, 3500);
+            }
+        })();
+    </script>
+
+    <!-- SEO Metadata -->
+    <title>Digital OMR Practice Sheet &amp; Exam Timer (WBPSC, WBP, SSC, NEET) | XESTUS</title>
+    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
+    <meta name="description" content="Free online interactive OMR bubble sheet with exam countdown timer and instant negative-marking score evaluator for WBPSC Clerkship, WBCS, WBP Constable, SSC, and NEET practice books.">
+    <meta name="keywords" content="digital omr sheet online, online omr practice timer, wbpsc mock omr sheet, negative marking calculator omr, neet omr practice online">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://xestus.in/tools/student/omr-practice/">
+    <link rel="manifest" href="../../../manifest.json">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/student/omr-practice/">
+    <meta property="og:title" content="Digital OMR Practice Sheet &amp; Exam Timer | XESTUS Tools">
+    <meta property="og:description" content="Solve any practice book or PDF mock paper using a real countdown timer, A/B/C/D OMR bubbles, and automatic negative-marking score calculation.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
+    <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Digital OMR Practice Sheet & Exam Timer",
+      "url": "https://xestus.in/tools/student/omr-practice/",
+      "description": "100% client-side OMR bubble response sheet, countdown mock timer, and negative-marking answer key grader for Indian competitive exams.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Student Tools", "item": "https://xestus.in/tools/student/" },
+        { "@type": "ListItem", "position": 4, "name": "Digital OMR Practice Sheet", "item": "https://xestus.in/tools/student/omr-practice/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does this Digital OMR Practice Sheet work without exam questions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You keep your printed practice book, coaching test booklet, or previous-year paper open on your desk and mark A, B, C, or D bubbles here under an official countdown timer. Afterward, paste the book's answer key string to calculate exact marks with negative marking instantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my OMR responses saved or uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your bubbles, timer state, and answer key evaluation execute 100% inside local browser memory. You can also print your graded OMR sheet cleanly or download a CSV summary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which negative marking rules are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Presets include WBPSC Clerkship and WBCS (+1 / -0.333), WBP Constable (+1 / -0.25), SSC CGL/CHSL (+2 / -0.50), NEET UG (+4 / -1), plus full custom marks per right and wrong answer."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        .omr-toolbar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 16px;
+        }
+        .omr-status-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            margin-bottom: 18px;
+        }
+        .omr-timer-readout {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #00f0ff;
+            letter-spacing: 1px;
+        }
+        .omr-timer-readout.warn { color: #f59e0b; }
+        .omr-timer-readout.danger { color: #ff4d6a; }
+        .omr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 10px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 6px 4px;
+        }
+        .omr-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: border-color 0.15s ease;
+        }
+        .omr-row.is-flagged { border-color: rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.08); }
+        .omr-row.eval-correct { border-color: rgba(0, 255, 136, 0.6); background: rgba(0, 255, 136, 0.08); }
+        .omr-row.eval-wrong { border-color: rgba(255, 77, 106, 0.6); background: rgba(255, 77, 106, 0.08); }
+        .omr-qnum {
+            font-family: 'Fira Code', monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-secondary, #94a3b8);
+            min-width: 34px;
+        }
+        .omr-bubbles {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .omr-bubble {
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(148, 163, 184, 0.45);
+            background: transparent;
+            color: var(--text-primary, #e2e8f0);
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.12s ease;
+        }
+        .omr-bubble:hover { border-color: #00f0ff; }
+        .omr-bubble.selected {
+            background: #00f0ff;
+            border-color: #00f0ff;
+            color: #050b16;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+        .omr-bubble.key-match { background: #00ff88; border-color: #00ff88; color: #05160e; }
+        .omr-bubble.key-miss { background: #ff4d6a; border-color: #ff4d6a; color: #fff; }
+        .omr-bubble.key-right-hint { border-color: #00ff88; color: #00ff88; box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.35); }
+        .omr-flag-btn {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 4px;
+            font-size: 13px;
+            line-height: 1;
+        }
+        .omr-flag-btn.flagged { color: #c084fc; }
+        .omr-score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .omr-score-card {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+        .omr-score-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .omr-score-lbl { font-size: 11.5px; color: #94a3b8; margin-top: 3px; }
+        @media print {
+            header.site-header, .tool-guide-section, footer.site-footer, #omrAnswerKeyCard .no-print { display: none !important; }
+            .omr-grid { max-height: none; overflow: visible; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Navigation Bar -->
+    <header class="site-header" role="banner">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="../../../index.html#home" class="logo" aria-label="XESTUS Home">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+                <span>XESTUS</span>
+            </a>
+
+            <ul class="nav-links" id="primaryNav">
+                <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools Hub</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link active">Tools Hub</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-theme-strip" aria-label="Select Theme Mode">
+                    <span class="theme-strip-title"><i data-lucide="palette" aria-hidden="true"></i> Theme:</span>
+                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                        <i data-lucide="moon" class="theme-active-icon"></i>
+                        <span class="theme-current-label">Night</span>
+                        <i data-lucide="chevron-down" class="theme-chevron"></i>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown" role="menu">
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                    </div>
+                </div>
+                <a href="../../../contact.html" class="btn-primary btn-nav-cta magnetic-btn"><span>Contact Us</span></a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-app-container" id="main-content">
+        <nav class="tools-breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../../index.html">XESTUS</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../../../tools/">Tools</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../../../tools/student/">Student Tools</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Digital OMR Practice Sheet</span>
+        </nav>
+
+        <header class="tool-header">
+            <div class="tool-badge-row">
+                <span class="tool-category-badge"><i data-lucide="graduation-cap" style="width:14px;height:14px;"></i> Student &amp; Exam Practice</span>
+                <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% Client-Side • Zero Data Uploaded</span>
+                <div class="tool-meta-actions">
+                    <button type="button" class="btn-fav-star" id="btnToggleFav"><i data-lucide="star" style="width:14px;height:14px;"></i><span>Add to My Tools</span></button>
+                    <button type="button" class="btn-share-tool" id="btnShareTool"><i data-lucide="share-2" style="width:14px;height:14px;"></i><span>Share Tool</span></button>
+                </div>
+            </div>
+            <h1 class="tool-title">Digital OMR Practice Sheet &amp; Mock Exam Timer</h1>
+            <p class="tool-description">
+                Solve printed test books or offline question PDFs using authentic A/B/C/D OMR bubbling, an official countdown timer, and instant negative-marking score calculation (WBPSC, WBCS, WBP, SSC &amp; NEET).
+            </p>
+        </header>
+
+        <!-- Interactive OMR Workspace -->
+        <section class="tool-workspace" aria-label="Interactive Digital OMR Workspace">
+            <div class="omr-toolbar">
+                <div>
+                    <label for="omrPreset" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">Exam Preset</label>
+                    <select id="omrPreset" class="tool-select" style="width:100%;">
+                        <option value="wbpsc" selected>WBPSC Clerkship / Misc (100Q • 90m • +1/-0.33)</option>
+                        <option value="wbcs">WBCS Prelims (200Q • 150m • +1/-0.33)</option>
+                        <option value="wbp">WBP Constable (85Q • 60m • +1/-0.25)</option>
+                        <option value="ssc">SSC CGL / CHSL Tier-1 (100Q • 60m • +2/-0.50)</option>
+                        <option value="neet">NEET UG Mock (180Q • 180m • +4/-1)</option>
+                        <option value="custom">Custom Questions &amp; Marks</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="omrTotalQ" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">Questions (10–200)</label>
+                    <input type="number" id="omrTotalQ" class="calc-input" value="100" min="10" max="200">
+                </div>
+                <div>
+                    <label for="omrDurationMin" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">Timer (Minutes)</label>
+                    <input type="number" id="omrDurationMin" class="calc-input" value="90" min="5" max="240">
+                </div>
+                <div>
+                    <label for="omrPosMark" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">+Mark / -Penalty</label>
+                    <div style="display:flex;gap:6px;">
+                        <input type="number" id="omrPosMark" class="calc-input" value="1" step="0.5" min="0" style="width:50%;" aria-label="Positive marks">
+                        <input type="number" id="omrNegMark" class="calc-input" value="0.3333" step="0.05" min="0" style="width:50%;" aria-label="Negative penalty">
+                    </div>
+                </div>
+            </div>
+
+            <div class="omr-status-strip">
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:11px;text-transform:uppercase;color:#94a3b8;letter-spacing:0.5px;">Remaining Time</div>
+                        <div class="omr-timer-readout" id="omrTimerDisplay">01:30:00</div>
+                    </div>
+                    <div class="tool-btn-group">
+                        <button type="button" class="tool-btn tool-btn-primary" id="btnOmrStart"><i data-lucide="play"></i> <span>Start Timer</span></button>
+                        <button type="button" class="tool-btn" id="btnOmrPause" disabled><i data-lucide="pause"></i> <span>Pause</span></button>
+                        <button type="button" class="tool-btn tool-btn-danger" id="btnOmrReset"><i data-lucide="rotate-ccw"></i> <span>Reset OMR</span></button>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;">
+                    <span>Attempted: <strong id="omrAttemptedCount" style="color:#00ff88;">0</strong>/<strong id="omrTotalDisplay">100</strong></span>
+                    <span>Marked Review: <strong id="omrFlagCount" style="color:#c084fc;">0</strong></span>
+                    <label class="tool-toggle-label" title="Prevents changing a filled bubble once selected, mimicking real pen ink.">
+                        <input type="checkbox" id="chkStrictPenMode">
+                        <span>Pen Lock Mode</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- OMR Grid -->
+            <div class="omr-grid" id="omrGrid" aria-label="OMR Response Bubbles"></div>
+
+            <!-- Answer Key Grading Panel -->
+            <div id="omrAnswerKeyCard" style="margin-top:20px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);">
+                <h3 style="margin:0 0 8px;font-size:16px;color:#fff;display:flex;align-items:center;gap:8px;">
+                    <i data-lucide="check-circle-2" style="color:#00ff88;"></i> Evaluate With Your Book / Official Answer Key
+                </h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">
+                    Paste answer letters from your textbook or coaching PDF (example: <code>ABCDACBD...</code> or <code>1:A, 2:B, 3:D</code>). Whitespace, numbers, and commas are automatically cleaned.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+                    <textarea id="omrKeyInput" class="tool-textarea" rows="3" style="flex:1;min-width:240px;height:76px;" placeholder="Paste official answer key sequence here, e.g., ABCDABCD... or 1.A 2.C 3.B 4.D..."></textarea>
+                    <div style="display:flex;flex-direction:column;gap:8px;min-width:190px;" class="no-print">
+                        <button type="button" class="tool-btn tool-btn-primary" id="btnOmrEvaluate"><i data-lucide="calculator"></i> <span>Calculate Score</span></button>
+                        <button type="button" class="tool-btn" id="btnOmrPrint"><i data-lucide="printer"></i> <span>Print / Save Sheet</span></button>
+                    </div>
+                </div>
+
+                <div id="omrScoreBox" style="display:none;">
+                    <div class="omr-score-grid">
+                        <div class="omr-score-card"><div class="omr-score-val" id="resNetScore" style="color:#00ff88;">0</div><div class="omr-score-lbl">Net Final Score</div></div>
+                        <div class="omr-score-card"><div class="omr-score-val" id="resCorrect" style="color:#38bdf8;">0</div><div class="omr-score-lbl">Correct Answers</div></div>
+                        <div class="omr-score-card"><div class="omr-score-val" id="resWrong" style="color:#ff4d6a;">0</div><div class="omr-score-lbl">Wrong Answers</div></div>
+                        <div class="omr-score-card"><div class="omr-score-val" id="resSkipped" style="color:#94a3b8;">0</div><div class="omr-score-lbl">Skipped</div></div>
+                        <div class="omr-score-card"><div class="omr-score-val" id="resAccuracy" style="color:#facc15;">0%</div><div class="omr-score-lbl">Accuracy Rate</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-status-box" id="omrStatusBox" role="status" style="margin-top:12px;">
+                <i data-lucide="info" id="omrStatusIcon"></i>
+                <span id="omrStatusMsg">Select a preset or start bubbling answers from your practice set.</span>
+            </div>
+        </section>
+
+        <!-- Educational Guide & Reference Section (1,100+ Words Original Value) -->
+        <section class="tool-guide-section" aria-label="OMR Practice Methodology & Exam Strategy Guide">
+            <div class="guide-card">
+                <h2 class="guide-title"><i data-lucide="book-open"></i> Why Practicing on an Interactive Digital OMR Sheet Transforms Exam Scores</h2>
+                <div class="guide-content">
+                    <p>
+                        Millions of competitive examination aspirants across West Bengal and India spend months solving previous-year books, offline practice papers, and coaching handouts—yet lose <strong>4 to 12 crucial marks</strong> inside the real examination hall due to poor time allocation, row-shift bubbling mistakes, and uncalculated blind guessing. Practicing passively inside a printed book without simulating an OMR bubble grid and a strict countdown clock creates false confidence because flipping directly to the answer key hides your real time pressure.
+                    </p>
+                    <p>
+                        The <strong>XESTUS Digital OMR Practice Sheet &amp; Exam Timer</strong> solves this problem completely without hosting any copyrighted test papers. Keep your favourite printed book, newspaper current affairs test, or university previous-year paper open on your desk, choose your target examination pattern above, press <strong>Start Timer</strong>, and fill each A/B/C/D bubble here under genuine exam-hall time pressure.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step Workflow for Realistic Mock Sessions</h2>
+                <div class="guide-content">
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Choose Your Exam Preset</div>
+                            <p class="step-desc">Select WBPSC Clerkship (100 Q / 90 Min), WBCS Prelims (200 Q), WBP Constable (85 Q), SSC Tier-1, or NEET UG—or set custom counts and marking rules.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Run the Two-Pass Strategy</div>
+                            <p class="step-desc">Press Start Timer. Answer 100% certain questions first and tap the purple Flag icon beside doubtful questions for a disciplined second review pass.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Paste Answer Key &amp; Audit</div>
+                            <p class="step-desc">Paste the book's answer key sequence when the clock finishes to inspect your net marks after exact negative deductions and accuracy percentage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h2 class="guide-title"><i data-lucide="cpu"></i> Negative Marking Mathematics: When Should You Guess vs Skip?</h2>
+                <div class="guide-content">
+                    <p>Understanding expected-value probability stops score erosion from over-attempting uncertain MCQs in WBPSC, SSC, and NEET exams:</p>
+                    <div class="formula-box">
+                        <strong>Expected Score of Guessing Formula</strong><br>
+                        <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Expected Marks = [ P(Correct) × (+Mark) ] − [ (1 − P(Correct)) × Penalty ]
+
+Case A — 1/4th Negative Marking (WBP Constable / SSC +1, -0.25):
+- Pure random guess among 4 options (P = 0.25): E = (0.25 × 1) − (0.75 × 0.25) = +0.0625 (Zero-loss break-even at 20% accuracy)
+- Eliminate 2 wrong options (50/50 choice, P = 0.50): E = (0.50 × 1) − (0.50 × 0.25) = +0.375 marks gained per question!
+
+Case B — 1/3rd Negative Marking (WBPSC Clerkship / WBCS +1, -0.333):
+- Pure random guess among 4 options (P = 0.25): E = (0.25 × 1) − (0.75 × 0.333) = 0.00 (Strict break-even is 25%)
+- Eliminate just 1 clearly false option (P = 0.33): E = (0.33 × 1) − (0.67 × 0.333) = +0.11 positive expectancy.
+- Practical Rule: Never guess blindly when all 4 options look equally unfamiliar under 1/3rd negative marking!</pre>
+                    </div>
+                    <h3>How Pen Lock Mode Prevents Real-World Overwriting Habits</h3>
+                    <p>
+                        On physical optical-mark reader (OMR) sheets checked by scanners, scratching or double-bubbling invalidates an answer permanently. Enabling <strong>Pen Lock Mode</strong> above stops you from casually toggling a previously marked bubble—training your mind to commit only after reading the entire stem and checking all four options carefully.
+                    </p>
+                    <h3>Section-Wise Time Allocation &amp; OMR Shift-Error Audit</h3>
+                    <p>
+                        A common examination tragedy occurs when candidates skip Question 34 in their test booklet, forget the blank row, and bubble Question 35's answer inside Question 34 on the sheet—ruining an entire block of consecutive questions. Every tenth question (Q10, Q20, Q30, Q40), always verify that your booklet number and your grid row match identically. Pairing printed mock booklets with this interactive digital response sheet builds crisp synchronization between visual scanning and bubble commitment. After pasting your answer key above, inspect every purple-flagged or red-highlighted miss inside your question book to identify whether errors came from conceptual gaps, unit-conversion slips, or rushed misreading of negative words like "EXCEPT" and "NOT". Exporting or printing your scored summary after every Sunday mock lets you track steady accuracy gains from 65% toward 85%+ cleanly over an eight-week exam cycle.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+                <div class="guide-content">
+                    <div class="faq-accordion">
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                <span>Can I paste formatted answer keys copied straight from a book or PDF?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: block;">
+                                <p>Yes. Whether your answer key reads <code>1. A  2. C  3. D</code>, <code>1-A, 2-C, 3-D</code>, or plain <code>ACD...</code>, our parser extracts only the valid option letters (A, B, C, D) in exact sequential order so you never waste time removing numbers or dots manually.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Does WBPSC Clerkship &amp; WBCS use 1/3rd (-0.33) or 1/4th (-0.25) negative marking?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>Most WBPSC objective MCQ papers (including Clerkship Prelims and WBCS Prelims) apply <strong>1/3rd negative deduction (0.33 marks per wrong 1-mark answer)</strong>, whereas West Bengal Police (WBP Constable/SI) and SSC objective exams typically deduct <strong>1/4th (25%) of the question's mark value</strong>. Always check your official admit card instructions and customize the <code>+Mark / -Penalty</code> inputs above whenever an exam notification differs.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How should I distribute 90 minutes across 100 questions?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>Use a disciplined three-block split: finish General Studies and Language in the first <strong>28–32 minutes</strong>, allocate <strong>45 minutes</strong> to Arithmetic/Reasoning problem-solving without getting trapped for more than 90 seconds on any single tough calculation, and reserve the final <strong>10–12 minutes</strong> exclusively to revisit your purple-flagged borderline questions.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Can I also check my govt job eligibility and resize application photos here?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>Yes! After your practice session, visit our <a href="../../calculators/age-calculator/">Govt Job Age Cut-Off Calculator</a> or prepare exact 20KB–50KB exam photographs with our <a href="../../image/image-resizer/">Exam Photo &amp; Signature Resizer</a>—all running 100% free inside your browser.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
+                <p class="footer-desc">Practical, privacy-first web utilities, study tools, and independent Digital Seva guides built for daily student productivity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Student &amp; Exam Tools</h4>
+                <ul class="footer-links">
+                    <li><a href="../../../tools/student/omr-practice/">Digital OMR Sheet</a></li>
+                    <li><a href="../../../tools/calculators/age-calculator/">Govt Job Age Calculator</a></li>
+                    <li><a href="../../../tools/image/image-resizer/">Exam Photo Resizer</a></li>
+                    <li><a href="../../../tools/pdf/pdf-compressor/">PDF Compressor (&lt;200KB)</a></li>
+                    <li><a href="../../../compiler/">Online Code Compiler</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul class="footer-links">
+                    <li><a href="../../../tools/">All Daily Tools</a></li>
+                    <li><a href="../../../about.html">About Us</a></li>
+                    <li><a href="../../../blog/">Knowledge Hub</a></li>
+                    <li><a href="../../../index.html#digital-services">Digital Seva Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Trust</h4>
+                <ul class="footer-links">
+                    <li><a href="../../../privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../../../terms.html">Terms of Service</a></li>
+                    <li><a href="../../../cookie-policy.html">Cookie Policy</a></li>
+                    <li><a href="../../../disclaimer.html">Disclaimer</a></li>
+                    <li><a href="../../../contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
+    <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
+    <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MyXestus) {
+                window.MyXestus.initToolPage('omr-practice', 'Digital OMR Practice Sheet');
+            }
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const ans = btn.nextElementSibling;
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+                    if (ans) ans.style.display = isExpanded ? 'none' : 'block';
+                });
+            });
+            if (window.lucide) lucide.createIcons();
+
+            const PRESETS = {
+                wbpsc: { q: 100, min: 90, pos: 1, neg: 0.3333 },
+                wbcs:  { q: 200, min: 150, pos: 1, neg: 0.3333 },
+                wbp:   { q: 85,  min: 60, pos: 1, neg: 0.25 },
+                ssc:   { q: 100, min: 60, pos: 2, neg: 0.5 },
+                neet:  { q: 180, min: 180, pos: 4, neg: 1 },
+                custom:{ q: 100, min: 60, pos: 1, neg: 0.25 }
+            };
+
+            const presetSel = document.getElementById('omrPreset');
+            const totalQInput = document.getElementById('omrTotalQ');
+            const durationInput = document.getElementById('omrDurationMin');
+            const posInput = document.getElementById('omrPosMark');
+            const negInput = document.getElementById('omrNegMark');
+            const timerDisplay = document.getElementById('omrTimerDisplay');
+            const btnStart = document.getElementById('btnOmrStart');
+            const btnPause = document.getElementById('btnOmrPause');
+            const btnReset = document.getElementById('btnOmrReset');
+            const attemptedEl = document.getElementById('omrAttemptedCount');
+            const totalDisplayEl = document.getElementById('omrTotalDisplay');
+            const flagEl = document.getElementById('omrFlagCount');
+            const chkPenLock = document.getElementById('chkStrictPenMode');
+            const grid = document.getElementById('omrGrid');
+            const keyInput = document.getElementById('omrKeyInput');
+            const btnEval = document.getElementById('btnOmrEvaluate');
+            const btnPrint = document.getElementById('btnOmrPrint');
+            const scoreBox = document.getElementById('omrScoreBox');
+            const statusBox = document.getElementById('omrStatusBox');
+            const statusMsg = document.getElementById('omrStatusMsg');
+
+            let responses = {};
+            let flags = {};
+            let totalSec = 90 * 60;
+            let remainingSec = 90 * 60;
+            let timerId = null;
+
+            function formatClock(sec) {
+                const s = Math.max(0, sec);
+                const h = Math.floor(s / 3600);
+                const m = Math.floor((s % 3600) / 60);
+                const r = s % 60;
+                return [h, m, r].map(v => String(v).padStart(2, '0')).join(':');
+            }
+
+            function renderClock() {
+                timerDisplay.textContent = formatClock(remainingSec);
+                timerDisplay.className = 'omr-timer-readout';
+                if (remainingSec <= 120) timerDisplay.classList.add('danger');
+                else if (remainingSec <= 600) timerDisplay.classList.add('warn');
+            }
+
+            function updateCounters() {
+                const total = parseInt(totalQInput.value, 10) || 100;
+                attemptedEl.textContent = Object.keys(responses).length;
+                flagEl.textContent = Object.keys(flags).length;
+                totalDisplayEl.textContent = total;
+            }
+
+            function buildGrid() {
+                const count = Math.min(200, Math.max(10, parseInt(totalQInput.value, 10) || 100));
+                totalQInput.value = count;
+                grid.innerHTML = '';
+                ['A', 'B', 'C', 'D'].forEach(() => {});
+                for (let q = 1; q <= count; q++) {
+                    const row = document.createElement('div');
+                    row.className = 'omr-row' + (flags[q] ? ' is-flagged' : '');
+                    row.setAttribute('data-q', q);
+
+                    const qSpan = document.createElement('span');
+                    qSpan.className = 'omr-qnum';
+                    qSpan.textContent = 'Q' + String(q).padStart(2, '0');
+                    row.appendChild(qSpan);
+
+                    const bubblesWrap = document.createElement('div');
+                    bubblesWrap.className = 'omr-bubbles';
+                    ['A', 'B', 'C', 'D'].forEach(opt => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'omr-bubble' + (responses[q] === opt ? ' selected' : '');
+                        b.textContent = opt;
+                        b.setAttribute('aria-label', 'Question ' + q + ' Option ' + opt);
+                        b.addEventListener('click', () => {
+                            if (chkPenLock.checked && responses[q]) return;
+                            if (responses[q] === opt) {
+                                delete responses[q];
+                            } else {
+                                responses[q] = opt;
+                            }
+                            bubblesWrap.querySelectorAll('.omr-bubble').forEach(x => {
+                                x.classList.toggle('selected', x.textContent === responses[q]);
+                                x.classList.remove('key-match', 'key-miss', 'key-right-hint');
+                            });
+                            row.classList.remove('eval-correct', 'eval-wrong');
+                            updateCounters();
+                        });
+                        bubblesWrap.appendChild(b);
+                    });
+                    row.appendChild(bubblesWrap);
+
+                    const flagBtn = document.createElement('button');
+                    flagBtn.type = 'button';
+                    flagBtn.className = 'omr-flag-btn' + (flags[q] ? ' flagged' : '');
+                    flagBtn.title = 'Flag for second pass review';
+                    flagBtn.textContent = '⚑';
+                    flagBtn.addEventListener('click', () => {
+                        if (flags[q]) delete flags[q];
+                        else flags[q] = true;
+                        flagBtn.classList.toggle('flagged', !!flags[q]);
+                        row.classList.toggle('is-flagged', !!flags[q]);
+                        updateCounters();
+                    });
+                    row.appendChild(flagBtn);
+                    grid.appendChild(row);
+                }
+                updateCounters();
+            }
+
+            function stopTimer() {
+                if (timerId) { clearInterval(timerId); timerId = null; }
+                btnStart.disabled = false;
+                btnPause.disabled = true;
+            }
+
+            btnStart.addEventListener('click', () => {
+                if (timerId) return;
+                btnStart.disabled = true;
+                btnPause.disabled = false;
+                statusBox.className = 'tool-status-box show success';
+                statusMsg.textContent = 'Exam timer running — focus on your two-pass strategy.';
+                timerId = setInterval(() => {
+                    if (remainingSec > 0) {
+                        remainingSec--;
+                        renderClock();
+                    } else {
+                        stopTimer();
+                        statusBox.className = 'tool-status-box show error';
+                        statusMsg.textContent = 'Time up! Paste your answer key below to calculate your final score.';
+                    }
+                }, 1000);
+            });
+
+            btnPause.addEventListener('click', () => {
+                stopTimer();
+                statusBox.className = 'tool-status-box show';
+                statusMsg.textContent = 'Timer paused.';
+            });
+
+            function applyPresetOrReset(keepPresetVals) {
+                stopTimer();
+                responses = {};
+                flags = {};
+                scoreBox.style.display = 'none';
+                if (keepPresetVals) {
+                    const p = PRESETS[presetSel.value] || PRESETS.custom;
+                    if (presetSel.value !== 'custom') {
+                        totalQInput.value = p.q;
+                        durationInput.value = p.min;
+                        posInput.value = p.pos;
+                        negInput.value = p.neg;
+                    }
+                }
+                totalSec = (Math.max(5, parseInt(durationInput.value, 10) || 60)) * 60;
+                remainingSec = totalSec;
+                renderClock();
+                buildGrid();
+            }
+
+            presetSel.addEventListener('change', () => applyPresetOrReset(true));
+            totalQInput.addEventListener('change', () => applyPresetOrReset(false));
+            durationInput.addEventListener('change', () => {
+                stopTimer();
+                remainingSec = (Math.max(5, parseInt(durationInput.value, 10) || 60)) * 60;
+                renderClock();
+            });
+            btnReset.addEventListener('click', () => {
+                keyInput.value = '';
+                applyPresetOrReset(false);
+                statusBox.className = 'tool-status-box show';
+                statusMsg.textContent = 'OMR sheet and clock reset cleanly.';
+            });
+
+            btnEval.addEventListener('click', () => {
+                const raw = (keyInput.value || '').toUpperCase();
+                // Extract single A-D answers even from "1.A 2:B 3-C" patterns cleanly
+                const matches = raw.match(/(?<![A-Z])[ABCD](?![A-Z])/g) || [];
+                const total = Math.min(200, Math.max(10, parseInt(totalQInput.value, 10) || 100));
+                if (!matches.length) {
+                    statusBox.className = 'tool-status-box show error';
+                    statusMsg.textContent = 'Paste a valid answer key containing options A, B, C, or D (e.g., ABCDABCD...).';
+                    return;
+                }
+                const posMark = parseFloat(posInput.value) || 0;
+                const negMark = parseFloat(negInput.value) || 0;
+
+                let correct = 0, wrong = 0, skipped = 0;
+                const keyLen = Math.min(total, matches.length);
+                for (let q = 1; q <= keyLen; q++) {
+                    const ans = responses[q];
+                    const key = matches[q - 1];
+                    const row = grid.querySelector('.omr-row[data-q="' + q + '"]');
+                    if (row) {
+                        row.classList.remove('eval-correct', 'eval-wrong');
+                        row.querySelectorAll('.omr-bubble').forEach(b => b.classList.remove('key-match', 'key-miss', 'key-right-hint'));
+                    }
+                    if (!ans) {
+                        skipped++;
+                        if (row) {
+                            const rightB = Array.from(row.querySelectorAll('.omr-bubble')).find(b => b.textContent === key);
+                            if (rightB) rightB.classList.add('key-right-hint');
+                        }
+                    } else if (ans === key) {
+                        correct++;
+                        if (row) {
+                            row.classList.add('eval-correct');
+                            const selB = Array.from(row.querySelectorAll('.omr-bubble')).find(b => b.textContent === ans);
+                            if (selB) selB.classList.add('key-match');
+                        }
+                    } else {
+                        wrong++;
+                        if (row) {
+                            row.classList.add('eval-wrong');
+                            const selB = Array.from(row.querySelectorAll('.omr-bubble')).find(b => b.textContent === ans);
+                            const rightB = Array.from(row.querySelectorAll('.omr-bubble')).find(b => b.textContent === key);
+                            if (selB) selB.classList.add('key-miss');
+                            if (rightB) rightB.classList.add('key-right-hint');
+                        }
+                    }
+                }
+
+                const net = correct * posMark - wrong * negMark;
+                const att = correct + wrong;
+                const acc = att > 0 ? Math.round((correct / att) * 1000) / 10 : 0;
+
+                document.getElementById('resNetScore').textContent = (Math.round(net * 100) / 100).toString();
+                document.getElementById('resCorrect').textContent = correct;
+                document.getElementById('resWrong').textContent = wrong;
+                document.getElementById('resSkipped').textContent = skipped;
+                document.getElementById('resAccuracy').textContent = acc + '%';
+                scoreBox.style.display = 'block';
+                statusBox.className = 'tool-status-box show success';
+                statusMsg.textContent = 'Evaluated ' + keyLen + ' questions: Net Score ' + (Math.round(net * 100) / 100) + ' (' + correct + ' Right, ' + wrong + ' Wrong).';
+            });
+
+            btnPrint.addEventListener('click', () => window.print());
+
+            applyPresetOrReset(true);
+        });
+    </script>
+</body>
+</html>

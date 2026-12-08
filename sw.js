@@ -1,12 +1,12 @@
 /**
  * XESTUS | Progressive Web App Service Worker & Notification Handler
  * Tagline: Intelligence Beyond Limits
- * Version: 5.0.0
+ * Version: 5.1.0
  */
 
 "use strict";
 
-const CACHE_NAME = "xestus-v5.0.0";
+const CACHE_NAME = "xestus-v5.2.0";
 const STATIC_ASSETS = [
     "/",
     "/index.html",

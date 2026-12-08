@@ -10,8 +10,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -161,17 +161,17 @@
 
             <ul class="nav-links" id="primaryNav">
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../index.html#lab" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -512,7 +512,46 @@
             <h2 class="related-tools-title"><i data-lucide="grid"></i> Related Financial &amp; Productivity Tools</h2>
             <div class="tools-grid-responsive" id="relatedToolsGrid"></div>
         </section>
-    </main>
+    
+<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+
+<h2 class="guide-title">Cost-to-Company (CTC) vs In-Hand Take-Home Salary Breakdown Explained (India)</h2>
+<div class="guide-content">
+<p>Fresh graduates receiving an offer letter stating an annual package of ₹6,00,000 CTC often assume their monthly bank credit equals ₹50,000, yet actual in-hand salary lands closer to ₹43,500–₹46,000. Understanding statutory deductions reconciles CTC vs net pay clearly:</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+<li><strong>Basic Salary &amp; Allowances:</strong> Employers split gross salary into Basic Pay (typically 40%–50% of CTC), House Rent Allowance (HRA), Special/Conveyance Allowances, and Variable Performance Bonuses.</li>
+<li><strong>Employees' Provident Fund (EPF):</strong> Both employee and employer contribute typically 12% of Basic Pay toward PF. Crucially, the <strong>Employer PF contribution + Gratuity</strong> form part of headline CTC even though they do not arrive inside monthly cash transfers.</li>
+<li><strong>Professional Tax (PT) &amp; TDS Income Tax:</strong> States such as West Bengal levy tiered monthly Professional Tax slabs (up to ₹200/month), alongside applicable Income Tax TDS deducted monthly under either the default New Tax Regime (with Standard Deduction relief) or Old Tax Regime deductions depending on your annual income bracket.</li>
+</ul>
+<h3>Compare Offers Wisely Before Joining</h3>
+<p>Always ask HR for a written monthly Fixed-Pay vs Variable-Bonus breakup sheet before resigning from a current role. Run clean numbers locally inside XESTUS without sharing personal CTC figures with cloud recruitment portals.</p>
+</div>
+</div>
+</section>
+
+<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
+<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
+
+<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Comparing West Bengal &amp; All-India Take-Home Components Across Offer Letters</h3>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
+When switching jobs or reviewing your first corporate/state offer package, examine four hidden payroll clauses that shift monthly bank credit substantially: (1) <strong>Variable Performance Pay (10%–20% of CTC)</strong> paid quarterly or annually rather than monthly; (2) <strong>Both-Side PF Deduction</strong> where employers count both employee and employer 12% Provident Fund contributions inside the advertised CTC headline; (3) <strong>Health Insurance &amp; Meal Card Reimbursements</strong> subtracted before net cash payout; and (4) <strong>State Professional Tax Slabs</strong> (such as ₹150–₹200/month across mid-to-senior salary tiers in West Bengal).
+</p>
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+Evaluating both Old vs New Tax Regime options carefully before filing annual Form-16 investment declarations helps maximize legitimate post-tax savings every financial year.
+</p>
+
+<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
+
+<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
+<strong>New vs Old Tax Regime Planning Note:</strong> Under Indian Finance Act rules, individuals claiming negligible Section 80C/80D/home-loan deductions typically retain higher monthly net take-home cash under the simplified New Tax Regime slabs plus Standard Deduction, whereas employees paying heavy medical/education/rent commitments should compare annual tax liabilities cleanly before submitting payroll declarations to HR every April.
+</p>
+
+<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Employer PF vs Employee PF Clarity:</strong> Always verify whether Gratuity (<code>4.81%</code> of Basic Pay) and Medical Insurance premium sit inside your CTC headline so negotiating base salary increments during job switches relies on exact take-home cash comparisons.</p>
+</div>
+</div>
+</section>
+</main>
 
     <!-- Footer -->
     <footer class="site-footer" role="contentinfo">
@@ -528,7 +567,7 @@
                 <div class="footer-col">
                     <span class="footer-heading">Platform</span>
                     <a href="../../../index.html#digital-services">Digital Help</a>
-                    <a href="../../../index.html#services">Services</a>
+                    <a href="../../../tools/">Services</a>
                     <a href="../../../tools/">Tools Hub</a>
                 </div>
                 <div class="footer-col">
@@ -551,7 +590,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="../../../js/nav-core.min.js?v=4.1.0"></script>
+    <script src="../../../js/nav-core.min.js?v=4.9.0"></script>
     <script src="../../../js/my-xestus.min.js?v=4.1.0"></script>
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
 

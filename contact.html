@@ -12,8 +12,8 @@
     <script>
         (function() {
             try {
-                document.documentElement.setAttribute('data-theme', 'night');
-                localStorage.setItem('xestus_theme', 'night');
+                var t = localStorage.getItem('xestus_theme') || 'night';
+                document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
     </script>
@@ -91,7 +91,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="style.min.css?v=4.8.0">
+    <link rel="stylesheet" href="style.min.css?v=4.9.0">
 
     <!-- EmailJS SDK -->
     <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -134,24 +134,21 @@
 
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="index.html#lab" class="nav-link">Innovation</a></li>
-                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Tools</a></li>
+                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="about.html" class="nav-link ">About</a></li>
                 <li class="desktop-nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="index.html#portfolio" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="index.html#lab" class="nav-link">Innovation Lab</a></li>
-                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="tools/" class="nav-link">Free Tools Directory</a></li>
+                <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
-                <li class="mobile-nav-item"><a href="about.html" class="nav-link">About</a></li>
-                <li class="mobile-nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="nav-link ">About Us</a></li>
+                <li class="mobile-nav-item"><a href="contact.html" class="nav-link active">Contact Us</a></li>
+                <li class="mobile-nav-item"><a href="disclaimer.html" class="nav-link ">Disclaimer</a></li>
 
                 <!-- Mobile Theme Selector Strip -->
                 <li class="mobile-theme-strip" aria-label="Select Theme Mode">
@@ -220,146 +217,145 @@
 
         <header class="policy-header">
             <div class="policy-badge-row">
-                <span class="badge badge-accent"><i data-lucide="message-square" style="width:14px;height:14px;"></i> DIRECT CONTACT</span>
-                <span class="digital-tag">24-HOUR RESPONSE SLA</span>
-                <span class="tool-privacy-badge">ENCRYPTED TRANSMISSION</span>
+                <span class="badge badge-accent"><i data-lucide="message-square" style="width:14px;height:14px;"></i> DIRECT SUPPORT &amp; FEEDBACK</span>
+                <span class="digital-tag">EDITORIAL CORRECTIONS DESK</span>
+                <span class="tool-privacy-badge">ZERO CREDENTIAL POLICY</span>
             </div>
-            <h1 class="policy-title">Initiate a Consultation</h1>
+            <h1 class="policy-title">Contact XESTUS</h1>
             <p class="hero-description" style="font-size: 16px; margin: 0 0 16px 0;">
-                Connect directly with lead architect Sudip Khatua and the XESTUS engineering team to discuss custom AI systems, web platforms, workflow automation, or general inquiries.
+                Need to report an outdated government circular, flag a broken link, request a new client-side calculator, or ask a general question about XESTUS? Connect with founder Sudip Khatua and our editorial desk below.
             </p>
         </header>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
-            <!-- Channel 1: Email -->
             <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
                     <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 191, 255, 0.12); color: var(--cyan-bright); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="mail"></i>
                     </div>
-                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Official Email</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">For RFPs, architectural proposals, NDAs, and corporate inquiries.</p>
+                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Official Editorial &amp; Support Email</h3>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Best channel for scheme guide corrections, tool bug reports, privacy inquiries, or advertising compliance notices.</p>
                 </div>
                 <a href="mailto:xestus.office@gmail.com" class="btn-secondary" style="font-size: 13px; text-align: center;">
                     <span>xestus.office@gmail.com</span>
                 </a>
             </div>
 
-            <!-- Channel 2: WhatsApp -->
             <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 255, 136, 0.12); color: #00ff88; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); color: #10b981; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="message-circle"></i>
                     </div>
-                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Business WhatsApp</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Direct messaging for fast technical discovery and guidance.</p>
+                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Quick Help Desk (WhatsApp)</h3>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">For general guidance queries on formatting documents or locating authentic statutory .gov.in websites.</p>
                 </div>
                 <a href="https://wa.me/918145338006" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 13px; text-align: center; background: linear-gradient(135deg, #059669, #10b981);">
-                    <span>Chat on WhatsApp (Official Desk)</span>
+                    <span>Message Help Desk</span>
                 </a>
             </div>
 
-            <!-- Channel 3: Headquarters -->
             <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
                     <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.12); color: #c084fc; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="map-pin"></i>
                     </div>
-                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Engineering Hub</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Operating from West Bengal, India. Serving clients worldwide across all standard timezones.</p>
+                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Publisher Location</h3>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Operated independently from West Bengal, India. Serving students, citizens, and developers across India.</p>
                 </div>
                 <div style="font-size: 13px; color: var(--cyan-bright); font-weight: 600;">
-                    <span>Standard SLA: ≤ 24 Business Hours</span>
+                    <span>Maintained by Sudip Khatua</span>
                 </div>
             </div>
         </div>
 
         <!-- Interactive Contact Form Card -->
         <div class="policy-content-card" style="padding: 36px 32px;">
-            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 8px;"><i data-lucide="send"></i> Send an Encrypted Inquiry</h2>
-            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">Fill out the scope details below to transmit your request directly to our inbox.</p>
+            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 8px;"><i data-lucide="send"></i> Send a Message or Correction</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">Share the page URL, bug details, or tool suggestion below. Please never submit sensitive personal IDs like Aadhaar numbers, bank account numbers, or passwords.</p>
 
             <form id="contactPageForm" class="contact-form" autocomplete="off" onsubmit="event.preventDefault();">
-                <!-- Honeypot -->
                 <input type="text" name="_gotcha_filter" style="display:none !important;" tabindex="-1" autocomplete="off">
 
                 <div class="form-row-2col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
                     <div class="form-group">
                         <label for="contactName" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your Name *</label>
-                        <input type="text" id="contactName" required placeholder="Sudip / Jane Doe" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
+                        <input type="text" id="contactName" required placeholder="Enter your name" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
                     </div>
                     <div class="form-group">
                         <label for="contactEmail" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your Email *</label>
-                        <input type="email" id="contactEmail" required placeholder="name@company.com" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
+                        <input type="email" id="contactEmail" required placeholder="you@example.com" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 16px;">
-                    <label for="contactScope" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Project Scope / Subject</label>
+                    <label for="contactScope" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Message Topic</label>
                     <select id="contactScope" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
-                        <option value="AI & Autonomous Agent Swarms">AI &amp; Autonomous Agent Swarms</option>
-                        <option value="Custom Web Platforms & Platforms">Custom Web Platforms &amp; Microservices</option>
-                        <option value="Workflow Automation & MCP Integrations">Workflow Automation &amp; MCP Integrations</option>
-                        <option value="AutoCAD 2D Drafting Schematics">AutoCAD 2D Drafting Schematics</option>
-                        <option value="Digital Seva / Citizen Help Inquiry">Digital Seva / Citizen Help Inquiry</option>
-                        <option value="General Collaboration / AdSense / Other">General Collaboration / Other</option>
+                        <option value="Guide Correction or Broken Govt Link">Guide Correction or Broken Official Link</option>
+                        <option value="Utility Tool Bug or Feature Request">Browser Utility Bug or Tool Suggestion</option>
+                        <option value="Digital Seva Guidance Question">General Digital Seva Question</option>
+                        <option value="Privacy, Data or AdSense Compliance Inquiry">Privacy Policy or Compliance Inquiry</option>
+                        <option value="General Feedback">General Feedback &amp; Other</option>
                     </select>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label for="contactMessage" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Project Brief &amp; Technical Requirements *</label>
-                    <textarea id="contactMessage" rows="4" required placeholder="Describe your architectural goals, timeline, and key requirements..." class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"></textarea>
+                    <label for="contactMessage" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Details &amp; Reference URL *</label>
+                    <textarea id="contactMessage" rows="4" required placeholder="Mention the XESTUS page link, exact detail needing review, or tool idea..." class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"></textarea>
                 </div>
 
                 <div id="contactFormStatus" style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; font-size: 13.5px;"></div>
 
                 <button type="submit" id="btnContactSubmit" class="btn-primary" style="padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer;">
-                    <span id="btnContactText">Transmit Message</span>
+                    <span id="btnContactText">Send Message</span>
                 </button>
             </form>
         </div>
-    
-        <!-- Consultation & Technical Support Guide -->
+
         <div class="policy-content-card" style="padding: 32px; margin-top: 28px;">
-            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 14px;"><i data-lucide="help-circle"></i> Technical Consultation &amp; Support Guidelines</h2>
+            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 14px;"><i data-lucide="help-circle"></i> Communication &amp; Fact-Correction Guidelines</h2>
             <div style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.75;">
-                <p>We welcome technical inquiries, feature suggestions for our digital tools ecosystem, custom AI solutions requests, and partnership proposals. Review the following guidelines for prompt assistance:</p>
-                
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">1. Expected Response Timelines</h3>
-                <p>Our solutions architecture team reviews incoming messages daily from Monday through Saturday (9:00 AM – 8:00 PM IST). Standard response time for technical consultations, software development proposals, and bug reports is <strong>within 24 business hours</strong>.</p>
+                <p>XESTUS strives to keep every calculator mathematically precise and every West Bengal and Central Government citizen guide aligned with authentic circulars. Review these helpful notes before reaching out:</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">2. Digital Tools &amp; Feature Suggestions</h3>
-                <p>Have an idea for a new client-side calculator, developer utility, or image processing tool? We actively build and expand the XESTUS platform based on community feedback. Send your tool requirements or mathematical specifications to <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a>.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">1. Reporting Outdated Recruitment Dates or Scheme Rules</h3>
+                <p>If a department extends an exam deadline, changes a portal domain, or releases a fresh gazette addendum, send us the exact XESTUS page URL along with the official <code>.gov.in</code> circular or notice number. Our verification desk reviews incoming correction notes regularly and updates affected pages promptly.</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">3. Privacy &amp; Non-Disclosure (NDA)</h3>
-                <p>All project specifications, proprietary business workflows, and technical details shared through this contact portal remain strictly confidential. Mutual Non-Disclosure Agreements (NDAs) are available upon request before initiating architecture deep dives.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">2. Suggesting New Student &amp; Citizen Utilities</h3>
+                <p>Many tools on XESTUS—such as the 20KB–50KB Exam Photo Resizer, Bengali/English Bio-Data Maker, and WB Student Credit Card Calculator—were built directly from student and cyber cafe feedback. If you need a new unit conversion, document formatter, or formula preset, write to <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a>.</p>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">3. Important Citizen Privacy Warning</h3>
+                <p><strong>Never send Aadhaar numbers, Voter IDs, ration card numbers, bank passbook copies, payment receipts, or One-Time Passwords (OTPs) via email or any web form.</strong> As an independent informational portal, XESTUS cannot check personal application status inside government databases—status checks must always be performed by you directly on official statutory portals.</p>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">4. Support Desk Operating Hours</h3>
+                <p>Messages are typically reviewed Monday through Saturday between 10:00 AM and 7:00 PM IST. Bug reports affecting active tools (such as PDF/Image download errors on mobile browsers) and urgent broken government links are prioritized first.</p>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">5. Helpful Checklist Before Reporting a Technical Tool Issue</h3>
+                <p>If a client-side tool (such as our Exam Photo Resizer, Image Compressor, PDF Merger, GST Calculator, or Code Compiler) behaves unexpectedly on your device, including these quick details helps us reproduce and fix the problem much faster:</p>
+                <ul>
+                    <li><strong>Exact XESTUS Page URL:</strong> Copy the full page path (for example, <code>xestus.in/tools/image/image-resizer/</code> or <code>xestus.in/digital-seva/farmer-id/</code>).</li>
+                    <li><strong>Device &amp; Browser Version:</strong> Mention whether you are on Android Chrome, iOS Safari, Windows Microsoft Edge, or Desktop Chrome.</li>
+                    <li><strong>File Type or Preset Used:</strong> For image or PDF tools, note whether the source image is JPG/PNG/WebP or scanned PDF, and which exam KB preset (such as 20KB–50KB or 100KB) triggered the issue. Never attach personal documents containing Aadhaar, PAN, or private photographs—use a harmless sample file description instead.</li>
+                    <li><strong>Correction Source Link:</strong> When flagging a changed government deadline, recruitment vacancy count, or scheme eligibility rule, please paste the official <code>.gov.in</code> circular link or gazette notification number so our verification desk can audit and publish the correction rapidly.</li>
+                </ul>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">6. Frequently Asked Support Questions</h3>
+                <p><strong>Can XESTUS track my pending Lakshmir Bhandar, Krishak Bandhu, or Farmer ID payment?</strong> No. XESTUS is an independent informational portal and does not have access to government beneficiary databases. Use our step-by-step guide pages to locate the official status-checking portal URL, then verify your status directly on the statutory <code>.gov.in</code> portal using your registered ID or mobile number.</p>
+                <p><strong>Are all tools and guides on XESTUS free?</strong> Yes. Every calculator, document utility, online compiler, and informational guide is free for citizens and students without mandatory registration or hidden charges.</p>
+                <p><strong>How can organizations or educators request an educational correction?</strong> Educators, BSK/cyber cafe operators, and students noticing regional rule clarifications (such as university CGPA conversion formulas or exam photo dimensions) can email <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a> directly for editorial review.</p>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">7. Direct Statutory Helplines (Before Writing to Us)</h3>
+                <p>If your question requires checking personal beneficiary payments, locked portal logins, or fraud reporting inside government systems, contacting the relevant official authority saves time because XESTUS cannot access private citizen records:</p>
+                <ul>
+                    <li><strong>Cyber Crime &amp; Fake Domain Fraud:</strong> Dial <code>1930</code> (National Cyber Crime Helpline) or file an online complaint at <code>cybercrime.gov.in</code>. Report suspicious SMS/WhatsApp phishing headers through the Department of Telecommunications Chakshu portal (<code>sancharsaathi.gov.in</code>).</li>
+                    <li><strong>Aadhaar &amp; Biometric / DBT Mapping Queries:</strong> Contact the UIDAI Toll-Free Helpline <code>1947</code> or check bank-seeding details via the official <code>myaadhaar.uidai.gov.in</code> and NPCI mapper portals.</li>
+                    <li><strong>West Bengal Citizen Portal &amp; Bangla Sahayata Kendra (BSK):</strong> Visit your nearest BSK desk or check statutory <code>bsk.wb.gov.in</code> / <code>edistrict.wb.gov.in</code> support contacts for state certificate delays and district-level verification queries.</li>
+                    <li><strong>Competitive Examination Helpdesks (WBPSC / SSC / RRB):</strong> Always cite your registration number directly on the regional commission helpdesk email printed inside your official Admit Card or Recruitment Notice on <code>psc.wb.gov.in</code>, <code>ssc.gov.in</code>, or <code>rrbapply.gov.in</code>.</li>
+                </ul>
+
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">8. Editorial Rights, Partnerships &amp; Responsible Feedback</h3>
+                <p>If you represent a school, college career-guidance cell, library, or community digital literacy center across West Bengal and wish to link any of our free student utilities (such as the Online Code Compiler, CGPA Percentage Converter, Resume/Bio-Data Builder, or WB Exam Photo Resizer) for educational sessions, you are welcome to share direct links freely without permission fees. For content attribution questions, DMCA or trademark clarification requests, or technical accessibility feedback regarding Bengali/Hindi rendering, write directly to <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a> and we will respond transparently.</p>
             </div>
         </div>
-
-    
-        <!-- Support Hours & Grievance Governance -->
-        <div class="policy-content-card" style="margin-top: 30px; padding: 28px;">
-            <h2 style="font-size: 1.35rem; color: #fff; margin: 0 0 16px; display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="clock"></i> Operational Support Hours &amp; Grievance Redressal
-            </h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; color: var(--text-secondary); font-size: 13.5px; line-height: 1.7;">
-                <div>
-                    <h4 style="color: #38bdf8; margin: 0 0 6px;">Technical Support Response Times</h4>
-                    <p style="margin: 0;">
-                        Our engineering team reviews all inbound inquiries with an official <strong>24-hour Response SLA</strong>. For urgent verification or report of a broken government portal link, email with the subject line <em>[URGENT BUG]</em>.
-                    </p>
-                </div>
-                <div>
-                    <h4 style="color: #fbbf24; margin: 0 0 6px;">Grievance &amp; Fact-Checking Desk</h4>
-                    <p style="margin: 0;">
-                        If you identify any discrepancy in our recruitment deadlines or scheme eligibility matrices, contact our verification desk directly at <a href="mailto:xestus.office@gmail.com" style="color: #38bdf8;">xestus.office@gmail.com</a>. Corrections are implemented within 4 hours.
-                    </p>
-                </div>
-            </div>
-        </div>
-
     </main>
-
     <!-- Footer -->
     <footer class="site-footer" role="contentinfo" style="margin-top: 60px;">
         <div class="footer-container">
@@ -369,14 +365,18 @@
                         <img src="assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
                 <div class="footer-copyright">
-                    <p>© 2026 XESTUS. All Rights Reserved.</p>
+                    <p>© 2026 XESTUS. All Rights Reserved. Independent Informational Portal.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="terms.html" class="legal-link-btn">Terms of Service</a>
@@ -499,6 +499,6 @@
         });
     </script>
     <script src="js/security-shield.min.js?v=4.1.0"></script>
-    <script src="js/nav-core.min.js?v=4.1.0"></script>
+    <script src="js/nav-core.min.js?v=4.9.0"></script>
 </body>
 </html>
