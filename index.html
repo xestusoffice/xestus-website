@@ -520,8 +520,10 @@
                     <span class="badge-pulse"></span>
                     <span data-i18n="hero.badge">PUBLIC UTILITIES &amp; CITIZEN KNOWLEDGE PORTAL</span>
                 </div>
-                <a href="about.html#live-usage" id="xestusHeroLiveStats" style="display:none;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.1);color:#34d399;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">
-                    <span style="width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;display:inline-block;"></span>
+                <a href="about.html#live-usage" id="xestusHeroLiveStats"
+                    style="display:none;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.1);color:#34d399;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">
+                    <span
+                        style="width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;display:inline-block;"></span>
                     <span id="xestusHeroLiveText"></span>
                 </a>
             </div>
@@ -553,9 +555,12 @@
             </div>
 
             <!-- Trending Free Tools Fast-Launcher (High CTR / High Mobile Engagement) -->
-            <div style="margin: 1.5rem 0 0.5rem; padding: 12px 16px; background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px;">
-                <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan-bright); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <div
+                style="margin: 1.5rem 0 0.5rem; padding: 12px 16px; background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px;">
+                <div
+                    style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan-bright); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <span
+                        style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
                     <span data-i18n="hero.trending_title">Popular Client-Side Tools (No Sign-Up)</span>
                 </div>
                 <div class="trust-strip-item">
@@ -990,1085 +995,1136 @@
                     <i data-lucide="arrow-right"></i>
                 </button>
             </div>
-        </section>
+            </section>
 
 
-        <!-- ==========================================================================
+            <!-- ==========================================================================
      SECTION 02 // XESTUS TOOLS — SMART DAILY UTILITY & DEVELOPER HUB
      ========================================================================== -->
-        <section class="xestus-tools-section reveal-item" id="tools" aria-labelledby="xestusToolsTitle">
-            <!-- Header -->
-            <div class="xestus-tools-header">
-                <span class="xestus-tools-tag"><i data-lucide="wrench"></i> UTILITIES // CLIENT-SIDE</span>
-                <h2 class="xestus-tools-title" id="xestusToolsTitle">Xestus Tools</h2>
-                <p class="xestus-tools-subtitle">Everyday tools. Simple, fast, useful.</p>
-            </div>
-
-            <!-- Live Search Box -->
-            <div class="xestus-tools-search-wrapper">
-                <div class="xestus-tools-search-box">
-                    <i data-lucide="search" class="xestus-tools-search-icon" aria-hidden="true"></i>
-                    <input type="search" id="xestusToolsSearch" class="xestus-tools-search-input"
-                        placeholder="Search tools (e.g., PDF, GST, JSON, Image, EMI, Word)..."
-                        aria-label="Search Xestus Tools">
-                    <button type="button" id="xestusToolsClearSearch" class="xestus-tools-search-clear"
-                        aria-label="Clear tool search">
-                        <i data-lucide="x" aria-hidden="true"></i>
-                    </button>
-                    <span id="xestusToolsResultCount" class="xestus-tools-result-count">30 tools</span>
+            <section class="xestus-tools-section reveal-item" id="tools" aria-labelledby="xestusToolsTitle">
+                <!-- Header -->
+                <div class="xestus-tools-header">
+                    <span class="xestus-tools-tag"><i data-lucide="wrench"></i> UTILITIES // CLIENT-SIDE</span>
+                    <h2 class="xestus-tools-title" id="xestusToolsTitle">Xestus Tools</h2>
+                    <p class="xestus-tools-subtitle">Everyday tools. Simple, fast, useful.</p>
                 </div>
-            </div>
 
-            <!-- Category Filter Tabs -->
-            <div class="xestus-tools-tabs" role="tablist" aria-label="Tool Category Filters">
-                <button type="button" class="xestus-tools-tab-btn active" data-filter="all" role="tab"
-                    aria-selected="true"><i data-lucide="layout-grid"></i> All Tools</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="pdf" role="tab" aria-selected="false"><i
-                        data-lucide="file-text"></i> PDF &amp; Documents</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="image" role="tab"
-                    aria-selected="false"><i data-lucide="image"></i> Image Tools</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="calculators" role="tab"
-                    aria-selected="false"><i data-lucide="calculator"></i> Calculators</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="text" role="tab"
-                    aria-selected="false"><i data-lucide="type"></i> Text &amp; Office</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="developer" role="tab"
-                    aria-selected="false"><i data-lucide="code-2"></i> Developer Tools</button>
-                <button type="button" class="xestus-tools-tab-btn" data-filter="everyday" role="tab"
-                    aria-selected="false"><i data-lucide="clock"></i> Everyday Tools</button>
-            </div>
-
-            <!-- Empty State -->
-            <div id="xestusToolsEmpty" class="xestus-tools-empty">
-                <div class="xestus-tools-empty-icon">🔍</div>
-                <h3 class="xestus-tools-empty-title">No matching tools found</h3>
-                <p class="xestus-tools-empty-desc">Try searching for different keywords (e.g., GST, Image, PDF, Format,
-                    Counter, Timer).</p>
-            </div>
-
-            <!-- 1. PDF & Documents -->
-            <div class="xestus-tools-category-group" data-category="pdf">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="file-text"></i></div>
-                    <h3 class="xestus-tools-category-title">PDF &amp; Documents</h3>
-                    <span class="xestus-tools-category-badge">3 Live Tools</span>
-                </div>
-                <div class="xestus-tools-grid">
-                    <!-- PDF Compressor -->
-                    <div class="xestus-tools-card" data-name="PDF Compressor"
-                        data-desc="Reduce PDF file size quickly in your browser for exam and portal uploads."
-                        data-tags="pdf compress shrink document size">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="file-minus"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">PDF Compressor</h4>
-                            <p class="xestus-tools-card-desc">Reduce PDF file size quickly without uploading sensitive
-                                certificates to any server.</p>
-                        </div>
-                        <a href="tools/pdf/pdf-compressor/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- PDF Merger -->
-                    <div class="xestus-tools-card" data-name="PDF Merger"
-                        data-desc="Combine multiple PDF documents into a single organized file locally."
-                        data-tags="pdf merge combine join attach">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="files"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">PDF Merger</h4>
-                            <p class="xestus-tools-card-desc">Combine multiple PDF documents and mark sheets into a
-                                single organized file.</p>
-                        </div>
-                        <a href="tools/pdf/pdf-merge/" class="xestus-tools-card-action open-btn"><span>Open Tool</span>
-                            <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- JPG to PDF -->
-                    <div class="xestus-tools-card" data-name="JPG to PDF"
-                        data-desc="Convert images into clean, multi-page PDF documents."
-                        data-tags="jpg to pdf image to pdf photo to pdf convert">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="file-image"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">JPG to PDF</h4>
-                            <p class="xestus-tools-card-desc">Convert single or batch images into clean, multi-page A4
-                                PDF documents.</p>
-                        </div>
-                        <a href="tools/pdf/image-to-pdf/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
+                <!-- Live Search Box -->
+                <div class="xestus-tools-search-wrapper">
+                    <div class="xestus-tools-search-box">
+                        <i data-lucide="search" class="xestus-tools-search-icon" aria-hidden="true"></i>
+                        <input type="search" id="xestusToolsSearch" class="xestus-tools-search-input"
+                            placeholder="Search tools (e.g., PDF, GST, JSON, Image, EMI, Word)..."
+                            aria-label="Search Xestus Tools">
+                        <button type="button" id="xestusToolsClearSearch" class="xestus-tools-search-clear"
+                            aria-label="Clear tool search">
+                            <i data-lucide="x" aria-hidden="true"></i>
+                        </button>
+                        <span id="xestusToolsResultCount" class="xestus-tools-result-count">30 tools</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- 2. Image Tools -->
-            <div class="xestus-tools-category-group" data-category="image">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="image"></i></div>
-                    <h3 class="xestus-tools-category-title">Image Tools</h3>
-                    <span class="xestus-tools-category-badge">3 Live Tools</span>
+                <!-- Category Filter Tabs -->
+                <div class="xestus-tools-tabs" role="tablist" aria-label="Tool Category Filters">
+                    <button type="button" class="xestus-tools-tab-btn active" data-filter="all" role="tab"
+                        aria-selected="true"><i data-lucide="layout-grid"></i> All Tools</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="pdf" role="tab"
+                        aria-selected="false"><i data-lucide="file-text"></i> PDF &amp; Documents</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="image" role="tab"
+                        aria-selected="false"><i data-lucide="image"></i> Image Tools</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="calculators" role="tab"
+                        aria-selected="false"><i data-lucide="calculator"></i> Calculators</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="text" role="tab"
+                        aria-selected="false"><i data-lucide="type"></i> Text &amp; Office</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="developer" role="tab"
+                        aria-selected="false"><i data-lucide="code-2"></i> Developer Tools</button>
+                    <button type="button" class="xestus-tools-tab-btn" data-filter="everyday" role="tab"
+                        aria-selected="false"><i data-lucide="clock"></i> Everyday Tools</button>
                 </div>
-                <div class="xestus-tools-grid">
-                    <!-- Image Compressor -->
-                    <div class="xestus-tools-card" data-name="Image Compressor"
-                        data-desc="Compress JPG, PNG, and WebP images to reduce file size instantly."
-                        data-tags="image compress shrink optimize reduce kb mb photo">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="image-down"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Image Compressor</h4>
-                            <p class="xestus-tools-card-desc">Compress JPG, PNG, and WebP images to target KB sizes in
-                                browser memory.</p>
-                        </div>
-                        <a href="tools/image/image-compressor/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- Image Resizer -->
-                    <div class="xestus-tools-card" data-name="Image Resizer"
-                        data-desc="Resize image dimensions for WBPSC, SSC, RRB, and Passport forms."
-                        data-tags="image resize dimensions scale crop photo pixel">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="scaling"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Exam Photo &amp; Sign Resizer</h4>
-                            <p class="xestus-tools-card-desc">Resize photos and signatures with exact pixel and
-                                20KB–50KB form presets.</p>
-                        </div>
-                        <a href="tools/image/image-resizer/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- JPG to PNG -->
-                    <div class="xestus-tools-card" data-name="JPG to PNG"
-                        data-desc="Convert JPG photographs to lossless PNG format in the browser."
-                        data-tags="jpg to png convert format image lossless">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="file-output"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">JPG / PNG Format Converter</h4>
-                            <p class="xestus-tools-card-desc">Convert between JPG and lossless PNG formats cleanly on
-                                your device.</p>
-                        </div>
-                        <a href="tools/image/jpg-to-png/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
+                <!-- Empty State -->
+                <div id="xestusToolsEmpty" class="xestus-tools-empty">
+                    <div class="xestus-tools-empty-icon">🔍</div>
+                    <h3 class="xestus-tools-empty-title">No matching tools found</h3>
+                    <p class="xestus-tools-empty-desc">Try searching for different keywords (e.g., GST, Image, PDF,
+                        Format,
+                        Counter, Timer).</p>
                 </div>
-            </div>
 
-            <!-- 3. Calculators -->
-            <div class="xestus-tools-category-group" data-category="calculators">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="calculator"></i></div>
-                    <h3 class="xestus-tools-category-title">Calculators</h3>
-                    <span class="xestus-tools-category-badge">6 Live Tools</span>
-                </div>
-                <div class="xestus-tools-grid">
-                    <!-- Salary Calculator -->
-                    <div class="xestus-tools-card" data-name="In-Hand Salary Calculator"
-                        data-desc="Calculate gross vs take-home salary, PF, HRA, and tax estimates."
-                        data-tags="salary calculator ctc in-hand tax pf ropa">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="briefcase"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">In-Hand Salary Calculator</h4>
-                            <p class="xestus-tools-card-desc">Compute take-home pay, CTC breakdown, and deduction
-                                schedules clearly.</p>
-                        </div>
-                        <a href="tools/calculators/salary-calculator/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
+                <!-- 1. PDF & Documents -->
+                <div class="xestus-tools-category-group" data-category="pdf">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="file-text"></i></div>
+                        <h3 class="xestus-tools-category-title">PDF &amp; Documents</h3>
+                        <span class="xestus-tools-category-badge">3 Live Tools</span>
                     </div>
-
-                    <!-- Percentage Calculator -->
-                    <div class="xestus-tools-card" data-name="Percentage Calculator"
-                        data-desc="Calculate percent value, percentage increase, decrease, and fractions."
-                        data-tags="percentage calculator math fraction discount ratio">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="percent"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                    <div class="xestus-tools-grid">
+                        <!-- PDF Compressor -->
+                        <div class="xestus-tools-card" data-name="PDF Compressor"
+                            data-desc="Reduce PDF file size quickly in your browser for exam and portal uploads."
+                            data-tags="pdf compress shrink document size">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="file-minus"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">PDF Compressor</h4>
+                                <p class="xestus-tools-card-desc">Reduce PDF file size quickly without uploading
+                                    sensitive
+                                    certificates to any server.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Percentage Calculator</h4>
-                            <p class="xestus-tools-card-desc">Calculate percent value, percentage increase, decrease,
-                                and marks percentages.</p>
+                            <a href="tools/pdf/pdf-compressor/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/calculators/percentage-calculator/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- GST Calculator -->
-                    <div class="xestus-tools-card" data-name="GST Calculator"
-                        data-desc="Instant GST calculation with CGST, SGST, and IGST breakdowns."
-                        data-tags="gst calculator tax finance invoice cgst sgst">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="receipt"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- PDF Merger -->
+                        <div class="xestus-tools-card" data-name="PDF Merger"
+                            data-desc="Combine multiple PDF documents into a single organized file locally."
+                            data-tags="pdf merge combine join attach">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="files"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">PDF Merger</h4>
+                                <p class="xestus-tools-card-desc">Combine multiple PDF documents and mark sheets into a
+                                    single organized file.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">GST Calculator</h4>
-                            <p class="xestus-tools-card-desc">Instant GST calculation with CGST, SGST, and IGST
-                                breakdowns.</p>
+                            <a href="tools/pdf/pdf-merge/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span>
+                                <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/calculators/gst-calculator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- Age Calculator -->
-                    <div class="xestus-tools-card" data-name="Age Calculator"
-                        data-desc="Calculate exact age in years, months, and days for exam eligibility cutoffs."
-                        data-tags="age calculator dob date of birth cutoff days">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="calendar"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- JPG to PDF -->
+                        <div class="xestus-tools-card" data-name="JPG to PDF"
+                            data-desc="Convert images into clean, multi-page PDF documents."
+                            data-tags="jpg to pdf image to pdf photo to pdf convert">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="file-image"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">JPG to PDF</h4>
+                                <p class="xestus-tools-card-desc">Convert single or batch images into clean, multi-page
+                                    A4
+                                    PDF documents.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Age Calculator</h4>
-                            <p class="xestus-tools-card-desc">Check exact age on exam cutoff dates in years, months, and
-                                days.</p>
+                            <a href="tools/pdf/image-to-pdf/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/calculators/age-calculator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- EMI Calculator -->
-                    <div class="xestus-tools-card" data-name="EMI Calculator"
-                        data-desc="Calculate monthly loan EMI, total interest, and amortization schedule."
-                        data-tags="emi calculator loan interest bank home loan car loan">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="landmark"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">EMI Calculator</h4>
-                            <p class="xestus-tools-card-desc">Calculate monthly loan EMI, total interest, and
-                                amortization schedules.</p>
-                        </div>
-                        <a href="tools/calculators/emi-calculator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Student Credit Card Calculator -->
-                    <div class="xestus-tools-card" data-name="WB Student Credit Card EMI"
-                        data-desc="Estimate WB Student Credit Card interest, moratorium period, and repayment schedule."
-                        data-tags="student credit card education loan emi wb">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="graduation-cap"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Student Credit Card Calc</h4>
-                            <p class="xestus-tools-card-desc">Model WB Student Credit Card loan interest and monthly
-                                repayment plans.</p>
-                        </div>
-                        <a href="tools/calculators/student-credit-card/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
                     </div>
                 </div>
-            </div>
 
-            <!-- 4. Text & Office -->
-            <div class="xestus-tools-category-group" data-category="text">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="type"></i></div>
-                    <h3 class="xestus-tools-category-title">Text &amp; Office</h3>
-                    <span class="xestus-tools-category-badge">5 Tools</span>
-                </div>
-                <div class="xestus-tools-grid">
-                    <!-- Word Counter -->
-                    <div class="xestus-tools-card" data-name="Word Counter"
-                        data-desc="Count words, sentences, paragraphs, and estimated reading time live."
-                        data-tags="word counter character count sentences paragraphs reading time text">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="file-text"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Word Counter</h4>
-                            <p class="xestus-tools-card-desc">Count words, sentences, paragraphs, and estimated reading
-                                time live.</p>
-                        </div>
-                        <a href="tools/office/word-counter/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
+                <!-- 2. Image Tools -->
+                <div class="xestus-tools-category-group" data-category="image">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="image"></i></div>
+                        <h3 class="xestus-tools-category-title">Image Tools</h3>
+                        <span class="xestus-tools-category-badge">3 Live Tools</span>
                     </div>
-
-                    <!-- Character Counter -->
-                    <div class="xestus-tools-card" data-name="Character Counter"
-                        data-desc="Count characters with/without spaces and check social media limits."
-                        data-tags="character counter letter count text length twitter limit">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="binary"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                    <div class="xestus-tools-grid">
+                        <!-- Image Compressor -->
+                        <div class="xestus-tools-card" data-name="Image Compressor"
+                            data-desc="Compress JPG, PNG, and WebP images to reduce file size instantly."
+                            data-tags="image compress shrink optimize reduce kb mb photo">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="image-down"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Image Compressor</h4>
+                                <p class="xestus-tools-card-desc">Compress JPG, PNG, and WebP images to target KB sizes
+                                    in
+                                    browser memory.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Character Counter</h4>
-                            <p class="xestus-tools-card-desc">Count characters with/without spaces and check social
-                                media limits.</p>
+                            <a href="tools/image/image-compressor/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/office/character-counter/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- Text Case Converter -->
-                    <div class="xestus-tools-card" data-name="Text Case Converter"
-                        data-desc="Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case."
-                        data-tags="text case converter uppercase lowercase camelcase slugify formatting">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="case-sensitive"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- Image Resizer -->
+                        <div class="xestus-tools-card" data-name="Image Resizer"
+                            data-desc="Resize image dimensions for WBPSC, SSC, RRB, and Passport forms."
+                            data-tags="image resize dimensions scale crop photo pixel">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="scaling"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Exam Photo &amp; Sign Resizer</h4>
+                                <p class="xestus-tools-card-desc">Resize photos and signatures with exact pixel and
+                                    20KB–50KB form presets.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Text Case Converter</h4>
-                            <p class="xestus-tools-card-desc">Convert text to UPPERCASE, lowercase, Title Case,
-                                camelCase, snake_case.</p>
+                            <a href="tools/image/image-resizer/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/office/case-converter/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- QR Code Generator -->
-                    <div class="xestus-tools-card" data-name="QR Code Generator"
-                        data-desc="Generate downloadable QR codes for URLs, WiFi, UPI payments, and text."
-                        data-tags="qr code generator qr creator upi wifi scanner link">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="qr-code"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- JPG to PNG -->
+                        <div class="xestus-tools-card" data-name="JPG to PNG"
+                            data-desc="Convert JPG photographs to lossless PNG format in the browser."
+                            data-tags="jpg to png convert format image lossless">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="file-output"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">JPG / PNG Format Converter</h4>
+                                <p class="xestus-tools-card-desc">Convert between JPG and lossless PNG formats cleanly
+                                    on
+                                    your device.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">QR Code Generator</h4>
-                            <p class="xestus-tools-card-desc">Generate downloadable QR codes for URLs, WiFi, UPI
-                                payments, and text.</p>
+                            <a href="tools/image/jpg-to-png/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/office/qr-generator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Simple Invoice Generator -->
-                    <div class="xestus-tools-card" data-name="Simple Invoice Generator"
-                        data-desc="Generate professional client invoices with instant PDF export & tax math."
-                        data-tags="invoice generator bill maker receipt billing shop tax print">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="receipt"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Simple Invoice Generator</h4>
-                            <p class="xestus-tools-card-desc">Generate professional client invoices with instant PDF
-                                export &amp; tax math.</p>
-                        </div>
-                        <a href="tools/office/invoice-generator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Resume & Bio-Data Maker -->
-                    <div class="xestus-tools-card" data-name="Resume & Bio-Data Maker"
-                        data-desc="Create job resumes, CVs, and government contractual bio-data in English and Bengali."
-                        data-tags="resume builder biodata cv maker job curriculum vitae bio-data matrimonial pdf print">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="file-text"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Resume &amp; Bio-Data Maker</h4>
-                            <p class="xestus-tools-card-desc">Create job resumes, CVs, and government contractual
-                                bio-data in English and Bengali with 1-click A4 PDF export.</p>
-                        </div>
-                        <a href="tools/office/resume-builder/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
                     </div>
                 </div>
-            </div>
 
-            <!-- 5. Developer Tools -->
-            <div class="xestus-tools-category-group" data-category="developer">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="code-2"></i></div>
-                    <h3 class="xestus-tools-category-title">Developer Tools</h3>
-                    <span class="xestus-tools-category-badge">5 Tools</span>
-                </div>
-                <div class="xestus-tools-grid">
-                    <!-- JSON Formatter -->
-                    <div class="xestus-tools-card" data-name="JSON Formatter"
-                        data-desc="Format, beautify, validate, and minify JSON data with syntax highlight."
-                        data-tags="json formatter beautifier validator minifier dev code">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="braces"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">JSON Formatter</h4>
-                            <p class="xestus-tools-card-desc">Format, beautify, validate, and minify JSON data with
-                                syntax highlight.</p>
-                        </div>
-                        <a href="tools/developer/json-formatter/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
+                <!-- 3. Calculators -->
+                <div class="xestus-tools-category-group" data-category="calculators">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="calculator"></i></div>
+                        <h3 class="xestus-tools-category-title">Calculators</h3>
+                        <span class="xestus-tools-category-badge">6 Live Tools</span>
                     </div>
-
-                    <!-- Base64 Encoder / Decoder -->
-                    <div class="xestus-tools-card" data-name="Base64 Encoder / Decoder"
-                        data-desc="Encode and decode text, strings, and data URLs with UTF-8 support."
-                        data-tags="base64 encoder decoder utf8 ascii binary string">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="code"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                    <div class="xestus-tools-grid">
+                        <!-- Salary Calculator -->
+                        <div class="xestus-tools-card" data-name="In-Hand Salary Calculator"
+                            data-desc="Calculate gross vs take-home salary, PF, HRA, and tax estimates."
+                            data-tags="salary calculator ctc in-hand tax pf ropa">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="briefcase"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">In-Hand Salary Calculator</h4>
+                                <p class="xestus-tools-card-desc">Compute take-home pay, CTC breakdown, and deduction
+                                    schedules clearly.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Base64 Encoder / Decoder</h4>
-                            <p class="xestus-tools-card-desc">Encode and decode text, strings, and data URLs with UTF-8
-                                support.</p>
+                            <a href="tools/calculators/salary-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/developer/base64-encode-decode/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- URL Encoder / Decoder -->
-                    <div class="xestus-tools-card" data-name="URL Encoder / Decoder"
-                        data-desc="Encode and decode URLs, query parameters, and special characters."
-                        data-tags="url encoder decoder uri percent encoding query string">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="link-2"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- Percentage Calculator -->
+                        <div class="xestus-tools-card" data-name="Percentage Calculator"
+                            data-desc="Calculate percent value, percentage increase, decrease, and fractions."
+                            data-tags="percentage calculator math fraction discount ratio">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="percent"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Percentage Calculator</h4>
+                                <p class="xestus-tools-card-desc">Calculate percent value, percentage increase,
+                                    decrease,
+                                    and marks percentages.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">URL Encoder / Decoder</h4>
-                            <p class="xestus-tools-card-desc">Encode and decode URLs, query parameters, and special
-                                characters.</p>
+                            <a href="tools/calculators/percentage-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/developer/url-encode-decode/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- UUID Generator -->
-                    <div class="xestus-tools-card" data-name="UUID Generator"
-                        data-desc="Generate cryptographically secure UUID v4 identifiers in bulk."
-                        data-tags="uuid generator guid v4 unique identifier crypto random">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="fingerprint"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- GST Calculator -->
+                        <div class="xestus-tools-card" data-name="GST Calculator"
+                            data-desc="Instant GST calculation with CGST, SGST, and IGST breakdowns."
+                            data-tags="gst calculator tax finance invoice cgst sgst">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="receipt"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">GST Calculator</h4>
+                                <p class="xestus-tools-card-desc">Instant GST calculation with CGST, SGST, and IGST
+                                    breakdowns.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">UUID Generator</h4>
-                            <p class="xestus-tools-card-desc">Generate cryptographically secure UUID v4 identifiers in
-                                bulk.</p>
+                            <a href="tools/calculators/gst-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/developer/uuid-generator/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- Timestamp Converter -->
-                    <div class="xestus-tools-card" data-name="Timestamp Converter"
-                        data-desc="Convert Unix timestamps (seconds/ms) to human-readable dates & ISO 8601."
-                        data-tags="timestamp converter unix epoch date time iso8601 utc">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="clock"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- Age Calculator -->
+                        <div class="xestus-tools-card" data-name="Age Calculator"
+                            data-desc="Calculate exact age in years, months, and days for exam eligibility cutoffs."
+                            data-tags="age calculator dob date of birth cutoff days">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="calendar"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Age Calculator</h4>
+                                <p class="xestus-tools-card-desc">Check exact age on exam cutoff dates in years, months,
+                                    and
+                                    days.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Timestamp Converter</h4>
-                            <p class="xestus-tools-card-desc">Convert Unix timestamps (seconds/ms) to human-readable
-                                dates &amp; ISO 8601.</p>
+                            <a href="tools/calculators/age-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/developer/timestamp-converter/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- 6. Everyday Tools -->
-            <div class="xestus-tools-category-group" data-category="everyday">
-                <div class="xestus-tools-category-header">
-                    <div class="xestus-tools-category-icon"><i data-lucide="clock"></i></div>
-                    <h3 class="xestus-tools-category-title">Everyday Tools</h3>
-                    <span class="xestus-tools-category-badge">5 Tools</span>
-                </div>
-                <div class="xestus-tools-grid">
-                    <!-- Password Generator -->
-                    <div class="xestus-tools-card" data-name="Password Generator"
-                        data-desc="Generate strong, secure, random passwords with custom symbols & length."
-                        data-tags="password generator security random strong passphrase">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="key-round"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- EMI Calculator -->
+                        <div class="xestus-tools-card" data-name="EMI Calculator"
+                            data-desc="Calculate monthly loan EMI, total interest, and amortization schedule."
+                            data-tags="emi calculator loan interest bank home loan car loan">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="landmark"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">EMI Calculator</h4>
+                                <p class="xestus-tools-card-desc">Calculate monthly loan EMI, total interest, and
+                                    amortization schedules.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Password Generator</h4>
-                            <p class="xestus-tools-card-desc">Generate strong, secure, random passwords with custom
-                                symbols &amp; length.</p>
+                            <a href="tools/calculators/emi-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/developer/password-generator/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
 
-                    <!-- Unit Converter -->
-                    <div class="xestus-tools-card" data-name="Unit Converter"
-                        data-desc="Convert Length, Weight, Temperature, Area, and Volume units instantly."
-                        data-tags="unit converter metric imperial length weight temperature area">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="ruler"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
+                        <!-- Student Credit Card Calculator -->
+                        <div class="xestus-tools-card" data-name="WB Student Credit Card EMI"
+                            data-desc="Estimate WB Student Credit Card interest, moratorium period, and repayment schedule."
+                            data-tags="student credit card education loan emi wb">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="graduation-cap"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Student Credit Card Calc</h4>
+                                <p class="xestus-tools-card-desc">Model WB Student Credit Card loan interest and monthly
+                                    repayment plans.</p>
                             </div>
-                            <h4 class="xestus-tools-card-name">Unit Converter</h4>
-                            <p class="xestus-tools-card-desc">Convert Length, Weight, Temperature, Area, and Volume
-                                units instantly.</p>
+                            <a href="tools/calculators/student-credit-card/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
                         </div>
-                        <a href="tools/calculators/unit-converter/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Date Calculator -->
-                    <div class="xestus-tools-card" data-name="Date Calculator"
-                        data-desc="Calculate days between dates, working business days, and future dates."
-                        data-tags="date calculator calendar days difference working days">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="calendar-days"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Date Calculator</h4>
-                            <p class="xestus-tools-card-desc">Calculate days between dates, working business days, and
-                                future dates.</p>
-                        </div>
-                        <a href="tools/calculators/date-calculator/"
-                            class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
-                                data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Countdown Timer / Pomodoro -->
-                    <div class="xestus-tools-card" data-name="Countdown Timer"
-                        data-desc="Custom countdown timer and Pomodoro focus session tracker."
-                        data-tags="countdown timer pomodoro study interval focus alarm">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="timer"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Countdown Timer</h4>
-                            <p class="xestus-tools-card-desc">Custom countdown timer and Pomodoro focus session tracker.
-                            </p>
-                        </div>
-                        <a href="tools/student/pomodoro-timer/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Stopwatch -->
-                    <div class="xestus-tools-card" data-name="Stopwatch"
-                        data-desc="Precision millisecond stopwatch with split lap recording."
-                        data-tags="stopwatch timer laps precision milliseconds sports productivity">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="watch"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Stopwatch</h4>
-                            <p class="xestus-tools-card-desc">Precision millisecond stopwatch with split lap recording.
-                            </p>
-                        </div>
-                        <a href="tools/student/stopwatch/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
-                    </div>
-
-                    <!-- Instant Speed Test -->
-                    <div class="xestus-tools-card" data-name="Instant Internet Speed Test"
-                        data-desc="Check broadband download, upload, ping latency, and jitter in 10 seconds."
-                        data-tags="internet speed test fast broadband wifi speed test ping jitter network meter">
-                        <div>
-                            <div class="xestus-tools-card-top">
-                                <div class="xestus-tools-card-icon"><i data-lucide="gauge"></i></div>
-                                <span class="xestus-tools-badge live">Live Tool</span>
-                            </div>
-                            <h4 class="xestus-tools-card-name">Instant Speed Test</h4>
-                            <p class="xestus-tools-card-desc">Check broadband download, upload, ping latency, and jitter
-                                in 10 seconds with zero trackers or ads.</p>
-                        </div>
-                        <a href="tools/productivity/speed-test/" class="xestus-tools-card-action open-btn"><span>Open
-                                Tool</span> <i data-lucide="arrow-right"></i></a>
                     </div>
                 </div>
-            </div>
 
-            <!-- Master Suite CTA -->
-            <div style="text-align: center; margin-top: 36px;">
-                <a href="tools/" class="btn-stitch-primary"
-                    style="display: inline-flex; padding: 14px 28px; font-size: 14px; text-decoration: none;">
-                    <span>Explore Complete Tools Hub (26+ Daily Utilities) ↗</span>
-                </a>
-            </div>
-        </section>
+                <!-- 4. Text & Office -->
+                <div class="xestus-tools-category-group" data-category="text">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="type"></i></div>
+                        <h3 class="xestus-tools-category-title">Text &amp; Office</h3>
+                        <span class="xestus-tools-category-badge">5 Tools</span>
+                    </div>
+                    <div class="xestus-tools-grid">
+                        <!-- Word Counter -->
+                        <div class="xestus-tools-card" data-name="Word Counter"
+                            data-desc="Count words, sentences, paragraphs, and estimated reading time live."
+                            data-tags="word counter character count sentences paragraphs reading time text">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="file-text"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Word Counter</h4>
+                                <p class="xestus-tools-card-desc">Count words, sentences, paragraphs, and estimated
+                                    reading
+                                    time live.</p>
+                            </div>
+                            <a href="tools/office/word-counter/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Character Counter -->
+                        <div class="xestus-tools-card" data-name="Character Counter"
+                            data-desc="Count characters with/without spaces and check social media limits."
+                            data-tags="character counter letter count text length twitter limit">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="binary"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Character Counter</h4>
+                                <p class="xestus-tools-card-desc">Count characters with/without spaces and check social
+                                    media limits.</p>
+                            </div>
+                            <a href="tools/office/character-counter/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Text Case Converter -->
+                        <div class="xestus-tools-card" data-name="Text Case Converter"
+                            data-desc="Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case."
+                            data-tags="text case converter uppercase lowercase camelcase slugify formatting">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="case-sensitive"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Text Case Converter</h4>
+                                <p class="xestus-tools-card-desc">Convert text to UPPERCASE, lowercase, Title Case,
+                                    camelCase, snake_case.</p>
+                            </div>
+                            <a href="tools/office/case-converter/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- QR Code Generator -->
+                        <div class="xestus-tools-card" data-name="QR Code Generator"
+                            data-desc="Generate downloadable QR codes for URLs, WiFi, UPI payments, and text."
+                            data-tags="qr code generator qr creator upi wifi scanner link">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="qr-code"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">QR Code Generator</h4>
+                                <p class="xestus-tools-card-desc">Generate downloadable QR codes for URLs, WiFi, UPI
+                                    payments, and text.</p>
+                            </div>
+                            <a href="tools/office/qr-generator/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Simple Invoice Generator -->
+                        <div class="xestus-tools-card" data-name="Simple Invoice Generator"
+                            data-desc="Generate professional client invoices with instant PDF export & tax math."
+                            data-tags="invoice generator bill maker receipt billing shop tax print">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="receipt"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Simple Invoice Generator</h4>
+                                <p class="xestus-tools-card-desc">Generate professional client invoices with instant PDF
+                                    export &amp; tax math.</p>
+                            </div>
+                            <a href="tools/office/invoice-generator/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Resume & Bio-Data Maker -->
+                        <div class="xestus-tools-card" data-name="Resume & Bio-Data Maker"
+                            data-desc="Create job resumes, CVs, and government contractual bio-data in English and Bengali."
+                            data-tags="resume builder biodata cv maker job curriculum vitae bio-data matrimonial pdf print">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="file-text"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Resume &amp; Bio-Data Maker</h4>
+                                <p class="xestus-tools-card-desc">Create job resumes, CVs, and government contractual
+                                    bio-data in English and Bengali with 1-click A4 PDF export.</p>
+                            </div>
+                            <a href="tools/office/resume-builder/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Developer Tools -->
+                <div class="xestus-tools-category-group" data-category="developer">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="code-2"></i></div>
+                        <h3 class="xestus-tools-category-title">Developer Tools</h3>
+                        <span class="xestus-tools-category-badge">5 Tools</span>
+                    </div>
+                    <div class="xestus-tools-grid">
+                        <!-- JSON Formatter -->
+                        <div class="xestus-tools-card" data-name="JSON Formatter"
+                            data-desc="Format, beautify, validate, and minify JSON data with syntax highlight."
+                            data-tags="json formatter beautifier validator minifier dev code">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="braces"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">JSON Formatter</h4>
+                                <p class="xestus-tools-card-desc">Format, beautify, validate, and minify JSON data with
+                                    syntax highlight.</p>
+                            </div>
+                            <a href="tools/developer/json-formatter/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Base64 Encoder / Decoder -->
+                        <div class="xestus-tools-card" data-name="Base64 Encoder / Decoder"
+                            data-desc="Encode and decode text, strings, and data URLs with UTF-8 support."
+                            data-tags="base64 encoder decoder utf8 ascii binary string">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="code"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Base64 Encoder / Decoder</h4>
+                                <p class="xestus-tools-card-desc">Encode and decode text, strings, and data URLs with
+                                    UTF-8
+                                    support.</p>
+                            </div>
+                            <a href="tools/developer/base64-encode-decode/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- URL Encoder / Decoder -->
+                        <div class="xestus-tools-card" data-name="URL Encoder / Decoder"
+                            data-desc="Encode and decode URLs, query parameters, and special characters."
+                            data-tags="url encoder decoder uri percent encoding query string">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="link-2"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">URL Encoder / Decoder</h4>
+                                <p class="xestus-tools-card-desc">Encode and decode URLs, query parameters, and special
+                                    characters.</p>
+                            </div>
+                            <a href="tools/developer/url-encode-decode/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- UUID Generator -->
+                        <div class="xestus-tools-card" data-name="UUID Generator"
+                            data-desc="Generate cryptographically secure UUID v4 identifiers in bulk."
+                            data-tags="uuid generator guid v4 unique identifier crypto random">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="fingerprint"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">UUID Generator</h4>
+                                <p class="xestus-tools-card-desc">Generate cryptographically secure UUID v4 identifiers
+                                    in
+                                    bulk.</p>
+                            </div>
+                            <a href="tools/developer/uuid-generator/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Timestamp Converter -->
+                        <div class="xestus-tools-card" data-name="Timestamp Converter"
+                            data-desc="Convert Unix timestamps (seconds/ms) to human-readable dates & ISO 8601."
+                            data-tags="timestamp converter unix epoch date time iso8601 utc">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="clock"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Timestamp Converter</h4>
+                                <p class="xestus-tools-card-desc">Convert Unix timestamps (seconds/ms) to human-readable
+                                    dates &amp; ISO 8601.</p>
+                            </div>
+                            <a href="tools/developer/timestamp-converter/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Everyday Tools -->
+                <div class="xestus-tools-category-group" data-category="everyday">
+                    <div class="xestus-tools-category-header">
+                        <div class="xestus-tools-category-icon"><i data-lucide="clock"></i></div>
+                        <h3 class="xestus-tools-category-title">Everyday Tools</h3>
+                        <span class="xestus-tools-category-badge">5 Tools</span>
+                    </div>
+                    <div class="xestus-tools-grid">
+                        <!-- Password Generator -->
+                        <div class="xestus-tools-card" data-name="Password Generator"
+                            data-desc="Generate strong, secure, random passwords with custom symbols & length."
+                            data-tags="password generator security random strong passphrase">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="key-round"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Password Generator</h4>
+                                <p class="xestus-tools-card-desc">Generate strong, secure, random passwords with custom
+                                    symbols &amp; length.</p>
+                            </div>
+                            <a href="tools/developer/password-generator/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Unit Converter -->
+                        <div class="xestus-tools-card" data-name="Unit Converter"
+                            data-desc="Convert Length, Weight, Temperature, Area, and Volume units instantly."
+                            data-tags="unit converter metric imperial length weight temperature area">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="ruler"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Unit Converter</h4>
+                                <p class="xestus-tools-card-desc">Convert Length, Weight, Temperature, Area, and Volume
+                                    units instantly.</p>
+                            </div>
+                            <a href="tools/calculators/unit-converter/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Date Calculator -->
+                        <div class="xestus-tools-card" data-name="Date Calculator"
+                            data-desc="Calculate days between dates, working business days, and future dates."
+                            data-tags="date calculator calendar days difference working days">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="calendar-days"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Date Calculator</h4>
+                                <p class="xestus-tools-card-desc">Calculate days between dates, working business days,
+                                    and
+                                    future dates.</p>
+                            </div>
+                            <a href="tools/calculators/date-calculator/"
+                                class="xestus-tools-card-action open-btn"><span>Open Tool</span> <i
+                                    data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Countdown Timer / Pomodoro -->
+                        <div class="xestus-tools-card" data-name="Countdown Timer"
+                            data-desc="Custom countdown timer and Pomodoro focus session tracker."
+                            data-tags="countdown timer pomodoro study interval focus alarm">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="timer"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Countdown Timer</h4>
+                                <p class="xestus-tools-card-desc">Custom countdown timer and Pomodoro focus session
+                                    tracker.
+                                </p>
+                            </div>
+                            <a href="tools/student/pomodoro-timer/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Stopwatch -->
+                        <div class="xestus-tools-card" data-name="Stopwatch"
+                            data-desc="Precision millisecond stopwatch with split lap recording."
+                            data-tags="stopwatch timer laps precision milliseconds sports productivity">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="watch"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Stopwatch</h4>
+                                <p class="xestus-tools-card-desc">Precision millisecond stopwatch with split lap
+                                    recording.
+                                </p>
+                            </div>
+                            <a href="tools/student/stopwatch/" class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+
+                        <!-- Instant Speed Test -->
+                        <div class="xestus-tools-card" data-name="Instant Internet Speed Test"
+                            data-desc="Check broadband download, upload, ping latency, and jitter in 10 seconds."
+                            data-tags="internet speed test fast broadband wifi speed test ping jitter network meter">
+                            <div>
+                                <div class="xestus-tools-card-top">
+                                    <div class="xestus-tools-card-icon"><i data-lucide="gauge"></i></div>
+                                    <span class="xestus-tools-badge live">Live Tool</span>
+                                </div>
+                                <h4 class="xestus-tools-card-name">Instant Speed Test</h4>
+                                <p class="xestus-tools-card-desc">Check broadband download, upload, ping latency, and
+                                    jitter
+                                    in 10 seconds with zero trackers or ads.</p>
+                            </div>
+                            <a href="tools/productivity/speed-test/"
+                                class="xestus-tools-card-action open-btn"><span>Open
+                                    Tool</span> <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master Suite CTA -->
+                <div style="text-align: center; margin-top: 36px;">
+                    <a href="tools/" class="btn-stitch-primary"
+                        style="display: inline-flex; padding: 14px 28px; font-size: 14px; text-decoration: none;">
+                        <span>Explore Complete Tools Hub (26+ Daily Utilities) ↗</span>
+                    </a>
+                </div>
+            </section>
 
 
-        <!-- ==========================================================================
+            <!-- ==========================================================================
      ABOUT THE PUBLISHER & EDITORIAL STANDARDS
      ========================================================================== -->
-        <section class="founder" id="founder">
-            <div class="section-title reveal-item">
-                <span>PUBLISHER &amp; EDITORIAL STANDARDS</span>
-                <h2>Built for Accuracy &amp; Practical Digital Utility</h2>
-                <p>
-                    Created and maintained independently by Sudip Khatua to help students, job applicants, and families
-                    access clear guides and privacy-respecting browser tools without middleman confusion.
-                </p>
-            </div>
-
-            <div class="founder-container">
-                <!-- Founder Portrait Frame -->
-                <div class="founder-image-wrapper">
-                    <div class="founder-image-card">
-                        <picture>
-                            <source srcset="assets/images/founder.webp" type="image/webp">
-                            <img src="assets/images/founder.jpg"
-                                alt="Sudip Khatua - Founder and Independent Publisher at XESTUS" width="400"
-                                height="500" loading="lazy" decoding="async">
-                        </picture>
-                    </div>
+            <section class="founder" id="founder">
+                <div class="section-title reveal-item">
+                    <span>PUBLISHER &amp; EDITORIAL STANDARDS</span>
+                    <h2>Built for Accuracy &amp; Practical Digital Utility</h2>
+                    <p>
+                        Created and maintained independently by Sudip Khatua to help students, job applicants, and
+                        families
+                        access clear guides and privacy-respecting browser tools without middleman confusion.
+                    </p>
                 </div>
 
-                <!-- Editorial Transparency Details -->
-                <div class="founder-info">
-                    <div class="founder-role-badge">INDEPENDENT PUBLISHER</div>
-                    <h3>Sudip Khatua</h3>
-                    <h4>Software Developer &amp; Citizen Utility Creator</h4>
-
-                    <div class="founder-quote-box">
-                        <i data-lucide="quote" class="quote-icon"></i>
-                        <p>
-                            "Everyday citizens shouldn't get lost in fake domains or confusing forms. Every utility on
-                            XESTUS runs privately in your browser, and every Digital Seva guide points back to primary
-                            official government sources."
-                        </p>
-                    </div>
-
-                    <p class="founder-bio">
-                        All citizen guides published on XESTUS are cross-checked against statutory <code>.gov.in</code>
-                        notifications, official gazettes, and public portal circulars. XESTUS has zero affiliation with
-                        any central or state government department.
-                    </p>
-
-                    <div class="founder-competencies">
-                        <span class="competency-title">Editorial Commitments:</span>
-                        <div class="founder-skills">
-                            <span>Zero-Upload Browser Tools</span>
-                            <span>Statutory .gov.in Citations</span>
-                            <span>Plain Language Checklists</span>
-                            <span>Prompt Correction Policy</span>
+                <div class="founder-container">
+                    <!-- Founder Portrait Frame -->
+                    <div class="founder-image-wrapper">
+                        <div class="founder-image-card">
+                            <picture>
+                                <source srcset="assets/images/founder.webp" type="image/webp">
+                                <img src="assets/images/founder.jpg"
+                                    alt="Sudip Khatua - Founder and Independent Publisher at XESTUS" width="400"
+                                    height="500" loading="lazy" decoding="async">
+                            </picture>
                         </div>
                     </div>
 
-                    <div class="founder-actions">
-                        <a href="about.html" class="btn-primary magnetic-btn">
-                            <i data-lucide="info" aria-hidden="true"></i>
-                            <span>Read Editorial Policy &amp; About Us</span>
-                        </a>
-                        <a href="contact.html" class="btn-secondary">
-                            <i data-lucide="mail" aria-hidden="true"></i>
-                            <span>Report Correction / Contact</span>
-                        </a>
+                    <!-- Editorial Transparency Details -->
+                    <div class="founder-info">
+                        <div class="founder-role-badge">INDEPENDENT PUBLISHER</div>
+                        <h3>Sudip Khatua</h3>
+                        <h4>Software Developer &amp; Citizen Utility Creator</h4>
+
+                        <div class="founder-quote-box">
+                            <i data-lucide="quote" class="quote-icon"></i>
+                            <p>
+                                "Everyday citizens shouldn't get lost in fake domains or confusing forms. Every utility
+                                on
+                                XESTUS runs privately in your browser, and every Digital Seva guide points back to
+                                primary
+                                official government sources."
+                            </p>
+                        </div>
+
+                        <p class="founder-bio">
+                            All citizen guides published on XESTUS are cross-checked against statutory
+                            <code>.gov.in</code>
+                            notifications, official gazettes, and public portal circulars. XESTUS has zero affiliation
+                            with
+                            any central or state government department.
+                        </p>
+
+                        <div class="founder-competencies">
+                            <span class="competency-title">Editorial Commitments:</span>
+                            <div class="founder-skills">
+                                <span>Zero-Upload Browser Tools</span>
+                                <span>Statutory .gov.in Citations</span>
+                                <span>Plain Language Checklists</span>
+                                <span>Prompt Correction Policy</span>
+                            </div>
+                        </div>
+
+                        <div class="founder-actions">
+                            <a href="about.html" class="btn-primary magnetic-btn">
+                                <i data-lucide="info" aria-hidden="true"></i>
+                                <span>Read Editorial Policy &amp; About Us</span>
+                            </a>
+                            <a href="contact.html" class="btn-secondary">
+                                <i data-lucide="mail" aria-hidden="true"></i>
+                                <span>Report Correction / Contact</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- ==========================================================================
+            <!-- ==========================================================================
      FREQUENTLY ASKED QUESTIONS (UTILITIES & GUIDANCE)
      ========================================================================== -->
-        <section class="faq-section" id="faq" aria-labelledby="faqTitle">
-            <div class="stitch-section-header reveal-item">
-                <span class="stitch-tag-mono" data-i18n="faq.badge">HELP &amp; TRANSPARENCY // FAQ</span>
-                <h2 class="stitch-section-title" id="faqTitle" data-i18n="faq.title">FREQUENTLY ASKED QUESTIONS</h2>
-                <p class="stitch-section-desc" data-i18n="faq.desc">
-                    Clear answers regarding tool privacy, government source independence, document sizes, and how we
-                    keep Digital Seva guides updated.
-                </p>
-            </div>
+            <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+                <div class="stitch-section-header reveal-item">
+                    <span class="stitch-tag-mono" data-i18n="faq.badge">HELP &amp; TRANSPARENCY // FAQ</span>
+                    <h2 class="stitch-section-title" id="faqTitle" data-i18n="faq.title">FREQUENTLY ASKED QUESTIONS</h2>
+                    <p class="stitch-section-desc" data-i18n="faq.desc">
+                        Clear answers regarding tool privacy, government source independence, document sizes, and how we
+                        keep Digital Seva guides updated.
+                    </p>
+                </div>
 
-            <div class="faq-container">
-                <div class="faq-accordion" id="faqAccordion">
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q1">Is XESTUS an official West Bengal or Central Government
-                                website?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq.a1">
-                                No. XESTUS (xestus.in) is strictly an independent informational portal and web-utility
-                                platform. We never process government applications on our own servers—after reading our
-                                guides and document checklists, users submit applications directly on authentic
-                                statutory <code>.gov.in</code> or <code>.nic.in</code> portals.
-                            </p>
+                <div class="faq-container">
+                    <div class="faq-accordion" id="faqAccordion">
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q1">Is XESTUS an official West Bengal or Central Government
+                                    website?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-i18n="faq.a1">
+                                    No. XESTUS (xestus.in) is strictly an independent informational portal and
+                                    web-utility
+                                    platform. We never process government applications on our own servers—after reading
+                                    our
+                                    guides and document checklists, users submit applications directly on authentic
+                                    statutory <code>.gov.in</code> or <code>.nic.in</code> portals.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q2">Are my photos, signatures, or PDFs uploaded to any server?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq.a2">
-                                Never. Our Image Resizer, Image Compressor, PDF Merger, PDF Compressor, Resume Maker,
-                                and JSON/Text utilities execute 100% client-side inside your web browser memory. Your
-                                documents remain solely on your own phone or computer.
-                            </p>
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q2">Are my photos, signatures, or PDFs uploaded to any
+                                    server?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-i18n="faq.a2">
+                                    Never. Our Image Resizer, Image Compressor, PDF Merger, PDF Compressor, Resume
+                                    Maker,
+                                    and JSON/Text utilities execute 100% client-side inside your web browser memory.
+                                    Your
+                                    documents remain solely on your own phone or computer.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q3">How can I resize my exam photo &amp; signature to 20KB–50KB
-                                accurately?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                <span data-i18n="faq.a3">Open the Govt Exam Photo &amp; Signature Resizer in our Tools
-                                    Hub, choose your exam preset (such as WBPSC, SSC, WBP, or RRB), and click Export.
-                                    The tool scales exact pixel dimensions and compresses to the official KB limits
-                                    immediately.</span>
-                                <a href="tools/image/image-resizer/">(Open Resizer &rarr;)</a>
-                            </p>
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q3">How can I resize my exam photo &amp; signature to 20KB–50KB
+                                    accurately?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>
+                                    <span data-i18n="faq.a3">Open the Govt Exam Photo &amp; Signature Resizer in our
+                                        Tools
+                                        Hub, choose your exam preset (such as WBPSC, SSC, WBP, or RRB), and click
+                                        Export.
+                                        The tool scales exact pixel dimensions and compresses to the official KB limits
+                                        immediately.</span>
+                                    <a href="tools/image/image-resizer/">(Open Resizer &rarr;)</a>
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q4">Do I need to pay or create an account to read guides or use
-                                tools?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq.a4">
-                                No registration or payment is required for any XESTUS web calculator, document
-                                converter, online code compiler, or written guide. The site is supported responsibly
-                                through non-intrusive advertising.
-                            </p>
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q4">Do I need to pay or create an account to read guides or use
+                                    tools?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-i18n="faq.a4">
+                                    No registration or payment is required for any XESTUS web calculator, document
+                                    converter, online code compiler, or written guide. The site is supported responsibly
+                                    through non-intrusive advertising.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q5">How often are government scheme dates and eligibility details
-                                updated?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq.a5">
-                                We review major circulars and active recruitment deadlines weekly against official
-                                notices. Because government dates can extend without prior warning, we also display
-                                clear Last-Verified notices and reference links on every guide page.
-                            </p>
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q5">How often are government scheme dates and eligibility details
+                                    updated?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-i18n="faq.a5">
+                                    We review major circulars and active recruitment deadlines weekly against official
+                                    notices. Because government dates can extend without prior warning, we also display
+                                    clear Last-Verified notices and reference links on every guide page.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item reveal-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq.q6">How do I report an error, broken government URL, or request a new
-                                utility?</span>
-                            <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                <span data-i18n="faq.a6">Write directly via the Contact form below with the page URL and
-                                    exact correction details, or email</span>
-                                <a href="mailto:xestus.office@gmail.com">xestus.office@gmail.com</a>.
-                            </p>
+                        <div class="faq-item reveal-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span data-i18n="faq.q6">How do I report an error, broken government URL, or request a
+                                    new
+                                    utility?</span>
+                                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>
+                                    <span data-i18n="faq.a6">Write directly via the Contact form below with the page URL
+                                        and
+                                        exact correction details, or email</span>
+                                    <a href="mailto:xestus.office@gmail.com">xestus.office@gmail.com</a>.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- ==========================================================================
+            <!-- ==========================================================================
  SECTION 09 // CONTACT & INQUIRY SYSTEM SECTION
  ========================================================================== --><!-- ==========================================================================
  SECTION 09 // CONTACT & INQUIRY SYSTEM SECTION
  ========================================================================== -->
-        <section class="contact" id="contact" aria-labelledby="contactTitle">
+            <section class="contact" id="contact" aria-labelledby="contactTitle">
 
-            <div class="stitch-section-header reveal-item">
-                <span class="stitch-tag-mono">SUPPORT &amp; CORRECTIONS</span>
-                <h2 class="stitch-section-title" id="contactTitle">CONTACT &amp; <span
-                        class="stitch-highlight-box">FEEDBACK</span></h2>
-                <p class="stitch-section-desc">
-                    Found an outdated portal link, noticed an error in a Digital Seva guide, or want to suggest a
-                    helpful browser tool? Reach out to the XESTUS editorial team directly.
-                </p>
-            </div>
+                <div class="stitch-section-header reveal-item">
+                    <span class="stitch-tag-mono">SUPPORT &amp; CORRECTIONS</span>
+                    <h2 class="stitch-section-title" id="contactTitle">CONTACT &amp; <span
+                            class="stitch-highlight-box">FEEDBACK</span></h2>
+                    <p class="stitch-section-desc">
+                        Found an outdated portal link, noticed an error in a Digital Seva guide, or want to suggest a
+                        helpful browser tool? Reach out to the XESTUS editorial team directly.
+                    </p>
+                </div>
 
-            <div class="contact-container">
+                <div class="contact-container">
 
-                <!-- Left Column: Direct Channels -->
-                <div class="contact-info-panel">
+                    <!-- Left Column: Direct Channels -->
+                    <div class="contact-info-panel">
 
-                    <div class="contact-card-group">
+                        <div class="contact-card-group">
 
-                        <!-- Direct Email Channel with Copy Action -->
-                        <div class="contact-channel-card reveal-item">
-                            <div class="channel-icon">
-                                <i data-lucide="mail"></i>
+                            <!-- Direct Email Channel with Copy Action -->
+                            <div class="contact-channel-card reveal-item">
+                                <div class="channel-icon">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="channel-details">
+                                    <span class="channel-label">Official Support Email</span>
+                                    <a href="mailto:xestus.office@gmail.com" class="channel-value"
+                                        id="corpEmailLink">xestus.office@gmail.com</a>
+                                </div>
+                                <button type="button" class="btn-copy-email" id="copyEmailBtn"
+                                    aria-label="Copy Email Address to Clipboard" title="Copy Email">
+                                    <i data-lucide="copy"></i>
+                                    <span class="copy-text">Copy</span>
+                                </button>
                             </div>
-                            <div class="channel-details">
-                                <span class="channel-label">Official Support Email</span>
-                                <a href="mailto:xestus.office@gmail.com" class="channel-value"
-                                    id="corpEmailLink">xestus.office@gmail.com</a>
+
+                            <!-- Publisher Channel -->
+                            <div class="contact-channel-card reveal-item">
+                                <div class="channel-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                        </path>
+                                        <rect x="2" y="9" width="4" height="12"></rect>
+                                        <circle cx="4" cy="4" r="2"></circle>
+                                    </svg>
+                                </div>
+                                <div class="channel-details">
+                                    <span class="channel-label">Publisher &amp; Maintainer</span>
+                                    <span class="channel-value">Sudip Khatua</span>
+                                </div>
+                                <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354" target="_blank"
+                                    rel="noopener noreferrer" class="btn-channel-link"
+                                    aria-label="Connect with Sudip Khatua on LinkedIn">
+                                    <span>Connect</span>
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
                             </div>
-                            <button type="button" class="btn-copy-email" id="copyEmailBtn"
-                                aria-label="Copy Email Address to Clipboard" title="Copy Email">
-                                <i data-lucide="copy"></i>
-                                <span class="copy-text">Copy</span>
-                            </button>
+
                         </div>
 
-                        <!-- Publisher Channel -->
-                        <div class="contact-channel-card reveal-item">
-                            <div class="channel-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path
-                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
-                                    </path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
+                        <div class="contact-sla-box">
+                            <div class="sla-item">
+                                <div class="sla-icon">
+                                    <i data-lucide="clock"></i>
+                                </div>
+                                <div class="sla-content">
+                                    <h3>Editorial &amp; Correction Reviews</h3>
+                                    <p>All factual corrections, broken statutory links, and user suggestions are
+                                        reviewed by
+                                        our editorial desk and updated cleanly.</p>
+                                </div>
                             </div>
-                            <div class="channel-details">
-                                <span class="channel-label">Publisher &amp; Maintainer</span>
-                                <span class="channel-value">Sudip Khatua</span>
+
+                            <div class="sla-item">
+                                <div class="sla-icon">
+                                    <i data-lucide="shield-check"></i>
+                                </div>
+                                <div class="sla-content">
+                                    <h4>Zero Credential Policy</h4>
+                                    <p>Never send Aadhaar numbers, bank OTPs, passwords, or private documents through
+                                        contact forms. We never collect confidential IDs.</p>
+                                </div>
                             </div>
-                            <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354" target="_blank"
-                                rel="noopener noreferrer" class="btn-channel-link"
-                                aria-label="Connect with Sudip Khatua on LinkedIn">
-                                <span>Connect</span>
-                                <i data-lucide="arrow-up-right"></i>
-                            </a>
+
+                            <div class="sla-item">
+                                <div class="sla-icon">
+                                    <i data-lucide="book-open"></i>
+                                </div>
+                                <div class="sla-content">
+                                    <h3>Independent Utility Portal</h3>
+                                    <p>Check our <a href="disclaimer.html">Disclaimer</a> &amp; <a
+                                            href="privacy-policy.html">Privacy Policy</a> for complete platform
+                                        transparency.</p>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
 
-                    <div class="contact-sla-box">
-                        <div class="sla-item">
-                            <div class="sla-icon">
-                                <i data-lucide="clock"></i>
-                            </div>
-                            <div class="sla-content">
-                                <h3>Editorial &amp; Correction Reviews</h3>
-                                <p>All factual corrections, broken statutory links, and user suggestions are reviewed by
-                                    our editorial desk and updated cleanly.</p>
-                            </div>
+                    <!-- Right Column: Simple Contact Form -->
+                    <div class="contact-form-wrapper reveal-item">
+
+                        <div class="stitch-inquiry-tabs" role="tablist" aria-label="Message Category">
+                            <button type="button" class="stitch-inquiry-tab active"
+                                data-inquiry-service="Guide Correction / Broken Link" role="tab"
+                                aria-selected="true">Correction</button>
+                            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Web Tool Bug Report"
+                                role="tab" aria-selected="false">Tool Bug</button>
+                            <button type="button" class="stitch-inquiry-tab"
+                                data-inquiry-service="Digital Seva Guidance Question" role="tab"
+                                aria-selected="false">Scheme Question</button>
+                            <button type="button" class="stitch-inquiry-tab" data-inquiry-service="General Support"
+                                role="tab" aria-selected="false">General</button>
                         </div>
 
-                        <div class="sla-item">
-                            <div class="sla-icon">
-                                <i data-lucide="shield-check"></i>
-                            </div>
-                            <div class="sla-content">
-                                <h4>Zero Credential Policy</h4>
-                                <p>Never send Aadhaar numbers, bank OTPs, passwords, or private documents through
-                                    contact forms. We never collect confidential IDs.</p>
-                            </div>
-                        </div>
+                        <form class="contact-form" id="contactForm" novalidate autocomplete="off">
+                            <input type="text" name="_gotcha_filter" class="form-honeypot" tabindex="-1"
+                                autocomplete="off" aria-hidden="true" aria-label="Do not fill"
+                                style="display:none !important">
 
-                        <div class="sla-item">
-                            <div class="sla-icon">
-                                <i data-lucide="book-open"></i>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">
+                                        <span data-i18n="contact.name_label">Your Name</span>
+                                        <span class="required-star">*</span>
+                                    </label>
+                                    <div class="input-container">
+                                        <i data-lucide="user" class="input-icon"></i>
+                                        <input id="name" name="name" type="text" class="form-input"
+                                            placeholder="Enter your full name" maxlength="100" required
+                                            autocomplete="off" aria-required="true">
+                                    </div>
+                                    <span class="input-error-msg" id="nameError">Please enter your name (minimum 2
+                                        characters).</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">
+                                        <span>Email Address</span>
+                                        <span class="required-star">*</span>
+                                    </label>
+                                    <div class="input-container">
+                                        <i data-lucide="mail" class="input-icon"></i>
+                                        <input id="email" name="email" type="email" class="form-input"
+                                            placeholder="you@example.com" maxlength="150" required autocomplete="off"
+                                            aria-required="true">
+                                    </div>
+                                    <span class="input-error-msg" id="emailError">Please enter a valid email
+                                        address.</span>
+                                </div>
                             </div>
-                            <div class="sla-content">
-                                <h3>Independent Utility Portal</h3>
-                                <p>Check our <a href="disclaimer.html">Disclaimer</a> &amp; <a
-                                        href="privacy-policy.html">Privacy Policy</a> for complete platform
-                                    transparency.</p>
+
+                            <div class="form-group">
+                                <label for="service" class="form-label">
+                                    <span>Topic / Category</span>
+                                </label>
+                                <div class="input-container select-container">
+                                    <i data-lucide="layers" class="input-icon"></i>
+                                    <select id="service" name="service" class="form-input form-select">
+                                        <option value="Guide Correction / Broken Link">Guide Correction or Broken Govt
+                                            Link
+                                        </option>
+                                        <option value="Web Tool Bug Report">Browser Utility / Tool Feedback</option>
+                                        <option value="Digital Seva Guidance Question">Digital Seva Process Question
+                                        </option>
+                                        <option value="New Tool Suggestion">Suggest a New Free Utility</option>
+                                        <option value="General Support">General Support &amp; Inquiries</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
                             </div>
-                        </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">
+                                    <span>Message Details (Do NOT include Aadhaar, OTPs, or passwords)</span>
+                                    <span class="required-star">*</span>
+                                </label>
+                                <div class="input-container textarea-container">
+                                    <i data-lucide="message-square" class="input-icon textarea-icon"></i>
+                                    <textarea id="message" name="message" class="form-input form-textarea"
+                                        placeholder="Share the page URL, issue description, or your suggestion..."
+                                        rows="4" maxlength="2500" required aria-required="true"></textarea>
+                                </div>
+                                <span class="input-error-msg" id="messageError">Please provide a brief description
+                                    (minimum
+                                    10 characters).</span>
+                            </div>
+
+                            <div class="form-submit-row">
+                                <button type="submit" class="btn-primary btn-submit-inquiry magnetic-btn"
+                                    id="submitBtn">
+                                    <span class="btn-text" data-i18n="contact.submit_btn">Send Message</span>
+                                    <i data-lucide="arrow-right" class="btn-arrow"></i>
+                                    <span class="btn-spinner" aria-hidden="true"></span>
+                                </button>
+                                <div class="form-privacy-guarantee">
+                                    <i data-lucide="lock"></i>
+                                    <span>Privacy-first submission • No spam</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Status & Feedback Banner -->
+                            <div id="form-message" class="form-status-banner" role="status" aria-live="polite"></div>
+
+                        </form>
+
                     </div>
 
                 </div>
 
-                <!-- Right Column: Simple Contact Form -->
-                <div class="contact-form-wrapper reveal-item">
+            </section>
 
-                    <div class="stitch-inquiry-tabs" role="tablist" aria-label="Message Category">
-                        <button type="button" class="stitch-inquiry-tab active"
-                            data-inquiry-service="Guide Correction / Broken Link" role="tab"
-                            aria-selected="true">Correction</button>
-                        <button type="button" class="stitch-inquiry-tab" data-inquiry-service="Web Tool Bug Report"
-                            role="tab" aria-selected="false">Tool Bug</button>
-                        <button type="button" class="stitch-inquiry-tab"
-                            data-inquiry-service="Digital Seva Guidance Question" role="tab"
-                            aria-selected="false">Scheme Question</button>
-                        <button type="button" class="stitch-inquiry-tab" data-inquiry-service="General Support"
-                            role="tab" aria-selected="false">General</button>
-                    </div>
-
-                    <form class="contact-form" id="contactForm" novalidate autocomplete="off">
-                        <input type="text" name="_gotcha_filter" class="form-honeypot" tabindex="-1" autocomplete="off"
-                            aria-hidden="true" aria-label="Do not fill" style="display:none !important">
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name" class="form-label">
-                                    <span data-i18n="contact.name_label">Your Name</span>
-                                    <span class="required-star">*</span>
-                                </label>
-                                <div class="input-container">
-                                    <i data-lucide="user" class="input-icon"></i>
-                                    <input id="name" name="name" type="text" class="form-input"
-                                        placeholder="Enter your full name" maxlength="100" required autocomplete="off"
-                                        aria-required="true">
-                                </div>
-                                <span class="input-error-msg" id="nameError">Please enter your name (minimum 2
-                                    characters).</span>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email" class="form-label">
-                                    <span>Email Address</span>
-                                    <span class="required-star">*</span>
-                                </label>
-                                <div class="input-container">
-                                    <i data-lucide="mail" class="input-icon"></i>
-                                    <input id="email" name="email" type="email" class="form-input"
-                                        placeholder="you@example.com" maxlength="150" required autocomplete="off"
-                                        aria-required="true">
-                                </div>
-                                <span class="input-error-msg" id="emailError">Please enter a valid email address.</span>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="service" class="form-label">
-                                <span>Topic / Category</span>
-                            </label>
-                            <div class="input-container select-container">
-                                <i data-lucide="layers" class="input-icon"></i>
-                                <select id="service" name="service" class="form-input form-select">
-                                    <option value="Guide Correction / Broken Link">Guide Correction or Broken Govt Link
-                                    </option>
-                                    <option value="Web Tool Bug Report">Browser Utility / Tool Feedback</option>
-                                    <option value="Digital Seva Guidance Question">Digital Seva Process Question
-                                    </option>
-                                    <option value="New Tool Suggestion">Suggest a New Free Utility</option>
-                                    <option value="General Support">General Support &amp; Inquiries</option>
-                                </select>
-                                <i data-lucide="chevron-down" class="select-chevron"></i>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" class="form-label">
-                                <span>Message Details (Do NOT include Aadhaar, OTPs, or passwords)</span>
-                                <span class="required-star">*</span>
-                            </label>
-                            <div class="input-container textarea-container">
-                                <i data-lucide="message-square" class="input-icon textarea-icon"></i>
-                                <textarea id="message" name="message" class="form-input form-textarea"
-                                    placeholder="Share the page URL, issue description, or your suggestion..." rows="4"
-                                    maxlength="2500" required aria-required="true"></textarea>
-                            </div>
-                            <span class="input-error-msg" id="messageError">Please provide a brief description (minimum
-                                10 characters).</span>
-                        </div>
-
-                        <div class="form-submit-row">
-                            <button type="submit" class="btn-primary btn-submit-inquiry magnetic-btn" id="submitBtn">
-                                <span class="btn-text" data-i18n="contact.submit_btn">Send Message</span>
-                                <i data-lucide="arrow-right" class="btn-arrow"></i>
-                                <span class="btn-spinner" aria-hidden="true"></span>
-                            </button>
-                            <div class="form-privacy-guarantee">
-                                <i data-lucide="lock"></i>
-                                <span>Privacy-first submission • No spam</span>
-                            </div>
-                        </div>
-
-                        <!-- Live Status & Feedback Banner -->
-                        <div id="form-message" class="form-status-banner" role="status" aria-live="polite"></div>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ==========================================================================
+            <!-- ==========================================================================
      FOLLOW XESTUS & UPDATES NOTIFICATION MODULE
      ========================================================================== -->
-        <section class="follow-section" id="updates" aria-labelledby="followSectionTitle">
-            <div class="follow-container">
-                <div class="follow-card reveal-item">
-                    <div class="follow-ambient-glow" aria-hidden="true"></div>
+            <section class="follow-section" id="updates" aria-labelledby="followSectionTitle">
+                <div class="follow-container">
+                    <div class="follow-card reveal-item">
+                        <div class="follow-ambient-glow" aria-hidden="true"></div>
 
-                    <div class="follow-content">
-                        <div class="follow-pill-badge">
-                            <span class="badge-pulse" aria-hidden="true"></span>
-                            <span>STAY UPDATED</span>
+                        <div class="follow-content">
+                            <div class="follow-pill-badge">
+                                <span class="badge-pulse" aria-hidden="true"></span>
+                                <span>STAY UPDATED</span>
+                            </div>
+
+                            <h2 id="followSectionTitle" class="follow-headline">
+                                Follow <span class="text-cyan">XESTUS</span> Guides
+                            </h2>
+
+                            <p class="follow-description">
+                                Get notified whenever we publish verified West Bengal public scheme guides, new
+                                client-side
+                                browser utilities, or step-by-step troubleshooting articles.
+                            </p>
+
+                            <div class="follow-guarantees">
+                                <span class="guarantee-item"><i data-lucide="shield-check" aria-hidden="true"></i>
+                                    <span>100% Spam-Free</span></span>
+                                <span class="guarantee-item"><i data-lucide="bell" aria-hidden="true"></i>
+                                    <span>Verified
+                                        Updates Only</span></span>
+                                <span class="guarantee-item"><i data-lucide="user-x" aria-hidden="true"></i>
+                                    <span>1-Click
+                                        Unfollow Anytime</span></span>
+                            </div>
                         </div>
 
-                        <h2 id="followSectionTitle" class="follow-headline">
-                            Follow <span class="text-cyan">XESTUS</span> Guides
-                        </h2>
-
-                        <p class="follow-description">
-                            Get notified whenever we publish verified West Bengal public scheme guides, new client-side
-                            browser utilities, or step-by-step troubleshooting articles.
-                        </p>
-
-                        <div class="follow-guarantees">
-                            <span class="guarantee-item"><i data-lucide="shield-check" aria-hidden="true"></i>
-                                <span>100% Spam-Free</span></span>
-                            <span class="guarantee-item"><i data-lucide="bell" aria-hidden="true"></i> <span>Verified
-                                    Updates Only</span></span>
-                            <span class="guarantee-item"><i data-lucide="user-x" aria-hidden="true"></i> <span>1-Click
-                                    Unfollow Anytime</span></span>
+                        <div class="follow-action-box">
+                            <button type="button" class="btn-primary btn-follow-trigger magnetic-btn"
+                                id="followXestusBtn" aria-label="Follow XESTUS updates">
+                                <i data-lucide="bell" class="follow-btn-icon" aria-hidden="true"></i>
+                                <span class="follow-btn-text" data-i18n="common.follow_xestus">Follow XESTUS</span>
+                            </button>
+                            <span class="follow-subtext">Zero spam or third-party data sharing</span>
                         </div>
-                    </div>
-
-                    <div class="follow-action-box">
-                        <button type="button" class="btn-primary btn-follow-trigger magnetic-btn" id="followXestusBtn"
-                            aria-label="Follow XESTUS updates">
-                            <i data-lucide="bell" class="follow-btn-icon" aria-hidden="true"></i>
-                            <span class="follow-btn-text" data-i18n="common.follow_xestus">Follow XESTUS</span>
-                        </button>
-                        <span class="follow-subtext">Zero spam or third-party data sharing</span>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
             <div class="follow-action-box">
-                <button type="button" class="btn-primary btn-follow-trigger magnetic-btn" id="followXestusBtn" aria-label="Follow XESTUS updates">
+                <button type="button" class="btn-primary btn-follow-trigger magnetic-btn" id="followXestusBtn"
+                    aria-label="Follow XESTUS updates">
                     <i data-lucide="bell" class="follow-btn-icon" aria-hidden="true"></i>
                     <span class="follow-btn-text" data-i18n="common.follow_xestus">Follow XESTUS</span>
                 </button>
-                <div id="xestusFollowCountBadge" style="display:none;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;font-size:12px;font-weight:700;">
-                    <span style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+                <div id="xestusFollowCountBadge"
+                    style="display:none;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;font-size:12px;font-weight:700;">
+                    <span
+                        style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;"></span>
                     <span id="xestusFollowCountNum">0</span> <span data-i18n="stats.followers">Followers</span>
                 </div>
                 <span class="follow-subtext">Zero spam or third-party data sharing</span>
             </div>
         </div>
     </div>
-</section>
+    </section>
 
     <!-- ==========================================================================
  FOOTER & COMPLIANCE NAVIGATION
@@ -2603,25 +2659,25 @@
     <!-- Security Shield (Minified Production Bundle) -->
     <script defer src="js/security-shield.min.js?v=4.1.0"></script>
 
-<!-- Progressive Multilingual Dictionary Loader -->
-<script>
-(function() {
-    var transLoaded = false;
-    function loadTranslations(cb) {
-        if (transLoaded) {
-            if (typeof cb === 'function') cb();
-            return;
-        }
-        transLoaded = true;
-        var s = document.createElement('script');
-        s.src = 'js/translations.min.js?v=4.9.1';
-        s.onload = function() {
-            if (typeof cb === 'function') cb();
-            window.dispatchEvent(new CustomEvent('xestus:translations-loaded'));
-        };
-        document.body.appendChild(s);
-    }
-    window.XESTUS_LOAD_TRANSLATIONS = loadTranslations;
+    <!-- Progressive Multilingual Dictionary Loader -->
+    <script>
+        (function () {
+            var transLoaded = false;
+            function loadTranslations(cb) {
+                if (transLoaded) {
+                    if (typeof cb === 'function') cb();
+                    return;
+                }
+                transLoaded = true;
+                var s = document.createElement('script');
+                s.src = 'js/translations.min.js?v=4.9.1';
+                s.onload = function () {
+                    if (typeof cb === 'function') cb();
+                    window.dispatchEvent(new CustomEvent('xestus:translations-loaded'));
+                };
+                document.body.appendChild(s);
+            }
+            window.XESTUS_LOAD_TRANSLATIONS = loadTranslations;
 
             // Detect non-English preference (URL parameter or localStorage)
             var savedLang = null;
@@ -2688,54 +2744,54 @@
         })();
     </script>
 
-<!-- Core App Script & Interactive Controllers (All Minified Bundles) -->
-<script defer src="script.min.js?v=4.9.1"></script>
-<script defer src="js/nav-core.min.js?v=4.9.1"></script>
-<script defer src="js/xestus-tools.min.js?v=4.2.0"></script>
+    <!-- Core App Script & Interactive Controllers (All Minified Bundles) -->
+    <script defer src="script.min.js?v=4.9.1"></script>
+    <script defer src="js/nav-core.min.js?v=4.9.1"></script>
+    <script defer src="js/xestus-tools.min.js?v=4.2.0"></script>
 
-<!-- Progressive AI Assistant Loader (Loads on interaction or idle) -->
-<script>
-(function() {
-    var aiLoaded = false;
-    function loadAIAssistant(autoOpenTargetId) {
-        if (aiLoaded) return;
-        aiLoaded = true;
-        var s = document.createElement('script');
-        s.src = 'js/ai-assistant.min.js?v=4.9.1';
-        if (autoOpenTargetId) {
-            s.onload = function() {
-                var btn = document.getElementById(autoOpenTargetId);
-                if (btn) btn.click();
-            };
-        }
-        document.body.appendChild(s);
-    }
-    window.XESTUS_LOAD_AI = loadAIAssistant;
+    <!-- Progressive AI Assistant Loader (Loads on interaction or idle) -->
+    <script>
+        (function () {
+            var aiLoaded = false;
+            function loadAIAssistant(autoOpenTargetId) {
+                if (aiLoaded) return;
+                aiLoaded = true;
+                var s = document.createElement('script');
+                s.src = 'js/ai-assistant.min.js?v=4.9.1';
+                if (autoOpenTargetId) {
+                    s.onload = function () {
+                        var btn = document.getElementById(autoOpenTargetId);
+                        if (btn) btn.click();
+                    };
+                }
+                document.body.appendChild(s);
+            }
+            window.XESTUS_LOAD_AI = loadAIAssistant;
 
-    var container = document.getElementById('floatingAssistantContainer');
-    if (container) {
-        ['pointerenter', 'focusin', 'touchstart'].forEach(function(ev) {
-            container.addEventListener(ev, function() { loadAIAssistant(false); }, { once: true, passive: true });
-        });
-    }
-    var aiLauncher = document.getElementById('aiLauncherBtn');
-    if (aiLauncher) {
-        aiLauncher.addEventListener('click', function() {
-            if (!aiLoaded) {
-                loadAIAssistant('aiLauncherBtn');
+            var container = document.getElementById('floatingAssistantContainer');
+            if (container) {
+                ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) {
+                    container.addEventListener(ev, function () { loadAIAssistant(false); }, { once: true, passive: true });
+                });
             }
-        });
-    }
-    var floatFollow = document.getElementById('floatingFollowBtn');
-    if (floatFollow) {
-        floatFollow.addEventListener('click', function() {
-            if (!aiLoaded) {
-                loadAIAssistant('floatingFollowBtn');
+            var aiLauncher = document.getElementById('aiLauncherBtn');
+            if (aiLauncher) {
+                aiLauncher.addEventListener('click', function () {
+                    if (!aiLoaded) {
+                        loadAIAssistant('aiLauncherBtn');
+                    }
+                });
             }
-        });
-    }
-})();
-</script>
+            var floatFollow = document.getElementById('floatingFollowBtn');
+            if (floatFollow) {
+                floatFollow.addEventListener('click', function () {
+                    if (!aiLoaded) {
+                        loadAIAssistant('floatingFollowBtn');
+                    }
+                });
+            }
+        })();
+    </script>
 
     <!-- XESTUS Connection Lost Overlay -->
     <div id="connectionOverlay" class="connection-overlay">
