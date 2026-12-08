@@ -6,7 +6,7 @@
 
 "use strict";
 
-const CACHE_NAME = "xestus-v5.6.0";
+const CACHE_NAME = "xestus-v5.7.0";
 const STATIC_ASSETS = [
     "/style.min.css",
     "/assets/images/xestus-logo.png"

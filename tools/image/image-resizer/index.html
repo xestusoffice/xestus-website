@@ -287,6 +287,61 @@
         <input type="file" id="imgFileInput" accept="image/*" style="display: none;">
       </div>
 
+      <!-- 1-Click Exam Form Dual Pack (Photo + Signature Together) -->
+      <details id="dualExamPackBox" style="margin-top: 1rem; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.05);">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 14px; color: var(--cyan-bright, #38bdf8); display: flex; align-items: center; justify-content: space-between; list-style: none;">
+          <span>📦 1-Click Exam Form Pack: Photo + Signature Together (WBPSC / SSC / Police / RRB)</span>
+          <span style="font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">NEW • ZERO UPLOAD</span>
+        </summary>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+            <div>
+              <label for="dualExamSelect" class="calc-label" style="display:block; margin-bottom:4px;">Select Exam Standard</label>
+              <select id="dualExamSelect" class="calc-input" style="width:100%;">
+                <option value="wbpsc">WBPSC (Clerkship / WBCS / IDO)</option>
+                <option value="ssc">SSC (GD / CGL / CHSL / MTS)</option>
+                <option value="wbp">WB Police / KP (Constable / SI)</option>
+                <option value="rrb">Railway RRB (NTPC / Group D)</option>
+              </select>
+            </div>
+            <div>
+              <label for="dualDopName" class="calc-label" style="display:block; margin-bottom:4px;">Optional Name on Photo</label>
+              <input type="text" id="dualDopName" class="calc-input" placeholder="e.g. SUBHAM DAS" maxlength="32" style="width:100%; text-transform:uppercase;">
+            </div>
+            <div>
+              <label for="dualDopDate" class="calc-label" style="display:block; margin-bottom:4px;">Optional Date of Photo (DOP)</label>
+              <input type="text" id="dualDopDate" class="calc-input" placeholder="e.g. 09-12-2026" maxlength="16" style="width:100%;">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
+            <label style="display:block; padding: 12px; border: 1px dashed rgba(168, 85, 247, 0.5); border-radius: 8px; cursor: pointer; text-align: center; background: rgba(255,255,255,0.02);">
+              <strong style="display:block; font-size: 13px; color: #e2e8f0;">1. Choose Passport Photo</strong>
+              <span id="dualPhotoFileName" style="font-size: 11.5px; color: #94a3b8;">Click to select JPG / PNG</span>
+              <input type="file" id="dualPhotoInput" accept="image/*" style="display:none;">
+            </label>
+            <label style="display:block; padding: 12px; border: 1px dashed rgba(16, 185, 129, 0.5); border-radius: 8px; cursor: pointer; text-align: center; background: rgba(255,255,255,0.02);">
+              <strong style="display:block; font-size: 13px; color: #e2e8f0;">2. Choose Signature Scan</strong>
+              <span id="dualSignFileName" style="font-size: 11.5px; color: #94a3b8;">Auto white paper cleanup enabled</span>
+              <input type="file" id="dualSignInput" accept="image/*" style="display:none;">
+            </label>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnBuildDualPack" class="btn-tool-primary" style="padding: 9px 18px;">Generate Ready Exam Pack</button>
+            <span id="dualPackStatus" style="font-size: 12.5px; color: var(--text-secondary);"></span>
+          </div>
+          <div id="dualPackResults" style="display:none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding-top: 6px;">
+            <div style="padding: 12px; border-radius: 8px; border: 1px solid rgba(168,85,247,0.35); background: rgba(15,23,42,0.5); text-align: center;">
+              <div id="dualPhotoMeta" style="font-size: 12px; font-weight: 700; color: #c084fc; margin-bottom: 8px;">Photo</div>
+              <button type="button" id="btnDownloadDualPhoto" class="btn-tool-secondary" style="width: 100%; justify-content: center;">Download Photo</button>
+            </div>
+            <div style="padding: 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.35); background: rgba(15,23,42,0.5); text-align: center;">
+              <div id="dualSignMeta" style="font-size: 12px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Signature</div>
+              <button type="button" id="btnDownloadDualSign" class="btn-tool-secondary" style="width: 100%; justify-content: center;">Download Signature</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <div id="resizerControls" style="display: none; margin-top: 1.5rem;">
         <!-- Preset Buttons -->
         <div class="calc-presets">
@@ -824,42 +879,7 @@ Confirm your downloaded JPG matches your commission circular's exact pixel heigh
           ctx.putImageData(imgData, 0, 0);
         }
 
-        // Optional SSC / WBP Name & Date-of-Photo (DOP) White Footer Strip
-        if (dopStrip && dopStrip.checked) {
-          const nm = (dopNameInput && dopNameInput.value ? dopNameInput.value.trim().toUpperCase() : '');
-          const dt = (dopDateInput && dopDateInput.value ? dopDateInput.value.trim() : '');
-          const lines = [];
-          if (nm) lines.push(nm);
-          if (dt) lines.push('DOP: ' + dt);
-          if (lines.length) {
-            const stripRatio = lines.length === 2 ? 0.24 : 0.16;
-            const stripH = Math.max(24, Math.round(h * stripRatio));
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, h - stripH, w, stripH);
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(0, h - stripH);
-            ctx.lineTo(w, h - stripH);
-            ctx.stroke();
-
-            ctx.fillStyle = '#000000';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const baseFontPx = Math.max(9, Math.min(20, Math.floor((stripH / lines.length) * 0.62)));
-            ctx.font = '700 ' + baseFontPx + 'px Arial, sans-serif';
-            const lineStep = stripH / lines.length;
-            lines.forEach((txt, idx) => {
-              let fpx = baseFontPx;
-              ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
-              while (ctx.measureText(txt).width > w - 8 && fpx > 7) {
-                fpx--;
-                ctx.font = '700 ' + fpx + 'px Arial, sans-serif';
-              }
-              ctx.fillText(txt, w / 2, h - stripH + lineStep * (idx + 0.5));
-            });
-          }
-        } else if (brightenBg && brightenBg.checked) {
+        if (brightenBg && brightenBg.checked) {
           const imgData = ctx.getImageData(0, 0, w, h);
           const d = imgData.data;
           for (let i = 0; i < d.length; i += 4) {
@@ -893,7 +913,6 @@ Confirm your downloaded JPG matches your commission circular's exact pixel heigh
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             const baseFontPx = Math.max(9, Math.min(20, Math.floor((stripH / lines.length) * 0.62)));
-            ctx.font = '700 ' + baseFontPx + 'px Arial, sans-serif';
             const lineStep = stripH / lines.length;
             lines.forEach((txt, idx) => {
               let fpx = baseFontPx;
@@ -1050,6 +1069,123 @@ Confirm your downloaded JPG matches your commission circular's exact pixel heigh
       document.getElementById('shareWhatsAppBtn').addEventListener('click', () => {
         const text = encodeURIComponent('Need to resize photos to exact 20-50KB or signatures to 10-20KB for WBPSC, WB Police, SSC, or Railway forms? Try this free in-browser tool: ' + window.location.href);
         window.open('https://api.whatsapp.com/send?text=' + text, '_blank');
+      });
+
+      // 1-Click Exam Form Dual Pack Controller
+      const DUAL_SPECS = {
+        wbpsc: { label: 'WBPSC', pw: 350, ph: 450, pkb: 45, sw: 200, sh: 100, skb: 18 },
+        ssc:   { label: 'SSC',   pw: 350, ph: 450, pkb: 45, sw: 140, sh: 60,  skb: 18 },
+        wbp:   { label: 'WBP',   pw: 138, ph: 177, pkb: 45, sw: 350, sh: 85,  skb: 18 },
+        rrb:   { label: 'RRB',   pw: 350, ph: 450, pkb: 65, sw: 140, sh: 60,  skb: 50 }
+      };
+      let dualPhotoImg = null, dualSignImg = null, dualPhotoBlob = null, dualSignBlob = null;
+      const dPhotoIn = document.getElementById('dualPhotoInput');
+      const dSignIn = document.getElementById('dualSignInput');
+      const dBuildBtn = document.getElementById('btnBuildDualPack');
+      const dStatus = document.getElementById('dualPackStatus');
+      const dResults = document.getElementById('dualPackResults');
+
+      function loadImgFromInput(file, labelEl, cb) {
+        if (!file) return;
+        if (labelEl) labelEl.textContent = file.name;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => cb(im);
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+
+      function renderToTargetKb(imgEl, w, h, maxKb, isSign, dopNm, dopDt) {
+        return new Promise((resolve) => {
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const x = c.getContext('2d');
+          x.fillStyle = '#ffffff';
+          x.fillRect(0, 0, w, h);
+          const scale = Math.min(w / imgEl.width, h / imgEl.height);
+          const dw = imgEl.width * scale, dh = imgEl.height * scale;
+          x.drawImage(imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+          if (isSign) {
+            const id = x.getImageData(0, 0, w, h), d = id.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (lum > 140) { d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; }
+              else { const f = lum / 140; d[i] = Math.round(d[i]*f*0.65); d[i+1] = Math.round(d[i+1]*f*0.65); d[i+2] = Math.round(d[i+2]*f*0.65); }
+            }
+            x.putImageData(id, 0, 0);
+          } else if (dopNm || dopDt) {
+            const lines = [];
+            if (dopNm) lines.push(dopNm);
+            if (dopDt) lines.push('DOP: ' + dopDt);
+            const stripH = Math.max(22, Math.round(h * (lines.length === 2 ? 0.24 : 0.16)));
+            x.fillStyle = '#ffffff'; x.fillRect(0, h - stripH, w, stripH);
+            x.fillStyle = '#000000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+            const stepY = stripH / lines.length;
+            lines.forEach((txt, idx) => {
+              let fpx = Math.max(9, Math.min(18, Math.floor(stepY * 0.62)));
+              x.font = '700 ' + fpx + 'px Arial, sans-serif';
+              while (x.measureText(txt).width > w - 8 && fpx > 7) { fpx--; x.font = '700 ' + fpx + 'px Arial, sans-serif'; }
+              x.fillText(txt, w / 2, h - stripH + stepY * (idx + 0.5));
+            });
+          }
+          let minQ = 0.08, maxQ = 0.96, best = null, it = 0;
+          function iter() {
+            const q = (minQ + maxQ) / 2;
+            c.toBlob((b) => {
+              it++;
+              if (b && b.size / 1024 <= maxKb) { best = b; minQ = q; } else { maxQ = q; }
+              if (it < 7 && (maxQ - minQ) > 0.03) iter();
+              else resolve(best || b);
+            }, 'image/jpeg', q);
+          }
+          iter();
+        });
+      }
+
+      if (dPhotoIn) dPhotoIn.addEventListener('change', (e) => loadImgFromInput(e.target.files[0], document.getElementById('dualPhotoFileName'), (im) => { dualPhotoImg = im; }));
+      if (dSignIn) dSignIn.addEventListener('change', (e) => loadImgFromInput(e.target.files[0], document.getElementById('dualSignFileName'), (im) => { dualSignImg = im; }));
+
+      if (dBuildBtn) {
+        dBuildBtn.addEventListener('click', async () => {
+          const examKey = document.getElementById('dualExamSelect')?.value || 'wbpsc';
+          const spec = DUAL_SPECS[examKey] || DUAL_SPECS.wbpsc;
+          if (!dualPhotoImg || !dualSignImg) {
+            if (dStatus) dStatus.textContent = 'Please select both Passport Photo and Signature files first.';
+            return;
+          }
+          if (dStatus) dStatus.textContent = 'Generating compressed exam-ready pack...';
+          const nm = (document.getElementById('dualDopName')?.value || '').trim().toUpperCase();
+          const dt = (document.getElementById('dualDopDate')?.value || '').trim();
+          const [pb, sb] = await Promise.all([
+            renderToTargetKb(dualPhotoImg, spec.pw, spec.ph, spec.pkb, false, nm, dt),
+            renderToTargetKb(dualSignImg, spec.sw, spec.sh, spec.skb, true, '', '')
+          ]);
+          dualPhotoBlob = pb; dualSignBlob = sb;
+          const pKb = pb ? (pb.size / 1024).toFixed(1) : '?';
+          const sKb = sb ? (sb.size / 1024).toFixed(1) : '?';
+          document.getElementById('dualPhotoMeta').textContent = `${spec.label} Photo: ${spec.pw}×${spec.ph}px • ${pKb} KB (≤${spec.pkb}KB)`;
+          document.getElementById('dualSignMeta').textContent = `${spec.label} Sign: ${spec.sw}×${spec.sh}px • ${sKb} KB (≤${spec.skb}KB)`;
+          if (dResults) dResults.style.display = 'grid';
+          if (dStatus) dStatus.textContent = 'Exam pack ready to download!';
+        });
+      }
+
+      function dlBlob(blob, filename) {
+        if (!blob) return;
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = filename; a.href = u; a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
+      }
+      document.getElementById('btnDownloadDualPhoto')?.addEventListener('click', () => {
+        const k = document.getElementById('dualExamSelect')?.value || 'exam';
+        dlBlob(dualPhotoBlob, `xestus_${k}_photo.jpg`);
+      });
+      document.getElementById('btnDownloadDualSign')?.addEventListener('click', () => {
+        const k = document.getElementById('dualExamSelect')?.value || 'exam';
+        dlBlob(dualSignBlob, `xestus_${k}_signature.jpg`);
       });
     })();
   </script>

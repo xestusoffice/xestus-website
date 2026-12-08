@@ -1,0 +1,29 @@
+{
+  "latestVersion": "5.7.0",
+  "releases": [
+    {
+      "version": "5.7.0",
+      "date": "2026-12-09",
+      "tag": "UPGRADED",
+      "title": "World-Class Citizen Suite: Instant Ctrl+K Answers, Dual Exam Pack & Scheme Checklists",
+      "summary": "Added instant GST/EMI/WB Land conversions inside Spotlight (Ctrl+K), 1-Click Photo + Signature Dual Exam Pack, interactive checklists + printable summaries across major schemes, and Reading Progress + Font controls.",
+      "url": "/tools/image/image-resizer/"
+    },
+    {
+      "version": "5.6.0",
+      "date": "2026-12-08",
+      "tag": "ADDED",
+      "title": "Real-Time Visitor KPI, Full EN/BN/HI Hero & Live Follower Counter",
+      "summary": "Enabled Cloudflare D1 live visitor & follower tracking across Homepage and About, unified both Follow XESTUS buttons, and completed full Bengali & Hindi Hero translations.",
+      "url": "/about.html#live-usage"
+    },
+    {
+      "version": "5.5.0",
+      "date": "2026-12-08",
+      "tag": "FIXED",
+      "title": "Digital OMR Practice Sheet, DOP Photo Strip & Tool Reliability Fixes",
+      "summary": "Launched Digital OMR Practice Sheet with exam timer, added SSC/WBP Date-on-Photo stamp in Image Resizer, fixed GST/Timestamp/Invoice JS edge cases, and added canonical redirects for legacy URLs.",
+      "url": "/tools/student/omr-practice/"
+    }
+  ]
+}

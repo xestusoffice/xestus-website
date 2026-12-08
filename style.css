@@ -20500,3 +20500,15 @@ body.modal-open .xestus-floating-assistant {
         padding: 16px;
     }
 }
+
+/* Native 0-KB Cross-Page Smooth View Transitions (Progressive Enhancement) */
+@view-transition {
+    navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

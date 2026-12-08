@@ -637,6 +637,122 @@
         .catch(() => {});
     }
 
+    // 6. Release Updates Feed ("What's New") & Safe Opt-in Follower Alert
+    function initReleaseUpdatesEngine() {
+        const SEEN_KEY = "xestus_seen_release_ver";
+        const NOTIFIED_KEY = "xestus_notified_release_ver";
+        const depth = Math.max(0, (window.location.pathname || "/").replace(/\/$/, "").split("/").filter(Boolean).length - (window.location.pathname.endsWith(".html") ? 1 : 0));
+        const feedUrl = (depth > 0 ? "../".repeat(depth) : "") + "data/updates-feed.json";
+
+        function isFollower() {
+            try {
+                if (localStorage.getItem("xestus_following") === "true") return true;
+                const raw = localStorage.getItem("xestus_following_subscriber");
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    return !!(p && (p.following || p.email));
+                }
+            } catch (_) {}
+            return false;
+        }
+
+        function escHtml(s) {
+            return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function openUpdatesModal(releases, latestVer) {
+            try { localStorage.setItem(SEEN_KEY, latestVer); } catch (_) {}
+            const dot = document.getElementById("xestusWhatsNewDot");
+            if (dot) dot.style.display = "none";
+
+            let modal = document.getElementById("xestusReleaseModal");
+            if (!modal) {
+                modal = document.createElement("div");
+                modal.id = "xestusReleaseModal";
+                modal.setAttribute("role", "dialog");
+                modal.setAttribute("aria-modal", "true");
+                modal.setAttribute("aria-label", "XESTUS What's New");
+                modal.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.78);backdrop-filter:blur(6px);";
+                modal.innerHTML = [
+                    '<div style="width:100%;max-width:560px;max-height:82vh;overflow-y:auto;background:var(--bg-card,#0f172a);color:var(--text-primary,#f8fafc);border:1px solid rgba(56,189,248,0.3);border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">',
+                    '  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">',
+                    '    <div>',
+                    '      <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#34d399;text-transform:uppercase;">Live Changelog &amp; Release Feed</div>',
+                    '      <h3 style="margin:4px 0 0;font-size:1.2rem;">What&apos;s New on XESTUS</h3>',
+                    '    </div>',
+                    '    <button type="button" id="xestusCloseReleaseModal" aria-label="Close Updates" style="border:1px solid rgba(148,163,184,0.3);background:transparent;color:inherit;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer;line-height:1;">&times;</button>',
+                    '  </div>',
+                    '  <div id="xestusReleaseList" style="display:flex;flex-direction:column;gap:12px;"></div>',
+                    '</div>'
+                ].join("");
+                document.body.appendChild(modal);
+                modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+                document.getElementById("xestusCloseReleaseModal")?.addEventListener("click", () => { modal.style.display = "none"; });
+            }
+
+            const list = document.getElementById("xestusReleaseList");
+            if (list) {
+                list.innerHTML = releases.map((rel) => {
+                    const tagColor = rel.tag === "ADDED" ? "#10b981" : (rel.tag === "FIXED" ? "#f59e0b" : "#38bdf8");
+                    return [
+                        '<div style="padding:14px;border-radius:12px;border:1px solid rgba(148,163,184,0.2);background:rgba(255,255,255,0.03);">',
+                        '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">',
+                        '    <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.12);color:' + tagColor + ';border:1px solid ' + tagColor + ';">' + escHtml(rel.tag || "UPDATE") + ' v' + escHtml(rel.version) + '</span>',
+                        '    <span style="font-size:11.5px;color:var(--text-muted,#94a3b8);">' + escHtml(rel.date) + '</span>',
+                        '  </div>',
+                        '  <div style="font-weight:700;font-size:14.5px;margin-bottom:4px;">' + escHtml(rel.title) + '</div>',
+                        '  <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text-secondary,#cbd5e1);">' + escHtml(rel.summary) + '</p>',
+                        (rel.url ? '<a href="' + escHtml(rel.url) + '" style="font-size:12.5px;font-weight:700;color:var(--cyan-bright,#38bdf8);text-decoration:none;">Open Feature &rarr;</a>' : ''),
+                        '</div>'
+                    ].join("");
+                }).join("");
+            }
+            modal.style.display = "flex";
+        }
+
+        fetch(feedUrl, { cache: "no-cache" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((feed) => {
+                if (!feed || !Array.isArray(feed.releases) || !feed.releases.length) return;
+                const latest = feed.releases[0];
+                const latestVer = String(feed.latestVersion || latest.version || "");
+                const seenVer = (() => { try { return localStorage.getItem(SEEN_KEY) || ""; } catch (_) { return ""; } })();
+                const hasUnseen = latestVer && seenVer !== latestVer;
+
+                const followBox = document.querySelector(".follow-action-box");
+                if (followBox && !document.getElementById("xestusWhatsNewBtn")) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.id = "xestusWhatsNewBtn";
+                    btn.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08);color:var(--cyan-bright,#38bdf8);font-size:12px;font-weight:700;cursor:pointer;";
+                    btn.innerHTML = '<span>&#128276; What&apos;s New (v' + escHtml(latestVer) + ')</span><span id="xestusWhatsNewDot" style="display:' + (hasUnseen ? "inline-block" : "none") + ';width:7px;height:7px;border-radius:50%;background:#10b981;"></span>';
+                    btn.addEventListener("click", () => openUpdatesModal(feed.releases, latestVer));
+                    followBox.appendChild(btn);
+                }
+
+                // Opt-in notification ONLY if already following AND Notification permission already granted
+                if (hasUnseen && isFollower() && typeof Notification !== "undefined" && Notification.permission === "granted") {
+                    try {
+                        if (localStorage.getItem(NOTIFIED_KEY) !== latestVer) {
+                            localStorage.setItem(NOTIFIED_KEY, latestVer);
+                            const title = "XESTUS Update (v" + latestVer + "): " + latest.title;
+                            const opts = { body: latest.summary, icon: "/assets/images/xestus-logo.png", data: { url: latest.url || "/" } };
+                            if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+                                navigator.serviceWorker.ready.then((reg) => {
+                                    if (reg && typeof reg.showNotification === "function") {
+                                        reg.showNotification(title, opts).catch(() => {});
+                                    }
+                                }).catch(() => {});
+                            } else {
+                                new Notification(title, opts);
+                            }
+                        }
+                    } catch (_) {}
+                }
+            })
+            .catch(() => {});
+    }
+
     // Run on DOM ready
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
@@ -645,6 +761,7 @@
             initPwaEngine();
             initFaqAccordions();
             initLiveStatsTelemetry();
+            initReleaseUpdatesEngine();
         });
     } else {
         applyStoredTheme();
@@ -652,19 +769,20 @@
         initPwaEngine();
         initFaqAccordions();
         initLiveStatsTelemetry();
+        initReleaseUpdatesEngine();
     }
 
     // Auto-load Spotlight Command Search Engine & Citizen Voice Reader
     try {
         if (!window.XestusSpotlight && !document.querySelector('script[src*="spotlight-search"]')) {
             const spotlightScript = document.createElement('script');
-            spotlightScript.src = (window.location.origin || '') + '/js/spotlight-search.min.js?v=4.1.0';
+            spotlightScript.src = (window.location.origin || '') + '/js/spotlight-search.min.js?v=5.7.0';
             spotlightScript.defer = true;
             document.head.appendChild(spotlightScript);
         }
         if (/\/(digital-seva|blog)\/[^/]+/.test(window.location.pathname || '') && !document.querySelector('script[src*="voice-reader"]')) {
             const vrScript = document.createElement('script');
-            vrScript.src = (window.location.origin || '') + '/js/voice-reader.min.js?v=4.9.0';
+            vrScript.src = (window.location.origin || '') + '/js/voice-reader.min.js?v=5.7.0';
             vrScript.defer = true;
             document.head.appendChild(vrScript);
         }
