@@ -248,17 +248,17 @@
 
             <ul class="nav-links" id="primaryNav">
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
@@ -337,7 +337,7 @@
                 <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(0, 191, 255, 0.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; color: #00bfff;">
                     <i data-lucide="upload-cloud" style="width: 26px; height: 26px;"></i>
                 </div>
-                <h3 style="font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 6px;">
+                <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary, #f8fafc); margin-bottom: 6px;">
                     Click or Drag &amp; Drop PDF Files Here
                 </h3>
                 <p style="font-size: 13.5px; color: var(--text-secondary, #94a3b8); margin-bottom: 14px;">
@@ -351,7 +351,7 @@
             <!-- Loaded Files List -->
             <div id="fileListContainer" style="display: none; margin-top: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <h3 style="font-size: 16px; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+                    <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary, #f8fafc); display: flex; align-items: center; gap: 8px;">
                         <i data-lucide="files" style="width: 16px; height: 16px; color: #00ff88;"></i>
                         <span>Selected PDF Documents (<span id="fileCountBadge">0</span>)</span>
                     </h3>
@@ -391,7 +391,7 @@
                         <i data-lucide="file-archive" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <div style="font-weight: 700; color: #ffffff; font-size: 14px;">Need to compress the merged PDF under 200 KB?</div>
+                        <div style="font-weight: 700; color: var(--text-primary, #f8fafc); font-size: 14px;">Need to compress the merged PDF under 200 KB?</div>
                         <div style="font-size: 12.5px; color: #94a3b8;">Government exam portals (WBPSC, WBP, SSC) require PDFs &le; 200 KB.</div>
                     </div>
                 </div>
@@ -638,7 +638,7 @@ Before exporting final merged documents for scholarship portals, bank KYC, or un
                                 ${index + 1}
                             </div>
                             <div style="min-width:0;">
-                                <div style="font-weight:600;font-size:13.5px;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${file.name}</div>
+                                <div style="font-weight:600;font-size:13.5px;color: var(--text-primary, #f8fafc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${file.name}</div>
                                 <div style="font-size:12px;color:#94a3b8;">${formatBytes(file.size)}</div>
                             </div>
                         </div>

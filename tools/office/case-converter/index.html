@@ -28,38 +28,6 @@
         gtag('config', 'G-EF3ZRR55YY');
     </script>
 
-    <!-- Google AdSense - Official Publisher Code -->
-    <!-- Google AdSense - Progressive Non-Blocking Loader -->
-    <script>
-        (function() {
-            var adsLoaded = false;
-            function loadAdSense() {
-                if (adsLoaded) return;
-                adsLoaded = true;
-                try {
-                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
-                    if (!stored || !stored.advertising) {
-                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
-                    }
-                } catch(e) {}
-                var s = document.createElement('script');
-                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
-                s.async = true;
-                s.crossOrigin = 'anonymous';
-                document.head.appendChild(s);
-            }
-            window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
-                loadAdSense();
-            } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-                });
-                setTimeout(loadAdSense, 3500);
-            }
-        })();
-    </script>
-
     
     
     
@@ -69,7 +37,6 @@
 
     <!-- SEO Metadata -->
     <title>Text Case Converter — UPPERCASE, lowercase, Title Case, camelCase | XESTUS</title>
-    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="description" content="Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case, and CONSTANT_CASE instantly.">
     <meta name="keywords" content="case converter, text uppercase lowercase, title case converter, camelcase converter, snake case">
     <meta name="robots" content="noindex, follow">
@@ -181,18 +148,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
                 <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>

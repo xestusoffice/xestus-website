@@ -77,40 +77,8 @@
         gtag('config', 'G-EF3ZRR55YY');
     </script>
 
-    <!-- Google AdSense - Progressive Non-Blocking Loader -->
-    <script>
-        (function() {
-            var adsLoaded = false;
-            function loadAdSense() {
-                if (adsLoaded) return;
-                adsLoaded = true;
-                try {
-                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
-                    if (!stored || !stored.advertising) {
-                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
-                    }
-                } catch(e) {}
-                var s = document.createElement('script');
-                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
-                s.async = true;
-                s.crossOrigin = 'anonymous';
-                document.head.appendChild(s);
-            }
-            window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
-                loadAdSense();
-            } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-                });
-                setTimeout(loadAdSense, 3500);
-            }
-        })();
-    </script>
-
     <!-- Primary Metadata -->
     <title>404 — Lost in Space | XESTUS</title>
-    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <link rel="canonical" href="https://xestus.in/404.html">
     <meta name="description" content="Houston, we have a 404! Looks like our space-probe tripped over a severed data tether. Return to mission control or explore 35+ free digital tools.">
     <meta name="robots" content="noindex, follow">

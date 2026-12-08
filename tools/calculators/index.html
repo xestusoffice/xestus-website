@@ -18,45 +18,12 @@
     <!-- Google Consent Mode v2 & Cookie Consent Controller -->
     <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
 
-    <!-- Google AdSense - Official Publisher Code -->
-    <!-- Google AdSense - Progressive Non-Blocking Loader -->
-    <script>
-        (function() {
-            var adsLoaded = false;
-            function loadAdSense() {
-                if (adsLoaded) return;
-                adsLoaded = true;
-                try {
-                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
-                    if (!stored || !stored.advertising) {
-                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
-                    }
-                } catch(e) {}
-                var s = document.createElement('script');
-                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
-                s.async = true;
-                s.crossOrigin = 'anonymous';
-                document.head.appendChild(s);
-            }
-            window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
-                loadAdSense();
-            } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-                });
-                setTimeout(loadAdSense, 3500);
-            }
-        })();
-    </script>
-
     
     
     
     
     <meta name="robots" content="noindex, follow">
     <title>Free Online Calculators & Financial Tools | GST, EMI, Percentage | XESTUS</title>
-    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="description" content="Free online calculators for GST calculation, loan EMI calculation, percentage math, discounts, exact age, date duration, and unit conversions. 100% private in-browser.">
     <link rel="canonical" href="https://xestus.in/tools/calculators/">
     <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
@@ -105,18 +72,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
                 <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>

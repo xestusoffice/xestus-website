@@ -14652,7 +14652,7 @@ h1, h2, h3, h4, h5, h6,
 .connection-box h2,
 .founder-quote-box strong,
 .seva-task-title {
-    color: #ffffff !important;
+    color: var(--text-primary, #ffffff) !important;
     font-weight: 700 !important;
 }
 
@@ -14673,7 +14673,7 @@ p,
 .capability-item,
 .product-specs-box span,
 .seva-task-desc {
-    color: #cbd5e1 !important;
+    color: var(--text-secondary, #cbd5e1) !important;
     line-height: 1.7;
 }
 

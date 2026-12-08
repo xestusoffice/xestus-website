@@ -18,45 +18,12 @@
     <!-- Google Consent Mode v2 & Cookie Consent Controller -->
     <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
 
-    <!-- Google AdSense - Official Publisher Code -->
-    <!-- Google AdSense - Progressive Non-Blocking Loader -->
-    <script>
-        (function() {
-            var adsLoaded = false;
-            function loadAdSense() {
-                if (adsLoaded) return;
-                adsLoaded = true;
-                try {
-                    var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
-                    if (!stored || !stored.advertising) {
-                        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
-                    }
-                } catch(e) {}
-                var s = document.createElement('script');
-                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
-                s.async = true;
-                s.crossOrigin = 'anonymous';
-                document.head.appendChild(s);
-            }
-            window.XESTUS_LOAD_ADSENSE = loadAdSense;
-            if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
-                loadAdSense();
-            } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
-                    window.addEventListener(ev, loadAdSense, { once: true, passive: true });
-                });
-                setTimeout(loadAdSense, 3500);
-            }
-        })();
-    </script>
-
     
     
     
     
     <meta name="robots" content="noindex, follow">
     <title>Free Online Office & Text Tools | Word Counter, QR Code, Invoices | XESTUS</title>
-    <meta name="google-adsense-account" content="ca-pub-1489572262543869">
     <meta name="description" content="Free online office and text utilities for business, content creators, and shopkeepers. Word counter, character counter, text case converter, QR code generator, and invoice maker.">
     <link rel="canonical" href="https://xestus.in/tools/office/">
     <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
@@ -97,18 +64,18 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
-                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
-                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Innovation</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Services</a></li>
-                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Projects</a></li>
-                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Innovation Lab</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
                 <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
@@ -300,8 +267,8 @@
     
     <!-- Domain Engineering Standards Card -->
     <section class="container" style="max-width: 1200px; margin: 40px auto 20px; padding: 0 20px;">
-        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 32px;">
-            <h2 style="color: #fff; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+        <div style="background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 32px;">
+            <h2 style="color: var(--text-primary, #f8fafc); font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
                 <span style="color: var(--cyan-bright, #38bdf8);">🛡️</span> Office Data Specifications & Unicode Text Processing
             </h2>
             <p style="color: var(--text-secondary, #94a3b8); font-size: 14.5px; line-height: 1.8; margin: 0;">
