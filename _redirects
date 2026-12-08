@@ -1,0 +1,9 @@
+# Cloudflare Pages 301 Redirects for legacy Search Console 404 paths
+/imlresizer/about.html /about.html 301
+/imlresizer/contact.html /contact.html 301
+/imlresizer/terms.html /terms.html 301
+/imlresizer/privacy-policy.html /privacy-policy.html 301
+/imlresizer/convert-to-pdf.html /tools/pdf/image-to-pdf/ 301
+/imlresizer/image-compressor.html /tools/image/image-compressor/ 301
+/imlresizer/* /tools/image/image-resizer/ 301
+/imlresizer /tools/image/image-resizer/ 301
