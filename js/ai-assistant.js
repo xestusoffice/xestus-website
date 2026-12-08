@@ -278,22 +278,37 @@
         // ---------------------------------------------------------------------
         // A. Follow Button Handler (Directly Above AI Launcher)
         // ---------------------------------------------------------------------
+        function isFollowingState() {
+            if (localStorage.getItem(STORAGE_KEY_FOLLOW) === "true") return true;
+            try {
+                const raw = localStorage.getItem("xestus_following_subscriber");
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    return !!(p && (p.following || p.email));
+                }
+            } catch (_) {}
+            return false;
+        }
+
         function updateFollowBtnState() {
             if (!followBtn) return;
-            const isFollowing = localStorage.getItem(STORAGE_KEY_FOLLOW) === "true";
+            const isFollowing = isFollowingState();
+            const fNum = (typeof window.__xestusFollowersCount === "number" && window.__xestusFollowersCount >= 0)
+                ? " (" + Number(window.__xestusFollowersCount).toLocaleString("en-IN") + ")"
+                : "";
             if (isFollowing) {
                 followBtn.classList.add("following");
                 followBtn.setAttribute("aria-pressed", "true");
                 followBtn.innerHTML = `
                     <i data-lucide="check" class="follow-icon"></i>
-                    <span>Following ✓</span>
+                    <span>Following ✓${fNum}</span>
                 `;
             } else {
                 followBtn.classList.remove("following");
                 followBtn.setAttribute("aria-pressed", "false");
                 followBtn.innerHTML = `
                     <i data-lucide="user-plus" class="follow-icon"></i>
-                    <span>Follow XESTUS</span>
+                    <span>Follow XESTUS${fNum}</span>
                 `;
             }
             if (window.lucide && typeof window.lucide.createIcons === "function") {
@@ -301,13 +316,23 @@
             }
         }
 
+        window.addEventListener("xestus:follow-changed", updateFollowBtnState);
+        window.addEventListener("xestus:stats-updated", updateFollowBtnState);
+
         if (followBtn) {
             updateFollowBtnState();
             followBtn.addEventListener("click", (e) => {
                 e.preventDefault();
-                const isCurrentlyFollowing = localStorage.getItem(STORAGE_KEY_FOLLOW) === "true";
+                const isCurrentlyFollowing = isFollowingState();
                 if (!isCurrentlyFollowing) {
                     localStorage.setItem(STORAGE_KEY_FOLLOW, "true");
+                    try {
+                        localStorage.setItem("xestus_following_subscriber", JSON.stringify({ following: true, followedAt: new Date().toISOString() }));
+                    } catch (_) {}
+                    if (typeof window.xestusSendFollowAction === "function") {
+                        window.xestusSendFollowAction("follow");
+                    }
+                    window.dispatchEvent(new CustomEvent("xestus:follow-changed", { detail: { following: true } }));
                     updateFollowBtnState();
                     // Open Community Modal Dialog
                     if (communityModal) {

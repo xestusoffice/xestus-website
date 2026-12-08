@@ -6,15 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google; connect-src 'self' https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://pagead2.googlesyndication.com https://unpkg.com https://cdn.jsdelivr.net;">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google; connect-src 'self' https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://pagead2.googlesyndication.com https://unpkg.com https://cdn.jsdelivr.net;">
 
     <!-- Immediate Theme Initialization -->
     <script>
-        (function() {
+        (function () {
             try {
                 var t = localStorage.getItem('xestus_theme') || 'night';
                 document.documentElement.setAttribute('data-theme', t);
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -22,7 +23,7 @@
     <script defer src="js/cookie-consent.min.js?v=4.1.0"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
+        function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', 'G-EF3ZRR55YY');
     </script>
@@ -31,7 +32,7 @@
     <!-- Google AdSense - Official Publisher Code -->
     <!-- Google AdSense - Progressive Non-Blocking Loader -->
     <script>
-        (function() {
+        (function () {
             var adsLoaded = false;
             function loadAdSense() {
                 if (adsLoaded) return;
@@ -41,7 +42,7 @@
                     if (!stored || !stored.advertising) {
                         (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
                     }
-                } catch(e) {}
+                } catch (e) { }
                 var s = document.createElement('script');
                 s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
                 s.async = true;
@@ -52,7 +53,7 @@
             if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
                 loadAdSense();
             } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) {
                     window.addEventListener(ev, loadAdSense, { once: true, passive: true });
                 });
                 setTimeout(loadAdSense, 3500);
@@ -60,17 +61,18 @@
         })();
     </script>
 
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
 
     <!-- Primary Metadata -->
     <title>About XESTUS | Intelligence Beyond Limits — Company, Mission &amp; Leadership</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Discover XESTUS: our engineering mission, autonomous AI architectures, edge infrastructure, and leadership by founder Sudip Khatua. Where high-caliber engineering meets human utility.">
+    <meta name="description"
+        content="Discover XESTUS: our engineering mission, autonomous AI architectures, edge infrastructure, and leadership by founder Sudip Khatua. Where high-caliber engineering meets human utility.">
     <meta name="author" content="Sudip Khatua, XESTUS">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://xestus.in/about.html">
@@ -80,7 +82,8 @@
     <meta property="og:site_name" content="XESTUS">
     <meta property="og:url" content="https://xestus.in/about.html">
     <meta property="og:title" content="About XESTUS | Intelligence Beyond Limits">
-    <meta property="og:description" content="Engineering autonomous AI systems, edge platforms, and privacy-first browser utilities for modern enterprises.">
+    <meta property="og:description"
+        content="Engineering autonomous AI systems, edge platforms, and privacy-first browser utilities for modern enterprises.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Favicon -->
@@ -90,7 +93,8 @@
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.min.css?v=4.9.0">
 
     <!-- Schema.org Organization -->
@@ -132,7 +136,8 @@
 
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a>
+                </li>
                 <li class="desktop-nav-item"><a href="tools/" class="nav-link">Free Tools</a></li>
                 <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
@@ -140,7 +145,8 @@
                 <li class="desktop-nav-item"><a href="contact.html" class="nav-link ">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a>
+                </li>
                 <li class="mobile-nav-item"><a href="tools/" class="nav-link">Free Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
@@ -158,7 +164,8 @@
 
                 <!-- Mobile Drawer CTA Button -->
                 <li class="mobile-nav-item" style="margin-top: 10px;">
-                    <a href="contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                    <a href="contact.html" class="btn-primary mobile-drawer-cta"
+                        style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
                         <span>Contact Us</span>
                     </a>
                 </li>
@@ -166,29 +173,35 @@
 
             <div class="nav-actions">
                 <!-- Theme Switcher Dropdown -->
-                
-        <!-- Desktop PWA Install & Bookmark Action Strip -->
-        <div class="desktop-app-strip" aria-label="Web App and Bookmark Options">
-            <button type="button" class="desktop-app-btn btn-install-pwa" id="desktopPwaBtn" aria-label="Install XESTUS Web App" title="Install XESTUS Web App">
-                <i data-lucide="download" aria-hidden="true"></i>
-                <span data-i18n="pwa.install_app">Install Web App</span>
-            </button>
-            <button type="button" class="desktop-app-btn btn-bookmark-site" id="desktopBookmarkBtn" aria-label="Bookmark XESTUS Website" title="Bookmark XESTUS Website">
-                <i data-lucide="bookmark" aria-hidden="true"></i>
-                <span data-i18n="pwa.bookmark_site">Bookmark Site</span>
-            </button>
-        </div>
 
-        <div class="theme-switcher" id="themeSwitcher">
-                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                <!-- Desktop PWA Install & Bookmark Action Strip -->
+                <div class="desktop-app-strip" aria-label="Web App and Bookmark Options">
+                    <button type="button" class="desktop-app-btn btn-install-pwa" id="desktopPwaBtn"
+                        aria-label="Install XESTUS Web App" title="Install XESTUS Web App">
+                        <i data-lucide="download" aria-hidden="true"></i>
+                        <span data-i18n="pwa.install_app">Install Web App</span>
+                    </button>
+                    <button type="button" class="desktop-app-btn btn-bookmark-site" id="desktopBookmarkBtn"
+                        aria-label="Bookmark XESTUS Website" title="Bookmark XESTUS Website">
+                        <i data-lucide="bookmark" aria-hidden="true"></i>
+                        <span data-i18n="pwa.bookmark_site">Bookmark Site</span>
+                    </button>
+                </div>
+
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select Theme Mode">
                         <i data-lucide="moon" class="theme-active-icon"></i>
                         <span class="theme-current-label">Night</span>
                         <i data-lucide="chevron-down" class="theme-chevron"></i>
                     </button>
                     <div class="theme-dropdown" id="themeDropdown" role="menu">
-                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
-                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
-                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i
+                                data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i
+                                data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i
+                                data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
 
@@ -196,7 +209,8 @@
                     <span>Contact Us</span>
                 </a>
 
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                    aria-controls="primaryNav">
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
@@ -215,13 +229,16 @@
 
         <header class="policy-header">
             <div class="policy-badge-row">
-                <span class="badge badge-accent"><i data-lucide="info" style="width:14px;height:14px;"></i> ABOUT THE PUBLISHER</span>
+                <span class="badge badge-accent"><i data-lucide="info" style="width:14px;height:14px;"></i> ABOUT THE
+                    PUBLISHER</span>
                 <span class="digital-tag">CITIZEN UTILITIES &amp; GUIDES</span>
                 <span class="tool-privacy-badge">100% FREE &amp; CLIENT-SIDE</span>
             </div>
             <h1 class="policy-title">About XESTUS (xestus.in)</h1>
             <p class="hero-description" style="font-size: 16px; margin: 0 0 16px 0;">
-                XESTUS is an independent Indian informational portal and browser-utility platform helping citizens, students, and job applicants navigate public schemes accurately while processing photos, PDFs, calculations, and code directly on their own devices.
+                XESTUS is an independent Indian informational portal and browser-utility platform helping citizens,
+                students, and job applicants navigate public schemes accurately while processing photos, PDFs,
+                calculations, and code directly on their own devices.
             </p>
         </header>
 
@@ -229,36 +246,57 @@
             <div class="policy-section">
                 <h2><i data-lucide="compass"></i> 1. Why XESTUS Exists &amp; Who We Serve</h2>
                 <p>
-                    Across West Bengal and India, millions of citizens rely on online portals for land records, student scholarships, farmer registries, ration cards, and competitive exam registrations. Yet everyday applicants frequently run into two major hurdles: confusing or misleading unofficial blogs packed with clickbait links, and unsafe online file tools that demand uploading personal photos, signatures, and mark sheets onto remote third-party servers.
+                    Across West Bengal and India, millions of citizens rely on online portals for land records, student
+                    scholarships, farmer registries, ration cards, and competitive exam registrations. Yet everyday
+                    applicants frequently run into two major hurdles: confusing or misleading unofficial blogs packed
+                    with clickbait links, and unsafe online file tools that demand uploading personal photos,
+                    signatures, and mark sheets onto remote third-party servers.
                 </p>
                 <p>
-                    <strong>XESTUS</strong> was created in West Bengal to solve both problems under one transparent roof. Rather than charging fees, demanding user sign-ups, or storing personal uploads, XESTUS combines plain-language step-by-step citizen guides with fast, free HTML5 and JavaScript utilities that execute entirely inside your local browser memory.
+                    <strong>XESTUS</strong> was created in West Bengal to solve both problems under one transparent
+                    roof. Rather than charging fees, demanding user sign-ups, or storing personal uploads, XESTUS
+                    combines plain-language step-by-step citizen guides with fast, free HTML5 and JavaScript utilities
+                    that execute entirely inside your local browser memory.
                 </p>
                 <div class="policy-highlight-box">
                     <p>
-                        <strong>Strict Non-Government Transparency Notice:</strong> XESTUS is an independent educational and utility publisher—NOT a government office, Cyber Cafe franchise, or official portal. We never issue certificates, never accept official government application fees, and never collect Aadhaar numbers, OTPs, or banking passwords. Every public scheme guide cites its primary statutory <code>.gov.in</code> or <code>.nic.in</code> source portal so citizens can verify details independently.
+                        <strong>Strict Non-Government Transparency Notice:</strong> XESTUS is an independent educational
+                        and utility publisher—NOT a government office, Cyber Cafe franchise, or official portal. We
+                        never issue certificates, never accept official government application fees, and never collect
+                        Aadhaar numbers, OTPs, or banking passwords. Every public scheme guide cites its primary
+                        statutory <code>.gov.in</code> or <code>.nic.in</code> source portal so citizens can verify
+                        details independently.
                     </p>
                 </div>
             </div>
 
             <div class="policy-section">
                 <h2><i data-lucide="user-check"></i> 2. Publisher &amp; Founder Profile</h2>
-                <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 16px; background: rgba(0, 191, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px;">
-                    <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #00bfff, #0077cc); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #05070c; flex-shrink: 0;">
+                <div
+                    style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 16px; background: rgba(0, 191, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px;">
+                    <div
+                        style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #00bfff, #0077cc); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #05070c; flex-shrink: 0;">
                         SK
                     </div>
                     <div style="flex: 1; min-width: 240px;">
                         <h3 style="font-size: 18px; color: var(--text-primary); margin: 0 0 4px 0;">Sudip Khatua</h3>
-                        <p style="font-size: 13px; color: var(--cyan-bright); margin: 0 0 8px 0; font-weight: 600;">Founder, Publisher &amp; Full-Stack Web Developer (West Bengal, India)</p>
+                        <p style="font-size: 13px; color: var(--cyan-bright); margin: 0 0 8px 0; font-weight: 600;">
+                            Founder, Publisher &amp; Full-Stack Web Developer (West Bengal, India)</p>
                         <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin: 0;">
-                            Sudip designs, writes, and maintains the client-side browser utilities, online multi-language code compiler, and West Bengal civic literacy documentation at XESTUS, focusing on lightweight mobile performance for rural and urban users alike.
+                            Sudip designs, writes, and maintains the client-side browser utilities, online
+                            multi-language code compiler, and West Bengal civic literacy documentation at XESTUS,
+                            focusing on lightweight mobile performance for rural and urban users alike.
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px;">
-                        <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 8px 16px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;">
+                        <a href="https://www.linkedin.com/in/sudip-khatua-16bb07354" target="_blank"
+                            rel="noopener noreferrer" class="btn-secondary"
+                            style="padding: 8px 16px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;">
                             <span>LinkedIn</span>
                         </a>
-                        <a href="https://github.com/xestusoffice" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 8px 16px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;">
+                        <a href="https://github.com/xestusoffice" target="_blank" rel="noopener noreferrer"
+                            class="btn-secondary"
+                            style="padding: 8px 16px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;">
                             <span>GitHub</span>
                         </a>
                     </div>
@@ -269,16 +307,29 @@
                 <h2><i data-lucide="layers"></i> 3. Core Pillars of XESTUS</h2>
                 <ul>
                     <li>
-                        <strong>Step-by-Step Citizen Digital Seva Guides:</strong> Clear eligibility criteria, required document checklists, helpline directories, and error-resolution walk-throughs for West Bengal Farmer ID, Krishak Bandhu, Lakshmir Bhandar, BanglarBhumi land records, Swami Vivekananda Scholarship (SVMCM), and state/central recruitment exams.
+                        <strong>Step-by-Step Citizen Digital Seva Guides:</strong> Clear eligibility criteria, required
+                        document checklists, helpline directories, and error-resolution walk-throughs for West Bengal
+                        Farmer ID, Krishak Bandhu, Lakshmir Bhandar, BanglarBhumi land records, Swami Vivekananda
+                        Scholarship (SVMCM), and state/central recruitment exams.
                     </li>
                     <li>
-                        <strong>Zero-Upload In-Browser Document &amp; Image Utilities:</strong> Practical everyday tools tailored specifically for Indian online forms—including our Govt Exam Photo &amp; Signature Resizer (20KB–50KB presets), PDF Compressor, PDF Merger, Image-to-PDF Converter, Smart Resume/Bio-Data Maker, and Invoice Generator. Because processing uses local Canvas and WebAssembly APIs, sensitive IDs never touch an external server.
+                        <strong>Zero-Upload In-Browser Document &amp; Image Utilities:</strong> Practical everyday tools
+                        tailored specifically for Indian online forms—including our Govt Exam Photo &amp; Signature
+                        Resizer (20KB–50KB presets), PDF Compressor, PDF Merger, Image-to-PDF Converter, Smart
+                        Resume/Bio-Data Maker, and Invoice Generator. Because processing uses local Canvas and
+                        WebAssembly APIs, sensitive IDs never touch an external server.
                     </li>
                     <li>
-                        <strong>Student Finance &amp; Mathematical Calculators:</strong> Transparent formulas for In-Hand Salary &amp; Tax planning, GST/CGST/SGST computation, WB Student Credit Card repayment amortization, loan EMIs, FIRE retirement planning, CGPA percentage conversion, and exam age cutoff dates.
+                        <strong>Student Finance &amp; Mathematical Calculators:</strong> Transparent formulas for
+                        In-Hand Salary &amp; Tax planning, GST/CGST/SGST computation, WB Student Credit Card repayment
+                        amortization, loan EMIs, FIRE retirement planning, CGPA percentage conversion, and exam age
+                        cutoff dates.
                     </li>
                     <li>
-                        <strong>Interactive Online Code Compiler &amp; Knowledge Hub:</strong> A distraction-free coding studio supporting Python, JavaScript, C, C++, and HTML along with deep, educational long-form articles explaining financial mechanics, client-side web privacy, data formats, and official portal troubleshooting.
+                        <strong>Interactive Online Code Compiler &amp; Knowledge Hub:</strong> A distraction-free coding
+                        studio supporting Python, JavaScript, C, C++, and HTML along with deep, educational long-form
+                        articles explaining financial mechanics, client-side web privacy, data formats, and official
+                        portal troubleshooting.
                     </li>
                 </ul>
             </div>
@@ -286,25 +337,44 @@
             <div class="policy-section">
                 <h2><i data-lucide="shield-check"></i> 4. Editorial Fact-Checking &amp; Anti-Scam Governance</h2>
                 <p>
-                    Misleading deadlines or fake lookalike domains can cost students an academic year or expose families to financial fraud. Every informational article and scheme card on XESTUS adheres to three non-negotiable publishing rules:
+                    Misleading deadlines or fake lookalike domains can cost students an academic year or expose families
+                    to financial fraud. Every informational article and scheme card on XESTUS adheres to three
+                    non-negotiable publishing rules:
                 </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
-                    <div style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
-                        <h4 style="color: var(--cyan-bright); margin: 0 0 8px; font-size: 14.5px;">1. Primary Gazette Verification</h4>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
+                    <div
+                        style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: var(--cyan-bright); margin: 0 0 8px; font-size: 14.5px;">1. Primary Gazette
+                            Verification</h4>
                         <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.65; margin: 0;">
-                            Benefits, age relaxations, stipend figures, and application portals are cross-checked against statutory gazettes and verified government domains (such as psc.wb.gov.in, wbfr.agristack.gov.in, banglarbhumi.gov.in, ssc.gov.in) rather than copied from unverified social posts.
+                            Benefits, age relaxations, stipend figures, and application portals are cross-checked
+                            against statutory gazettes and verified government domains (such as psc.wb.gov.in,
+                            wbfr.agristack.gov.in, banglarbhumi.gov.in, ssc.gov.in) rather than copied from unverified
+                            social posts.
                         </p>
                     </div>
-                    <div style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
-                        <h4 style="color: #f59e0b; margin: 0 0 8px; font-size: 14.5px;">2. Fake Domain &amp; Scam Warnings</h4>
+                    <div
+                        style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #f59e0b; margin: 0 0 8px; font-size: 14.5px;">2. Fake Domain &amp; Scam
+                            Warnings</h4>
                         <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.65; margin: 0;">
-                            Whenever lookalike private blogs (such as misleading .co.in or APK schemes) circulate viral rumors or fake PDF lists, XESTUS explicitly warns readers to verify .gov.in suffixes and never pay unauthorized middlemen or share OTPs.
+                            Whenever lookalike private blogs (such as misleading .co.in or APK schemes) circulate viral
+                            rumors or fake PDF lists, XESTUS explicitly warns readers to verify .gov.in suffixes and
+                            never pay unauthorized middlemen or share OTPs.
                         </p>
                     </div>
-                    <div style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
-                        <h4 style="color: #10b981; margin: 0 0 8px; font-size: 14.5px;">3. Prompt Correction &amp; Audit Policy</h4>
+                    <div
+                        style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #10b981; margin: 0 0 8px; font-size: 14.5px;">3. Prompt Correction &amp; Audit
+                            Policy</h4>
                         <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.65; margin: 0;">
-                            Government circulars evolve frequently. Every guide displays its Last Verified reference date, and readers can flag any outdated detail via <a href="contact.html" style="color: var(--cyan-bright);">Contact Us</a> or <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a> for prompt review and correction.
+                            Government circulars evolve frequently. Every guide displays its Last Verified reference
+                            date, and readers can flag any outdated detail via <a href="contact.html"
+                                style="color: var(--cyan-bright);">Contact Us</a> or <a
+                                href="mailto:xestus.office@gmail.com"
+                                style="color: var(--cyan-bright);">xestus.office@gmail.com</a> for prompt review and
+                            correction.
                         </p>
                     </div>
                 </div>
@@ -313,58 +383,110 @@
             <div class="policy-section">
                 <h2><i data-lucide="dollar-sign"></i> 5. Sustainability &amp; Advertising Disclosure</h2>
                 <p>
-                    To keep every calculator, PDF compressor, compiler session, and Bengali/English guide <strong>100% free of paywalls and subscriptions</strong>, XESTUS sustains hosting and editorial research costs through programmatic display advertising (Google AdSense, Publisher ID <code>ca-pub-1489572262543869</code>) governed by Google Consent Mode v2. Advertising never influences factual verification or statutory links—official government portals are always linked neutrally for public benefit.
+                    To keep every calculator, PDF compressor, compiler session, and Bengali/English guide <strong>100%
+                        free of paywalls and subscriptions</strong>, XESTUS sustains hosting and editorial research
+                    costs through programmatic display advertising (Google AdSense, Publisher ID
+                    <code>ca-pub-1489572262543869</code>) governed by Google Consent Mode v2. Advertising never
+                    influences factual verification or statutory links—official government portals are always linked
+                    neutrally for public benefit.
                 </p>
             </div>
 
             <div class="policy-section">
                 <h2><i data-lucide="monitor"></i> 6. Privacy-First Browser Architecture &amp; Accessibility</h2>
                 <p>
-                    Every PDF compressor, image resizer, salary calculator, and coding utility on XESTUS is designed specifically to run smoothly on low-bandwidth mobile connections and budget smartphones across urban and rural West Bengal. By executing calculations directly inside standard JavaScript Web APIs and HTML5 Canvas without sending multi-megabyte files back and forth to cloud servers, users experience instant processing while keeping sensitive documents strictly on their own hardware.
+                    Every PDF compressor, image resizer, salary calculator, and coding utility on XESTUS is designed
+                    specifically to run smoothly on low-bandwidth mobile connections and budget smartphones across urban
+                    and rural West Bengal. By executing calculations directly inside standard JavaScript Web APIs and
+                    HTML5 Canvas without sending multi-megabyte files back and forth to cloud servers, users experience
+                    instant processing while keeping sensitive documents strictly on their own hardware.
                 </p>
                 <p>
-                    To support comfortable reading during long study sessions or late-night form submissions, XESTUS provides three built-in visual themes across every page: <strong>Day Mode</strong> (high-contrast light surface), <strong>Night Mode</strong> (dark navy slate), and <strong>Eye-Protect Mode</strong> (warm low-blue-light contrast), along with multilingual navigation support in English, Bengali, and Hindi.
+                    To support comfortable reading during long study sessions or late-night form submissions, XESTUS
+                    provides three built-in visual themes across every page: <strong>Day Mode</strong> (high-contrast
+                    light surface), <strong>Night Mode</strong> (dark navy slate), and <strong>Eye-Protect Mode</strong>
+                    (warm low-blue-light contrast), along with multilingual navigation support in English, Bengali, and
+                    Hindi.
                 </p>
             </div>
 
             <div class="policy-section">
                 <h2><i data-lucide="shield-alert"></i> 7. Anti-Phishing &amp; Citizen Safety Commitment</h2>
                 <p>
-                    Online applicants are regularly targeted by counterfeit domains, paid Telegram channels, and deceptive APK files impersonating official welfare and recruitment drives. XESTUS enforces a strict link-hygiene policy:
+                    Online applicants are regularly targeted by counterfeit domains, paid Telegram channels, and
+                    deceptive APK files impersonating official welfare and recruitment drives. XESTUS enforces a strict
+                    link-hygiene policy:
                 </p>
                 <ul>
-                    <li>We never promote unverified loan apps, unauthorized middlemen, or pay-to-check result portals.</li>
-                    <li>Every citizen scheme guide prominently reminds applicants that authentic Indian government services reside exclusively on statutory <code>.gov.in</code> or <code>.nic.in</code> domains.</li>
-                    <li>If any official government domain migrates or is retired, we preserve transparent change notes and update links immediately upon verification.</li>
+                    <li>We never promote unverified loan apps, unauthorized middlemen, or pay-to-check result portals.
+                    </li>
+                    <li>Every citizen scheme guide prominently reminds applicants that authentic Indian government
+                        services reside exclusively on statutory <code>.gov.in</code> or <code>.nic.in</code> domains.
+                    </li>
+                    <li>If any official government domain migrates or is retired, we preserve transparent change notes
+                        and update links immediately upon verification.</li>
                 </ul>
                 <p>
-                    Beyond publishing static scheme summaries, XESTUS actively organizes practical workflows around real-world pain points faced by students, cyber cafe operators, and rural families—such as verifying NPCI Aadhaar bank mapper status before welfare installments arrive, checking exact Khatian/Dag land plot conversion ratios (Bigha, Katha, Satak, Acre), and preparing crisp exam photos without visiting commercial editing shops. Whenever users suggest improvements or flag regional variations, those insights are reviewed and incorporated directly into our open documentation. Our long-term goal is to remain a fast, trustworthy, ad-light public utility benchmark across Bengal and India.
+                    Beyond publishing static scheme summaries, XESTUS actively organizes practical workflows around
+                    real-world pain points faced by students, cyber cafe operators, and rural families—such as verifying
+                    NPCI Aadhaar bank mapper status before welfare installments arrive, checking exact Khatian/Dag land
+                    plot conversion ratios (Bigha, Katha, Satak, Acre), and preparing crisp exam photos without visiting
+                    commercial editing shops. Whenever users suggest improvements or flag regional variations, those
+                    insights are reviewed and incorporated directly into our open documentation. Our long-term goal is
+                    to remain a fast, trustworthy, ad-light public utility benchmark across Bengal and India.
                 </p>
             </div>
 
             <div class="policy-section" id="live-usage">
                 <h2><i data-lucide="bar-chart-3"></i> 8. Live Platform Usage &amp; Public Activity Report</h2>
                 <p>
-                    To keep our usage metrics completely transparent to visitors, every page load across XESTUS tools and Digital Seva guides is counted anonymously in real time via our cookie-free Cloudflare D1 database (storing zero personal information or IP addresses):
+                    To keep our usage metrics completely transparent to visitors, every page load across XESTUS tools
+                    and Digital Seva guides is counted anonymously in real time via our cookie-free Cloudflare D1
+                    database (storing zero personal information or IP addresses):
                 </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 18px 0;">
-                    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 18px;">
-                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #34d399; letter-spacing: 0.5px;">Live Online (5 Min)</div>
-                        <div id="xestusAboutLive" style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—</div>
-                        <div style="font-size: 12.5px; color: var(--text-secondary);">Active readers &amp; tool users right now</div>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 18px 0;">
+                    <div
+                        style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 18px;">
+                        <div
+                            style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #34d399; letter-spacing: 0.5px;">
+                            Live Online (5 Min)</div>
+                        <div id="xestusAboutLive"
+                            style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—
+                        </div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary);">Active readers &amp; tool users
+                            right now</div>
+                    </div>
+                    <div
+                        style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
+                        <div
+                            style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--cyan-bright); letter-spacing: 0.5px;">
+                            Today's Activity</div>
+                        <div id="xestusAboutTodayViews"
+                            style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—
+                        </div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary);"><strong
+                                id="xestusAboutTodayUsers">—</strong> distinct visitors today</div>
+                    </div>
+                    <div
+                        style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
+                        <div
+                            style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #c084fc; letter-spacing: 0.5px;">
+                            All-Time Recorded</div>
+                        <div id="xestusAboutTotalViews"
+                            style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—
+                        </div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary);"><strong
+                                id="xestusAboutTotalUsers">—</strong> total visitors served</div>
                     </div>
                     <div style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
-                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--cyan-bright); letter-spacing: 0.5px;">Today's Activity</div>
-                        <div id="xestusAboutTodayViews" style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—</div>
-                        <div style="font-size: 12.5px; color: var(--text-secondary);"><strong id="xestusAboutTodayUsers">—</strong> distinct visitors today</div>
-                    </div>
-                    <div style="background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px;">
-                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #c084fc; letter-spacing: 0.5px;">All-Time Recorded</div>
-                        <div id="xestusAboutTotalViews" style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—</div>
-                        <div style="font-size: 12.5px; color: var(--text-secondary);"><strong id="xestusAboutTotalUsers">—</strong> total visitors served</div>
+                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #38bdf8; letter-spacing: 0.5px;">Community Followers</div>
+                        <div id="xestusAboutFollowers" style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px;">—</div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary);">Active site followers via Follow button</div>
                     </div>
                 </div>
-                <p id="xestusAboutUpdated" style="font-size: 12.5px; color: var(--text-muted); margin: 0;">Verified live via <code>xestus_stats_db</code> (IST daily rollup).</p>
+                <p id="xestusAboutUpdated" style="font-size: 12.5px; color: var(--text-muted); margin: 0;">Verified live
+                    via <code>xestus_stats_db</code> (IST daily rollup).</p>
             </div>
 
             <div class="policy-section">
@@ -373,8 +495,13 @@
                     <p><strong>Publisher Name:</strong> XESTUS (xestus.in)</p>
                     <p><strong>Founder &amp; Maintainer:</strong> Sudip Khatua</p>
                     <p><strong>Region:</strong> West Bengal, India</p>
-                    <p><strong>Official Email:</strong> <a href="mailto:xestus.office@gmail.com" style="color:var(--cyan-bright);">xestus.office@gmail.com</a></p>
-                    <p><strong>Transparency Pages:</strong> <a href="privacy-policy.html" style="color:var(--cyan-bright);">Privacy Policy</a> • <a href="terms.html" style="color:var(--cyan-bright);">Terms of Service</a> • <a href="disclaimer.html" style="color:var(--cyan-bright);">Disclaimer</a> • <a href="cookie-policy.html" style="color:var(--cyan-bright);">Cookie Policy</a></p>
+                    <p><strong>Official Email:</strong> <a href="mailto:xestus.office@gmail.com"
+                            style="color:var(--cyan-bright);">xestus.office@gmail.com</a></p>
+                    <p><strong>Transparency Pages:</strong> <a href="privacy-policy.html"
+                            style="color:var(--cyan-bright);">Privacy Policy</a> • <a href="terms.html"
+                            style="color:var(--cyan-bright);">Terms of Service</a> • <a href="disclaimer.html"
+                            style="color:var(--cyan-bright);">Disclaimer</a> • <a href="cookie-policy.html"
+                            style="color:var(--cyan-bright);">Cookie Policy</a></p>
                 </div>
             </div>
         </div>
@@ -409,7 +536,9 @@
                     <a href="cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
                 </div>
                 <div class="footer-back-to-top">
-                    <a href="index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← Back to Home</a>
+                    <a href="index.html"
+                        style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">←
+                        Back to Home</a>
                 </div>
             </div>
         </div>
@@ -430,7 +559,7 @@
 
             function setTheme(theme) {
                 document.documentElement.setAttribute("data-theme", theme);
-                try { localStorage.setItem(themeKey, theme); } catch (_) {}
+                try { localStorage.setItem(themeKey, theme); } catch (_) { }
                 const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
                 const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
                 if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
@@ -463,4 +592,5 @@
     <script src="js/security-shield.min.js?v=4.1.0"></script>
     <script src="js/nav-core.min.js?v=4.9.0"></script>
 </body>
+
 </html>

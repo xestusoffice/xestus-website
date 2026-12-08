@@ -23,6 +23,10 @@
  *       day TEXT NOT NULL,
  *       last_seen INTEGER NOT NULL
  *     );
+ *     CREATE TABLE IF NOT EXISTS stats_followers (
+ *       fid TEXT PRIMARY KEY,
+ *       created_at INTEGER NOT NULL
+ *     );
  *
  *   Step 3: Workers & Pages -> Create Worker (name: xestus-stats) -> Paste this entire file -> Deploy.
  *   Step 4: Worker Settings -> Bindings -> Add -> D1 database -> Variable name: DB -> Select xestus_stats_db -> Save.
@@ -71,8 +75,25 @@ export default {
     if (request.method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
+        const action = String(body.action || '').trim();
+        const fid = String(body.fid || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+
+        if (action === 'follow' && fid) {
+          try {
+            await env.DB.prepare(
+              'INSERT OR IGNORE INTO stats_followers (fid, created_at) VALUES (?, ?)'
+            ).bind(fid, nowSec).run();
+          } catch (_) {}
+        } else if (action === 'unfollow' && fid) {
+          try {
+            await env.DB.prepare(
+              'DELETE FROM stats_followers WHERE fid = ?'
+            ).bind(fid).run();
+          } catch (_) {}
+        }
+
         const sid = String(body.sid || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
-        if (sid) {
+        if (sid && action !== 'follow' && action !== 'unfollow') {
           // Check if this browser session was already counted today
           const existing = await env.DB.prepare('SELECT day FROM stats_active WHERE sid = ?').bind(sid).first();
           const isNewToday = !existing || existing.day !== today;
@@ -99,6 +120,14 @@ export default {
       env.DB.prepare('SELECT COALESCE(SUM(views), 0) AS views, COALESCE(SUM(uniques), 0) AS uniques FROM stats_daily').first()
     ]);
 
+    let followersCount = null;
+    try {
+      const fRow = await env.DB.prepare('SELECT COUNT(*) AS c FROM stats_followers').first();
+      if (fRow && typeof fRow.c === 'number') followersCount = Number(fRow.c);
+    } catch (_) {
+      followersCount = null;
+    }
+
     return new Response(JSON.stringify({
       status: 'ok',
       updatedAt: new Date().toISOString(),
@@ -111,7 +140,8 @@ export default {
       total: {
         views: Number(totalRow?.views || 0),
         users: Number(totalRow?.uniques || 0)
-      }
+      },
+      followers: followersCount
     }), {
       status: 200,
       headers: {

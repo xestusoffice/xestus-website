@@ -40,9 +40,9 @@ window.XESTUS_TRANSLATIONS = {
     "nav.contact": "Contact",
     "nav.internship": "Internship & Training",
     "nav.more": "More",
-    "hero.badge": "INTELLIGENCE BEYOND LIMITS",
+    "hero.badge": "PUBLIC UTILITIES & CITIZEN KNOWLEDGE PORTAL",
     "hero.headline_sub": "Intelligence Beyond Limits",
-    "hero.description": "Practical client-side photo/PDF tools, financial calculators, online code compiler, and clear step-by-step West Bengal Digital Seva guides.",
+    "hero.description": "Fast, privacy-first browser utilities, an interactive code compiler, and step-by-step West Bengal & Indian public scheme guides—100% free with zero file uploads.",
     "hero.explore_solutions": "Explore Solutions",
     "hero.follow_hint": "Get notified when we build something new.",
     "hero.cap1_val": "AI Software",
@@ -401,7 +401,16 @@ window.XESTUS_TRANSLATIONS = {
     "deck.item4_desc": "Troubleshooting tutorials for Aadhaar DBT, online forms, privacy & web math",
     "deck.footer": "Independent informational portal • Not affiliated with any government body",
     "showcase.title": "Featured West Bengal & Central Citizen Guides",
-    "showcase.subtitle": "Read detailed eligibility rules, required documents, fee structures, and troubleshooting steps directly on XESTUS before visiting statutory portals."
+    "showcase.subtitle": "Read detailed eligibility rules, required documents, fee structures, and troubleshooting steps directly on XESTUS before visiting statutory portals.",
+    "hero.subtitle": "Practical Web Tools & Citizen Guides",
+    "hero.cta_primary": "Browse Digital Seva Guides",
+    "hero.cta_secondary": "Open 25+ Free Tools",
+    "hero.trending_title": "Popular Client-Side Tools (No Sign-Up)",
+    "hero.kpi1_val": "Client-Side",
+    "hero.kpi1_lbl": "Files Processed Locally in Browser",
+    "hero.kpi2_val": "Public Guides",
+    "hero.kpi2_lbl": "Referenced to Official .gov.in Sources",
+    "hero.kpi3_lbl": "Verified Total Visitors • Live"
   },
   "bn": {
     "meta.title": "XESTUS | ডিজিটাল সেবা গাইড, ফ্রি ওয়েব টুলস ও অনলাইন কোড কম্পাইলার",
@@ -440,7 +449,7 @@ window.XESTUS_TRANSLATIONS = {
     "nav.contact": "যোগাযোগ",
     "nav.internship": "ইন্টার্নশিপ ও ট্রেনিং",
     "nav.more": "আরও",
-    "hero.badge": "সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
+    "hero.badge": "পাবলিক ইউটিলিটি ও নাগরিক তথ্য পোর্টাল",
     "hero.headline_sub": "সীমার ঊর্ধ্বে বুদ্ধিমত্তা",
     "hero.description": "পরীক্ষার ফটো ও PDF রিসাইজার, ফাইন্যান্স ক্যালকুলেটর, অনলাইন কোড কম্পাইলার এবং সহজ বাংলায় ধাপে ধাপে ডিজিটাল সেবা গাইড।",
     "hero.explore_solutions": "সলিউশন দেখুন",
@@ -801,7 +810,16 @@ window.XESTUS_TRANSLATIONS = {
     "deck.item4_desc": "আধার DBT, অনলাইন ফর্ম ফিলাপ ও প্রাইভেসি সংক্রান্ত সমাধানমূলক টিউটোরিয়াল",
     "deck.footer": "স্বাধীন তথ্যমূলক পোর্টাল • কোনো সরকারি সংস্থার সাথে যুক্ত নয়",
     "showcase.title": "বিশেষ পশ্চিমবঙ্গ ও কেন্দ্রীয় নাগরিক গাইডসমূহ",
-    "showcase.subtitle": "অফিসিয়াল সরকারি পোর্টালে যাওয়ার আগে XESTUS-এ যোগ্যতা, প্রয়োজনীয় নথিপত্র, ফি এবং সাধারণ ভুলের সমাধান পড়ে নিন।"
+    "showcase.subtitle": "অফিসিয়াল সরকারি পোর্টালে যাওয়ার আগে XESTUS-এ যোগ্যতা, প্রয়োজনীয় নথিপত্র, ফি এবং সাধারণ ভুলের সমাধান পড়ে নিন।",
+    "hero.subtitle": "কার্যকর ওয়েব টুলস ও নাগরিক গাইড",
+    "hero.cta_primary": "ডিজিটাল সেবা গাইড দেখুন",
+    "hero.cta_secondary": "২৫+ ফ্রি টুলস খুলুন",
+    "hero.trending_title": "জনপ্রিয় ব্রাউজার টুলস (লগইন ছাড়াই)",
+    "hero.kpi1_val": "ক্লায়েন্ট-সাইড",
+    "hero.kpi1_lbl": "সব ফাইল আপনার ব্রাউজারেই প্রসেস হয়",
+    "hero.kpi2_val": "পাবলিক গাইড",
+    "hero.kpi2_lbl": "সরকারি .gov.in সূত্রের রেফারেন্সসহ",
+    "hero.kpi3_lbl": "যাচাইকৃত মোট ভিজিটর • লাইভ"
   },
   "hi": {
     "meta.title": "XESTUS | डिजिटल सेवा गाइड, मुफ्त वेब टूल्स और ऑनलाइन कोड कंपाइलर",
@@ -840,7 +858,7 @@ window.XESTUS_TRANSLATIONS = {
     "nav.contact": "संपर्क",
     "nav.internship": "इन्टर्नशिप और प्रशिक्षण",
     "nav.more": "और अधिक",
-    "hero.badge": "सीमाओं से परे बुद्धिमत्ता",
+    "hero.badge": "सार्वजनिक उपयोगिता एवं नागरिक सूचना पोर्टल",
     "hero.headline_sub": "सीमाओं से परे बुद्धिमत्ता",
     "hero.description": "परीक्षा फोटो/PDF रिसाइज़र, वित्तीय कैलकुलेटर, ऑनलाइन कोड कंपाइलर और सरल चरण-दर-चरण डिजिटल सेवा मार्गदर्शन।",
     "hero.explore_solutions": "सॉल्यूशंस देखें",
@@ -1201,7 +1219,16 @@ window.XESTUS_TRANSLATIONS = {
     "deck.item4_desc": "आधार DBT, ऑनलाइन फॉर्म त्रुटियों और गोपनीयता से जुड़े व्यावहारिक ट्यूटोरियल",
     "deck.footer": "स्वतंत्र सूचना पोर्टल • किसी भी सरकारी संस्था से संबद्ध नहीं",
     "showcase.title": "प्रमुख पश्चिम बंगाल और केंद्रीय नागरिक गाइड",
-    "showcase.subtitle": "आधिकारिक पोर्टल पर जाने से पहले XESTUS पर पात्रता नियम, आवश्यक दस्तावेज़, शुल्क और समाधान पढ़ें।"
+    "showcase.subtitle": "आधिकारिक पोर्टल पर जाने से पहले XESTUS पर पात्रता नियम, आवश्यक दस्तावेज़, शुल्क और समाधान पढ़ें।",
+    "hero.subtitle": "व्यावहारिक वेब टूल्स और नागरिक गाइड",
+    "hero.cta_primary": "डिजिटल सेवा गाइड देखें",
+    "hero.cta_secondary": "25+ मुफ्त टूल्स खोलें",
+    "hero.trending_title": "लोकप्रिय ब्राउज़र टूल्स (बिना साइन-अप)",
+    "hero.kpi1_val": "क्लाइंट-साइड",
+    "hero.kpi1_lbl": "सभी फाइलें सीधे ब्राउज़र में प्रोसेस",
+    "hero.kpi2_val": "पब्लिक गाइड",
+    "hero.kpi2_lbl": "आधिकारिक .gov.in स्रोतों पर आधारित",
+    "hero.kpi3_lbl": "सत्यापित कुल विज़िटर्स • लाइव"
   }
 };
 window.translations = window.XESTUS_TRANSLATIONS;

@@ -430,6 +430,22 @@
             }
         }
 
+        function getFid() {
+            const FID_KEY = "xestus_follower_id";
+            try {
+                let f = localStorage.getItem(FID_KEY);
+                if (!f) {
+                    f = (window.crypto && typeof window.crypto.randomUUID === "function")
+                        ? window.crypto.randomUUID().replace(/-/g, "").slice(0, 20)
+                        : ("f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+                    localStorage.setItem(FID_KEY, f);
+                }
+                return f;
+            } catch (_) {
+                return "anon_" + Math.random().toString(36).slice(2, 10);
+            }
+        }
+
         function fmt(n) {
             return Number(n || 0).toLocaleString("en-IN");
         }
@@ -441,6 +457,23 @@
             const tUsers = Number((data.today && data.today.users) || 0);
             const totViews = Number((data.total && data.total.views) || 0);
             const totUsers = Number((data.total && data.total.users) || 0);
+            const followers = (typeof data.followers === "number" && data.followers >= 0) ? Number(data.followers) : null;
+
+            window.__xestusFollowersCount = followers;
+
+            // Populate Hero KPI Total Visitors card if present
+            const heroKpiUsers = document.getElementById("xestusHeroKpiUsers");
+            if (heroKpiUsers && totUsers > 0) {
+                heroKpiUsers.textContent = fmt(totUsers) + "+";
+            }
+
+            // Populate real Followers badge if Worker returns followers count
+            const followBadge = document.getElementById("xestusFollowCountBadge");
+            const followBadgeNum = document.getElementById("xestusFollowCountNum");
+            if (followBadge && followBadgeNum && followers !== null) {
+                followBadgeNum.textContent = fmt(followers);
+                followBadge.style.display = "inline-flex";
+            }
 
             // Populate About page dedicated transparency report if present
             const setTxt = (id, v) => {
@@ -452,8 +485,11 @@
             setTxt("xestusAboutTodayUsers", fmt(tUsers));
             setTxt("xestusAboutTotalViews", fmt(totViews));
             setTxt("xestusAboutTotalUsers", fmt(totUsers));
+            if (followers !== null) setTxt("xestusAboutFollowers", fmt(followers));
             const upd = document.getElementById("xestusAboutUpdated");
             if (upd && data.todayDate) upd.textContent = "Updated IST: " + data.todayDate;
+
+            window.dispatchEvent(new CustomEvent("xestus:stats-updated", { detail: { followers, totUsers, totViews, live } }));
 
             const depth = Math.max(0, (window.location.pathname || "/").replace(/\/$/, "").split("/").filter(Boolean).length - (window.location.pathname.endsWith(".html") ? 1 : 0));
             const aboutHref = (depth > 0 ? "../".repeat(depth) : "") + "about.html#live-usage";
@@ -558,6 +594,28 @@
                 }
             }
         } catch (_) {}
+
+        window.xestusSendFollowAction = function(action) {
+            if (action !== "follow" && action !== "unfollow") return Promise.resolve(null);
+            return fetch(ENDPOINT, {
+                method: "POST",
+                mode: "cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: action, fid: getFid() })
+            })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+                if (data && data.status === "ok") {
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+                    } catch (_) {}
+                    renderStats(data);
+                    return data;
+                }
+                return null;
+            })
+            .catch(() => null);
+        };
 
         const sid = getSid();
         fetch(ENDPOINT, {

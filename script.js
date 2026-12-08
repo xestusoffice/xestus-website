@@ -2892,7 +2892,9 @@ function initApp() {
 
     function syncFollowUI() {
         const state = getFollowState();
-        const isFollowing = !!(state && (state.following || state.email));
+        let legacyFlag = false;
+        try { legacyFlag = localStorage.getItem("xestus_following") === "true"; } catch (_) {}
+        const isFollowing = !!(state && (state.following || state.email)) || legacyFlag;
         const triggerBtns = document.querySelectorAll(".btn-follow-trigger");
         const currentLang = localStorage.getItem("xestus_user_language") || "en";
         const dict = (window.XESTUS_TRANSLATIONS && window.XESTUS_TRANSLATIONS[currentLang]) ? window.XESTUS_TRANSLATIONS[currentLang] : null;
@@ -2936,12 +2938,19 @@ function initApp() {
 
     function toggleFollow(triggerBtn) {
         const state = getFollowState();
-        const isFollowing = !!(state && (state.following || state.email));
+        let legacyFlag = false;
+        try { legacyFlag = localStorage.getItem("xestus_following") === "true"; } catch (_) {}
+        const isFollowing = !!(state && (state.following || state.email)) || legacyFlag;
         const currentLang = localStorage.getItem("xestus_user_language") || "en";
         const dict = (window.XESTUS_TRANSLATIONS && window.XESTUS_TRANSLATIONS[currentLang]) ? window.XESTUS_TRANSLATIONS[currentLang] : null;
 
         if (isFollowing) {
             localStorage.removeItem(FOLLOW_STORAGE_KEY);
+            try { localStorage.removeItem("xestus_following"); } catch (_) {}
+            if (typeof window.xestusSendFollowAction === "function") {
+                window.xestusSendFollowAction("unfollow");
+            }
+            window.dispatchEvent(new CustomEvent("xestus:follow-changed", { detail: { following: false } }));
             syncFollowUI();
             const msg = (dict && dict["follow.toast_unfollowed"]) || "You have unfollowed XESTUS.";
             showFollowToast(msg, false);
@@ -2951,6 +2960,11 @@ function initApp() {
                 followedAt: new Date().toISOString()
             };
             localStorage.setItem(FOLLOW_STORAGE_KEY, JSON.stringify(record));
+            try { localStorage.setItem("xestus_following", "true"); } catch (_) {}
+            if (typeof window.xestusSendFollowAction === "function") {
+                window.xestusSendFollowAction("follow");
+            }
+            window.dispatchEvent(new CustomEvent("xestus:follow-changed", { detail: { following: true } }));
             syncFollowUI();
 
             // Optional Web Push permission request
@@ -2964,6 +2978,8 @@ function initApp() {
             showFollowToast(msg, true);
         }
     }
+
+    window.addEventListener("xestus:follow-changed", () => syncFollowUI());
 
     // Attach click listener to all follow trigger buttons (1-click follow toggle)
     document.querySelectorAll(".btn-follow-trigger").forEach((btn) => {
