@@ -455,7 +455,60 @@
             const upd = document.getElementById("xestusAboutUpdated");
             if (upd && data.todayDate) upd.textContent = "Updated IST: " + data.todayDate;
 
-            // Populate subtle footer bar across every page cleanly
+            const depth = Math.max(0, (window.location.pathname || "/").replace(/\/$/, "").split("/").filter(Boolean).length - (window.location.pathname.endsWith(".html") ? 1 : 0));
+            const aboutHref = (depth > 0 ? "../".repeat(depth) : "") + "about.html#live-usage";
+
+            // 1. Populate Above-the-Fold Hero Live Counter on Homepage
+            const heroLive = document.getElementById("xestusHeroLiveStats");
+            const heroText = document.getElementById("xestusHeroLiveText");
+            if (heroLive && heroText) {
+                heroText.textContent = fmt(live) + " Live Now • Today: " + fmt(tUsers) + " users (" + fmt(tViews) + " views) • Total: " + fmt(totUsers) + " users";
+                heroLive.style.display = "inline-flex";
+            }
+
+            // 2. Populate Above-the-Fold Top Live Strip on Subpages (without scrolling!)
+            const mainEl = document.querySelector("main") || document.querySelector(".tools-app-container");
+            if (mainEl && !heroLive) {
+                let topBar = document.getElementById("xestusTopLiveStats");
+                if (!topBar) {
+                    topBar = document.createElement("a");
+                    topBar.id = "xestusTopLiveStats";
+                    topBar.href = aboutHref;
+                    topBar.style.cssText = [
+                        "display:inline-flex",
+                        "flex-wrap:wrap",
+                        "align-items:center",
+                        "gap:8px",
+                        "margin:8px 0 14px",
+                        "padding:6px 13px",
+                        "border-radius:999px",
+                        "border:1px solid rgba(16, 185, 129, 0.32)",
+                        "background:rgba(16, 185, 129, 0.08)",
+                        "color:var(--text-primary, #e2e8f0)",
+                        "font-size:12px",
+                        "font-weight:600",
+                        "text-decoration:none"
+                    ].join(";");
+                    const anchorEl = mainEl.querySelector(".tools-breadcrumbs, .breadcrumb, .breadcrumbs, .container > nav");
+                    if (anchorEl && anchorEl.parentNode) {
+                        anchorEl.parentNode.insertBefore(topBar, anchorEl.nextSibling);
+                    } else {
+                        mainEl.insertBefore(topBar, mainEl.firstChild);
+                    }
+                }
+                topBar.innerHTML = [
+                    '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;">',
+                    '  <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block;"></span>',
+                    '  <span>' + fmt(live) + ' Live Now</span>',
+                    '</span>',
+                    '<span aria-hidden="true">•</span>',
+                    '<span>Today: <strong>' + fmt(tUsers) + '</strong> users (' + fmt(tViews) + ' views)</span>',
+                    '<span aria-hidden="true">•</span>',
+                    '<span>Total Served: <strong>' + fmt(totUsers) + '</strong> users (' + fmt(totViews) + ' visits)</span>'
+                ].join("");
+            }
+
+            // 3. Populate subtle footer bar across every page cleanly
             const footer = document.querySelector("footer");
             if (!footer) return;
             let bar = document.getElementById("xestusLiveFooterBar");
@@ -482,8 +535,6 @@
                 const bottom = footer.querySelector(".footer-bottom, .footer-bottom-bar, .footer-container") || footer;
                 bottom.appendChild(wrap);
             }
-            const depth = Math.max(0, (window.location.pathname || "/").replace(/\/$/, "").split("/").filter(Boolean).length - (window.location.pathname.endsWith(".html") ? 1 : 0));
-            const aboutHref = (depth > 0 ? "../".repeat(depth) : "") + "about.html#live-usage";
             bar.innerHTML = [
                 '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;">',
                 '  <span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;"></span>',
