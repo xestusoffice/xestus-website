@@ -54,15 +54,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -319,7 +316,7 @@ URL encoding replaces unsafe ASCII and non-ASCII characters with a <code class="
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Follow these simple instructions to achieve accurate, instant calculations or data transformations:</p>
+              <p>Paste raw query strings or percent-encoded URLs, then run encodeURIComponent/decodeURIComponent safely on full or partial parameters:</p>
               
       <div class="steps-grid">
         
@@ -350,7 +347,7 @@ URL encoding replaces unsafe ASCII and non-ASCII characters with a <code class="
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Under the hood, calculations and operations strictly adhere to validated standards:</p>
+              <p>UTF-8 multi-byte sequences map reserved RFC 3986 delimiters (&, =, ?, /, #) and spaces (%20 vs +) reliably:</p>
               
                 <div class="formula-box">
                   <strong>RFC 3986 Percent-Encoding Scheme</strong><br>
@@ -375,7 +372,7 @@ Space = %20 or + | & = %26 | ? = %3F | = = %3D | / = %2F | # = %23 | : = %3A</pr
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Discover how professionals, developers, students, and businesses use this tool daily:</p>
+              <p>How web developers sanitize UTM parameters, OAuth callback URLs, and REST query values:</p>
               
       <div class="use-cases-list">
         
@@ -422,6 +419,19 @@ Space = %20 or + | & = %26 | ? = %3F | = = %3D | / = %2F | # = %23 | : = %3A</pr
             </div>
           </div>
 
+        
+          <div class="guide-card" data-xestus-tool-deep="url-encode-decode">
+            <h2 class="guide-title"><i data-lucide="shield-alert"></i> encodeURI vs encodeURIComponent &amp; Space Encoding Quirks</h2>
+            <div class="guide-content">
+              <p>Picking the wrong JavaScript encoder breaks OAuth callbacks, nested redirect parameters, and non-ASCII filenames:</p>
+              <ul>
+                <li><strong><code>encodeURIComponent()</code> for Query Values:</strong> Escapes <code>/</code>, <code>?</code>, <code>&amp;</code>, <code>=</code>, <code>#</code>, and <code>+</code> into percent sequences (<code>%2F</code>, <code>%3F</code>, <code>%26</code>). Always wrap user values or nested callback URLs in <code>encodeURIComponent</code> so embedded <code>&amp;</code> characters do not split the outer query string.</li>
+                <li><strong><code>encodeURI()</code> for Whole Links:</strong> Preserves structural delimiters (<code>https://</code>, <code>/</code>, <code>?</code>, <code>=</code>, <code>&amp;</code>) intact while encoding spaces (<code>%20</code>) and Unicode characters in paths. Never pass a bare query value with <code>&amp;</code> or <code>=</code> through <code>encodeURI()</code> alone.</li>
+                <li><strong><code>%20</code> vs <code>+</code> Space Handling:</strong> RFC 3986 path segments strictly require <code>%20</code> for spaces, whereas <code>application/x-www-form-urlencoded</code> HTML forms convert spaces into <code>+</code>. Beware double-decoding strings that contain literal <code>+</code> mathematical signs (like <code>C++</code> or phone codes <code>+91</code>).</li>
+                <li><strong>Double-Encoding Prevention:</strong> If a decoded string still shows literal <code>%2520</code>, it was encoded twice before transmission; pass the output back through Decode once to confirm clean canonical text.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Related Tools Section -->
@@ -441,7 +451,7 @@ Space = %20 or + | & = %26 | ? = %3F | = = %3D | / = %2F | # = %23 | : = %3A</pr
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -474,7 +484,7 @@ Space = %20 or + | & = %26 | ? = %3F | = = %3D | / = %2F | # = %23 | : = %3A</pr
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 

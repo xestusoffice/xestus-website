@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <script type="application/ld+json">
@@ -192,8 +192,10 @@
                         <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
-                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-                    <i data-lucide="menu"></i>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
                 </button>
             </div>
         </nav>
@@ -217,7 +219,7 @@
                     <time datetime="2026-12-08" style="color:var(--text-muted); font-size:12px;">December 8, 2026</time>
                 </div>
                 <h1 class="article-title">Why Welfare Payments Get Stuck: How NPCI Aadhaar DBT Mapping Works & How to Fix It</h1>
-                <p class="article-lead">undefined</p>
+                <p class="article-lead">Understand why normal bank Aadhaar e-KYC is different from active NPCI Aadhaar DBT seeding, how to check your official bank-mapper status via myAadhaar, and how to fix blocked scholarship or scheme payouts.</p>
 
                 <div class="article-author-bar">
                     <div class="article-author-info">
@@ -372,9 +374,17 @@
             }
             themeOpts.forEach(opt => opt.addEventListener("click", () => { setTheme(opt.getAttribute("data-theme")); if (themeSwitcher) themeSwitcher.classList.remove("is-open"); }));
             mobileThemeBtns.forEach(btn => btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme"))));
-            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const menuToggle = document.getElementById("menuToggle");
             const primaryNav = document.getElementById("primaryNav");
-            if (mobileBtn && primaryNav) mobileBtn.addEventListener("click", () => primaryNav.classList.toggle("is-active"));
+            if (menuToggle && primaryNav) {
+                menuToggle.addEventListener("click", () => {
+                    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+                    menuToggle.setAttribute("aria-expanded", !isExpanded);
+                    menuToggle.classList.toggle("active");
+                    primaryNav.classList.toggle("active");
+                    document.body.classList.toggle("nav-open");
+                });
+            }
         });
     </script>
     <script src="../../js/security-shield.min.js?v=4.1.0"></script>

@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -205,8 +205,10 @@
                         <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
-                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-                    <i data-lucide="menu"></i>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
                 </button>
             </div>
         </nav>
@@ -236,7 +238,7 @@
                     Architecting Autonomous AI Systems: Inside Multi-Agent Swarms &amp; Model Context Protocol (MCP)
                 </h1>
                 <p class="article-lead">
-                    The software industry has moved beyond single-turn conversational chatbots. We are now engineering proactive, stateful, multi-agent systems that autonomously reason, invoke complex tools, self-correct, and execute end-to-end enterprise workflows.
+                    Modern software tooling has moved beyond single-turn conversational chatbots. This technical overview examines how stateful, multi-step AI agent architectures use structured tool protocols (such as MCP) to reason, validate inputs, self-correct, and automate multi-step engineering workflows cleanly.
                 </p>
 
                 <div class="article-author-bar">
@@ -244,7 +246,7 @@
                         <img src="../../assets/images/xestus-logo.png" alt="Sudip Khatua" class="article-author-avatar">
                         <div class="article-author-details">
                             <h4>Sudip Khatua</h4>
-                            <p>Founder &amp; Lead Architect, XESTUS</p>
+                            <p>Founder &amp; Independent Publisher, XESTUS</p>
                         </div>
                     </div>
                     <div class="article-share-quick">
@@ -387,7 +389,7 @@
 <p>
 Deploying autonomous agent workflows safely in real software environments requires strict guardrails beyond clever prompting. Reliable systems enforce read-only sandboxes for exploratory research steps, validate tool payloads against strict JSON schemas, preserve auditable execution transcripts, and gate irreversible external mutations (such as production deployments or database writes) behind explicit human sign-off. Understanding these architectural boundaries helps developers separate flashy prototype demos from resilient, transparent tools that respect user privacy and system constraints cleanly. Test protocol schemas reliably offline via our <a href="../../tools/developer/json-formatter/" style="color:var(--cyan-bright);">JSON Formatter</a> and <a href="../../compiler/" style="color:var(--cyan-bright);">Online Code Studio</a>.
 </p>
-<p data-xestus-blog-topup2="1">Finally, transparent logging lets developers inspect every tool parameter, rate limit, and failure boundary deterministically. Building modular systems with strict verification gates outperforms fragile monolithic prompt chains consistently in production environments, giving both engineering teams and end users repeatable predictable execution paths they can audit independently.</p>
+<p data-xestus-blog-topup2="1">Finally, transparent logging lets developers inspect every tool parameter, rate limit, and failure boundary deterministically. Building modular systems with strict verification gates outperforms fragile monolithic prompt chains consistently in software environments, giving independent builders and users repeatable execution paths they can audit easily.</p>
 </div>
 
 <div data-xestus-deep-blog="5c">
@@ -399,7 +401,7 @@ Deploying autonomous agent workflows safely in real software environments requir
 
             <!-- Related Tools Box -->
             <section class="related-tools-box">
-                <h3><i data-lucide="cpu" style="vertical-align:middle; margin-right:8px; color:var(--cyan-bright);"></i> Explore XESTUS Innovation &amp; Developer Tools</h3>
+                <h3><i data-lucide="cpu" style="vertical-align:middle; margin-right:8px; color:var(--cyan-bright);"></i> Explore XESTUS Free Developer Tools</h3>
                 <p>Build and test your applications with our fast developer utilities:</p>
                 <div class="related-tools-grid">
                     <a href="../../tools/developer/json-formatter/" class="related-tool-item">
@@ -414,8 +416,8 @@ Deploying autonomous agent workflows safely in real software environments requir
                         <span>Base64 Data Converter</span>
                         <i data-lucide="binary" style="width:16px; height:16px;"></i>
                     </a>
-                    <a href="../../blog/" class="related-tool-item">
-                        <span>XESTUS Innovation Lab</span>
+                    <a href="../../tools/" class="related-tool-item">
+                        <span>Explore All XESTUS Free Tools</span>
                         <i data-lucide="sparkles" style="width:16px; height:16px;"></i>
                     </a>
                 </div>
@@ -470,7 +472,7 @@ Deploying autonomous agent workflows safely in real software environments requir
                         <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
@@ -549,11 +551,15 @@ Deploying autonomous agent workflows safely in real software environments requir
                 });
             });
 
-            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const menuToggle = document.getElementById("menuToggle");
             const primaryNav = document.getElementById("primaryNav");
-            if (mobileBtn && primaryNav) {
-                mobileBtn.addEventListener("click", () => {
-                    primaryNav.classList.toggle("is-active");
+            if (menuToggle && primaryNav) {
+                menuToggle.addEventListener("click", () => {
+                    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+                    menuToggle.setAttribute("aria-expanded", !isExpanded);
+                    menuToggle.classList.toggle("active");
+                    primaryNav.classList.toggle("active");
+                    document.body.classList.toggle("nav-open");
                 });
             }
         });

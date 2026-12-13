@@ -87,15 +87,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -334,11 +331,36 @@
                 <h3 style="color:var(--text-primary); font-size:16px; margin:0 0 12px;">3. Percentage Increase or Decrease</h3>
                 <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                     <span>From</span>
-                    <input type="number" id="p3_x" class="calc-input" style="width:120px;" value="500" step="any">
+                    <input type="number" id="p3_x" class="calc-input" style="width:120px;" value="500" step="any" aria-label="Initial value">
                     <span>to</span>
-                    <input type="number" id="p3_y" class="calc-input" style="width:120px;" value="750" step="any">
+                    <input type="number" id="p3_y" class="calc-input" style="width:120px;" value="750" step="any" aria-label="Final value">
                     <span>=</span>
                     <span id="p3_res" style="font-size:20px; font-weight:800; color:#00ff88; min-width:160px;">+50.00% Increase</span>
+                </div>
+            </div>
+
+            <!-- Formula 4: Reverse Percentage (X is P% of what number?) -->
+            <div class="calc-result-panel" style="justify-content: flex-start;">
+                <h3 style="color:var(--text-primary); font-size:16px; margin:0 0 12px;">4. Reverse Percentage (<span style="color:var(--cyan-bright);">X</span> is <span style="color:var(--cyan-bright);">P%</span> of what number?)</h3>
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <input type="number" id="p4_x" class="calc-input" style="width:120px;" value="450" step="any" aria-label="Known part value">
+                    <span>is</span>
+                    <input type="number" id="p4_p" class="calc-input" style="width:100px;" value="18" step="any" aria-label="Known percentage">
+                    <span>% of</span>
+                    <span id="p4_res" style="font-size:20px; font-weight:800; color:var(--cyan-bright); min-width:120px;">2,500</span>
+                </div>
+            </div>
+
+            <!-- Formula 5: Percentage Difference -->
+            <div class="calc-result-panel" style="justify-content: flex-start;">
+                <h3 style="color:var(--text-primary); font-size:16px; margin:0 0 12px;">5. Percentage Difference (Between <span style="color:var(--cyan-bright);">A</span> and <span style="color:var(--cyan-bright);">B</span>)</h3>
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <span>Value A</span>
+                    <input type="number" id="p5_x" class="calc-input" style="width:120px;" value="120" step="any" aria-label="Value A">
+                    <span>and Value B</span>
+                    <input type="number" id="p5_y" class="calc-input" style="width:120px;" value="150" step="any" aria-label="Value B">
+                    <span>=</span>
+                    <span id="p5_res" style="font-size:20px; font-weight:800; color:var(--cyan-bright); min-width:120px;">22.22%</span>
                 </div>
             </div>
         </div>
@@ -365,7 +387,7 @@ Unlike basic calculators that only support simple multiplication, this utility f
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Follow these simple instructions to achieve accurate, instant calculations or data transformations:</p>
+              <p>Choose one of the five percentage calculators below—part-of-whole, % change, or reverse base price—to compute values immediately:</p>
               
       <div class="steps-grid">
         
@@ -396,7 +418,7 @@ Unlike basic calculators that only support simple multiplication, this utility f
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Under the hood, calculations and operations strictly adhere to validated standards:</p>
+              <p>Each mode isolates numerator, denominator, or percentage delta cleanly without rounding drift until display:</p>
               
                 <div class="formula-box">
                   <strong>Core Percentage Mathematical Formulas</strong><br>
@@ -431,7 +453,7 @@ Unlike basic calculators that only support simple multiplication, this utility f
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Discover how professionals, developers, students, and businesses use this tool daily:</p>
+              <p>Quick classroom mark conversions, business margin checks, and tax comparisons performed locally:</p>
               
       <div class="use-cases-list">
         
@@ -580,7 +602,7 @@ Students preparing for arithmetic sections in WBPSC Clerkship and SSC CHSL shoul
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -613,7 +635,7 @@ Students preparing for arithmetic sections in WBPSC Clerkship and SSC CHSL shoul
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 
@@ -647,6 +669,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const p1x = document.getElementById('p1_x'), p1y = document.getElementById('p1_y'), p1res = document.getElementById('p1_res');
             const p2x = document.getElementById('p2_x'), p2y = document.getElementById('p2_y'), p2res = document.getElementById('p2_res');
             const p3x = document.getElementById('p3_x'), p3y = document.getElementById('p3_y'), p3res = document.getElementById('p3_res');
+            const p4x = document.getElementById('p4_x'), p4p = document.getElementById('p4_p'), p4res = document.getElementById('p4_res');
+            const p5x = document.getElementById('p5_x'), p5y = document.getElementById('p5_y'), p5res = document.getElementById('p5_res');
 
             function calc1() {
                 const x = parseFloat(p1x.value) || 0, y = parseFloat(p1y.value) || 0;
@@ -673,11 +697,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            function calc4() {
+                const x = parseFloat(p4x.value) || 0, p = parseFloat(p4p.value) || 0;
+                if (p === 0) { p4res.textContent = '0'; return; }
+                p4res.textContent = (x / (p / 100)).toLocaleString('en-US', { maximumFractionDigits: 4 });
+            }
+
+            function calc5() {
+                const a = parseFloat(p5x.value) || 0, b = parseFloat(p5y.value) || 0;
+                const avg = (Math.abs(a) + Math.abs(b)) / 2;
+                if (avg === 0) { p5res.textContent = '0.00%'; return; }
+                p5res.textContent = ((Math.abs(a - b) / avg) * 100).toFixed(2) + '%';
+            }
+
             p1x.addEventListener('input', calc1); p1y.addEventListener('input', calc1);
             p2x.addEventListener('input', calc2); p2y.addEventListener('input', calc2);
             p3x.addEventListener('input', calc3); p3y.addEventListener('input', calc3);
+            p4x.addEventListener('input', calc4); p4p.addEventListener('input', calc4);
+            p5x.addEventListener('input', calc5); p5y.addEventListener('input', calc5);
 
-            calc1(); calc2(); calc3();
+            calc1(); calc2(); calc3(); calc4(); calc5();
         });
 </script>
   

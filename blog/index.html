@@ -9,11 +9,11 @@
 
     <!-- Immediate Theme Initialization -->
     <script>
-        (function() {
+        (function () {
             try {
                 var t = localStorage.getItem('xestus_theme') || 'night';
                 document.documentElement.setAttribute('data-theme', t);
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -21,7 +21,7 @@
     <script defer src="../js/cookie-consent.min.js?v=4.1.0"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
+        function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', 'G-EF3ZRR55YY');
     </script>
@@ -29,7 +29,7 @@
 
     <!-- Google AdSense - Progressive Non-Blocking Loader -->
     <script>
-        (function() {
+        (function () {
             var adsLoaded = false;
             function loadAdSense() {
                 if (adsLoaded) return;
@@ -39,7 +39,7 @@
                     if (!stored || !stored.advertising) {
                         (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
                     }
-                } catch(e) {}
+                } catch (e) { }
                 var s = document.createElement('script');
                 s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
                 s.async = true;
@@ -50,7 +50,7 @@
             if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
                 loadAdSense();
             } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) {
                     window.addEventListener(ev, loadAdSense, { once: true, passive: true });
                 });
                 setTimeout(loadAdSense, 3500);
@@ -61,8 +61,10 @@
     <!-- Primary Metadata -->
     <title>Knowledge Hub &amp; Engineering Guides — AI, Privacy, Finance &amp; Web | XESTUS</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Explore in-depth engineering guides, financial mechanics, client-side privacy architecture, and autonomous AI tutorials from the XESTUS technical engineering team.">
-    <meta name="keywords" content="XESTUS Blog, engineering guides, client-side privacy, loan EMI calculation, autonomous AI agents, Model Context Protocol, Core Web Vitals, developer utilities">
+    <meta name="description"
+        content="Explore practical citizen literacy guides, financial math explanations, client-side privacy architecture, and web performance tutorials published on XESTUS.">
+    <meta name="keywords"
+        content="XESTUS Blog, engineering guides, client-side privacy, loan EMI calculation, autonomous AI agents, Model Context Protocol, Core Web Vitals, developer utilities">
     <meta name="author" content="Sudip Khatua, XESTUS">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://xestus.in/blog/">
@@ -72,7 +74,8 @@
     <meta property="og:site_name" content="XESTUS">
     <meta property="og:url" content="https://xestus.in/blog/">
     <meta property="og:title" content="Knowledge Hub &amp; Engineering Guides | XESTUS">
-    <meta property="og:description" content="In-depth tutorials, mathematical breakdowns, client-side privacy architecture, and AI agent engineering guides.">
+    <meta property="og:description"
+        content="In-depth tutorials, mathematical breakdowns, client-side privacy architecture, and AI agent engineering guides.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Favicon -->
@@ -82,8 +85,9 @@
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../style.min.css?v=4.9.0">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="blog.min.css?v=1.0.1">
 
     <!-- Schema.org CollectionPage & BreadcrumbList -->
@@ -134,14 +138,16 @@
             </a>
 
             <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital
+                        Guides</a></li>
                 <li class="desktop-nav-item"><a href="../tools/" class="nav-link">Free Tools</a></li>
                 <li class="desktop-nav-item"><a href="../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="index.html" class="nav-link active">Articles</a></li>
                 <li class="desktop-nav-item"><a href="../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../index.html#digital-services" class="nav-link">Digital Guides</a>
+                </li>
                 <li class="mobile-nav-item"><a href="../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="index.html" class="nav-link active">Articles &amp; Guides</a></li>
@@ -159,19 +165,24 @@
 
             <div class="nav-actions">
                 <div class="theme-switcher" id="themeSwitcher">
-                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select Theme Mode">
                         <i data-lucide="moon" class="theme-active-icon"></i>
                         <span class="theme-current-label">Night</span>
                         <i data-lucide="chevron-down" class="theme-chevron"></i>
                     </button>
                     <div class="theme-dropdown" id="themeDropdown" role="menu">
-                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
-                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
-                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i
+                                data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i
+                                data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i
+                                data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
 
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false"
+                    aria-controls="primaryNav">
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
@@ -194,24 +205,31 @@
             <section class="blog-hub-hero">
                 <div class="blog-hub-badge">
                     <i data-lucide="book-open"></i>
-                    <span>XESTUS ENGINEERING INSIGHTS</span>
+                    <span>XESTUS KNOWLEDGE BASE</span>
                 </div>
                 <h1 class="blog-hub-title">
-                    Master Modern Tech: <span class="gradient-text">In-Depth Guides &amp; Mechanics</span>
+                    Practical Guides: <span class="gradient-text">Citizen Portals, Finance &amp; Privacy</span>
                 </h1>
                 <p class="blog-hub-desc">
-                    Comprehensive tutorials, architectural deep-dives, mathematical formulations, and privacy blueprints curated by the XESTUS engineering team.
+                    Step-by-step citizen literacy handbooks, verified financial formulas, and browser privacy guides
+                    curated by independent publisher Sudip Khatua.
                 </p>
             </section>
 
             <!-- Filter Categories -->
             <div class="blog-filters" role="tablist">
-                <button type="button" class="blog-filter-btn active" data-filter="all"><i data-lucide="layers"></i> All Articles (11)</button>
-                <button type="button" class="blog-filter-btn" data-filter="citizen"><i data-lucide="landmark"></i> Citizen Guides &amp; Safety</button>
-                <button type="button" class="blog-filter-btn" data-filter="privacy"><i data-lucide="shield-check"></i> Security &amp; Privacy</button>
-                <button type="button" class="blog-filter-btn" data-filter="finance"><i data-lucide="calculator"></i> Calculators &amp; Finance</button>
-                <button type="button" class="blog-filter-btn" data-filter="ai"><i data-lucide="bot"></i> AI &amp; Architecture</button>
-                <button type="button" class="blog-filter-btn" data-filter="web"><i data-lucide="code"></i> Engineering &amp; Web</button>
+                <button type="button" class="blog-filter-btn active" data-filter="all"><i data-lucide="layers"></i> All
+                    Articles (11)</button>
+                <button type="button" class="blog-filter-btn" data-filter="citizen"><i data-lucide="landmark"></i>
+                    Citizen Guides &amp; Safety</button>
+                <button type="button" class="blog-filter-btn" data-filter="privacy"><i data-lucide="shield-check"></i>
+                    Security &amp; Privacy</button>
+                <button type="button" class="blog-filter-btn" data-filter="finance"><i data-lucide="calculator"></i>
+                    Calculators &amp; Finance</button>
+                <button type="button" class="blog-filter-btn" data-filter="ai"><i data-lucide="bot"></i> AI &amp;
+                    Architecture</button>
+                <button type="button" class="blog-filter-btn" data-filter="web"><i data-lucide="code"></i> Engineering
+                    &amp; Web</button>
             </div>
 
             <!-- Articles Grid -->
@@ -221,12 +239,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="wb-bharsha-prakalpa-gazette-verification-guide/" style="text-decoration:none; color:inherit;">WB BHARSHA Scheme (Gazette 1277/DYS/1S-03/2026): Official Domain, BDO Re-Verification & Scam Alert</a>
+                            <a href="wb-bharsha-prakalpa-gazette-verification-guide/"
+                                style="text-decoration:none; color:inherit;">WB BHARSHA Scheme (Gazette
+                                1277/DYS/1S-03/2026): Official Domain, BDO Re-Verification & Scam Alert</a>
                         </h2>
-                        <p class="blog-card-excerpt">Clear breakdown of the Nov 25 Gazette 1277/DYS/1S-03/2026 rules, why Dec 5 BDO camps cover past beneficiaries only, and how to spot private .co.in traps.</p>
+                        <p class="blog-card-excerpt">Clear breakdown of the Nov 25 Gazette 1277/DYS/1S-03/2026 rules,
+                            why Dec 5 BDO camps cover past beneficiaries only, and how to spot private .co.in traps.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -243,12 +265,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="npci-aadhaar-dbt-seeding-status-fix-guide/" style="text-decoration:none; color:inherit;">Why Welfare Payments Get Stuck: How NPCI Aadhaar DBT Mapping Works & How to Fix It</a>
+                            <a href="npci-aadhaar-dbt-seeding-status-fix-guide/"
+                                style="text-decoration:none; color:inherit;">Why Welfare Payments Get Stuck: How NPCI
+                                Aadhaar DBT Mapping Works & How to Fix It</a>
                         </h2>
-                        <p class="blog-card-excerpt">Learn why linking Aadhaar only for bank KYC differs from active NPCI DBT seeding, and how to restore blocked government benefit transfers.</p>
+                        <p class="blog-card-excerpt">Learn why linking Aadhaar only for bank KYC differs from active
+                            NPCI DBT seeding, and how to restore blocked government benefit transfers.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -265,12 +291,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="banglarbhumi-khatian-plot-search-errors-guide/" style="text-decoration:none; color:inherit;">How to Search West Bengal Land Records (BanglarBhumi) Without Errors & Understand RS/LR Khatian</a>
+                            <a href="banglarbhumi-khatian-plot-search-errors-guide/"
+                                style="text-decoration:none; color:inherit;">How to Search West Bengal Land Records
+                                (BanglarBhumi) Without Errors & Understand RS/LR Khatian</a>
                         </h2>
-                        <p class="blog-card-excerpt">Fix common District/Block/Mouza lookup failures on banglarbhumi.gov.in and convert Bigha, Katha, and Satak accurately.</p>
+                        <p class="blog-card-excerpt">Fix common District/Block/Mouza lookup failures on
+                            banglarbhumi.gov.in and convert Bigha, Katha, and Satak accurately.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -287,12 +317,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="ssc-wbpsc-photo-signature-dpi-kb-guide/" style="text-decoration:none; color:inherit;">How to Prepare Rejection-Proof Photos (20–50KB) & White Signatures for Govt Exam Forms</a>
+                            <a href="ssc-wbpsc-photo-signature-dpi-kb-guide/"
+                                style="text-decoration:none; color:inherit;">How to Prepare Rejection-Proof Photos
+                                (20–50KB) & White Signatures for Govt Exam Forms</a>
                         </h2>
-                        <p class="blog-card-excerpt">Exact dimension tables, lighting fixes for dull paper signatures, and offline browser resizing rules for WBPSC, SSC, and RRB candidates.</p>
+                        <p class="blog-card-excerpt">Exact dimension tables, lighting fixes for dull paper signatures,
+                            and offline browser resizing rules for WBPSC, SSC, and RRB candidates.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -309,12 +343,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="wb-hospital-online-opd-abha-scan-share-guide/" style="text-decoration:none; color:inherit;">How to Book West Bengal Govt Hospital OPD Tickets Online (WB HMIS, ORS & ABHA Scan & Share)</a>
+                            <a href="wb-hospital-online-opd-abha-scan-share-guide/"
+                                style="text-decoration:none; color:inherit;">How to Book West Bengal Govt Hospital OPD
+                                Tickets Online (WB HMIS, ORS & ABHA Scan & Share)</a>
                         </h2>
-                        <p class="blog-card-excerpt">Administrative portal navigation steps to book West Bengal state and central hospital OPD tickets beforehand and avoid dawn counter queues.</p>
+                        <p class="blog-card-excerpt">Administrative portal navigation steps to book West Bengal state
+                            and central hospital OPD tickets beforehand and avoid dawn counter queues.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -331,12 +369,16 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Citizen Guides & Safety</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="fake-govt-scheme-website-scam-prevention/" style="text-decoration:none; color:inherit;">Spot Fake Govt Scheme Websites & APK Frauds Immediately: Complete Citizen Cyber Defense Guide</a>
+                            <a href="fake-govt-scheme-website-scam-prevention/"
+                                style="text-decoration:none; color:inherit;">Spot Fake Govt Scheme Websites & APK Frauds
+                                Immediately: Complete Citizen Cyber Defense Guide</a>
                         </h2>
-                        <p class="blog-card-excerpt">A clear 5-point visual verification checklist separating legitimate .gov.in portals from dangerous phishing traps, plus instant reporting channels.</p>
+                        <p class="blog-card-excerpt">A clear 5-point visual verification checklist separating legitimate
+                            .gov.in portals from dangerous phishing traps, plus instant reporting channels.</p>
                     </div>
                     <div class="blog-card-footer">
                         <div class="blog-author">
@@ -353,7 +395,8 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Security &amp; Privacy</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 6
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
                             <a href="understanding-client-side-privacy/" style="text-decoration:none; color:inherit;">
@@ -361,7 +404,8 @@
                             </a>
                         </h2>
                         <p class="blog-card-excerpt">
-                            Learn how modern WebAssembly, Canvas API, and Web Crypto execute complex operations directly on your device with zero server uploads or telemetry risks.
+                            Learn how modern WebAssembly, Canvas API, and Web Crypto execute complex operations directly
+                            on your device with zero server uploads or telemetry risks.
                         </p>
                     </div>
                     <div class="blog-card-footer">
@@ -380,15 +424,18 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Calculators &amp; Finance</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 8 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 8
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
                             <a href="how-compound-interest-and-emi-work/" style="text-decoration:none; color:inherit;">
-                                The Mathematics of Loan EMI &amp; Compound Interest: An Actionable Financial Planning Guide
+                                The Mathematics of Loan EMI &amp; Compound Interest: An Actionable Financial Planning
+                                Guide
                             </a>
                         </h2>
                         <p class="blog-card-excerpt">
-                            Master how loan EMIs and compound interest are computed. Learn the reducing balance method, amortization anatomy, and how 1 extra payment saves years.
+                            Master how loan EMIs and compound interest are computed. Learn the reducing balance method,
+                            amortization anatomy, and how 1 extra payment saves years.
                         </p>
                     </div>
                     <div class="blog-card-footer">
@@ -407,15 +454,19 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">AI &amp; Architecture</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 9 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 9
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="guide-to-autonomous-ai-agents-and-mcp/" style="text-decoration:none; color:inherit;">
-                                Architecting Autonomous AI Systems: Inside Multi-Agent Swarms &amp; Model Context Protocol (MCP)
+                            <a href="guide-to-autonomous-ai-agents-and-mcp/"
+                                style="text-decoration:none; color:inherit;">
+                                Architecting Autonomous AI Systems: Inside Multi-Agent Swarms &amp; Model Context
+                                Protocol (MCP)
                             </a>
                         </h2>
                         <p class="blog-card-excerpt">
-                            Explore the technical transition from passive LLM chat interfaces to proactive autonomous agent workflows, MCP protocols, and multi-agent coordination.
+                            Explore the technical transition from passive LLM chat interfaces to proactive autonomous
+                            agent workflows, MCP protocols, and multi-agent coordination.
                         </p>
                     </div>
                     <div class="blog-card-footer">
@@ -434,15 +485,19 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Engineering &amp; Web</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="optimizing-web-performance-and-core-web-vitals/" style="text-decoration:none; color:inherit;">
-                                Mastering Core Web Vitals in 2026: How We Achieved Sub-Second Loads and Zero Layout Shift
+                            <a href="optimizing-web-performance-and-core-web-vitals/"
+                                style="text-decoration:none; color:inherit;">
+                                Mastering Core Web Vitals in 2026: How We Achieved Sub-Second Loads and Zero Layout
+                                Shift
                             </a>
                         </h2>
                         <p class="blog-card-excerpt">
-                            A complete developer guide to diagnosing and solving LCP, INP, and CLS bottlenecks using modern font preloading, non-blocking loaders, and layout geometry.
+                            A complete developer guide to diagnosing and solving LCP, INP, and CLS bottlenecks using
+                            modern font preloading, non-blocking loaders, and layout geometry.
                         </p>
                     </div>
                     <div class="blog-card-footer">
@@ -461,15 +516,19 @@
                     <div>
                         <div class="blog-card-meta">
                             <span class="blog-badge">Developer Guides</span>
-                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7 min read</span>
+                            <span class="blog-read-time"><i data-lucide="clock" style="width:13px; height:13px;"></i> 7
+                                min read</span>
                         </div>
                         <h2 class="blog-card-title">
-                            <a href="developer-utilities-and-encoding-guide/" style="text-decoration:none; color:inherit;">
-                                The Developer's Deep Dive into Data Formats: Base64, Hashing, JSON, and Regex Demystified
+                            <a href="developer-utilities-and-encoding-guide/"
+                                style="text-decoration:none; color:inherit;">
+                                The Developer's Deep Dive into Data Formats: Base64, Hashing, JSON, and Regex
+                                Demystified
                             </a>
                         </h2>
                         <p class="blog-card-excerpt">
-                            Understand the core computing mechanics behind everyday developer tools: Radix-64 encoding overhead, SHA-256 collision resistance, and JSON IEEE float pitfalls.
+                            Understand the core computing mechanics behind everyday developer tools: Radix-64 encoding
+                            overhead, SHA-256 collision resistance, and JSON IEEE float pitfalls.
                         </p>
                     </div>
                     <div class="blog-card-footer">
@@ -486,19 +545,25 @@
 
             <!-- Share Hub Banner -->
             <section class="article-share-banner">
-                <h4><i data-lucide="share-2" style="vertical-align:middle; margin-right:6px; color:var(--cyan-bright);"></i> Share XESTUS with Colleagues &amp; Friends</h4>
+                <h4><i data-lucide="share-2"
+                        style="vertical-align:middle; margin-right:6px; color:var(--cyan-bright);"></i> Share XESTUS
+                    with Colleagues &amp; Friends</h4>
                 <p>Help others discover free, 100% private in-browser tools and in-depth engineering resources.</p>
                 <div class="share-banner-buttons">
-                    <button type="button" class="share-pill-btn whatsapp" data-share="whatsapp" data-title="XESTUS Engineering Guides & Free In-Browser Tools">
+                    <button type="button" class="share-pill-btn whatsapp" data-share="whatsapp"
+                        data-title="XESTUS Engineering Guides & Free In-Browser Tools">
                         <i data-lucide="message-circle"></i> WhatsApp
                     </button>
-                    <button type="button" class="share-pill-btn telegram" data-share="telegram" data-title="XESTUS Engineering Guides & Free In-Browser Tools">
+                    <button type="button" class="share-pill-btn telegram" data-share="telegram"
+                        data-title="XESTUS Engineering Guides & Free In-Browser Tools">
                         <i data-lucide="send"></i> Telegram
                     </button>
-                    <button type="button" class="share-pill-btn linkedin" data-share="linkedin" data-title="XESTUS Engineering Guides & Free In-Browser Tools">
+                    <button type="button" class="share-pill-btn linkedin" data-share="linkedin"
+                        data-title="XESTUS Engineering Guides & Free In-Browser Tools">
                         <i data-lucide="linkedin"></i> LinkedIn
                     </button>
-                    <button type="button" class="share-pill-btn x" data-share="x" data-title="XESTUS Engineering Guides & Free In-Browser Tools">
+                    <button type="button" class="share-pill-btn x" data-share="x"
+                        data-title="XESTUS Engineering Guides & Free In-Browser Tools">
                         <i data-lucide="twitter"></i> X (Twitter)
                     </button>
                     <button type="button" class="share-pill-btn copy" data-share="copy">
@@ -507,55 +572,93 @@
                 </div>
             </section>
         </div>
-    
-    <!-- Editorial Standards & Engineering Integrity -->
-    <section class="editorial-standards-card" style="margin-top: 48px; padding: 36px; background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px;">
-        <h2 style="font-size: 1.6rem; color: var(--text-primary, #f8fafc); margin-bottom: 16px;">Editorial Standards &amp; Research Integrity at XESTUS</h2>
-        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
-            The XESTUS Knowledge Base is a curated repository of actionable guides, statutory career analyses, and deep computational engineering tutorials. We adhere strictly to Google's Search Quality Rater Guidelines (E-E-A-T: Experience, Expertise, Authoritativeness, and Trustworthiness), ensuring that every article provides original value, mathematical proofs, and statutory gazette citations.
-        </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px;">
-            <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #38bdf8; padding: 18px 20px; border-radius: 0 10px 10px 0;">
-                <h3 style="color: #38bdf8; font-size: 15px; margin-bottom: 8px;">1. Primary Gazette &amp; Statute Corroboration</h3>
-                <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
-                    All educational, competitive recruitment, and civic entitlement advisories are fact-checked against official state gazettes (Kolkata Gazette, Employment News, UPSC/WBPSC/RRB official notifications) prior to publication.
-                </p>
+        <!-- Editorial Standards & Engineering Integrity -->
+        <section class="editorial-standards-card"
+            style="margin-top: 48px; padding: 36px; background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px;">
+            <h2 style="font-size: 1.6rem; color: var(--text-primary, #f8fafc); margin-bottom: 16px;">Editorial Standards
+                &amp; Research Integrity at XESTUS</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+                The XESTUS Knowledge Base is a curated repository of actionable guides, statutory career analyses, and
+                deep computational engineering tutorials. We adhere strictly to Google's Search Quality Rater Guidelines
+                (E-E-A-T: Experience, Expertise, Authoritativeness, and Trustworthiness), ensuring that every article
+                provides original value, mathematical proofs, and statutory gazette citations.
+            </p>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px;">
+                <div
+                    style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #38bdf8; padding: 18px 20px; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #38bdf8; font-size: 15px; margin-bottom: 8px;">1. Primary Gazette &amp; Statute
+                        Corroboration</h3>
+                    <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                        All educational, competitive recruitment, and civic entitlement advisories are fact-checked
+                        against official state gazettes (Kolkata Gazette, Employment News, UPSC/WBPSC/RRB official
+                        notifications) prior to publication.
+                    </p>
+                </div>
+                <div
+                    style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #34d399; padding: 18px 20px; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #34d399; font-size: 15px; margin-bottom: 8px;">2. Empirical Code &amp;
+                        Mathematical Verification</h3>
+                    <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                        Engineering tutorials, financial models (FIRE formulas, amortization equations), and client-side
+                        algorithms undergo rigorous unit testing across modern JavaScript (ES2022+), Python 3.12, and
+                        WebAssembly toolchains.
+                    </p>
+                </div>
+                <div
+                    style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #c084fc; padding: 18px 20px; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #c084fc; font-size: 15px; margin-bottom: 8px;">3. Zero-AI Content Farming &amp;
+                        Human Curation</h3>
+                    <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
+                        Every technical brief, comparative analysis, and regional scheme handbook is drafted and
+                        reviewed by engineers and policy analysts with hands-on domain experience, completely free of
+                        automated synthetic fluff.
+                    </p>
+                </div>
             </div>
-            <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #34d399; padding: 18px 20px; border-radius: 0 10px 10px 0;">
-                <h3 style="color: #34d399; font-size: 15px; margin-bottom: 8px;">2. Empirical Code &amp; Mathematical Verification</h3>
-                <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
-                    Engineering tutorials, financial models (FIRE formulas, amortization equations), and client-side algorithms undergo rigorous unit testing across modern JavaScript (ES2022+), Python 3.12, and WebAssembly toolchains.
+
+            <div data-xestus-blog-hub-ext="1"
+                style="margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-secondary); line-height: 1.8; font-size: 14.5px;">
+                <h3 style="color: var(--text-primary, #f8fafc); font-size: 1.15rem; margin-bottom: 10px;">How to Use the
+                    XESTUS Knowledge Hub Effectively</h3>
+                <p style="margin-bottom: 12px;">
+                    Our publication spans two tightly integrated practical pillars: <strong>Citizen Literacy &amp;
+                        Public Safety Guides</strong> (covering West Bengal Digital Seva steps, NPCI Aadhaar DBT mapping
+                    fixes, BanglarBhumi land measurement conversion, WB hospital OPD portal booking, and anti-phishing
+                    education against misleading .co.in blogs) alongside <strong>Transparent Web &amp; Financial
+                        Engineering Deep-Dives</strong> (documenting exact EMI reducing-balance formulas, Base64/SHA-256
+                    cryptography, Core Web Vitals optimizations, and zero-upload HTML5 Canvas privacy).
                 </p>
             </div>
             <div style="background: rgba(30, 41, 59, 0.5); border-left: 3px solid #c084fc; padding: 18px 20px; border-radius: 0 10px 10px 0;">
                 <h3 style="color: #c084fc; font-size: 15px; margin-bottom: 8px;">3. Zero-AI Content Farming &amp; Human Curation</h3>
                 <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
-                    Every technical brief, comparative analysis, and regional scheme handbook is drafted and reviewed by engineers and policy analysts with hands-on domain experience, completely free of automated synthetic fluff.
+                    Every technical brief, comparative analysis, and regional scheme handbook is researched, drafted, and verified independently by publisher Sudip Khatua against official technical documentation and government circulars, completely free of automated synthetic fluff.
                 </p>
             </div>
-        </div>
-    
-        <div data-xestus-blog-hub-ext="1" style="margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-secondary); line-height: 1.8; font-size: 14.5px;">
-            <h3 style="color: var(--text-primary, #f8fafc); font-size: 1.15rem; margin-bottom: 10px;">How to Use the XESTUS Knowledge Hub Effectively</h3>
-            <p style="margin-bottom: 12px;">
-                Our publication spans two tightly integrated practical pillars: <strong>Citizen Literacy &amp; Public Safety Guides</strong> (covering West Bengal Digital Seva steps, NPCI Aadhaar DBT mapping fixes, BanglarBhumi land measurement conversion, WB hospital OPD portal booking, and anti-phishing education against misleading .co.in blogs) alongside <strong>Transparent Web &amp; Financial Engineering Deep-Dives</strong> (documenting exact EMI reducing-balance formulas, Base64/SHA-256 cryptography, Core Web Vitals optimizations, and zero-upload HTML5 Canvas privacy).
-            </p>
-            <p style="margin-bottom: 0;">
-                Every written guide links straight to corresponding zero-upload browser utilities—letting students, cyber cafes, and everyday readers apply insights safely on their own devices within seconds. Spot an outdated circular or want to request a new tutorial? Contact founder Sudip Khatua cleanly through our <a href="../contact.html" style="color: var(--cyan-bright);">Editorial Correction Desk</a>.
-            </p>
-        </div>
-    </section>
-<section data-xestus-bloghub-deep="5c" style="max-width:1100px; margin:20px auto 40px; padding:24px; background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border:1px solid rgba(255,255,255,0.08); border-radius:16px; color:var(--text-secondary); line-height:1.8;">
-            <h3 style="color: var(--text-primary, #f8fafc); margin-bottom:10px;">Editorial Verification Schedule &amp; Reader Privacy Pledge</h3>
+        </section>
+        <section data-xestus-bloghub-deep="5c"
+            style="max-width:1100px; margin:20px auto 40px; padding:24px; background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border:1px solid rgba(255,255,255,0.08); border-radius:16px; color:var(--text-secondary); line-height:1.8;">
+            <h3 style="color: var(--text-primary, #f8fafc); margin-bottom:10px;">Editorial Verification Schedule &amp;
+                Reader Privacy Pledge</h3>
             <p style="margin-bottom:10px;">
-                Every citizen tutorial and technical guide listed above is reviewed regularly against updated statutory portals, banking rules, and browser security specifications. We never aggregate copied snippets or publish sensational rumor headlines—when a scheme timeline remains pending official activation (such as post-gazette enrollment cycles), XESTUS explicitly documents the exact circular reference alongside protective anti-scam verification steps.
+                Every citizen tutorial and technical guide listed above is reviewed regularly against updated statutory
+                portals, banking rules, and browser security specifications. We never aggregate copied snippets or
+                publish sensational rumor headlines—when a scheme timeline remains pending official activation (such as
+                post-gazette enrollment cycles), XESTUS explicitly documents the exact circular reference alongside
+                protective anti-scam verification steps.
             </p>
             <p style="margin:0;">
-                Readers exploring articles on mobile networks receive clean static HTML markup with zero paywalls, zero mandatory newsletter sign-ups, and optional three-theme typography (Day, Night, Eye Protect) stored purely in local browser memory.
+                Readers exploring articles on mobile networks receive clean static HTML markup with zero paywalls, zero
+                mandatory newsletter sign-ups, and optional three-theme typography (Day, Night, Eye Protect) stored
+                purely in local browser memory. When an error, policy revision, or updated government portal URL is
+                reported through our <a href="../contact.html" style="color: var(--cyan-bright);">Contact Desk</a>,
+                verified corrections are applied promptly across both the affected guide and our <a href="../digital-seva/" style="color: var(--cyan-bright);">Digital Seva Directory</a>.
             </p>
         </section>
-</main>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer" role="contentinfo">
@@ -566,7 +669,7 @@
                         <img src="../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
@@ -587,7 +690,9 @@
                     <a href="../cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
                 </div>
                 <div class="footer-back-to-top">
-                    <a href="../index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← Back to Home</a>
+                    <a href="../index.html"
+                        style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">←
+                        Back to Home</a>
                 </div>
             </div>
         </div>
@@ -611,7 +716,7 @@
 
             function setTheme(theme) {
                 document.documentElement.setAttribute("data-theme", theme);
-                try { localStorage.setItem(themeKey, theme); } catch (_) {}
+                try { localStorage.setItem(themeKey, theme); } catch (_) { }
                 const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
                 const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
                 if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
@@ -654,8 +759,8 @@
                 menuToggle.addEventListener("click", () => {
                     const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
                     menuToggle.setAttribute("aria-expanded", !isExpanded);
-                    menuToggle.classList.toggle("is-active");
-                    primaryNav.classList.toggle("is-active");
+                    menuToggle.classList.toggle("active");
+                    primaryNav.classList.toggle("active");
                     document.body.classList.toggle("nav-open");
                 });
             }
@@ -680,4 +785,5 @@
         });
     </script>
 </body>
+
 </html>

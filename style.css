@@ -20501,6 +20501,141 @@ body.modal-open .xestus-floating-assistant {
     }
 }
 
+/* ==========================================================================
+   DAY & EYE-PROTECT SUBPAGE THEME OVERRIDES (All 12 inlineDarkBody pages)
+   ========================================================================== */
+:root[data-theme="day"],
+:root[data-theme="eye-protect"] {
+    --studio-bg: var(--bg-primary);
+    --pane-bg: var(--bg-card);
+    --border-color: var(--border-subtle);
+}
+
+:root[data-theme="day"] body[style*="background"],
+:root[data-theme="eye-protect"] body[style*="background"] {
+    background: var(--bg-primary) !important;
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] :is(.meta-card, .content-card, .radar-card, .service-card, .calc-panel, .fire-stat-card, .wizard-card, .result-card, .top-action-bar, .studio-pane, .seva-card, .toolkit-strip, .direct-link-box, .exam-item-card),
+:root[data-theme="eye-protect"] :is(.meta-card, .content-card, .radar-card, .service-card, .calc-panel, .fire-stat-card, .wizard-card, .result-card, .top-action-bar, .studio-pane, .seva-card, .toolkit-strip, .direct-link-box, .exam-item-card) {
+    background: var(--bg-card) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-subtle) !important;
+}
+
+:root[data-theme="day"] :is(.step-box, .digit-box, .opt-btn:not(.opt-active), .pane-toolbar, .prog-tab:not(.active), .btn-action-tool, .action-btn:not(.action-btn-primary)),
+:root[data-theme="eye-protect"] :is(.step-box, .digit-box, .opt-btn:not(.opt-active), .pane-toolbar, .prog-tab:not(.active), .btn-action-tool, .action-btn:not(.action-btn-primary)) {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .opt-btn.opt-active,
+:root[data-theme="eye-protect"] .opt-btn.opt-active {
+    background: rgba(2, 132, 199, 0.14) !important;
+    border-color: var(--cyan-primary) !important;
+    color: var(--cyan-dark) !important;
+}
+
+:root[data-theme="day"] .prog-tab.active,
+:root[data-theme="eye-protect"] .prog-tab.active {
+    background: rgba(2, 132, 199, 0.14) !important;
+    border-color: var(--cyan-primary) !important;
+    color: var(--cyan-dark) !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="day"] .i18n-toggle-group,
+:root[data-theme="eye-protect"] .i18n-toggle-group {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-medium) !important;
+}
+
+:root[data-theme="day"] .i18n-btn:not(.active),
+:root[data-theme="eye-protect"] .i18n-btn:not(.active) {
+    color: var(--text-secondary) !important;
+}
+
+:root[data-theme="day"] :is(.digit-num, .pane-title, .input-label, .field-label),
+:root[data-theme="eye-protect"] :is(.digit-num, .pane-title, .input-label, .field-label) {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .input-control,
+:root[data-theme="eye-protect"] .input-control {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .chart-container,
+:root[data-theme="eye-protect"] .chart-container {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="day"] .scam-alert-box,
+:root[data-theme="eye-protect"] .scam-alert-box {
+    background: rgba(239, 68, 68, 0.07) !important;
+    border-color: rgba(220, 38, 38, 0.35) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .scam-alert-box h2,
+:root[data-theme="day"] .scam-alert-box h3,
+:root[data-theme="eye-protect"] .scam-alert-box h2,
+:root[data-theme="eye-protect"] .scam-alert-box h3 {
+    color: #b91c1c !important;
+}
+
+:root[data-theme="day"] .scam-alert-box p,
+:root[data-theme="eye-protect"] .scam-alert-box p {
+    color: #7f1d1d !important;
+}
+
+:root[data-theme="day"] :is(.table-custom th, .table-custom td),
+:root[data-theme="eye-protect"] :is(.table-custom th, .table-custom td) {
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="day"] :is(.seva-hero, .csc-hero, .radar-hero, .hub-hero, .fire-hero, .matcher-hero),
+:root[data-theme="eye-protect"] :is(.seva-hero, .csc-hero, .radar-hero, .hub-hero, .fire-hero, .matcher-hero) {
+    border-bottom-color: var(--border-subtle) !important;
+}
+
+/* Override neutral light inline text hexes on inlineDarkBody pages without affecting colored buttons or code editors */
+:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]) {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] body[style*="background"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="day"] body[style*="background"] :is(p, li, div, span, td)[style*="#94a3b8"],
+:root[data-theme="eye-protect"] body[style*="background"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="eye-protect"] body[style*="background"] :is(p, li, div, span, td)[style*="#94a3b8"] {
+    color: var(--text-secondary) !important;
+}
+
+:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *) {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] body[style*="background"] :is(.seva-badge, .csc-badge, .radar-badge, .hub-badge, .fire-badge, .matcher-badge, .studio-badge),
+:root[data-theme="eye-protect"] body[style*="background"] :is(.seva-badge, .csc-badge, .radar-badge, .hub-badge, .fire-badge, .matcher-badge, .studio-badge) {
+    color: var(--cyan-dark) !important;
+    background: var(--cyan-subtle) !important;
+    border-color: var(--cyan-border) !important;
+}
+
 /* Native 0-KB Cross-Page Smooth View Transitions (Progressive Enhancement) */
 @view-transition {
     navigation: auto;

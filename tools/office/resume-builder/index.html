@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
@@ -386,25 +386,66 @@
 
     <!-- Primary Top Navigation Bar -->
     <header class="site-header" role="banner">
-        <div class="nav-container">
-            <a href="../../../" class="brand-logo" aria-label="XESTUS Homepage">
-                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36" class="logo-img">
-                <span class="brand-name">XESTUS</span>
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="../../../index.html#home" class="logo" aria-label="XESTUS Home">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+                <span>XESTUS</span>
             </a>
-            
-            <nav class="site-nav" aria-label="Main Navigation">
-                <ul class="nav-links">
-                    <li><a href="../../../">Home</a></li>
-                    <li><a href="../../">Tools Hub</a></li>
-                    <li><a href="../../../index.html#digital-services">Digital Seva</a></li>
-                    <li><a href="../../../blog/">Articles</a></li>
-                </ul>
-            </nav>
+
+            <ul class="nav-links" id="primaryNav">
+                <li class="desktop-nav-item"><a href="../../../digital-seva/" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
+                <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-nav-item"><a href="../../../digital-seva/" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-theme-strip" aria-label="Select Theme Mode">
+                    <span class="theme-strip-title"><i data-lucide="palette" aria-hidden="true"></i> Theme:</span>
+                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+                </li>
+
+                <li class="mobile-nav-item" style="margin-top: 10px;">
+                    <a href="../../../contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                        <span>Contact Us</span>
+                    </a>
+                </li>
+            </ul>
 
             <div class="nav-actions">
-                <a href="../../" class="btn-primary" style="padding: 6px 14px; font-size: 12.5px;">All 30+ Tools</a>
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                        <i data-lucide="moon" class="theme-active-icon"></i>
+                        <span class="theme-current-label">Night</span>
+                        <i data-lucide="chevron-down" class="theme-chevron"></i>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown" role="menu">
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                    </div>
+                </div>
+
+                <a href="../../../contact.html" class="btn-primary btn-nav-cta magnetic-btn">
+                    <span>Contact Us</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
             </div>
-        </div>
+        </nav>
     </header>
 
     <main class="tool-main-content" role="main">
@@ -1064,5 +1105,6 @@ Verify phone numbers, email spelling, passing years, and board abbreviations (WB
         }
     })();
     </script>
+    <script defer src="../../../js/nav-core.min.js?v=5.7.0"></script>
 </body>
 </html>

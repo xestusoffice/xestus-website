@@ -1995,13 +1995,13 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     },
                     "benefits": {
                             "en": [
-                                    "Direct monthly financial assistance of ₹3,000 directly credited to the beneficiary bank account via Aadhaar DBT."
+                                    "Active statutory Lakshmir Bhandar payouts on socialsecurity.wb.gov.in provide ₹1,000/month (General) and ₹1,200/month (SC/ST) via Aadhaar DBT; claims of a ₹3,000 statewide Annapurna Bhandar rollout require verification on official WB Govt portals before action."
                             ],
                             "bn": [
-                                    "প্রতি মাসে সরাসরি ব্যাংক অ্যাকাউন্টে ফ্ল্যাট ₹৩,০০০ টাকা অনুদান (বাৎসরিক ₹৩৬,০০০ টাকা) জমা।"
+                                    "বর্তমান সরকারি নিয়মে socialsecurity.wb.gov.in-এর মাধ্যমে সাধারণ ক্যাটাগরিতে ₹১,০০০/মাস এবং SC/ST-তে ₹১,২০০/মাস DBT পাওয়া যায়; ₹৩,০০০ ভাতা সংক্রান্ত দাবির ক্ষেত্রে সর্বদা সরকারি .gov.in বিজ্ঞপ্তি যাচাই করুন।"
                             ],
                             "hi": [
-                                    "प्रति माह ₹3,000 सीधे बैंक खाते में DBT के माध्यम से।"
+                                    "आधिकारिक socialsecurity.wb.gov.in पोर्टल के अनुसार वर्तमान सक्रिय सहायता ₹1,000/माह (सामान्य) व ₹1,200/माह (SC/ST) है; ₹3,000 दावों के लिए केवल .gov.in अधिसूचना देखें।"
                             ]
                     },
                     "process_steps": {
@@ -2031,9 +2031,9 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     "state": "West Bengal",
                     "availability": "Duare Sarkar Camps + BDO/Municipality",
                     "active_status": true,
-                    "verification_status": "officially_verified",
+                    "verification_status": "fact_checked_guide",
                     "source_url": "https://socialsecurity.wb.gov.in/",
-                    "last_verified": "15 Sep 2026",
+                    "last_verified": "13 Dec 2026",
                     "is_popular": true,
                     "intent_tags": [
                             "annapurna bhandar",
@@ -6744,7 +6744,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     },
                     "process_steps": {
                             "en": [
-                                    "Visit official WBSSC portal (wbssc.gov.in).",
+                                    "Visit official WBCSSC portal (westbengalssc.com).",
                                     "Click on 'Current Advertisements' and select the Group C or Group D notification.",
                                     "Complete Candidate One-Time Registration using Mobile Number & Email ID.",
                                     "Fill personal details, educational qualifications, and district posting preferences.",
@@ -6753,7 +6753,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                                     "Download and safely store the generated Application Confirmation Slip with Registration Number."
                             ],
                             "bn": [
-                                    "অফিসিয়াল wbssc.gov.in পোর্টালে যান।",
+                                    "অফিসিয়াল westbengalssc.com পোর্টালে যান।",
                                     "বিজ্ঞপ্তি তালিকা থেকে গ্রুপ সি বা গ্রুপ ডি নোটিফিকেশন নির্বাচন করুন।",
                                     "মোবাইল ও ইমেল দিয়ে ওটিআর রেজিস্ট্রেশন সম্পন্ন করুন।",
                                     "ব্যক্তিগত ও শিক্ষাগত যোগ্যতা এবং পছন্দের জেলার তথ্য পূরণ করুন।",
@@ -6761,19 +6761,19 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                                     "অনলাইন পেমেন্ট সম্পন্ন করে কনফার্মেশন স্লিপটি প্রিন্ট করে রাখুন।"
                             ],
                             "hi": [
-                                    "wbssc.gov.in पर जाएं। भर्ती का चयन कर फॉर्म भरें, फोटो अपलोड करें और सबमिट करें।"
+                                    "westbengalssc.com पर जाएं। भर्ती का चयन कर फॉर्म भरें, फोटो अपलोड करें और सबमिट करें।"
                             ]
                     },
-                    "official_homepage": "https://wbssc.gov.in/",
-                    "official_apply_url": "https://wbssc.gov.in/",
-                    "official_status_url": "https://wbssc.gov.in/",
-                    "official_helpline": "033-2334-4340 (WBSSC Helpdesk)",
+                    "official_homepage": "https://www.westbengalssc.com/",
+                    "official_apply_url": "https://www.westbengalssc.com/otr/recruitment/",
+                    "official_status_url": "https://www.westbengalssc.com/",
+                    "official_helpline": "033-2334-4340 (WBCSSC Helpdesk)",
                     "official_email": "wbssc.kol@gmail.com",
                     "state": "West Bengal",
                     "availability": "Online 24x7",
                     "active_status": true,
                     "verification_status": "officially_verified",
-                    "source_url": "https://wbssc.gov.in/",
+                    "source_url": "https://www.westbengalssc.com/",
                     "last_verified": "07 Nov 2026",
                     "is_popular": true,
                     "intent_tags": [
@@ -11799,7 +11799,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                             "hi": "WBHRB — पश्चिम बंगाल स्वास्थ्य भर्ती बोर्ड पोर्टल"
                     },
                     "short_description": {
-                            "en": "Statutory West Bengal Health Recruitment Board portal (wbhrb.in / hr.wbhealth.gov.in) for Staff Nurse Grade II, Medical Officer, Pharmacist, and Technician recruitment notices.",
+                            "en": "Statutory West Bengal Health Recruitment Board portal (hrb.wb.gov.in) for Staff Nurse Grade II, Medical Officer, Pharmacist, and Technician recruitment notices.",
                             "bn": "পশ্চিমবঙ্গের সরকারি নার্স, ফার্মাসিস্ট ও স্বাস্থ্যকর্মী নিয়োগ বিজ্ঞপ্তি ও আবেদনের অফিশিয়াল পোর্টাল।",
                             "hi": "पश्चिम बंगाल स्टाफ नर्स, फार्मासिस्ट और चिकित्सा भर्ती हेतु आधिकारिक पोर्टल।"
                     },
@@ -11860,17 +11860,17 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     },
                     "process_steps": {
                             "en": [
-                                    "Check active notifications on wbhrb.in and register online with council registration details cleanly."
+                                    "Check active notifications on hrb.wb.gov.in and register online with council registration details cleanly."
                             ],
                             "bn": [
-                                    "wbhrb.in পোর্টালে বর্তমান বিজ্ঞপ্তি দেখে আবেদন করুন।"
+                                    "hrb.wb.gov.in পোর্টালে বর্তমান বিজ্ঞপ্তি দেখে আবেদন করুন।"
                             ],
                             "hi": [
-                                    "wbhrb.in पर सक्रिय विज्ञापन देखें।"
+                                    "hrb.wb.gov.in पर सक्रिय विज्ञापन देखें।"
                             ]
                     },
-                    "official_homepage": "https://www.wbhrb.in/",
-                    "official_apply_url": "https://www.wbhrb.in/",
+                    "official_homepage": "https://hrb.wb.gov.in/",
+                    "official_apply_url": "https://hrb.wb.gov.in/",
                     "state": "West Bengal",
                     "availability": "Online Portal",
                     "active_status": true,

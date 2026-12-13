@@ -54,15 +54,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -324,7 +321,7 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Follow these simple instructions to achieve accurate, instant calculations or data transformations:</p>
+              <p>Paste raw JSON configuration or API output to inspect real-time RFC 8259 compliance and exact line/column syntax errors:</p>
               
       <div class="steps-grid">
         
@@ -355,7 +352,7 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Under the hood, calculations and operations strictly adhere to validated standards:</p>
+              <p>Browser JSON tokenization pinpoints unexpected commas, single quotes, or unclosed brackets before deployment:</p>
               
                 <div class="formula-box">
                   <strong>RFC 8259 JSON Syntax Grammar Rules</strong><br>
@@ -386,7 +383,7 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Discover how professionals, developers, students, and businesses use this tool daily:</p>
+              <p>How full-stack developers, localization authors, and students debug malformed JSON strings safely:</p>
               
       <div class="use-cases-list">
         
@@ -443,6 +440,19 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
             </div>
           </div>
 
+        
+          <div class="guide-card" data-xestus-tool-deep="json-validator">
+            <h2 class="guide-title"><i data-lucide="bug"></i> Debugging Hidden JSON Failures (BOM, Trailing Commas &amp; Escapes)</h2>
+            <div class="guide-content">
+              <p>Even syntax that looks perfectly valid inside JavaScript source files fails strict RFC 8259 JSON parsing:</p>
+              <ul>
+                <li><strong>JavaScript Object Literal vs Strict JSON:</strong> JS objects permit unquoted property keys, single quotes (<code>'id'</code>), trailing commas, <code>undefined</code>, and <code>// comments</code>. Strict JSON rejects every one of those cleanly—always wrap keys and strings in double quotes <code>"..."</code>.</li>
+                <li><strong>UTF-8 Byte Order Mark (BOM) Trap:</strong> Windows Notepad or Excel exports occasionally prepend an invisible <code>\uFEFF</code> character at byte 0, throwing "Unexpected token at line 1 col 1" even when line 1 looks empty. Re-saving UTF-8 without BOM resolves it instantly.</li>
+                <li><strong>Unescaped Newlines &amp; Windows File Paths:</strong> Raw multi-line text blocks or Windows paths like <code>C:\Users\docs</code> inside quotes cause invalid escape sequence errors (<code>\U</code>, <code>\d</code>). Always escape backslashes (<code>\\</code>) and line breaks (<code>\n</code>).</li>
+                <li><strong>Precision Loss on 64-Bit IDs:</strong> Remember JavaScript parses numbers into IEEE-754 doubles (safe up to <code>2^53 - 1 = 9,007,199,254,740,991</code>); massive 19-digit Snowflake/transaction IDs should travel as quoted JSON strings.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Related Tools Section -->
@@ -462,7 +472,7 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -495,7 +505,7 @@ This tool pinpoints the exact <strong>line number</strong>, <strong>column offse
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 

@@ -54,15 +54,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -350,7 +347,7 @@ It computes total characters with spaces, characters without spaces, word count,
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Follow these simple instructions to achieve accurate, instant calculations or data transformations:</p>
+              <p>Type or paste captions, SEO titles, or SMS drafts to track characters with/without spaces, bytes, lines, and platform limits:</p>
               
       <div class="steps-grid">
         
@@ -381,7 +378,7 @@ It computes total characters with spaces, characters without spaces, word count,
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Under the hood, calculations and operations strictly adhere to validated standards:</p>
+              <p>Live JavaScript counters evaluate UTF-16 code units alongside common SMS GSM-7 (160) vs Unicode UCS-2 (70) thresholds:</p>
               
                 <div class="formula-box">
                   <strong>Text Metrics & Reading Time Estimation</strong><br>
@@ -409,7 +406,7 @@ It computes total characters with spaces, characters without spaces, word count,
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Discover how professionals, developers, students, and businesses use this tool daily:</p>
+              <p>Where copywriters, SEO specialists, and social media managers verify headline and post limits locally:</p>
               
       <div class="use-cases-list">
         
@@ -456,6 +453,18 @@ It computes total characters with spaces, characters without spaces, word count,
             </div>
           </div>
 
+        
+          <div class="guide-card" data-xestus-tool-deep="character-counter">
+            <h2 class="guide-title"><i data-lucide="align-left"></i> SMS Encoding (GSM-7 vs Unicode), SEO &amp; Portal Character Limits</h2>
+            <div class="guide-content">
+              <p>Byte length and visual character length behave differently across search engines, SMS gateways, and social feeds:</p>
+              <ul>
+                <li><strong>SEO Title &amp; Meta Description Budgets:</strong> Google SERPs typically truncate desktop titles past ~55–60 characters (~580 pixels) and meta descriptions around ~150–160 characters. Wide uppercase letters (<code>W, M</code>) consume more pixels than narrow letters (<code>i, l, t</code>).</li>
+                <li><strong>SMS Gateway GSM-7 vs Unicode UCS-2 Split:</strong> A pure English GSM-7 SMS fits 160 characters per segment (153 per part if concatenated). Including even a single Bengali/Hindi letter, smart curly quote, or emoji switches the entire SMS payload to UCS-2 UTF-16—dropping the single-SMS limit to <strong>70 characters</strong> (67 per concatenated segment), silently doubling or tripling DLT/SMS costs!</li>
+                <li><strong>Social &amp; Govt Form Textarea Caps:</strong> Instagram captions expand up to 2,200 characters (folding after ~125), LinkedIn headlines cap at 220, and many government grievance/application portals reject input silently or truncate past 250–500 characters—always inspect "Characters without spaces" and "With spaces" separately before pasting.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Related Tools Section -->
@@ -475,7 +484,7 @@ It computes total characters with spaces, characters without spaces, word count,
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -508,7 +517,7 @@ It computes total characters with spaces, characters without spaces, word count,
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 

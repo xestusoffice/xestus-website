@@ -20,101 +20,84 @@
     // =========================================================================
     const xestusKnowledgeBase = {
         about: {
-            keywords: ["about", "what is xestus", "who is xestus", "company", "overview", "who are you", "mission", "vision", "origin"],
+            keywords: ["about", "what is xestus", "who is xestus", "portal", "overview", "who are you", "mission", "vision", "origin", "company"],
             title: "About XESTUS",
-            summary: "XESTUS is an enterprise AI software engineering and autonomous systems company. We design autonomous agent swarms, Model Context Protocol (MCP) integrations, modern web architectures, and mission-critical enterprise workflow automations, while also providing practical Digital Seva assistance to ordinary citizens.",
+            summary: "XESTUS (xestus.in) is an independent citizen informational portal and browser utility hub created by Sudip Khatua in West Bengal, India. It combines 100% client-side tools (no server uploads) with verified step-by-step West Bengal & Indian government scheme guides.",
             actions: [
-                { label: "Explore About Section →", target: "#about" },
-                { label: "View Innovation Lab →", target: "#lab" }
-            ]
-        },
-        services: {
-            keywords: ["services", "capabilities", "what do you provide", "what do you do", "solutions", "offerings", "ai software", "automation", "web development", "cloud"],
-            title: "XESTUS Core Services",
-            summary: "XESTUS delivers 4 primary engineering capabilities:\n1. **AI Software**: Custom LLMs, agent swarms, LangGraph DAGs, and RAG search.\n2. **Workflow Automation**: High-throughput n8n, Make, and webhook integration pipelines.\n3. **Web Platforms**: High-performance, lightweight, SEO-optimized web applications.\n4. **Cloud Infrastructure**: Scalable containerized microservices and automated CI/CD.",
-            actions: [
-                { label: "Explore Core Services →", target: "#services" },
-                { label: "Start a Consultation →", target: "#contact" }
+                { label: "Read About Page →", route: "/about.html" },
+                { label: "Open Digital Seva Hub →", target: "#digital-services" }
             ]
         },
         digitalSeva: {
-            keywords: ["digital seva", "digital help", "form filling", "admission", "scholarship", "exam", "admissions", "government portal", "citizen", "ration", "aadhaar", "pan", "passport", "driving licence", "parivahan", "edistrict", "banglarbhumi", "svmcm", "oasis", "nsp", "appointments", "pdf help", "document resize"],
-            title: "XESTUS Digital Seva Hub",
-            summary: "XESTUS Digital Help is a practical, affordable digital assistance service for ordinary citizens, students, and job seekers. We help with:\n• Online job & exam applications (error-free data validation)\n• School, college & university admissions counseling\n• Government citizen portals (e-District, Ration, Land records, Utility bills)\n• National & State scholarships (SVMCM, Oasis, NSP)\n• Document calibration (exact KB/MB sizing, DPI photo/signature formatting)\n• Online appointments (Passport Seva, Parivahan driving slots, hospital OPDs).",
+            keywords: ["digital seva", "digital help", "services", "what do you do", "government portal", "citizen", "scheme", "ration", "aadhaar", "pan", "passport", "edistrict", "banglarbhumi", "svmcm", "lakshmir bhandar", "krishak bandhu", "bharsha", "yuva shakti", "farmer id"],
+            title: "XESTUS Digital Seva & Citizen Guides",
+            summary: "Our Digital Seva hub documents official eligibility rules, required documents, anti-scam warnings, and direct .gov.in links for:\n• **Farmer & Land Records**: BanglarBhumi Khatian/Dag lookup, AgriStack Farmer ID, Krishak Bandhu\n• **Welfare & Student Schemes**: Lakshmir Bhandar, Annapurna Yojana fact-check, SVMCM Scholarship, WB BHARSHA / Yuvasree\n• **Govt Jobs & Exams**: WBPSC Clerkship, WB Police, Railway RRB, and SSC OTR portal directories.",
             actions: [
-                { label: "Open Digital Seva Hub →", target: "#digital-services" },
-                { label: "Request Form Assistance →", target: "#contact" }
-            ]
-        },
-        projects: {
-            keywords: ["projects", "case studies", "portfolio", "work", "past work", "demos", "x-agent", "neurocode", "omnichannel", "defense intel", "sentinel"],
-            title: "Featured Projects & Architectures",
-            summary: "Key deployed architectures engineered by XESTUS:\n• **X-Agent Swarm Orchestrator**: Multi-agent consensus pipeline coordinating 12 parallel LLM workers.\n• **NeuroCode AI Assistant**: Context-aware developer productivity engine with AST code generation.\n• **Omnichannel Support Mesh**: Real-time multi-platform customer intelligence gateway.\n• **Defense Intelligence Feed**: High-security streaming telemetry and anomaly detection system.",
-            actions: [
-                { label: "View All Projects →", target: "#portfolio" },
-                { label: "Technical Case Studies →", target: "#portfolio" }
-            ]
-        },
-        products: {
-            keywords: ["products", "product pipeline", "software products", "platforms", "cognimesh", "agentforge", "neuralflow"],
-            title: "XESTUS Product Pipeline",
-            summary: "Our proprietary software platforms currently in active engineering & deployment:\n• **XESTUS Sentinel**: Autonomous telemetry monitoring and security guardrails.\n• **CogniMesh**: Distributed vector memory mesh for enterprise RAG.\n• **AgentForge**: Low-code DAG builder for complex multi-agent workflows.\n• **NeuralFlow**: Ultra-fast asynchronous streaming API middleware.",
-            actions: [
-                { label: "View Product Pipeline →", target: "#products" },
-                { label: "Request Early Access →", target: "#contact" }
-            ]
-        },
-        lab: {
-            keywords: ["innovation lab", "lab", "research", "mcp", "model context protocol", "edge computing", "r&d", "agent graph", "terminal"],
-            title: "XESTUS Innovation Lab",
-            summary: "Our experimental R&D lab focuses on cutting-edge autonomous protocols:\n• **Model Context Protocol (MCP)**: JSON-RPC tool discovery and secure agent mesh communication.\n• **LangGraph Swarm Orchestrator**: Cyclic DAG agent consensus systems.\n• **Edge Node Telemetry**: 24/7 low-power ARM64 Linux nodes serving private AI clusters with 99.98% uptime.",
-            actions: [
-                { label: "Inspect Innovation Lab →", target: "#lab" },
-                { label: "View Architecture Roadmap →", target: "#roadmap" }
-            ]
-        },
-        internships: {
-            keywords: ["internship", "internships", "training", "students", "careers", "join", "jobs at xestus", "hiring", "apply for job"],
-            title: "Internships & Training Programs",
-            summary: "XESTUS offers rigorous, hands-on engineering internships for passionate students and developers in:\n• Full-Stack Web Architecture (Vanilla JS, React, Node.js, FastAPI)\n• Autonomous AI Agents & LangGraph Systems\n• Cloud Infrastructure & Edge Computing.\nWe focus on real-world production code, zero fluff, and direct mentorship.",
-            actions: [
-                { label: "Explore Opportunities →", target: "#roadmap" },
-                { label: "Submit Application / Resume →", target: "#contact" }
-            ]
-        },
-        founder: {
-            keywords: ["founder", "ceo", "sudip", "sudip khatua", "who made xestus", "architect", "leadership"],
-            title: "Founder & Product Architect",
-            summary: "XESTUS was founded and is led by **Sudip Khatua**, Founder, CEO & Lead Product Architect. Sudip specializes in autonomous AI agents, distributed systems, high-performance web platforms, and human-centric digital empowerment.",
-            actions: [
-                { label: "Meet the Founder →", target: "#about" },
-                { label: "Connect on LinkedIn ↗", url: "https://www.linkedin.com/in/sudip-khatua-16bb07354" }
+                { label: "Open Digital Seva Directory →", route: "/digital-seva/" },
+                { label: "Check Eligibility Matcher →", route: "/tools/student/eligibility-matcher/" }
             ]
         },
         tools: {
-            keywords: ["tools", "xestus tools", "free tools", "json formatter", "jwt", "base64", "hash generator", "password generator", "uuid", "image tools", "pdf tools"],
-            title: "XESTUS Developer & Utility Tools",
-            summary: "XESTUS provides a suite of 100% private, client-side, zero-telemetry utilities:\n• Developer Tools (JSON Formatter, Base64 Encoder, JWT Decoder, UUID Generator)\n• Security & Cryptography (SHA256/MD5 Hash Calculator, Strong Password Generator)\n• Text & Productivity (Text Diff Inspector, Case Converters)\n• Document & Image Utilities (Client-side Image Resizer, PDF Format Estimator).",
+            keywords: ["tools", "xestus tools", "free tools", "photo resizer", "pdf compressor", "json formatter", "jwt", "base64", "hash generator", "password generator", "uuid", "image tools", "pdf tools", "calculator", "emi", "gst", "salary", "omr", "resume"],
+            title: "Free 100% Client-Side Browser Tools",
+            summary: "All 30+ utilities on XESTUS execute completely inside your browser memory with zero file uploads:\n• **Exam & Document Prep**: 20–50KB Photo/Signature Resizer, PDF Compressor (<100KB/200KB), PDF Merge, Image to PDF, Digital OMR Mock Sheet\n• **Finance & Student Calculators**: Exam Age Cutoff Calculator, In-Hand Salary Calculator, GST Calculator, WB Student Credit Card EMI, CGPA Converter\n• **Office & Developer**: Resume Builder, GST Invoice Generator, Code Studio & Compiler, JSON Formatter.",
             actions: [
-                { label: "Explore XESTUS Tools Platform ↗", url: "/tools/" },
-                { label: "View Digital Seva Tools →", target: "#digital-services" }
+                { label: "Browse All Free Tools →", route: "/tools/" },
+                { label: "Exam Photo Resizer →", route: "/tools/image/image-resizer/" }
+            ]
+        },
+        compiler: {
+            keywords: ["compiler", "code", "python", "javascript", "c++", "html", "code visualizer", "study", "programming"],
+            title: "Interactive Online Code Compiler",
+            summary: "Practice Python, JavaScript, C, C++, and HTML/CSS right in your browser using the XESTUS Online Code Compiler & Step-by-Step Code Visualizer—zero sign-up or local setup required.",
+            actions: [
+                { label: "Open Code Compiler →", route: "/compiler/" },
+                { label: "Open Code Visualizer →", route: "/tools/developer/code-visualizer/" }
+            ]
+        },
+        bharsha: {
+            keywords: ["bharsha", "bharosa", "bhorsha", "1277/dys", "youth allowance", "bekar bhata"],
+            title: "West Bengal BHARSHA Scheme (Notification 1277/DYS/1S-03/2026)",
+            summary: "Published on **25 Nov 2026** by the Dept. of Youth Services & Sports (effective **1 Jan 2027**), BHARSHA proposes ₹1,500/month (Madhyamik/non-graduate) and ₹2,000/month (Graduate/Govt ITI) for unemployed WB residents aged 21–45.\n• **Official Portal**: Always check https://bharsha.wb.gov.in/ — avoid unofficial .co.in blogs.\n• **December BDO Camps**: Verify past beneficiary transition records only.",
+            actions: [
+                { label: "Read Gazette Verification Guide →", route: "/blog/wb-bharsha-prakalpa-gazette-verification-guide/" },
+                { label: "Check Age Cutoff (Jan 2027) →", route: "/tools/calculators/age-calculator/" }
+            ]
+        },
+        scamSafety: {
+            keywords: ["scam", "fraud", "fake website", "apk", "official", "gov.in", "verify website", "dbt", "npci"],
+            title: "Official Portal Verification & Cyber Safety",
+            summary: "Authentic Government of India and West Bengal portals end in **.gov.in** or **.nic.in**. Never install forwarded .apk files from WhatsApp/Telegram, never pay UPI processing fees to receive scheme payouts, and never share bank OTPs or UPI PINs. Report cyber fraud immediately via **1930** or cybercrime.gov.in.",
+            actions: [
+                { label: "Read Anti-Scam Defense Guide →", route: "/blog/fake-govt-scheme-website-scam-prevention/" },
+                { label: "Fix NPCI Aadhaar DBT Mapping →", route: "/blog/npci-aadhaar-dbt-seeding-status-fix-guide/" }
+            ]
+        },
+        founder: {
+            keywords: ["founder", "sudip", "sudip khatua", "who made xestus", "author", "owner", "publisher"],
+            title: "Founder & Independent Publisher",
+            summary: "XESTUS is independently created and maintained by **Sudip Khatua** (West Bengal, India), focused on transparent .gov.in scheme documentation, anti-scam literacy, and fast zero-upload web tools.",
+            actions: [
+                { label: "About XESTUS & Editorial Policy →", route: "/about.html" },
+                { label: "Connect on LinkedIn ↗", url: "https://www.linkedin.com/in/sudip-khatua-16bb07354" }
             ]
         },
         contact: {
-            keywords: ["contact", "email", "phone", "touch", "hire", "consultation", "start a project", "quote", "pricing", "inquiry", "support", "help"],
-            title: "Contact & Project Inquiries",
-            summary: "You can initiate a consultation or request assistance directly through our verified channels:\n• **Direct Inquiry Form**: Pre-configure your service scope and submit below.\n• **Official Email**: xestus.office@gmail.com\n• **Response SLA**: Strict 24-hour response guarantee for all verified inquiries.",
+            keywords: ["contact", "email", "touch", "feedback", "correction", "report", "support", "help", "inquiry"],
+            title: "Contact & Editorial Correction Desk",
+            summary: "Found an outdated circular date, broken official portal link, or want to request a new browser tool?\n• **Email**: xestus.office@gmail.com\n• **Contact Form**: Submit feedback or correction requests directly on our Contact page.",
             actions: [
-                { label: "Go to Contact Form →", target: "#contact" },
-                { label: "Start Project Scope Estimator →", target: "#estimator" }
+                { label: "Open Contact Page →", route: "/contact.html" },
+                { label: "Go to Contact Form →", target: "#contact" }
             ]
         },
         faq: {
-            keywords: ["faq", "questions", "frequently asked questions", "cost", "timeline", "privacy", "security"],
+            keywords: ["faq", "questions", "frequently asked questions", "free", "privacy", "safe", "cost"],
             title: "Frequently Asked Questions",
-            summary: "Have questions about working with XESTUS? We provide transparent answers on:\n• Project turnaround timelines (typically 2–6 weeks)\n• Intellectual property ownership (100% client-owned)\n• Data privacy & non-disclosure agreements\n• Digital Seva assistance scope and pricing transparency.",
+            summary: "• **Is XESTUS free?** Yes—100% free with zero sign-up.\n• **Are uploaded photos or PDFs stored?** Never. All image resizing, PDF merging/compression, and calculators run locally inside your browser.\n• **Are you a government website?** No—XESTUS is an independent informational directory linking to official .gov.in portals.",
             actions: [
-                { label: "View Full FAQ Section →", target: "#faq" }
+                { label: "View Full FAQ Section →", target: "#faq" },
+                { label: "Read Disclaimer →", route: "/disclaimer.html" }
             ]
         }
     };
@@ -130,11 +113,11 @@
         if (/^(hi|hello|hey|namaste|good morning|good afternoon|good evening|holla|hii|helo)\b/i.test(cleanQuery)) {
             return {
                 title: "Hello!",
-                summary: "Hello! Welcome to XESTUS. I am your AI concierge. I can guide you through our engineering services, autonomous AI projects, product pipeline, or help you with our Digital Seva citizen assistance hub.",
+                summary: "Welcome to XESTUS! I can help you find verified West Bengal & Indian Digital Seva guides, official .gov.in portals, and 100% private browser utilities (photo resizer, PDF compressor, calculators, or code compiler).",
                 actions: [
-                    { label: "Explore Core Services →", target: "#services" },
-                    { label: "Open Digital Seva Hub →", target: "#digital-services" },
-                    { label: "Contact XESTUS Team →", target: "#contact" }
+                    { label: "Open Digital Seva Hub →", route: "/digital-seva/" },
+                    { label: "Explore 30+ Free Tools →", route: "/tools/" },
+                    { label: "Contact Us →", target: "#contact" }
                 ]
             };
         }
@@ -143,10 +126,10 @@
         if (/^(thanks|thank you|dhanyawad|shukriya|great|awesome|helpful)\b/i.test(cleanQuery)) {
             return {
                 title: "You're very welcome!",
-                summary: "Happy to help! Let me know if you need anything else regarding XESTUS engineering, software architecture, or digital assistance.",
+                summary: "Happy to help! Let me know if you need any government scheme checklists, document prep tools, or calculators.",
                 actions: [
-                    { label: "Initiate Consultation →", target: "#contact" },
-                    { label: "Explore Innovation Lab →", target: "#lab" }
+                    { label: "Browse All Articles →", route: "/blog/" },
+                    { label: "Send Feedback →", target: "#contact" }
                 ]
             };
         }
@@ -222,11 +205,11 @@
 
                 return {
                     title: `${sName} (${matchedService.government_level})`,
-                    summary: `**Authority**: ${sAuth}\n**Official Fee**: ${fee}\n**Documents usually needed**: ${docs}.\n\n*Safety Advisory*: XESTUS is an independent guidance platform. Please verify the latest instructions and submit applications directly on the official portal.`,
+                    summary: `**Authority**: ${sAuth}\n**Official Fee**: ${fee}\n**Documents usually needed**: ${docs}.\n\n*Safety Advisory*: XESTUS is an independent informational portal. Always verify the latest official circular and submit forms directly on the .gov.in gateway.`,
                     actions: [
                         { label: `Open Digital Seva Hub →`, target: "#digital-services" },
                         ...(sUrl ? [{ label: `Open Official Portal ↗`, url: sUrl }] : []),
-                        { label: `Request Form Assistance →`, target: "#contact" }
+                        { label: `Report Outdated Info →`, target: "#contact" }
                     ]
                 };
             }
@@ -239,11 +222,11 @@
         // Default Fallback
         return {
             title: "XESTUS Guidance",
-            summary: "I don't have verified information about that specific query yet. You can search our Digital Seva Command Center, explore our engineering sections below, or reach out directly to the XESTUS team.",
+            summary: "I don't have verified information about that specific query yet. You can browse our Digital Seva directory, open our free browser tools, or write to us if a scheme guide is missing.",
             actions: [
-                { label: "Search Digital Seva Hub →", target: "#digital-services" },
-                { label: "Explore Core Services →", target: "#services" },
-                { label: "Contact XESTUS Team →", target: "#contact" }
+                { label: "Open Digital Seva Hub →", route: "/digital-seva/" },
+                { label: "Explore Free Tools →", route: "/tools/" },
+                { label: "Contact Desk →", target: "#contact" }
             ]
         };
     }
@@ -442,18 +425,18 @@
                     </div>
                     <div class="ai-bubble">
                         <div class="ai-bubble-text">
-                            <strong>Hi! I'm XESTUS AI Assistant 👋</strong><br>
-                            How can I help you today? Ask me about our AI software, engineering services, Digital Seva assistance, or choose a topic below:
+                            <strong>Hi! I'm XESTUS Portal Assistant 👋</strong><br>
+                            How can I help you today? Ask about any West Bengal scheme, .gov.in safety check, or choose a quick topic below:
                         </div>
                         <div class="ai-quick-actions">
                             <button type="button" class="ai-chip-btn" data-query="Digital Seva">🏛️ Digital Seva</button>
-                            <button type="button" class="ai-chip-btn" data-query="Core Services">⚡ Services</button>
-                            <button type="button" class="ai-chip-btn" data-query="Projects">🚀 Projects</button>
-                            <button type="button" class="ai-chip-btn" data-query="Products">📦 Products</button>
-                            <button type="button" class="ai-chip-btn" data-query="Innovation Lab">🔬 Innovation Lab</button>
-                            <button type="button" class="ai-chip-btn" data-query="Internships">🎓 Internship</button>
+                            <button type="button" class="ai-chip-btn" data-query="Free Tools">🛠️ Free Tools</button>
+                            <button type="button" class="ai-chip-btn" data-query="Code Compiler">💻 Code Compiler</button>
+                            <button type="button" class="ai-chip-btn" data-query="BHARSHA Scheme">📋 WB BHARSHA</button>
+                            <button type="button" class="ai-chip-btn" data-query="Scam Safety">🛡️ Scam Safety</button>
+                            <button type="button" class="ai-chip-btn" data-query="Founder">👤 About</button>
                             <button type="button" class="ai-chip-btn" data-query="FAQ">❓ FAQ</button>
-                            <button type="button" class="ai-chip-btn" data-query="Contact">📩 Contact Us</button>
+                            <button type="button" class="ai-chip-btn" data-query="Contact">📩 Contact</button>
                         </div>
                     </div>
                 </div>
@@ -519,6 +502,8 @@
                         ${intentResult.actions.map(act => {
                             if (act.target) {
                                 return `<button type="button" class="ai-nav-btn" data-nav-target="${act.target}"><span>${act.label}</span></button>`;
+                            } else if (act.route) {
+                                return `<a href="${act.route}" class="ai-nav-link"><span>${act.label}</span></a>`;
                             } else if (act.url) {
                                 return `<a href="${act.url}" target="_blank" rel="noopener noreferrer" class="ai-nav-link"><span>${act.label}</span></a>`;
                             }

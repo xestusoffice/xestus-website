@@ -54,15 +54,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -322,7 +319,7 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Follow these simple instructions to achieve accurate, instant calculations or data transformations:</p>
+              <p>Enter a 10-digit Unix seconds or 13-digit milliseconds timestamp—or pick a calendar datetime—to convert UTC and IST formats:</p>
               
       <div class="steps-grid">
         
@@ -353,7 +350,7 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Under the hood, calculations and operations strictly adhere to validated standards:</p>
+              <p>POSIX epoch math measures elapsed seconds since 1970-01-01T00:00:00Z excluding leap seconds:</p>
               
                 <div class="formula-box">
                   <strong>Epoch Mathematical Representation</strong><br>
@@ -386,7 +383,7 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Discover how professionals, developers, students, and businesses use this tool daily:</p>
+              <p>How backend engineers and log analysts interpret database created_at columns and JWT expiration timestamps:</p>
               
       <div class="use-cases-list">
         
@@ -443,6 +440,18 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
             </div>
           </div>
 
+        
+          <div class="guide-card" data-xestus-tool-deep="timestamp-converter">
+            <h2 class="guide-title"><i data-lucide="clock"></i> Seconds vs Milliseconds, IST Offsets &amp; Year 2038 Facts</h2>
+            <div class="guide-content">
+              <p>Timestamp bugs rarely come from math errors—most production bugs happen from mixing precision units or server timezones:</p>
+              <ul>
+                <li><strong>10 Digits vs 13 Digits Rule of Thumb:</strong> Modern 10-digit values around <code>1700000000–1900000000</code> represent <strong>Unix Seconds</strong> (used by Linux, Python <code>time.time()</code>, PostgreSQL, JWT <code>exp</code>/<code>iat</code> claims). 13-digit numbers around <code>1700000000000</code> represent <strong>Milliseconds</strong> (JavaScript <code>Date.now()</code>, Java <code>System.currentTimeMillis()</code>). Feeding seconds straight into JS <code>new Date(ts)</code> shows dates in January 1970!</li>
+                <li><strong>UTC vs IST (+05:30) Alignment:</strong> POSIX Unix epoch is strictly timezone-agnostic (always anchored to UTC). Convert UTC epoch values to Asia/Kolkata (+05:30) only at the display layer so database cron jobs and Cloudflare Workers compare timestamps uniformly.</li>
+                <li><strong>The Year 2038 (Y2K38) Signed 32-Bit Overflow:</strong> Legacy systems storing Unix seconds in signed 32-bit integers hit their ceiling (<code>2,147,483,647</code>) on January 19, 2038 at 03:14:07 UTC, wrapping negative to 1901 unless migrated to 64-bit timestamps.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Related Tools Section -->
@@ -462,7 +471,7 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -495,7 +504,7 @@ The Unix epoch is defined as the number of seconds that have elapsed since <stro
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 

@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../tools.min.css?v=4.8.1">
 
     <style>
@@ -381,19 +381,67 @@
 <body style="background-color: #0b0f19; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; padding: 0;">
 
     <!-- Top Navigation Bar -->
-    <header class="navbar" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0; z-index: 1000; padding: 12px 0;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-            <a href="../../../index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="34" height="34" style="border-radius: 8px;">
-                <span style="font-weight: 800; font-size: 20px; color: var(--text-primary, #f8fafc); letter-spacing: -0.5px;">XESTUS</span>
+    <header class="site-header" role="banner">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="../../../index.html#home" class="logo" aria-label="XESTUS Home">
+                <img src="../../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+                <span>XESTUS</span>
             </a>
-            <nav style="display: flex; gap: 20px; align-items: center;">
-                <a href="../../../digital-seva/" style="color: var(--text-secondary, #cbd5e1); text-decoration: none; font-size: 14px; font-weight: 500;">ডিজিটাল সেবা</a>
-                <a href="../../" style="color: #34d399; text-decoration: none; font-size: 14px; font-weight: 600;">টুলস হাব</a>
-                <a href="../../developer/code-visualizer/" style="color: var(--text-secondary, #cbd5e1); text-decoration: none; font-size: 14px; font-weight: 500;">কোড স্টুডিও</a>
-                <a href="../../../blog/" style="color: var(--text-secondary, #cbd5e1); text-decoration: none; font-size: 14px; font-weight: 500;">ব্লগ</a>
-            </nav>
-        </div>
+
+            <ul class="nav-links" id="primaryNav">
+                <li class="desktop-nav-item"><a href="../../../digital-seva/" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
+                <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-nav-item"><a href="../../../digital-seva/" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
+                <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Articles &amp; Guides</a></li>
+                <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
+                <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
+
+                <li class="mobile-theme-strip" aria-label="Select Theme Mode">
+                    <span class="theme-strip-title"><i data-lucide="palette" aria-hidden="true"></i> Theme:</span>
+                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+                </li>
+
+                <li class="mobile-nav-item" style="margin-top: 10px;">
+                    <a href="../../../contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                        <span>Contact Us</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                        <i data-lucide="moon" class="theme-active-icon"></i>
+                        <span class="theme-current-label">Night</span>
+                        <i data-lucide="chevron-down" class="theme-chevron"></i>
+                    </button>
+                    <div class="theme-dropdown" id="themeDropdown" role="menu">
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                    </div>
+                </div>
+
+                <a href="../../../contact.html" class="btn-primary btn-nav-cta magnetic-btn">
+                    <span>Contact Us</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </nav>
     </header>
 
     <!-- Breadcrumb Header -->
@@ -876,5 +924,7 @@ Use the amortization rows above to test how repaying across 5 years vs 10 years 
         </div>
     </footer>
 
+    <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
+    <script defer src="../../../js/nav-core.min.js?v=5.7.0"></script>
 </body>
 </html>

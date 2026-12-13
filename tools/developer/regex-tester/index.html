@@ -54,15 +54,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
     
 
-    <!-- Schema.org SoftwareApplication JSON-LD -->
-    
-
-    <!-- Schema.org Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
+     Multi-Entity JSON-LD (WebApplication, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -273,7 +270,7 @@
                         <span>Test String</span>
                         <span class="tool-pane-stats" id="testStats">0 chars</span>
                     </div>
-                    <textarea id="testString" class="tool-textarea" placeholder="Paste test string here..." spellcheck="false">Contact our architecture team at xestus.office@gmail.com or inquiry@xestus.in for enterprise AI consulting.</textarea>
+                    <textarea id="testString" class="tool-textarea" placeholder="Paste test string here..." spellcheck="false">Contact XESTUS editorial desk at xestus.office@gmail.com or support@xestus.in for portal feedback.</textarea>
                 </div>
 
                 <div class="tool-editor-pane">
@@ -391,6 +388,19 @@
 
       </div>
     
+        
+          <div class="guide-card" data-xestus-tool-deep="regex-tester">
+            <h2 class="guide-title"><i data-lucide="shield-alert"></i> Common Regex Pitfalls &amp; ReDoS Safety Tips</h2>
+            <div class="guide-content">
+              <p>Regular expressions look deceptively concise, yet tiny syntax oversights frequently break production parsers or freeze event loops:</p>
+              <ul>
+                <li><strong>Catastrophic Backtracking (ReDoS):</strong> Nested ambiguous quantifiers such as <code>(a+)+$</code> or <code>(.*a){10}</code> can force exponential backtracking when given a non-matching trailing character. Prefer negated character classes like <code>[^,\n]+</code> instead of <code>.*</code> wherever delimiters are known.</li>
+                <li><strong>Global Flag (<code>/g</code>) <code>lastIndex</code> Trap:</strong> Reusing a stateful <code>/g</code> RegExp object across multiple <code>.test()</code> calls causes alternating true/false results because <code>lastIndex</code> advances after each hit. Reset <code>regex.lastIndex = 0</code> or omit <code>/g</code> for single validation checks.</li>
+                <li><strong>JavaScript Unicode Property Escapes:</strong> Add the <code>u</code> flag when matching accented letters or Bengali/Devanagari scripts (<code>/\p{L}+/gu</code>); without <code>u</code>, surrogate pairs split improperly and character classes miscount UTF-16 code units.</li>
+                <li><strong>Escaping Literal Dots &amp; Slashes:</strong> Outside square brackets <code>[...]</code>, an unescaped dot <code>.</code> matches almost any character, meaning <code>192.168.1.1</code> matches <code>192X168Y1Z1</code> unless written <code>192\.168\.1\.1</code>.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Related Tools Section -->
@@ -410,7 +420,7 @@
       <div class="footer-container">
         <div class="footer-col">
           <span class="footer-logo">XESTUS<span class="logo-dot">.</span></span>
-          <p class="footer-desc">Practical, high-performance daily digital tools, AI solutions, and engineering hubs designed for repeat daily productivity.</p>
+          <p class="footer-desc">Free privacy-first browser utilities, citizen scheme guides, and interactive study tools built for fast offline execution.</p>
         </div>
         <div class="footer-col">
           <h4>Utility Hubs</h4>
@@ -443,7 +453,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 XESTUS Technologies. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
+        <p>&copy; 2026 XESTUS. All rights reserved. 100% Client-Side Privacy Guaranteed.</p>
       </div>
     </footer>
 

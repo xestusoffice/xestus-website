@@ -1,51 +1,55 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="night">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Google Analytics (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EF3ZRR55YY');
-    </script>
+  <!-- Google Analytics (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-EF3ZRR55YY');
+  </script>
 
-    <!-- Google Consent Mode v2 & Cookie Consent Controller -->
-    <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
+  <!-- Google Consent Mode v2 & Cookie Consent Controller -->
+  <script defer src="../../js/cookie-consent.min.js?v=4.1.0"></script>
 
-    
-    
-    
-    
-    <meta name="robots" content="noindex, follow">
-    <title>AI &amp; Prompt Developer Utilities | XESTUS</title>
-    <meta name="description" content="Client-side prompt formatting, JSON schema validation, and regex matching utilities for software developers.">
-    <meta name="keywords" content="prompt utilities, json validator, regex tester, developer tools">
-    <link rel="canonical" href="https://xestus.in/tools/ai/">
-    <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
-    <link rel="stylesheet" href="../tools.min.css?v=4.6.0">
 
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json">
+
+
+
+  <meta name="robots" content="noindex, follow">
+  <title>AI &amp; Prompt Developer Utilities | XESTUS</title>
+  <meta name="description"
+    content="Client-side prompt formatting, JSON schema validation, and regex matching utilities for software developers.">
+  <meta name="keywords" content="prompt utilities, json validator, regex tester, developer tools">
+  <link rel="canonical" href="https://xestus.in/tools/ai/">
+  <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../style.min.css?v=5.9.0">
+  <link rel="stylesheet" href="../tools.min.css?v=4.6.0">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
     {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is Outlier AI?",
+      "name": "What are Client-Side AI Prompt & Schema Utilities?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Outlier AI is a global platform that connects developers, domain experts, and researchers to fine-tune and evaluate frontier AI foundation models."
+        "text": "Client-side AI prompt and JSON schema utilities help developers, students, and analysts test structured prompts, estimate token counts, and validate API payloads directly inside browser memory with zero third-party data logging."
       }
     },
     {
@@ -67,290 +71,343 @@
   ]
 }
     </script>
-    
+
 </head>
 
 <body>
-    <header class="site-header" role="banner">
-        <nav class="nav-container" aria-label="Main Navigation">
-            <a href="../../index.html#home" class="logo" aria-label="XESTUS Home">
-                <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
-                <span>XESTUS</span>
-            </a>
+  <header class="site-header" role="banner">
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="../../index.html#home" class="logo" aria-label="XESTUS Home">
+        <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="46" height="46">
+        <span>XESTUS</span>
+      </a>
 
-            <ul class="nav-links" id="primaryNav">
-                <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
-                <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
-                <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
-                <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
-                <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+      <ul class="nav-links" id="primaryNav">
+        <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
+        <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+        <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+        <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
+        <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
+        <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+        <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
-                <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
-                <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
-                <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
-                <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
+        <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
+        <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+        <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
+        <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
+        <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
+        <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
+        <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
-                <li class="mobile-theme-strip" aria-label="Select Theme Mode">
-                    <span class="theme-strip-title"><i data-lucide="palette" aria-hidden="true"></i> Theme:</span>
-                    <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
-                    <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
-                    <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
-                </li>
+        <li class="mobile-theme-strip" aria-label="Select Theme Mode">
+          <span class="theme-strip-title"><i data-lucide="palette" aria-hidden="true"></i> Theme:</span>
+          <button type="button" class="mobile-theme-btn" data-theme="day">Day</button>
+          <button type="button" class="mobile-theme-btn active" data-theme="night">Night</button>
+          <button type="button" class="mobile-theme-btn" data-theme="eye-protect">Eye Protect</button>
+        </li>
 
-                <li class="mobile-nav-item" style="margin-top: 10px;">
-                    <a href="../../contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
-                        <span>Contact Us</span>
-                    </a>
-                </li>
-            </ul>
+        <li class="mobile-nav-item" style="margin-top: 10px;">
+          <a href="../../contact.html" class="btn-primary mobile-drawer-cta"
+            style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+            <span>Contact Us</span>
+          </a>
+        </li>
+      </ul>
 
-            <div class="nav-actions">
-                <div class="theme-switcher" id="themeSwitcher">
-                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
-                        <i data-lucide="moon" class="theme-active-icon"></i>
-                        <span class="theme-current-label">Night</span>
-                        <i data-lucide="chevron-down" class="theme-chevron"></i>
-                    </button>
-                    <div class="theme-dropdown" id="themeDropdown" role="menu">
-                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
-                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
-                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
-                    </div>
-                </div>
-
-                <a href="../../contact.html" class="btn-primary btn-nav-cta magnetic-btn">
-                    <span>Contact Us</span>
-                </a>
-
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
-                    <span class="hamburger-bar"></span>
-                    <span class="hamburger-bar"></span>
-                    <span class="hamburger-bar"></span>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main class="tools-app-container" id="main-content">
-        <nav class="tools-breadcrumbs" aria-label="Breadcrumb">
-            <a href="../../">XESTUS</a>
-            <span class="breadcrumb-sep">/</span>
-            <a href="../">Tools</a>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">AI &amp; Innovation</span>
-        </nav>
-
-        <section class="tools-hub-hero" style="text-align: left; padding: 20px 0 30px;">
-            <div class="tool-badge-row">
-                <span class="tool-category-badge"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> AI &amp; Innovation Hub</span>
-                <span class="tool-privacy-badge"><i data-lucide="cpu" style="width:14px;height:14px;"></i> Autonomous Intelligence</span>
-            </div>
-            <h1 class="tool-title">AI &amp; Autonomous Agent Utilities</h1>
-            <p class="tool-description">
-                Explore next-generation Artificial Intelligence tools, remote AI training opportunities with Outlier AI, developer token debuggers, and interactive AI agents built by XESTUS.
-            </p>
-        
-        <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="sparkles"></i> Autonomous AI Architecture &amp; Client Edge Intelligence</h2>
-          <div class="guide-content">
-            <p>
-              Artificial Intelligence utilities in the XESTUS suite are designed to augment developer and creator productivity. From structured prompt compilation and contextual sentiment parsing to Model Context Protocol (MCP) tool integration, we engineer edge-first workflows that minimize latency and protect proprietary intellectual property from unconsented training data harvesting.
-            </p>
+      <div class="nav-actions">
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"
+            aria-label="Select Theme Mode">
+            <i data-lucide="moon" class="theme-active-icon"></i>
+            <span class="theme-current-label">Night</span>
+            <i data-lucide="chevron-down" class="theme-chevron"></i>
+          </button>
+          <div class="theme-dropdown" id="themeDropdown" role="menu">
+            <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i
+                data-lucide="sun"></i><span>Day</span></button>
+            <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i
+                data-lucide="moon"></i><span>Night</span></button>
+            <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i
+                data-lucide="glasses"></i><span>Eye Protect</span></button>
           </div>
         </div>
-    
-      </section>
 
-        <section class="tools-catalog-grid" id="aiToolsGrid">
-            <!-- JWT Decoder -->
-            <a href="../developer/jwt-decoder/" class="tool-card">
-                <div class="tool-card-top">
-                    <div class="tool-card-icon"><i data-lucide="key"></i></div>
-                    <span class="tool-card-badge">Auth</span>
-                </div>
-                <h3 class="tool-card-title">JWT Token Decoder</h3>
-                <p class="tool-card-desc">Inspect LLM API authorization tokens and bearer claims safely in your browser.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
-            </a>
+        <a href="../../contact.html" class="btn-primary btn-nav-cta magnetic-btn">
+          <span>Contact Us</span>
+        </a>
 
-            <!-- Regex Tester -->
-            <a href="../developer/regex-tester/" class="tool-card">
-                <div class="tool-card-top">
-                    <div class="tool-card-icon"><i data-lucide="search"></i></div>
-                    <span class="tool-card-badge">Parser</span>
-                </div>
-                <h3 class="tool-card-title">Regex Matcher &amp; Prompt Tester</h3>
-                <p class="tool-card-desc">Test pattern extraction, NLP parsing regular expressions, and capture groups.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
-            </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="primaryNav">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-            <!-- JSON Validator -->
-            <a href="../developer/json-validator/" class="tool-card">
-                <div class="tool-card-top">
-                    <div class="tool-card-icon"><i data-lucide="check-circle-2"></i></div>
-                    <span class="tool-card-badge">Schema</span>
-                </div>
-                <h3 class="tool-card-title">JSON Schema &amp; Function Validator</h3>
-                <p class="tool-card-desc">Validate structured output payloads and tool-calling JSON schemas for AI models.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
-            </a>
+  <main class="tools-app-container" id="main-content">
+    <nav class="tools-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">XESTUS</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="../">Tools</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">AI &amp; Innovation</span>
+    </nav>
 
-            <!-- Password & API Key Generator -->
-            <a href="../developer/password-generator/" class="tool-card">
-                <div class="tool-card-top">
-                    <div class="tool-card-icon"><i data-lucide="shield-check"></i></div>
-                    <span class="tool-card-badge">API Secrets</span>
-                </div>
-                <h3 class="tool-card-title">API Key &amp; Token Generator</h3>
-                <p class="tool-card-desc">Generate 256-bit cryptographically secure secret keys for API authentication.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
-            </a>
-        </section>
-    
-      <!-- Category Knowledge Hub & FAQs (AdSense & Quality Compliant) -->
-      <section class="tool-guide-section" style="margin-top: 40px;" aria-label="Category Overview and Documentation">
-        <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="book-open"></i> Client-Side AI &amp; Prompt Utilities</h2>
-          <div class="guide-content">
-            These browser utilities help developers count words/tokens, validate JSON structured outputs, test regex patterns, and generate secure local keys completely offline without transmitting sensitive prompts to external servers.
-          </div>
+    <section class="tools-hub-hero" style="text-align: left; padding: 20px 0 30px;">
+      <div class="tool-badge-row">
+        <span class="tool-category-badge"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> AI &amp;
+          Innovation Hub</span>
+        <span class="tool-privacy-badge"><i data-lucide="cpu" style="width:14px;height:14px;"></i> Autonomous
+          Intelligence</span>
+      </div>
+      <h1 class="tool-title">AI &amp; Autonomous Agent Utilities</h1>
+      <p class="tool-description">
+        Explore client-side prompt formatters, JSON schema validators, and browser-local developer utilities built for
+        privacy on XESTUS.
+      </p>
+
+      <div class="guide-card">
+        <h2 class="guide-title"><i data-lucide="sparkles"></i> Autonomous AI Architecture &amp; Client Edge Intelligence
+        </h2>
+        <div class="guide-content">
+          <p>
+            Artificial Intelligence utilities in the XESTUS suite are designed to augment developer and creator
+            productivity. From structured prompt compilation and contextual sentiment parsing to Model Context Protocol
+            (MCP) tool integration, we engineer edge-first workflows that minimize latency and protect proprietary
+            intellectual property from unconsented training data harvesting.
+          </p>
         </div>
-        
-        <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="shield-check"></i> Privacy-First Execution</h2>
-          <div class="guide-content">
-            Every formatter, regex evaluator, and key generator runs directly inside your browser JavaScript runtime with zero external payload logging.
-          </div>
+      </div>
+      </div>
+
+    </section>
+
+    <section class="tools-catalog-grid" id="aiToolsGrid">
+      <!-- JWT Decoder -->
+      <a href="../developer/jwt-decoder/" class="tool-card">
+        <div class="tool-card-top">
+          <div class="tool-card-icon"><i data-lucide="key"></i></div>
+          <span class="tool-card-badge">Auth</span>
         </div>
-      
-        
+        <h3 class="tool-card-title">JWT Token Decoder</h3>
+        <p class="tool-card-desc">Inspect LLM API authorization tokens and bearer claims safely in your browser.</p>
+        <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- Regex Tester -->
+      <a href="../developer/regex-tester/" class="tool-card">
+        <div class="tool-card-top">
+          <div class="tool-card-icon"><i data-lucide="search"></i></div>
+          <span class="tool-card-badge">Parser</span>
+        </div>
+        <h3 class="tool-card-title">Regex Matcher &amp; Prompt Tester</h3>
+        <p class="tool-card-desc">Test pattern extraction, NLP parsing regular expressions, and capture groups.</p>
+        <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- JSON Validator -->
+      <a href="../developer/json-validator/" class="tool-card">
+        <div class="tool-card-top">
+          <div class="tool-card-icon"><i data-lucide="check-circle-2"></i></div>
+          <span class="tool-card-badge">Schema</span>
+        </div>
+        <h3 class="tool-card-title">JSON Schema &amp; Function Validator</h3>
+        <p class="tool-card-desc">Validate structured output payloads and tool-calling JSON schemas for AI models.</p>
+        <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- Password & API Key Generator -->
+      <a href="../developer/password-generator/" class="tool-card">
+        <div class="tool-card-top">
+          <div class="tool-card-icon"><i data-lucide="shield-check"></i></div>
+          <span class="tool-card-badge">API Secrets</span>
+        </div>
+
+
         <div class="guide-card">
           <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
           <div class="guide-content">
             <div class="faq-accordion">
-              
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="true">
-                    <span>What is Outlier AI?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: block;">
-                    <p>Outlier AI is a global platform that connects developers, domain experts, and researchers to fine-tune and evaluate frontier AI foundation models.</p>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="true">
+                  <span>What are Client-Side AI Prompt &amp; Schema Utilities?</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="faq-answer" style="display: block;">
+                  <p>Client-side AI prompt and JSON schema utilities help developers, students, and analysts test
+                    structured prompts, estimate token counts, and validate API payloads directly inside browser memory
+                    with zero third-party data logging.</p>
+                </div>
+              </div>
+
+              <!-- Category Knowledge Hub & FAQs (AdSense & Quality Compliant) -->
+              <section class="tool-guide-section" style="margin-top: 40px;"
+                aria-label="Category Overview and Documentation">
+                <div class="guide-card">
+                  <h2 class="guide-title"><i data-lucide="book-open"></i> Client-Side AI &amp; Prompt Utilities</h2>
+                  <div class="guide-content">
+                    These browser utilities help developers count words/tokens, validate JSON structured outputs, test
+                    regex
+                    patterns, and generate secure local keys completely offline without transmitting sensitive prompts
+                    to external
+                    servers.
                   </div>
                 </div>
 
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>How does Model Context Protocol (MCP) work with AI agents?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <p>Model Context Protocol (MCP) is an open standard that allows large language models to interact securely with local files, tools, and enterprise repositories through standardized JSON-RPC protocols without exposing private database credentials.</p>
+                <div class="guide-card">
+                  <h2 class="guide-title"><i data-lucide="shield-check"></i> Privacy-First Execution</h2>
+                  <div class="guide-content">
+                    Every formatter, regex evaluator, and key generator runs directly inside your browser JavaScript
+                    runtime with
+                    zero external payload logging.
                   </div>
                 </div>
 
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>Are AI prompt tests executed client-side on XESTUS?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <p>Yes. All token counting, JSON schema validation, and prompt formatting run 100% in local browser memory without transmitting private prompts or system instructions to remote third-party servers.</p>
+
+                <div class="guide-card">
+                  <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+                  <div class="guide-content">
+                    <div class="faq-accordion">
+
+                      <div class="faq-item">
+                        <button class="faq-question" aria-expanded="true">
+                          <span>What is Outlier AI?</span>
+                          <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer" style="display: block;">
+                          <p>Outlier AI is a global platform that connects developers, domain experts, and researchers
+                            to
+                            fine-tune and evaluate frontier AI foundation models.</p>
+                        </div>
+                      </div>
+
+                      <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                          <span>How does Model Context Protocol (MCP) work with AI agents?</span>
+                          <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                          <p>Model Context Protocol (MCP) is an open standard that allows large language models to
+                            interact
+                            securely with local files, tools, and enterprise repositories through standardized JSON-RPC
+                            protocols
+                            without exposing private database credentials.</p>
+                        </div>
+                      </div>
+
+                      <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                          <span>Are AI prompt tests executed client-side on XESTUS?</span>
+                          <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                          <p>Yes. All token counting, JSON schema validation, and prompt formatting run 100% in local
+                            browser
+                            memory without transmitting private prompts or system instructions to remote third-party
+                            servers.</p>
+                        </div>
+                      </div>
+
+                    </div>
                   </div>
                 </div>
-              
-            </div>
-          </div>
-        </div>
-      
-      </section>
-    
-    
-    <!-- Domain Engineering Standards Card -->
-    <section class="container" style="max-width: 1200px; margin: 40px auto 20px; padding: 0 20px;">
-        <div style="background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 32px;">
-            <h2 style="color: var(--text-primary, #f8fafc); font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--cyan-bright, #38bdf8);">🛡️</span> Artificial Intelligence & Neural Compute Standards
-            </h2>
-            <p style="color: var(--text-secondary, #94a3b8); font-size: 14.5px; line-height: 1.8; margin: 0;">
-                Utilities on XESTUS emphasize deterministic JSON validation, privacy-first local processing, and clean schema formatting right inside your browser without external telemetry.
-            </p>
-        </div>
-    </section>
 
-</main>
+              </section>
 
-    <footer class="site-footer" role="contentinfo" style="margin-top: 60px;">
-        <div class="footer-container">
-            <div class="footer-bottom-bar">
-                <div class="footer-copyright">
-                    <p>© 2026 XESTUS. All Rights Reserved.</p>
+
+              <!-- Domain Engineering Standards Card -->
+              <section class="container" style="max-width: 1200px; margin: 40px auto 20px; padding: 0 20px;">
+                <div
+                  style="background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 32px;">
+                  <h2
+                    style="color: var(--text-primary, #f8fafc); font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--cyan-bright, #38bdf8);">🛡️</span> Artificial Intelligence & Neural
+                    Compute
+                    Standards
+                  </h2>
+                  <p style="color: var(--text-secondary, #94a3b8); font-size: 14.5px; line-height: 1.8; margin: 0;">
+                    Utilities on XESTUS emphasize deterministic JSON validation, privacy-first local processing, and
+                    clean schema
+                    formatting right inside your browser without external telemetry.
+                  </p>
                 </div>
-                <div class="footer-legal-links">
-                    <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
-                    <span class="legal-sep" aria-hidden="true">•</span>
-                    <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>
-                    <span class="legal-sep" aria-hidden="true">•</span>
-                    <a href="../../disclaimer.html" class="legal-link-btn">Disclaimer</a>
-                    <span class="legal-sep" aria-hidden="true">•</span>
-                    <a href="../../cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
-                </div>
-                <div class="footer-back-to-top">
-                    <a href="../" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← All Tools</a>
-                </div>
-            </div>
-            <p style="margin-top: 8px; font-size: 13px;"><a href="../../about.html">About Us</a> • <a href="../../contact.html">Contact Us</a> • <a href="../../privacy-policy.html">Privacy Policy</a> • <a href="../../terms.html">Terms</a> • <a href="../../disclaimer.html">Disclaimer</a></p>
+              </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo" style="margin-top: 60px;">
+    <div class="footer-container">
+      <div class="footer-bottom-bar">
+        <div class="footer-copyright">
+          <p>© 2026 XESTUS. All Rights Reserved.</p>
         </div>
-    </footer>
+        <div class="footer-legal-links">
+          <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
+          <span class="legal-sep" aria-hidden="true">•</span>
+          <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>
+          <span class="legal-sep" aria-hidden="true">•</span>
+          <a href="../../disclaimer.html" class="legal-link-btn">Disclaimer</a>
+          <span class="legal-sep" aria-hidden="true">•</span>
+          <a href="../../cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
+        </div>
+        <div class="footer-back-to-top">
+          <a href="../" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">←
+            All Tools</a>
+        </div>
+      </div>
+      <p style="margin-top: 8px; font-size: 13px;"><a href="../../about.html">About Us</a> • <a
+          href="../../contact.html">Contact Us</a> • <a href="../../privacy-policy.html">Privacy Policy</a> • <a
+          href="../../terms.html">Terms</a> • <a href="../../disclaimer.html">Disclaimer</a></p>
+    </div>
+  </footer>
 
-    <script defer src="../../js/lucide.min.js?v=1.57.0"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const themeKey = "xestus_theme";
-            const themeBtn = document.getElementById("themeBtn");
-            const themeSwitcher = document.getElementById("themeSwitcher");
-            const themeOpts = document.querySelectorAll(".theme-opt");
-            const currentLabel = document.querySelector(".theme-current-label");
-            const activeIcon = document.querySelector(".theme-active-icon");
+  <script defer src="../../js/lucide.min.js?v=1.57.0"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const themeKey = "xestus_theme";
+      const themeBtn = document.getElementById("themeBtn");
+      const themeSwitcher = document.getElementById("themeSwitcher");
+      const themeOpts = document.querySelectorAll(".theme-opt");
+      const currentLabel = document.querySelector(".theme-current-label");
+      const activeIcon = document.querySelector(".theme-active-icon");
 
-            function setTheme(theme) {
-                document.documentElement.setAttribute("data-theme", theme);
-                try { localStorage.setItem(themeKey, theme); } catch (_) {}
-                const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
-                const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
-                if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
-                if (activeIcon) activeIcon.setAttribute("data-lucide", icons[theme] || "moon");
-                themeOpts.forEach(o => o.classList.toggle("active", o.getAttribute("data-theme") === theme));
-                if (window.lucide) lucide.createIcons();
-            }
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem(themeKey, theme); } catch (_) { }
+        const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
+        const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
+        if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
+        if (activeIcon) activeIcon.setAttribute("data-lucide", icons[theme] || "moon");
+        themeOpts.forEach(o => o.classList.toggle("active", o.getAttribute("data-theme") === theme));
+        if (window.lucide) lucide.createIcons();
+      }
 
-            const savedTheme = localStorage.getItem(themeKey) || "night";
-            setTheme(savedTheme);
+      const savedTheme = localStorage.getItem(themeKey) || "night";
+      setTheme(savedTheme);
 
-            if (themeBtn && themeSwitcher) {
-                themeBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    themeSwitcher.classList.toggle("is-open");
-                });
-                document.addEventListener("click", (e) => {
-                    if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open");
-                });
-            }
-
-            themeOpts.forEach(opt => {
-                opt.addEventListener("click", () => {
-                    setTheme(opt.getAttribute("data-theme"));
-                    if (themeSwitcher) themeSwitcher.classList.remove("is-open");
-                });
-            });
-            if (window.lucide) lucide.createIcons();
+      if (themeBtn && themeSwitcher) {
+        themeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          themeSwitcher.classList.toggle("is-open");
         });
-    </script>
-    <script src="../../js/nav-core.min.js?v=4.9.0"></script>
+        document.addEventListener("click", (e) => {
+          if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove("is-open");
+        });
+      }
+
+      themeOpts.forEach(opt => {
+        opt.addEventListener("click", () => {
+          setTheme(opt.getAttribute("data-theme"));
+          if (themeSwitcher) themeSwitcher.classList.remove("is-open");
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+  <script src="../../js/nav-core.min.js?v=4.9.0"></script>
 </body>
+
 </html>

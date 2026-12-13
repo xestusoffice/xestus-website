@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="../../style.min.css?v=4.9.0">
+    <link rel="stylesheet" href="../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../blog.min.css?v=1.0.1">
 
     <!-- Schema.org Article, FAQPage, BreadcrumbList -->
@@ -205,8 +205,10 @@
                         <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
-                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-                    <i data-lucide="menu"></i>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
                 </button>
             </div>
         </nav>
@@ -466,7 +468,7 @@ Across West Bengal and India, millions of students upload passport photographs, 
                         <img src="../../assets/images/xestus-logo.png" alt="XESTUS Logo" width="36" height="36">
                         <span class="footer-brand-name">XESTUS</span>
                     </a>
-                    <span class="footer-tagline">Intelligence Beyond Limits</span>
+                    <span class="footer-tagline">Practical Web Utilities &amp; Citizen Guides</span>
                 </div>
             </div>
             <div class="footer-bottom-bar">
@@ -545,11 +547,15 @@ Across West Bengal and India, millions of students upload passport photographs, 
                 });
             });
 
-            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const menuToggle = document.getElementById("menuToggle");
             const primaryNav = document.getElementById("primaryNav");
-            if (mobileBtn && primaryNav) {
-                mobileBtn.addEventListener("click", () => {
-                    primaryNav.classList.toggle("is-active");
+            if (menuToggle && primaryNav) {
+                menuToggle.addEventListener("click", () => {
+                    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+                    menuToggle.setAttribute("aria-expanded", !isExpanded);
+                    menuToggle.classList.toggle("active");
+                    primaryNav.classList.toggle("active");
+                    document.body.classList.toggle("nav-open");
                 });
             }
         });

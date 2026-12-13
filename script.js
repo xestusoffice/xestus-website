@@ -2021,17 +2021,17 @@ function initApp() {
                 "Recent Passport Size Photograph & Signature Scan"
             ],
             processSteps: [
-                { title: "Consultation & Requirement Check", desc: "We review your target application, eligibility criteria, and critical deadlines." },
-                { title: "Data Verification & Document Optimization", desc: "All certificates and images are formatted to exact pixel/KB requirements." },
-                { title: "Live Form Entry & Review", desc: "Detailed draft review with the applicant before final gateway submission." },
-                { title: "Final Receipt & Confirmation Slip", desc: "Instant download of verified submission slips and application references." }
+                { title: "Review Official Circular & Eligibility", desc: "Verify target portal eligibility rules, dates, and category requirements before starting." },
+                { title: "Data Verification & Document Optimization", desc: "Format all photos, signatures, and certificates to exact pixel/KB limits locally." },
+                { title: "Draft Checklist Review", desc: "Double-check personal details against official ID documents before submitting on the .gov.in portal." },
+                { title: "Confirmation & Reference Slip", desc: "Save your official portal acknowledgement slip and application ID securely." }
             ],
             officialResource: {
                 name: "National Career Service (NCS) Portal",
                 url: "https://www.ncs.gov.in/",
                 note: "Official national portal for employment opportunities and verified government job notifications."
             },
-            disclaimer: "XESTUS is a private digital assistance consultancy. We provide technical and submission guidance; we do not issue government jobs or represent official examination boards."
+            disclaimer: "XESTUS is an independent informational portal and utility directory. We are not a government agency and do not process official applications or issue government jobs."
         },
         "service-admissions": {
             id: "service-admissions",
@@ -2073,7 +2073,7 @@ function initApp() {
             category: "Government Services",
             categoryKey: "govt",
             icon: "landmark",
-            summary: "Authorized navigation, appointment booking, and citizen service assistance across central and state e-governance platforms.",
+            summary: "Step-by-step guidance for locating and navigating official Central and State e-governance platforms.",
             whoFor: "Citizens, senior citizens, rural residents, and small business owners needing hassle-free access to public welfare portals.",
             whatWeHelp: [
                 "Digital Ration Card status checks and member updation guidance",
@@ -2099,7 +2099,7 @@ function initApp() {
                 url: "https://services.india.gov.in/",
                 note: "Single-window access to online services provided by Central and State Governments."
             },
-            disclaimer: "XESTUS is an independent digital assistance service. We are not a government agency. All certificates and approvals are granted exclusively by the respective competent statutory authorities."
+            disclaimer: "XESTUS is an independent citizen informational directory. We are not a government agency; all certificates and approvals are issued exclusively by official statutory authorities."
         },
         "service-scholarships": {
             id: "service-scholarships",
@@ -2390,38 +2390,7 @@ function initApp() {
     const terminalTabs = document.querySelectorAll(".terminal-tab");
 
     const terminalLogs = {
-        mcp: `
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-cyan">[MCP-INIT]</span> <span class="term-white">Initializing Model Context Protocol (MCP) Server...</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:11.024</span> <span class="term-green">[PROTOCOL]</span> Version: <span class="term-white">2024-11-05</span> | Transport: <span class="term-highlight">JSON-RPC 2.0 / stdio</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:11.031</span> <span class="term-cyan">[DISCOVERY]</span> Registering dynamic capabilities:</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├──</span> <span class="term-purple">tool:</span> <span class="term-white">vector_rag_query</span> <span class="term-dim">(params: query, top_k, threshold)</span></div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├──</span> <span class="term-purple">tool:</span> <span class="term-white">ast_security_scan</span> <span class="term-dim">(params: file_path, ruleset)</span></div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">└──</span> <span class="term-purple">tool:</span> <span class="term-white">edge_telemetry_fetch</span> <span class="term-dim">(params: cluster_id, metric_window)</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:11.042</span> <span class="term-amber">[EXECUTE]</span> Agent call: <span class="term-cyan">vector_rag_query</span>("enterprise authentication policies", top_k=3)</div>
-<div class="terminal-line"><span class="term-dim">14:02:11.049</span> <span class="term-green">[RETURN]</span> Vector distance: <span class="term-white">0.082 (Cosine Sim: 99.18%)</span> | Latency: <span class="term-highlight">6.8ms</span></div>
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-green">✓ MCP Mesh Handshake Active • 0 Schema Errors</span>
-        `,
-        swarm: `
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-purple">[SWARM-DAG]</span> <span class="term-white">Spawning Hierarchical Agent Swarm Graph (LangGraph)</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:15.102</span> <span class="term-cyan">[PLANNER-AGENT]</span> Decomposed goal into 3 parallel execution nodes:</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├── Node 1:</span> <span class="term-white">Vector Ingestion &amp; Chunk Semantic Verification</span> <span class="term-green">[DONE]</span></div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├── Node 2:</span> <span class="term-white">FastAPI Microservice Generation with Pydantic V2</span> <span class="term-green">[DONE]</span></div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">└── Node 3:</span> <span class="term-white">Security &amp; Rate-Limit Constraint Validation</span> <span class="term-amber">[IN REVIEW]</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:15.188</span> <span class="term-purple">[CRITIC-AGENT]</span> Running automated AST compliance checks:</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-green">✓ Clean dependency boundary</span> | <span class="term-green">✓ Zero unhandled async exceptions</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:15.210</span> <span class="term-cyan">[SYNTHESIZER]</span> Merging consensus outputs • Total Swarm Tokens: <span class="term-highlight">1,420</span></div>
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-green">✓ DAG Execution Successful • Output Artifact Verified</span>
-        `,
-        edge: `
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-cyan">[NODE-TELEMETRY]</span> <span class="term-white">xestus-edge-f41-01 (Samsung Galaxy F41 Linux Node)</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:20.001</span> <span class="term-dim">[SYSTEM]</span> Architecture: <span class="term-white">aarch64 (Exynos 9611 8-Core)</span> | Kernel: <span class="term-dim">Linux 4.14-perf+</span></div>
-<div class="terminal-line"><span class="term-dim">14:02:20.012</span> <span class="term-green">[SERVICES]</span> Active Container Pods:</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├──</span> <span class="term-white">caddy-reverse-proxy</span> <span class="term-green">[HEALTHY]</span> (Port 80/443, TLS 1.3)</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">├──</span> <span class="term-white">fastapi-staging-backend</span> <span class="term-green">[HEALTHY]</span> (Uvicorn 4 workers)</div>
-<div class="terminal-line">&nbsp;&nbsp;<span class="term-dim">└──</span> <span class="term-white">tailscale-mesh-gateway</span> <span class="term-green">[HEALTHY]</span> (Encrypted WireGuard Peer)</div>
-<div class="terminal-line"><span class="term-dim">14:02:20.038</span> <span class="term-amber">[VITALS]</span> Thermal: <span class="term-white">34.4°C</span> | CPU Load: <span class="term-highlight">11.8%</span> | RAM: <span class="term-white">2.3GB / 5.8GB</span></div>
-<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-green">✓ 24/7 Edge Cluster Online • Continuous Home Lab Uptime: 99.98%</span>
-        `
+        mcp: `<div class="terminal-line"><span class="term-prompt">&gt;</span> <span class="term-cyan">[TOOLS]</span> <span class="term-white">100% Client-Side Browser Utilities Ready</span></div>`
     };
 
     function renderTerminalTab(tabKey) {
@@ -2591,7 +2560,7 @@ function initApp() {
             }
 
             formMessage.className = "form-status-banner status-transmitting";
-            formMessage.innerHTML = '<i data-lucide="loader-2" class="spin"></i> <span>Encrypting &amp; transmitting inquiry to XESTUS engineering team...</span>';
+            formMessage.innerHTML = '<i data-lucide="loader-2" class="spin"></i> <span>Sending your message to XESTUS...</span>';
             if (window.lucide) lucide.createIcons();
 
             // Prepare payload for EmailJS (Preserving service_rumjowb and template_malid0j)
@@ -2612,7 +2581,7 @@ function initApp() {
                 .then(() => {
                     lastContactSubmissionTime = Date.now();
                     formMessage.className = "form-status-banner status-success";
-                    formMessage.innerHTML = '<i data-lucide="check-circle-2"></i> <span>Inquiry received. Sudip Khatua and the XESTUS team will review your requirements and respond within 24 business hours.</span>';
+                    formMessage.innerHTML = '<i data-lucide="check-circle-2"></i> <span>Message received. Thank you for reaching out to XESTUS — we review inquiries within 24–48 business hours.</span>';
                     contactForm.reset();
                     if (window.lucide) lucide.createIcons();
                 })
@@ -2672,58 +2641,58 @@ function initApp() {
     const legalData = {
         privacy: {
             title: "Privacy Notice & Data Safeguards",
-            category: "LEGAL STANDARDS",
-            summary: "How XESTUS safeguards client communication, technical inquiries, and project specifications.",
+            category: "PRIVACY POLICY",
+            summary: "How XESTUS handles contact form messages and ensures 100% browser-local processing in our free utilities.",
             sections: [
                 {
-                    heading: "Direct Communication & Confidentiality",
-                    text: "Inquiries submitted via our consultation portal are transmitted directly to our executive engineering inbox (xestus.office@gmail.com) via encrypted channels. We do not sell, rent, monetize, or expose client contact details to third-party ad networks or brokers."
+                    heading: "Browser-Local Tools (Zero Uploads)",
+                    text: "All XESTUS photo resizers, PDF tools, calculators, and code utilities process inputs inside your own browser memory. We do not upload your identity documents, PDFs, or images to remote storage."
                 },
                 {
-                    heading: "Proprietary Data Protection",
-                    text: "All architectural diagrams, data schemas, code repositories, and project requirements shared during technical discovery are treated under strict confidentiality standards. We are prepared to execute bilateral Non-Disclosure Agreements (NDAs) prior to in-depth technical audits."
+                    heading: "Direct Contact Submissions",
+                    text: "Messages submitted via the Contact form are sent to xestus.office@gmail.com via EmailJS strictly to reply to your feedback, tool request, or correction report. We never sell or share email addresses."
                 },
                 {
-                    heading: "Analytics & Telemetry",
-                    text: "We utilize zero invasive tracking cookies. Our public platform runs on edge CDN delivery with minimal, privacy-respecting telemetry focused purely on system availability, TLS handshake health, and service uptime."
+                    heading: "Privacy-First Analytics & Consent",
+                    text: "Advertising and analytics scripts honor Google Consent Mode v2 user choices stored in browser localStorage. Aggregated live usage telemetry uses anonymous browser session tokens with zero personal profiling."
                 }
             ]
         },
         terms: {
-            title: "Terms of Service & Engagement",
-            category: "CLIENT AGREEMENT",
-            summary: "Standard terms governing architectural consultations, software engineering deliverables, and client engagements.",
+            title: "Terms of Service & Informational Scope",
+            category: "TERMS OF USE",
+            summary: "Standard terms governing the use of XESTUS informational guides, official portal links, and client-side utilities.",
             sections: [
                 {
-                    heading: "Engineering Scope & Deliverables",
-                    text: "XESTUS provides custom software architecture, autonomous AI systems, full-stack web platforms, workflow automation pipelines, and technical CAD drafting. All project deliverables and milestone timelines are defined in written Statements of Work (SOW)."
+                    heading: "Independent Informational Portal",
+                    text: "XESTUS is an independent citizen knowledge directory and web-utility platform. We are not affiliated with any State or Central Government department, commission, or exam board."
                 },
                 {
-                    heading: "100% Code & IP Ownership Transfer",
-                    text: "Upon milestone completion and receipt of final settlement, full intellectual property rights, source code, deployment scripts, and architectural blueprints transfer completely to the client. No vendor lock-in or proprietary licensing traps."
+                    heading: "Free Browser Utilities",
+                    text: "All utilities and educational tutorials are provided free of charge on an 'as-is' basis. Users are responsible for verifying exam photo specifications, scheme deadlines, and calculations on official .gov.in portals."
                 },
                 {
-                    heading: "Engineering Warranties & Post-Launch SLAs",
-                    text: "All custom architectures include post-deployment verification and bug-fix warranty periods to guarantee stability against defined technical specifications."
+                    heading: "Third-Party Official Links",
+                    text: "Scheme and job guides link directly to statutory .gov.in / .nic.in portals solely for citizen convenience. Official applications and approvals happen strictly on those government servers."
                 }
             ]
         },
         security: {
-            title: "Security Standards & Defense-in-Depth",
-            category: "SECURITY ARCHITECTURE",
-            summary: "Technical security safeguards implemented across our engineering infrastructure and client deployments.",
+            title: "Security & Anti-Scam Safety Practices",
+            category: "USER SAFETY",
+            summary: "Core security protections enforced across XESTUS and guidance for spotting fraudulent portals.",
             sections: [
                 {
-                    heading: "Transport Layer Security (TLS 1.3)",
-                    text: "All web services and API endpoints enforce TLS 1.3 encryption with strict HTTP Strict Transport Security (HSTS) headers and automated SSL certificate rotations."
+                    heading: "HTTPS & Zero Credential Collection",
+                    text: "XESTUS never asks for Aadhaar OTPs, banking passwords, UPI PINs, or application fees. All page traffic uses HTTPS with strict Referrer-Policy and Content Security Policy rules."
                 },
                 {
-                    heading: "Secrets & Environment Segregation",
-                    text: "Zero plaintext API credentials or database secrets are committed to version control. Production systems utilize strict environment variable segregation and role-based access control (RBAC)."
+                    heading: "Client-Side Sandbox Execution",
+                    text: "Document tools execute via standard Web APIs (Canvas, Web Crypto, client-side JS) without transmitting private files over the network."
                 },
                 {
-                    heading: "Edge Defense & Rate Limiting",
-                    text: "Containerized edge proxies (Nginx / Caddy) implement automated connection rate limiting, DDoS buffer shields, and input sanitization to protect backend services against malicious injection."
+                    heading: "Reporting Phishing or Outdated Info",
+                    text: "If you spot a broken link, outdated circular date, or suspicious lookalike site, write immediately to xestus.office@gmail.com or verify cyber scams on cybercrime.gov.in (Helpline 1930)."
                 }
             ]
         }
@@ -2765,7 +2734,7 @@ function initApp() {
 
             <div class="modal-footer">
                 <a href="#contact" class="btn-primary modal-footer-cta" id="legalDiscussCta">
-                    <span>Contact Engineering Team</span>
+                    <span>Report Issue or Contact XESTUS</span>
                     <i data-lucide="arrow-up-right"></i>
                 </a>
             </div>
@@ -3627,164 +3596,22 @@ function initApp() {
     // 14b. Interactive Project Estimator & Scope Builder Controller
     // --------------------------------------------------------------------------
     const ESTIMATOR_DATA = {
-        ai: {
-            title: "Autonomous AI & Agent Swarms",
-            desc: "Custom retrieval-augmented LLM reasoning, Model Context Protocol integration, and high-performance vector retrieval.",
-            selectValue: "AI & Autonomous Agents",
-            starter: {
-                turnaround: "1–2 Weeks",
-                deliverables: [
-                    "Single-Agent Task Pipeline & Prompt System",
-                    "Knowledge Base Ingestion & Vector Search",
-                    "100% Code Ownership & Documentation"
-                ]
-            },
-            pro: {
-                turnaround: "2–3 Weeks",
-                deliverables: [
-                    "Multi-Agent LangGraph Swarm with Critic Verification",
-                    "Bidirectional MCP Tool Discovery & Execution",
-                    "Custom Retrieval-Augmented Generation (RAG) Architecture",
-                    "100% Code Ownership & Deployment CI/CD"
-                ]
-            },
-            enterprise: {
-                turnaround: "3–5 Weeks",
-                deliverables: [
-                    "Distributed Multi-Agent Cluster with Custom Tool Mesh",
-                    "On-Premise / Sovereign Quantized Model Inference",
-                    "Enterprise Role-Based Access Control (RBAC) & Audit Logs",
-                    "24/7 Priority Architecture Support & SLA"
-                ]
-            }
-        },
-        web: {
-            title: "Custom Web Platforms & Portals",
-            desc: "Ultra-fast digital platforms and customer portals engineered with modern frontend architecture and cloud infrastructure.",
-            selectValue: "Full-Stack Web Architecture",
-            starter: {
-                turnaround: "3–5 Days",
-                deliverables: [
-                    "High-Speed Responsive Web Experience",
-                    "Tokenized Design System & Accessibility Compliance",
-                    "SEO Optimization & Social Media Cards"
-                ]
-            },
-            pro: {
-                turnaround: "1–2 Weeks",
-                deliverables: [
-                    "Full-Stack Web Portal with Dynamic Routing",
-                    "FastAPI / Node.js Microservices Integration",
-                    "Interactive Data Visualizations & Analytics Dashboard",
-                    "Edge CDN Deployment with A+ SSL Security"
-                ]
-            },
-            enterprise: {
-                turnaround: "2–4 Weeks",
-                deliverables: [
-                    "Multi-Tenant SaaS Portal Architecture",
-                    "High-Throughput Database Clustering & Caching",
-                    "Enterprise Authentication & SSO Integration",
-                    "Global Edge Reverse Proxy & Dedicated Cloud SLA"
-                ]
-            }
-        },
-        auto: {
-            title: "Event-Driven Workflow Automation",
-            desc: "Autonomous pipelines that connect CRMs, databases, messaging channels, and payment systems with zero event loss.",
-            selectValue: "Workflow Automation",
-            starter: {
-                turnaround: "2–4 Days",
-                deliverables: [
-                    "Omnichannel Lead Notification & CRM Sync",
-                    "Webhook Integration with Error Recovery",
-                    "Workflow Documentation & Runbook"
-                ]
-            },
-            pro: {
-                turnaround: "1–2 Weeks",
-                deliverables: [
-                    "Complex Multi-App Event Mesh (n8n / Python)",
-                    "Self-Healing Webhook Queue & Data Reconciliation",
-                    "Automated Invoicing & Transaction Reconciliation",
-                    "Real-Time Telemetry & Alerting System"
-                ]
-            },
-            enterprise: {
-                turnaround: "2–3 Weeks",
-                deliverables: [
-                    "Enterprise-Wide Distributed Event Hub",
-                    "High-Throughput Redis Queue Clusters",
-                    "Custom API Adapters & Legacy System Bridges",
-                    "Dedicated SLA & 24/7 Pipeline Monitoring"
-                ]
-            }
-        },
         digital: {
-            title: "Digital Help & Online Form Assistance",
-            desc: "Step-by-step guidance for admissions, scholarships, job applications, and government citizen portal registrations.",
-            selectValue: "Digital Services & Online Form Assistance",
+            title: "Digital Guides & Browser Tools",
+            desc: "Free client-side utilities and verified public portal checklists.",
+            selectValue: "Digital Seva Guide",
             starter: {
-                turnaround: "24–48 Hours",
+                turnaround: "Instant",
                 deliverables: [
-                    "Accurate Online Form Completion & Submission",
-                    "Document Scanning, Compression & Target Resizing",
-                    "Acknowledgment Receipt & Application Tracking"
-                ]
-            },
-            pro: {
-                turnaround: "2–3 Days",
-                deliverables: [
-                    "Multi-Portal Application Assistance (Scholarships & Grants)",
-                    "Complete Document Portfolio Verification & PDF Formatting",
-                    "Application Status Monitoring & Follow-Up Guidance",
-                    "Direct Support via WhatsApp / Phone"
-                ]
-            },
-            enterprise: {
-                turnaround: "3–5 Days",
-                deliverables: [
-                    "Comprehensive Institutional Batch Application Support",
-                    "Structured Document Archive & Verification Log",
-                    "Dedicated Personal Digital Concierge",
-                    "Priority Submission & Slot Booking Support"
-                ]
-            }
-        },
-        cad: {
-            title: "AutoCAD 2D Technical Drafting",
-            desc: "Layer-standardized 2D architectural blueprints, geometric dimensioning, and fabrication-ready drafting solutions.",
-            selectValue: "AutoCAD 2D Technical Drafting",
-            starter: {
-                turnaround: "2–3 Days",
-                deliverables: [
-                    "Standardized 2D Layout or Part Schematic",
-                    "Dimension Verification & Title Block Setup",
-                    "Plot-Ready PDF & DWG Deliverables"
-                ]
-            },
-            pro: {
-                turnaround: "4–7 Days",
-                deliverables: [
-                    "Multi-Sheet Technical Blueprint Suite",
-                    "Layer Standard Compliance (AIA / ISO)",
-                    "Parametric Dimensioning & Fabrication Details",
-                    "Full DWG, DXF & High-Resolution Vector PDFs"
-                ]
-            },
-            enterprise: {
-                turnaround: "1–2 Weeks",
-                deliverables: [
-                    "Complete Architectural / Engineering Plan Set",
-                    "Custom AutoCAD Template Suite & Dynamic Blocks",
-                    "Comprehensive Bill of Materials (BOM) Integration",
-                    "Dedicated Drafting Lead & Unlimited Revision Passes"
+                    "100% Free Client-Side Processing",
+                    "Verified .gov.in Portal Directories",
+                    "Step-by-Step Document Preparation Checklists"
                 ]
             }
         }
     };
 
-    let currentEstimatorService = "ai";
+    let currentEstimatorService = "digital";
     let currentEstimatorScale = "starter";
 
     function updateEstimatorUI() {
@@ -4062,7 +3889,7 @@ function initApp() {
             if (textEl) {
                 const currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "en";
                 const dict = (window.XESTUS_TRANSLATIONS && window.XESTUS_TRANSLATIONS[currentLang]) ? window.XESTUS_TRANSLATIONS[currentLang] : null;
-                textEl.textContent = dict && dict[msgKey] ? dict[msgKey] : (msgKey === "stats.unavailable" ? "Stats Temporarily Unavailable" : "Telemetry Syncing with Node");
+                textEl.textContent = dict && dict[msgKey] ? dict[msgKey] : (msgKey === "stats.unavailable" ? "Stats Temporarily Unavailable" : "Syncing live stats...");
             }
         }
     }
