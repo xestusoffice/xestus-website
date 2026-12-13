@@ -20636,6 +20636,18 @@ body.modal-open .xestus-floating-assistant {
     border-color: var(--cyan-border) !important;
 }
 
+:root[data-theme="day"] footer[style*="#050811"],
+:root[data-theme="eye-protect"] footer[style*="#050811"] {
+    background: var(--bg-secondary) !important;
+    border-top-color: var(--border-subtle) !important;
+    color: var(--text-secondary) !important;
+}
+
+:root[data-theme="day"] footer[style*="#050811"] a,
+:root[data-theme="eye-protect"] footer[style*="#050811"] a {
+    color: var(--text-secondary) !important;
+}
+
 /* Native 0-KB Cross-Page Smooth View Transitions (Progressive Enhancement) */
 @view-transition {
     navigation: auto;

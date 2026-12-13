@@ -91,7 +91,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../style.min.css?v=5.9.0">
+    <link rel="stylesheet" href="../style.min.css?v=4.9.0">
     <link rel="stylesheet" href="../tools/tools.min.css?v=4.8.1">
 
     <!-- Progressive In-Browser Python Runtime (Skulpt) -->
@@ -813,7 +813,8 @@
                 </li>
 
                 <li class="mobile-nav-item" style="margin-top: 10px;">
-                    <a href="../contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                    <a href="../contact.html" class="btn-primary mobile-drawer-cta"
+                        style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
                         <span>Contact Us</span>
                     </a>
                 </li>
@@ -821,15 +822,19 @@
 
             <div class="nav-actions">
                 <div class="theme-switcher" id="themeSwitcher">
-                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select Theme Mode">
                         <i data-lucide="moon" class="theme-active-icon"></i>
                         <span class="theme-current-label">Night</span>
                         <i data-lucide="chevron-down" class="theme-chevron"></i>
                     </button>
                     <div class="theme-dropdown" id="themeDropdown" role="menu">
-                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
-                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
-                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i
+                                data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i
+                                data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i
+                                data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
 
@@ -837,7 +842,8 @@
                     <span>Contact Us</span>
                 </a>
 
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                    aria-controls="primaryNav">
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
@@ -1531,34 +1537,35 @@
                 });
 
                 var t = UI_TEXT[ui] || UI_TEXT.en;
-                document.getElementById('hdrBadge').innerText = t.badge;
-                document.getElementById('hdrTitle').innerText = t.title;
-                document.getElementById('hdrDesc').innerText = t.desc;
-                document.getElementById('navDevTools').innerText = t.devTools;
-                document.getElementById('navToolsHub').innerText = t.toolsHub;
-                document.getElementById('lblCodeEditorTitle').innerText = t.codeEditor;
-                document.getElementById('lblRunAction').innerText = t.run;
-                document.getElementById('lblClearAction').innerText = t.clear;
-                document.getElementById('lblCopyAction').innerText = t.copy;
-                document.getElementById('lblResetDefault').innerText = t.resetDefault;
-                document.getElementById('lblShortcutHint').innerText = t.shortcutHint;
-                document.getElementById('lblTabTerminal').innerText = t.tabTerminal;
-                document.getElementById('lblTabVisualizer').innerText = t.tabVisualizer;
-                document.getElementById('lblTabDoctor').innerText = t.tabDoctor;
-                document.getElementById('lblCallStack').innerText = t.callStack;
-                document.getElementById('lblActiveVars').innerText = t.activeVars;
-                document.getElementById('lblVarPlaceholder').innerText = t.varPlaceholder;
-                document.getElementById('lblPrevStep').innerText = t.prev;
-                document.getElementById('lblPlayAction').innerText = t.play;
-                document.getElementById('lblNextStep').innerText = t.next;
-                document.getElementById('lblResetStepper').innerText = t.resetStepper;
-                document.getElementById('lblGuideHeading').innerText = t.guideHeading;
-                document.getElementById('lblCard1Title').innerText = t.card1Title;
-                document.getElementById('lblCard1Desc').innerText = t.card1Desc;
-                document.getElementById('lblCard2Title').innerText = t.card2Title;
-                document.getElementById('lblCard2Desc').innerText = t.card2Desc;
-                document.getElementById('lblCard3Title').innerText = t.card3Title;
-                document.getElementById('lblCard3Desc').innerText = t.card3Desc;
+                var setTxt = function(id, val) { var el = document.getElementById(id); if (el) el.innerText = val; };
+                setTxt('hdrBadge', t.badge);
+                setTxt('hdrTitle', t.title);
+                setTxt('hdrDesc', t.desc);
+                setTxt('navDevTools', t.devTools);
+                setTxt('navToolsHub', t.toolsHub);
+                setTxt('lblCodeEditorTitle', t.codeEditor);
+                setTxt('lblRunAction', t.run);
+                setTxt('lblClearAction', t.clear);
+                setTxt('lblCopyAction', t.copy);
+                setTxt('lblResetDefault', t.resetDefault);
+                setTxt('lblShortcutHint', t.shortcutHint);
+                setTxt('lblTabTerminal', t.tabTerminal);
+                setTxt('lblTabVisualizer', t.tabVisualizer);
+                setTxt('lblTabDoctor', t.tabDoctor);
+                setTxt('lblCallStack', t.callStack);
+                setTxt('lblActiveVars', t.activeVars);
+                setTxt('lblVarPlaceholder', t.varPlaceholder);
+                setTxt('lblPrevStep', t.prev);
+                setTxt('lblPlayAction', t.play);
+                setTxt('lblNextStep', t.next);
+                setTxt('lblResetStepper', t.resetStepper);
+                setTxt('lblGuideHeading', t.guideHeading);
+                setTxt('lblCard1Title', t.card1Title);
+                setTxt('lblCard1Desc', t.card1Desc);
+                setTxt('lblCard2Title', t.card2Title);
+                setTxt('lblCard2Desc', t.card2Desc);
+                setTxt('lblCard3Title', t.card3Title);
+                setTxt('lblCard3Desc', t.card3Desc);
 
                 if (currentStepIdx >= 0 && recordedSteps[currentStepIdx]) {
                     renderStep(currentStepIdx);
