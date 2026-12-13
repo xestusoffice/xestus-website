@@ -1,7 +1,7 @@
 /**
  * XESTUS | Core Interactive Logic & Controller
- * Tagline: Intelligence Beyond Limits
- * Version: 3.2.0 (Phase 2 Navigation & Hero Optimization)
+ * Citizen Digital Seva Guides & Free Web Tools
+ * Version: 5.9.0
  */
 
 "use strict";
@@ -1718,122 +1718,7 @@ function initApp() {
     // --------------------------------------------------------------------------
     // 8C. Case Study Accessible Modal Data & Controller
     // --------------------------------------------------------------------------
-    const caseStudiesData = {
-        "synapse-ai": {
-            title: "Synapse AI: Enterprise Knowledge Agent",
-            category: "AI & Intelligent Agents",
-            status: "Lab Architecture",
-            statusClass: "status-lab",
-            image: "assets/images/projects/synapse-ai.svg",
-            alt: "Synapse AI Architecture Diagram",
-            summary: "Autonomous retrieval-augmented AI agent connecting multi-source enterprise docs with contextual LLM reasoning.",
-            challenge: "Enterprise teams waste hundreds of hours navigating siloed documentation across internal wikis, PDFs, and repositories, resulting in slow query resolution and repetitive internal support requests.",
-            solution: "Engineered a high-performance RAG pipeline leveraging pgvector embeddings with dynamic chunking, cross-encoder re-ranking, and citation-backed agentic reasoning to deliver sub-second, hallucination-free answers.",
-            capabilities: [
-                "Sub-second vector search across unstructured documents",
-                "Multi-source ingestion pipeline (PDF, Markdown, Webhooks)",
-                "Strict citation grounding with verifiable source links",
-                "Role-based permission gating for sensitive data"
-            ],
-            techStack: ["Python", "FastAPI", "LangChain", "pgvector", "OpenAI API", "Docker", "PostgreSQL"],
-            ctaText: "Discuss AI Agent Architecture"
-        },
-        "flowsync-automation": {
-            title: "FlowSync: Omnichannel Automation Pipeline",
-            category: "Workflow Automation",
-            status: "Production Engine",
-            statusClass: "status-prod",
-            image: "assets/images/projects/flowsync-automation.svg",
-            alt: "FlowSync Automation Pipeline",
-            summary: "Event-driven orchestration engine syncing CRMs, databases, and webhook triggers with automated error fallback.",
-            challenge: "Manual lead routing and disjointed multi-app handoffs between contact forms, CRM tables, and messaging channels caused delayed follow-ups and dropped business opportunities.",
-            solution: "Constructed an automated event-driven webhook pipeline in n8n and Python with dead-letter queue recovery, data validation schemas, and real-time alerts across team communication channels.",
-            capabilities: [
-                "Zero-loss webhook queue processing with automated retry logic",
-                "Bi-directional synchronization between CRM and databases",
-                "Instant multi-channel notifications (Email, Slack, SMS)",
-                "End-to-end data integrity validation and audit logging"
-            ],
-            techStack: ["n8n", "Python", "REST APIs", "Webhooks", "PostgreSQL", "Redis", "Docker"],
-            ctaText: "Automate Your Business Workflows"
-        },
-        "nexus-platform": {
-            title: "XESTUS: Intelligent Corporate Platform",
-            category: "Web Platforms",
-            status: "Production Platform",
-            statusClass: "status-prod",
-            image: "assets/images/projects/nexus-platform.svg",
-            alt: "XESTUS Platform Architecture",
-            summary: "Ultra-fast corporate web architecture engineered for premium brand positioning and automated lead conversion.",
-            challenge: "Traditional corporate websites suffer from heavy framework bloat, slow mobile loading times, and poor conversion funnels, degrading client trust.",
-            solution: "Built a pure semantic HTML5/CSS3 architecture with tokenized design systems, zero runtime framework overhead, GPU-accelerated micro-interactions, and secure client-side form routing.",
-            capabilities: [
-                "Near-instantaneous first contentful paint (< 0.6s)",
-                "100/100 Lighthouse performance and SEO score potential",
-                "Full responsiveness with zero layout shift (CLS 0.00)",
-                "Direct edge CDN deployment with automated contact delivery"
-            ],
-            techStack: ["HTML5", "CSS3", "JavaScript ES6+", "EmailJS", "Cloudflare Edge", "SEO"],
-            ctaText: "Build Your Digital Platform"
-        },
-        "pulse-metrics": {
-            title: "PulseMetrics: Operational Telemetry Hub",
-            category: "Data & Analytics",
-            status: "System Architecture",
-            statusClass: "status-sys",
-            image: "assets/images/projects/pulse-metrics.svg",
-            alt: "PulseMetrics Real-Time Dashboard",
-            summary: "Unified analytics and telemetry portal streaming operational throughput, cluster health, and business KPIs.",
-            challenge: "Fragmented logs across servers and third-party tools made real-time monitoring difficult, leading to delayed issue identification and lack of visibility into system bottlenecks.",
-            solution: "Architected a unified real-time dashboard aggregating high-frequency operational metrics via WebSockets with dynamic Chart.js visualizations and automated anomaly alerts.",
-            capabilities: [
-                "Real-time WebSocket telemetry ingestion with 42ms update rate",
-                "Interactive multi-dimensional filtering by cluster and timeframe",
-                "Configurable metric thresholds with automated alert triggers",
-                "Lightweight client-side rendering with zero UI stutter"
-            ],
-            techStack: ["FastAPI", "Chart.js", "PostgreSQL", "WebSockets", "Docker", "Linux"],
-            ctaText: "Deploy Telemetry Dashboards"
-        },
-        "cloudgate-infra": {
-            title: "CloudGate: Reverse Proxy & Gateway",
-            category: "Cloud Infrastructure",
-            status: "DevOps Architecture",
-            statusClass: "status-devops",
-            image: "assets/images/projects/cloudgate-infra.svg",
-            alt: "CloudGate Gateway Infrastructure",
-            summary: "Hardened containerized edge proxy with automated TLS provisioning, IP rate limiting, and microservice routing.",
-            challenge: "Direct backend microservice exposure risked denial-of-service spikes, connection exhaustion, and complex manual certificate maintenance.",
-            solution: "Designed an automated Docker-compose infrastructure combining Nginx reverse proxying, Let's Encrypt automated TLS renewal, IP rate limiting buffers, and isolated internal networks.",
-            capabilities: [
-                "A+ SSL Labs security grading with TLS 1.3 enforcement",
-                "Sub-millisecond proxy routing latency across microservices",
-                "Automated zero-downtime certificate renewal and reload",
-                "Configurable rate limiting shields against volumetric abuse"
-            ],
-            techStack: ["Docker", "Nginx", "Linux (Ubuntu)", "Bash Scripting", "Let's Encrypt", "TLS 1.3"],
-            ctaText: "Architect Cloud Infrastructure"
-        },
-        "aeroplan-cad": {
-            title: "AeroPlan: Precision CAD Schematics",
-            category: "Technical Design",
-            status: "Engineering Portfolio",
-            statusClass: "status-cad",
-            image: "assets/images/projects/aeroplan-cad.svg",
-            alt: "AeroPlan Technical Drafting",
-            summary: "Layer-standardized 2D architectural blueprints, geometric dimensioning, and fabrication-ready drafting.",
-            challenge: "Engineering projects often suffer from inconsistent drafting standards, missing layer hierarchies, and dimensional ambiguities between CAD models and fabrication.",
-            solution: "Developed disciplined AutoCAD drawing packages adhering to strict layer conventions, parametric dimensioning, and standardized title block templates for architectural and engineering review.",
-            capabilities: [
-                "High-precision 1:50 architectural and engineering drafting",
-                "Standardized AIA layer hierarchy for seamless multi-team collaboration",
-                "Parametric dimensional verification eliminating fabrication mismatch",
-                "Multi-sheet export sets ready for plot and digital submission"
-            ],
-            techStack: ["AutoCAD 2D", "Technical Drafting", "CAD Schematics", "Engineering Blueprints"],
-            ctaText: "Discuss CAD & Technical Design"
-        }
-    };
+    const caseStudiesData = {};
 
     const caseStudyModal = document.getElementById("caseStudyModal");
     const modalBackdrop = document.getElementById("modalBackdrop");

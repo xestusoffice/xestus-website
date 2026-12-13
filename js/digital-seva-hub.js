@@ -1347,11 +1347,11 @@
             }
 
             const helpTypeLabels = {
-                "checklist_prep": "Document Checklist & Eligibility Preparation",
-                "form_typing": "Application Form Typing & PDF Compression Guidance",
-                "portal_nav": "Official Portal Navigation & Appointment Booking",
-                "status_inquiry": "Application Status Tracking & Query Resolution",
-                "general": "General Guidance / Other Inquiry"
+                "checklist_prep": "Document Checklist & Eligibility Clarification",
+                "form_typing": "PDF Size / Photo Resize Utility Help",
+                "portal_nav": "Official .gov.in Portal Link Verification",
+                "status_inquiry": "Report Outdated Scheme Info or Broken URL",
+                "general": "General Guidance / Other Question"
             };
             const helpLabel = helpTypeLabels[helpType] || helpType;
 
@@ -1390,7 +1390,7 @@
                         </div>
                         <div class="whatsapp-dispatch-card">
                             <div class="wa-status-pill">
-                                <span class="wa-live-dot"></span> Connecting to XESTUS Official Business WhatsApp Desk...
+                                <span class="wa-live-dot"></span> Ready to Send to XESTUS Informational Desk via WhatsApp...
                             </div>
                             <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct" id="directWhatsAppBtn">
                                 <i data-lucide="message-circle"></i>

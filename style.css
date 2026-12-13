@@ -1,7 +1,7 @@
 /* ==========================================================================
    XESTUS | Official Design System Stylesheet
-   Tagline: Intelligence Beyond Limits
-   Version: 3.2.0 (Phase 2 Navigation & Hero Refinement)
+   Citizen Digital Seva Guides & Free Web Tools
+   Version: 5.9.0
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -17744,10 +17744,10 @@ body, h1, h2, h3, h4, h5, h6, p, span, a, button, label, input, select, textarea
 .doc-preview-text,
 .footer-desc,
 .service-step-desc {
-    color: #cbd5e1 !important;
+    color: var(--text-secondary, #cbd5e1) !important;
     font-size: 14px !important;
     line-height: 1.6 !important;
-    -webkit-text-fill-color: #cbd5e1 !important;
+    -webkit-text-fill-color: currentColor !important;
     text-shadow: none !important;
 }
 
@@ -20607,25 +20607,146 @@ body.modal-open .xestus-floating-assistant {
     border-bottom-color: var(--border-subtle) !important;
 }
 
-/* Override neutral light inline text hexes on inlineDarkBody pages without affecting colored buttons or code editors */
-:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
-:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
-:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
-:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]) {
+/* Global Day & Eye-Protect Header, Footer Legal Links, Tables & Inline Light Text Fixes */
+:root[data-theme="day"] .site-header,
+:root[data-theme="day"] .site-header .nav-container {
+    background: rgba(255, 255, 255, 0.96) !important;
     color: var(--text-primary) !important;
 }
 
-:root[data-theme="day"] body[style*="background"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
-:root[data-theme="day"] body[style*="background"] :is(p, li, div, span, td)[style*="#94a3b8"],
-:root[data-theme="eye-protect"] body[style*="background"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
-:root[data-theme="eye-protect"] body[style*="background"] :is(p, li, div, span, td)[style*="#94a3b8"] {
+:root[data-theme="eye-protect"] .site-header,
+:root[data-theme="eye-protect"] .site-header .nav-container {
+    background: rgba(253, 251, 247, 0.96) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .nav-links li,
+:root[data-theme="eye-protect"] .nav-links li,
+:root[data-theme="day"] .nav-links a,
+:root[data-theme="eye-protect"] .nav-links a {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] .legal-link-btn,
+:root[data-theme="eye-protect"] .legal-link-btn {
     color: var(--text-secondary) !important;
 }
 
-:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
-:root[data-theme="day"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
-:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
-:root[data-theme="eye-protect"] body[style*="background"] :is(h1, h2, h3, h4, p, li, div, span, td)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *) {
+:root[data-theme="day"] :is(div, section)[style*="rgba(30, 41, 59"],
+:root[data-theme="day"] :is(div, section)[style*="rgba(0, 0, 0, 0.25)"],
+:root[data-theme="day"] :is(div, section)[style*="rgba(0, 0, 0, 0.3)"],
+:root[data-theme="eye-protect"] :is(div, section)[style*="rgba(30, 41, 59"],
+:root[data-theme="eye-protect"] :is(div, section)[style*="rgba(0, 0, 0, 0.25)"],
+:root[data-theme="eye-protect"] :is(div, section)[style*="rgba(0, 0, 0, 0.3)"] {
+    background: var(--bg-card) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] table th:not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="eye-protect"] table th:not([style*="linear-gradient"]):not([style*="background: #"]) {
+    color: var(--text-primary) !important;
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="day"] .amort-table td,
+:root[data-theme="eye-protect"] .amort-table td {
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#f87171"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#f87171"] {
+    color: #b91c1c !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#4ade80"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#4ade80"] {
+    color: #047857 !important;
+}
+
+:root[data-theme="day"] :is(ul, ol, table, thead, tbody)[style*="#94a3b8"],
+:root[data-theme="day"] :is(ul, ol, table, thead, tbody)[style*="#cbd5e1"],
+:root[data-theme="day"] :is(table, thead, tbody)[style*="#cbd5e1"] :is(td, th):not([style*="color"]),
+:root[data-theme="day"] :is(table, thead, tbody)[style*="#94a3b8"] :is(td, th):not([style*="color"]),
+:root[data-theme="eye-protect"] :is(ul, ol, table, thead, tbody)[style*="#94a3b8"],
+:root[data-theme="eye-protect"] :is(ul, ol, table, thead, tbody)[style*="#cbd5e1"],
+:root[data-theme="eye-protect"] :is(table, thead, tbody)[style*="#cbd5e1"] :is(td, th):not([style*="color"]),
+:root[data-theme="eye-protect"] :is(table, thead, tbody)[style*="#94a3b8"] :is(td, th):not([style*="color"]) {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#38bdf8"],
+:root[data-theme="day"] tr[style*="#38bdf8"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#60a5fa"],
+:root[data-theme="day"] tr[style*="#60a5fa"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#00bfff"],
+:root[data-theme="day"] tr[style*="#00bfff"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#38d6ff"],
+:root[data-theme="day"] tr[style*="#38d6ff"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#38bdf8"],
+:root[data-theme="eye-protect"] tr[style*="#38bdf8"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#60a5fa"],
+:root[data-theme="eye-protect"] tr[style*="#60a5fa"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#00bfff"],
+:root[data-theme="eye-protect"] tr[style*="#00bfff"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#38d6ff"],
+:root[data-theme="eye-protect"] tr[style*="#38d6ff"] :is(th, td) {
+    color: #0369a1 !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#fbbf24"],
+:root[data-theme="day"] tr[style*="#fbbf24"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#f59e0b"],
+:root[data-theme="day"] :is(th, td, tr)[style*="#ffaa00"],
+:root[data-theme="day"] :is(th, td, tr)[style*="#eab308"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#fbbf24"],
+:root[data-theme="eye-protect"] tr[style*="#fbbf24"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#f59e0b"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#ffaa00"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#eab308"] {
+    color: #b45309 !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#34d399"],
+:root[data-theme="day"] tr[style*="#34d399"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#10b981"],
+:root[data-theme="day"] tr[style*="#10b981"] :is(th, td),
+:root[data-theme="day"] :is(th, td, tr)[style*="#00ff88"],
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#34d399"],
+:root[data-theme="eye-protect"] tr[style*="#34d399"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#10b981"],
+:root[data-theme="eye-protect"] tr[style*="#10b981"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#00ff88"] {
+    color: #047857 !important;
+}
+
+:root[data-theme="day"] :is(th, td, tr)[style*="#c084fc"],
+:root[data-theme="day"] tr[style*="#c084fc"] :is(th, td),
+:root[data-theme="eye-protect"] :is(th, td, tr)[style*="#c084fc"],
+:root[data-theme="eye-protect"] tr[style*="#c084fc"] :is(th, td) {
+    color: #6d28d9 !important;
+}
+
+:root[data-theme="day"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="day"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#f8fafc"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] :is(h1, h2, h3, h4, p, li, div, span, strong, td, th, label, a)[style*="#e2e8f0"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *) {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="day"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="day"] :is(p, li, div, span, td)[style*="#94a3b8"],
+:root[data-theme="eye-protect"] :is(p, li, div, span, td, a)[style*="#cbd5e1"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]),
+:root[data-theme="eye-protect"] :is(p, li, div, span, td)[style*="#94a3b8"] {
+    color: var(--text-secondary) !important;
+}
+
+:root[data-theme="day"] :is(h1, h2, h3, h4, p, li, div, span, td, th)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="day"] :is(h1, h2, h3, h4, p, li, div, span, td, th)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] :is(h1, h2, h3, h4, p, li, div, span, td, th)[style*="#ffffff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *),
+:root[data-theme="eye-protect"] :is(h1, h2, h3, h4, p, li, div, span, td, th)[style*="#fff"]:not(.btn-primary):not(.action-btn-primary):not(.btn-run-main):not(.btn-match-now):not(.btn-exam-portal):not([style*="linear-gradient"]):not([style*="background: #"]):not(.editor-wrap *) {
     color: var(--text-primary) !important;
 }
 

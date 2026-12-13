@@ -1,7 +1,7 @@
 /**
  * XESTUS | Universal Header & Responsive Navigation Engine
- * Tagline: Intelligence Beyond Limits
- * Version: 4.0.0
+ * Citizen Digital Seva Guides & Free Web Tools
+ * Version: 5.9.0
  * Handles Mobile Menu Drawer, Theme Switcher (Night / Day / Eye Protect), Dropdowns & Smooth Anchor Navigation
  */
 

@@ -1,7 +1,7 @@
 {
-  "name": "XESTUS — Intelligence Beyond Limits",
+  "name": "XESTUS — Citizen Digital Seva Guides & Free Web Tools",
   "short_name": "XESTUS",
-  "description": "Daily digital utility tools, client-side developer utilities, and AI software engineering platform.",
+  "description": "West Bengal & Indian Digital Seva scheme guides, official .gov.in directory, online code compiler, and 30+ privacy-first browser utilities.",
   "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#05070c",

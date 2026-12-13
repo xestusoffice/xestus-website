@@ -1433,8 +1433,30 @@ body {
 }
 
 [data-theme="day"] .site-header {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
     border-bottom-color: #e2e8f0 !important;
+}
+
+[data-theme="eye-protect"] body {
+    background: #f5efe6 !important;
+    color: #2c241b !important;
+}
+
+[data-theme="eye-protect"] .site-header {
+    background: rgba(253, 251, 247, 0.97) !important;
+    border-bottom-color: #d8ccbc !important;
+}
+
+[data-theme="day"] .nav-links li,
+[data-theme="day"] .nav-links .nav-link,
+[data-theme="day"] .nav-item {
+    color: #0f172a !important;
+}
+
+[data-theme="eye-protect"] .nav-links li,
+[data-theme="eye-protect"] .nav-links .nav-link,
+[data-theme="eye-protect"] .nav-item {
+    color: #2c241b !important;
 }
 
 [data-theme="day"] .logo-text {
