@@ -1,12 +1,12 @@
 /**
  * XESTUS | Progressive Web App Service Worker & Notification Handler
  * Citizen Digital Seva Guides & Free Browser Utilities
- * Version: 5.9.0
+ * Version: 5.9.1
  */
 
 "use strict";
 
-const CACHE_NAME = "xestus-v5.9.0";
+const CACHE_NAME = "xestus-v5.9.1";
 const STATIC_ASSETS = [
     "/style.min.css",
     "/assets/images/xestus-logo.png"

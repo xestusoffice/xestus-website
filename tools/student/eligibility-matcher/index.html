@@ -559,15 +559,14 @@ Checking eligibility is step one—converting eligibility into selection require
             function computeMatches(gender, age, edu, cat) {
                 const matches = [];
 
-                // 1. WBSETCL Recruitment 2026 (REC/2026/04 - Free, age 18-32, relaxable)
-                const maxAgeSetcl = (cat === 'sc' || cat === 'st') ? 37 : (cat === 'obc' ? 35 : 32);
-                if (age >= 18 && age <= maxAgeSetcl) {
+                // 1. WBSETCL Recruitment 2026 (REC/2026/04 - Nil fee, Age 18-37 as on 01.01.2026 per wbsetcl.in)
+                if (age >= 18 && age <= 37) {
                     if (edu === 'iti') {
                         matches.push({
                             type: 'job',
                             dept: 'WBSETCL বিদ্যুৎ সংবহন নিগম',
-                            title: 'Junior Operator Technician (REC/2026/04)',
-                            desc: '২০২টি টেকনিক্যাল শূন্যপদে নিয়োগ। আবেদন ফি সম্পূর্ণ ₹০ (ফ্রি)! শেষ তারিখ ১৫ ডিসেম্বর ২০২৬।',
+                            title: 'WBSETCL Technical & Linesman Posts (REC/2026/04)',
+                            desc: 'JE Electrical (১০০), Special Technical Assistant (৪০), Junior Surveyor (২) [ডিপ্লোমা] এবং Linesman (৪০) [মাধ্যমিক + ITI Wireman/Electrician]। আবেদন ফি ₹০। শেষ তারিখ ১৫ ডিসেম্বর ২০২৬।',
                             url: '../../../digital-seva/wbsetcl-recruitment/'
                         });
                     }
@@ -575,8 +574,8 @@ Checking eligibility is step one—converting eligibility into selection require
                         matches.push({
                             type: 'job',
                             dept: 'WBSETCL বিদ্যুৎ সংবহন নিগম',
-                            title: 'Office Executive & Junior Executive (REC/2026/04)',
-                            desc: 'স্নাতক ডিগ্রিধারীদের জন্য বিদ্যুৎ পর্ষদে স্থায়ী নিয়োগ। আবেদন ফি ₹০। শেষ তারিখ ১৫ ডিসেম্বর।',
+                            title: 'Office Executive (REC/2026/04 — 20 Posts)',
+                            desc: 'স্নাতক + অনুমোদিত কম্পিউটার কোর্স যোগ্যতায় স্থায়ী নিয়োগ (বয়সসীমা ১৮–৩৭)। আবেদন ফি ₹০। শেষ তারিখ ১৫ ডিসেম্বর ২০২৬।',
                             url: '../../../digital-seva/wbsetcl-recruitment/'
                         });
                     }
@@ -593,36 +592,27 @@ Checking eligibility is step one—converting eligibility into selection require
                     });
                 }
 
-                // 3. Railway RRB Ministerial CEN 09/2026 (urgent till 4 Dec)
-                if (age >= 18 && age <= 40 && (edu === '12th' || edu === 'grad')) {
-                    matches.push({
-                        type: 'job',
-                        dept: 'ভারতীয় রেলওয়ে RRB',
-                        title: 'RRB Ministerial & Isolated Categories (CEN 09/2026)',
-                        desc: 'স্টেনোগ্রাফার ও মিনিস্টেরিয়াল নিয়োগ। শেষ তারিখ ০৪ ডিসেম্বর ২০২৬। পরীক্ষা দিলে ₹৪০০/₹২৫০ ফি রিফান্ড।',
-                        url: '../../../digital-seva/rrb-ministerial-recruitment/'
-                    });
-                }
+                // 3. RRB CEN 09/2026 excluded from open matching: Online applications closed on 04 Dec 2026 per rrbapply.gov.in.
 
-                // 4. Annapurna Bhandar (Women aged 25-60)
+                // 4. Lakshmir Bhandar & Annapurna Fact-Check (Women aged 25-60)
                 if ((gender === 'female' || gender === 'all') && age >= 25 && age <= 60) {
                     matches.push({
                         type: 'scheme',
                         dept: 'পশ্চিমবঙ্গ নারী ও শিশু কল্যাণ দপ্তর',
-                        title: 'অন্নপূর্ণা ভাণ্ডার (লক্ষ্মীর ভাণ্ডার রূপান্তর — ₹৩,০০০/মাস)',
-                        desc: 'যোগ্য মহিলাদের ব্যাংক অ্যাকাউন্টে প্রতি মাসে ৩,০০০ টাকা সরাসরি DBT অনুদান পাওয়ার সম্পূর্ণ নিয়ম।',
+                        title: 'লক্ষ্মীর ভাণ্ডার (₹১,০০০ / ₹১,২০০/মাস) ও অন্নপূর্ণা তথ্য যাচাই',
+                        desc: 'পশ্চিমবঙ্গের ২৫–৬০ বছর বয়সী যোগ্য মহিলাদের জন্য socialsecurity.wb.gov.in DBT সহায়তা ও অন্নপূর্ণা যোজনা সংক্রান্ত সরকারি যাচাই গাইড।',
                         url: '../../../digital-seva/lakshmir-bhandar/'
                     });
                 }
 
-                // 5. Yuva Shakti & Yuvasree Allowance
-                if (age >= 18 && age <= 45 && (edu === '12th' || edu === 'grad' || edu === 'iti')) {
+                // 5. Yuvasree Unemployment Assistance (employmentbankwb.gov.in: Age 18-45, Class 8th pass+)
+                if (age >= 18 && age <= 45 && (edu === '8th' || edu === '10th' || edu === '12th' || edu === 'iti' || edu === 'grad')) {
                     matches.push({
                         type: 'scheme',
                         dept: 'পশ্চিমবঙ্গ শ্রম দপ্তর (Employment Bank)',
-                        title: 'যুবশক্তি ও যুবশ্রী বেকার ভাতা (₹১,৫০০ ও ₹২,০০০/মাস)',
-                        desc: 'কর্মসংস্থান ব্যাংকে নাম নথিভুক্তদের মাসিক ভাতা পাওয়ার আসল অফিশিয়াল পদ্ধতি ও অ্যান্টি-স্ক্যাম গাইড।',
-                        url: '../../../digital-seva/wb-bharosa-prakalpa/'
+                        title: 'যুবশ্রী প্রকল্প / Employment Bank (₹১,৫০০/মাস)',
+                        desc: 'অষ্টম শ্রেণি (Class VIII) বা তদূর্ধ্ব যোগ্যতায় ১৮–৪৫ বছর বয়সী কর্মহীন নাগরিকদের employmentbankwb.gov.in পোর্টালে নাম নথিভুক্তি ও ₹১,৫০০/মাস সহায়তা গাইড।',
+                        url: '../../../digital-seva/wb-yuva-shakti/'
                     });
                 }
 

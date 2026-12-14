@@ -31,7 +31,7 @@
         digitalSeva: {
             keywords: ["digital seva", "digital help", "services", "what do you do", "government portal", "citizen", "scheme", "ration", "aadhaar", "pan", "passport", "edistrict", "banglarbhumi", "svmcm", "lakshmir bhandar", "krishak bandhu", "bharsha", "yuva shakti", "farmer id"],
             title: "XESTUS Digital Seva & Citizen Guides",
-            summary: "Our Digital Seva hub documents official eligibility rules, required documents, anti-scam warnings, and direct .gov.in links for:\n• **Farmer & Land Records**: BanglarBhumi Khatian/Dag lookup, AgriStack Farmer ID, Krishak Bandhu\n• **Welfare & Student Schemes**: Lakshmir Bhandar, Annapurna Yojana fact-check, SVMCM Scholarship, WB BHARSHA / Yuvasree\n• **Govt Jobs & Exams**: WBPSC Clerkship, WB Police, Railway RRB, and SSC OTR portal directories.",
+            summary: "Our Digital Seva hub documents official eligibility rules, required documents, anti-scam warnings, and direct .gov.in links for:\n• **Farmer & Land Records**: BanglarBhumi Khatian/Dag lookup, AgriStack Farmer ID, Krishak Bandhu\n• **Welfare & Student Schemes**: Lakshmir Bhandar, Annapurna fact-check, SVMCM Scholarship, Yuvasree (Employment Bank) & Unverified BHARSHA notice\n• **Govt Jobs & Exams**: WBPSC Clerkship, WB Police, Railway RRB, WBSETCL, and SSC OTR portal directories.",
             actions: [
                 { label: "Open Digital Seva Directory →", route: "/digital-seva/" },
                 { label: "Check Eligibility Matcher →", route: "/tools/student/eligibility-matcher/" }
@@ -56,12 +56,13 @@
             ]
         },
         bharsha: {
-            keywords: ["bharsha", "bharosa", "bhorsha", "1277/dys", "youth allowance", "bekar bhata"],
-            title: "West Bengal BHARSHA Scheme (Notification 1277/DYS/1S-03/2026)",
-            summary: "Published on **25 Nov 2026** by the Dept. of Youth Services & Sports (effective **1 Jan 2027**), BHARSHA proposes ₹1,500/month (Madhyamik/non-graduate) and ₹2,000/month (Graduate/Govt ITI) for unemployed WB residents aged 21–45.\n• **Official Portal**: Always check https://bharsha.wb.gov.in/ — avoid unofficial .co.in blogs.\n• **December BDO Camps**: Verify past beneficiary transition records only.",
+            keywords: ["bharsha scheme", "wb bharsha", "bharsha", "bharosa", "bhorsha", "1277/dys", "bharsha.wb.gov.in", "youth allowance", "bekar bhata"],
+            title: "WB BHARSHA / Bharosa Claims — Unverified Status Notice",
+            summary: "Circulated claims citing Notification **1277/DYS/1S-03/2026**, portal `bharsha.wb.gov.in`, `1 Jan 2027` dates, `Dec 5 BDO camps`, or `₹1,500/₹2,000` tiers remain **UNVERIFIED** because no primary government-hosted PDF on `.gov.in` / `wb.gov.in` confirms them.\n• **Verified Official Youth Scheme**: For active West Bengal unemployment assistance (`₹1,500/month`, Class 8th pass+, age `18–45`), consult official Department of Labour portal **employmentbankwb.gov.in** (**Yuvasree**).\n• **Cyber Safety**: Never share Aadhaar, bank details, or OTPs on third-party `.co.in`/`.com` blogs.",
             actions: [
-                { label: "Read Gazette Verification Guide →", route: "/blog/wb-bharsha-prakalpa-gazette-verification-guide/" },
-                { label: "Check Age Cutoff (Jan 2027) →", route: "/tools/calculators/age-calculator/" }
+                { label: "Read BHARSHA Verification Notice →", route: "/digital-seva/wb-bharosa-prakalpa/" },
+                { label: "Verified Yuvasree Guide →", route: "/digital-seva/wb-yuva-shakti/" },
+                { label: "Read Verification Checklist →", route: "/blog/wb-bharsha-prakalpa-gazette-verification-guide/" }
             ]
         },
         scamSafety: {
@@ -432,7 +433,7 @@
                             <button type="button" class="ai-chip-btn" data-query="Digital Seva">🏛️ Digital Seva</button>
                             <button type="button" class="ai-chip-btn" data-query="Free Tools">🛠️ Free Tools</button>
                             <button type="button" class="ai-chip-btn" data-query="Code Compiler">💻 Code Compiler</button>
-                            <button type="button" class="ai-chip-btn" data-query="BHARSHA Scheme">📋 WB BHARSHA</button>
+                            <button type="button" class="ai-chip-btn" data-query="BHARSHA Scheme">📋 WB BHARSHA Notice</button>
                             <button type="button" class="ai-chip-btn" data-query="Scam Safety">🛡️ Scam Safety</button>
                             <button type="button" class="ai-chip-btn" data-query="Founder">👤 About</button>
                             <button type="button" class="ai-chip-btn" data-query="FAQ">❓ FAQ</button>
