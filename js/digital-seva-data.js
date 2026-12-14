@@ -1931,14 +1931,14 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
             {
                     "service_id": "wb-annapurna-bhandar-scheme",
                     "service_name": {
-                            "en": "Annapurna Bhandar Scheme (West Bengal)",
-                            "bn": "অন্নপূর্ণা ভাণ্ডার প্রকল্প (পশ্চিমবঙ্গ সরকার)",
-                            "hi": "अन्नपूर्णा भंडार योजना (पश्चिम बंगाल सरकार)"
+                            "en": "Lakshmir Bhandar & Annapurna Fact-Check (West Bengal)",
+                            "bn": "লক্ষ্মীর ভাণ্ডার ও অন্নপূর্ণা তথ্য যাচাই গাইড (পশ্চিমবঙ্গ)",
+                            "hi": "लक्ष्मीर भंडार व अन्नपूर्णा तथ्य-जांच मार्गदर्शिका"
                     },
                     "short_description": {
-                            "en": "West Bengal Government flagship women empowerment financial support scheme providing ₹1,000 per month for General category and ₹1,200 per month for SC/ST women directly via DBT.",
-                            "bn": "পশ্চিমবঙ্গ সরকারের অন্যতম জনপ্রিয় নারী ক্ষমতায়ন প্রকল্প: সাধারণ শ্রেণির মহিলাদের প্রতি মাসে ₹১,০০০ এবং তফশিলি জাতি/উপজাতির মহিলাদের প্রতি মাসে ₹১,২০০ সরাসরি ব্যাংক অ্যাকাউন্টে আর্থিক সহায়তা।",
-                            "hi": "पश्चिम बंगाल सरकार की महिला सशक्तिकरण योजना: सामान्य वर्ग की महिलाओं को ₹1,000/माह और एससी/एसटी महिलाओं को ₹1,200/माह।"
+                            "en": "Independent guide to West Bengal Lakshmir Bhandar (₹1,000/month General, ₹1,200/month SC/ST via socialsecurity.wb.gov.in) and verification note on Annapurna Yojana updates.",
+                            "bn": "পশ্চিমবঙ্গের লক্ষ্মীর ভাণ্ডার (সাধারণ ₹১,০০০ ও SC/ST ₹১,২০০) স্ট্যাটাস চেক এবং অন্নপূর্ণা যোজনা / ₹৩,০০০ সংক্রান্ত সরকারি পোর্টাল যাচাই গাইড।",
+                            "hi": "पश्चिम बंगाल लक्ष्मीर भंडार (₹1,000/₹1,200) और अन्नपूर्णा योजना तथ्य-जांच मार्गदर्शिका।"
                     },
                     "category": "welfare-schemes",
                     "category_name": {
@@ -2012,10 +2012,10 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                                     "Track application and payment status online at socialsecurity.wb.gov.in using Aadhaar/Mobile number."
                             ],
                             "bn": [
-                                    "'দুয়ারে সরকার' ক্যাম্প থেকে অন্নপূর্ণা ভাণ্ডারের ফর্ম সংগ্রহ করুন।",
+                                    "দুয়ারে সরকার ক্যাম্প বা BDO অফিসে ফর্ম সংক্রান্ত সরকারি তথ্য দেখুন।",
                                     "ফর্ম পূরণ করে স্বাস্থ্যসাথী, আধার, কাস্ট সার্টিফিকেট ও ব্যাংক বইয়ের জেরক্স জুড়ে জমা দিন।",
                                     "কাউন্টার থেকে সিলযুক্ত জমা রসিদ সংগ্রহ করুন।",
-                                    "socialsecurity.wb.gov.in পোর্টালে আধার নম্বর বা মোবাইল নম্বর দিয়ে আবেদনের স্থিতি চেক করুন।"
+                                    "socialsecurity.wb.gov.in বা সংশ্লিষ্ট সরকারি পোর্টালে আবেদনের স্থিতি চেক করুন।"
                             ],
                             "hi": [
                                     "दुआरे सरकार शिविर से फॉर्म प्राप्त कर जमा करें।",
@@ -2033,7 +2033,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     "active_status": true,
                     "verification_status": "fact_checked_guide",
                     "source_url": "https://socialsecurity.wb.gov.in/",
-                    "last_verified": "13 Dec 2026",
+                    "last_verified": "14 Dec 2026",
                     "is_popular": true,
                     "intent_tags": [
                             "annapurna bhandar",
@@ -2070,14 +2070,14 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
             {
                     "service_id": "wb-yuva-shakti-scheme",
                     "service_name": {
-                            "en": "Yuva Shakti Scheme & Portal (West Bengal)",
-                            "bn": "যুবশক্তি প্রকল্প ও এমপ্লয়মেন্ট পোর্টাল (পশ্চিমবঙ্গ সরকার)",
-                            "hi": "युवा शक्ति योजना व पोर्टल (पश्चिम बंगाल सरकार)"
+                            "en": "Yuvasree Scheme & Employment Bank Portal (West Bengal)",
+                            "bn": "যুবশ্রী প্রকল্প ও এমপ্লয়মেন্ট ব্যাংক পোর্টাল (পশ্চিমবঙ্গ সরকার)",
+                            "hi": "युवाश्री योजना व एंप्लॉयमेंट बैंक पोर्टल (पश्चिम बंगाल सरकार)"
                     },
                     "short_description": {
-                            "en": "West Bengal Government flagship youth empowerment initiative providing ₹1,500 monthly financial assistance, career skill training, and direct job placement for registered jobseekers.",
-                            "bn": "পশ্চিমবঙ্গ সরকারের অন্যতম জনপ্রিয় যুব সহায়তা প্রকল্প: এমপ্লয়মেন্ট ব্যাংকে নথিবদ্ধ কর্মপ্রার্থীদের প্রতি মাসে ₹১,৫০০ আর্থিক অনুদান, কারিগরি প্রশিক্ষণ ও চাকরির সুযোগ।",
-                            "hi": "पश्चिम बंगाल सरकार की युवा कल्याण योजना: पंजीकृत युवाओं को ₹1,500 मासिक वित्तीय सहायता, कौशल प्रशिक्षण और रोजगार सहायता।"
+                            "en": "West Bengal Department of Labour Yuvasree scheme providing ₹1,500 monthly unemployment assistance to eligible Class 8th pass or above jobseekers aged 18–45 enrolled on employmentbankwb.gov.in.",
+                            "bn": "পশ্চিমবঙ্গ শ্রম দপ্তরের যুবশ্রী প্রকল্প: এমপ্লয়মেন্ট ব্যাংকে (employmentbankwb.gov.in) নথিভুক্ত যোগ্য ৮ম শ্রেণি+ কর্মপ্রার্থীদের মাসিক ₹১,৫০০ ভাতা সহায়তা।",
+                            "hi": "पश्चिम बंगाल श्रम विभाग की युवाश्री योजना: एंप्लॉयमेंट बैंक में पंजीकृत योग्य युवाओं को ₹1,500 मासिक सहायता।"
                     },
                     "category": "welfare-schemes",
                     "category_name": {
@@ -6807,9 +6807,9 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                             "hi": "पश्चिम बंगाल बिजली पारेषण निगम भर्ती (REC/2026/04 — 202 पद)"
                     },
                     "short_description": {
-                            "en": "Official recruitment notification REC/2026/04 by West Bengal State Electricity Transmission Company Limited (WBSETCL) for 202 vacancies across Office Executive, Junior Executive, and Technician grades. 100% Free Application Fee.",
-                            "bn": "পশ্চিমবঙ্গ রাজ্য বিদ্যুৎ সংবহন নিগমে ২০২টি শূন্যপদে নিয়োগ। অফিস এক্সিকিউটিভ, জুনিয়র এক্সিকিউটিভ ও টেকনিশিয়ান পদে সম্পূর্ণ বিনামূল্যে অনলাইন আবেদন।",
-                            "hi": "डब्ल्यूबीएसईटीसीएल में 202 पदों पर सीधी भर्ती। कार्यालय कार्यकारी और तकनीशियन पदों के लिए निःशुल्क ऑनलाइन आवेदन।"
+                            "en": "Official recruitment notification REC/2026/04 by West Bengal State Electricity Transmission Company Limited (WBSETCL) for 202 vacancies across Junior Engineer (Elect.) Gr.-II (100), Special Technical Assistant (40), Linesman (40), Office Executive (20), and Junior Surveyor (2). Nil Application Fee.",
+                            "bn": "পশ্চিমবঙ্গ রাজ্য বিদ্যুৎ সংবহন নিগমে (REC/2026/04) ২০২টি শূন্যপদে নিয়োগ: JE Electrical (১০০), Special Technical Assistant (৪০), Linesman (৪০), Office Executive (২০) ও Junior Surveyor (২)। আবেদন ফি শূন্য।",
+                            "hi": "डब्ल्यूबीएसईटीसीएल (REC/2026/04) में 202 पदों पर सीधी भर्ती: जेई इलेक्ट्रिकल, एसटीए, लाइनमैन, ऑफिस एग्जीक्यूटिव और जूनियर सर्वेयर। शुल्क शून्य।"
                     },
                     "category": "wb-govt-jobs",
                     "category_name": {
@@ -6827,19 +6827,21 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     ],
                     "eligibility": {
                             "en": [
-                                    "Indian citizen residing in West Bengal with proficiency in Bengali or Nepali.",
-                                    "Office Executive: Graduation in any discipline with at least 6 months computer course.",
-                                    "Junior Operator Technician: Madhyamik (10th) + 2 years ITI Trade Certificate in Electrician.",
-                                    "Age Limit: 18 to 32 years (Relaxation: SC/ST 5 years, OBC 3 years)."
+                                    "Indian citizen; verify domicile & Bengali/Nepali requirements in REC/2026/04 PDF.",
+                                    "Junior Engineer (Elect.) Gr.-II (100) / Special Technical Assistant (40) / Junior Surveyor (2): 3-year Diploma in respective Engineering discipline.",
+                                    "Linesman (40): Madhyamik + 2-year NCVT/ITI Trade Certificate in Wireman or Electrician.",
+                                    "Office Executive (20): Graduation + recognized Computer Application course (see wbsetcl.in REC/2026/04 PDF).",
+                                    "Age Limit: 18 to 37 years as on 01.01.2026 (reserved relaxations per govt rules)."
                             ],
                             "bn": [
-                                    "বাংলা বা নেপালি ভাষায় পারদর্শী পশ্চিমবঙ্গের নাগরিক।",
-                                    "অফিস এক্সিকিউটিভ: যেকোনো বিষয়ে স্নাতক ও ৬ মাসের কম্পিউটার কোর্স।",
-                                    "জুনিয়র অপারেটর টেকনিশিয়ান: মাধ্যমিক পাস ও ২ বছরের ITI (Electrician)।",
-                                    "বয়সসীমা: ১৮ থেকে ৩২ বছর (এসসি/এসটি ৫ বছর ও ওবিসি ৩ বছর ছাড়)।"
+                                    "ভারতীয় নাগরিক (বিস্তারিত ডোমিসাইল ও ভাষার শর্তাবলি wbsetcl.in বিজ্ঞপ্তিতে দেখুন)।",
+                                    "JE Electrical (১০০) / Special Technical Assistant (৪০) / Junior Surveyor (২): সংশ্লিষ্ট বিষয়ে ৩ বছরের ডিপ্লোমা।",
+                                    "Linesman (৪০): মাধ্যমিক + ২ বছরের NCVT/ITI (Wireman/Electrician)।",
+                                    "Office Executive (২০): স্নাতক + কম্পিউটার কোর্স (বিস্তারিত wbsetcl.in PDF অনুযায়ী)।",
+                                    "বয়সসীমা: ০১.০১.২০২৬ অনুযায়ী ১৮ থেকে ৩৭ বছর (সরকারি নিয়মে ছাড়)।"
                             ],
                             "hi": [
-                                    "स्नातक या 10वीं + आईटीआई। आयु 18 से 32 वर्ष।"
+                                    "संबंधित ट्रेड में डिप्लोमा / आईटीआई / स्नातक। आयु 01.01.2026 को 18 से 37 वर्ष।"
                             ]
                     },
                     "required_documents": {
@@ -6869,11 +6871,11 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     "benefits": {
                             "en": [
                                     "Permanent State PSU Employment in West Bengal power transmission infrastructure.",
-                                    "Pay Matrix Level 3 to Level 5 (₹24,500 to ₹82,000) with DA, HRA, Medical allowance, and Gratuity."
+                                    "Level-6 Pay Matrix (₹36,800 to ₹1,06,700) for JE/STA/Junior Surveyor; Office Executive & Linesman pay per REC/2026/04 PDF."
                             ],
                             "bn": [
                                     "পশ্চিমবঙ্গ বিদ্যুৎ সংবহন নিগমে সরকারি স্থায়ী চাকরি।",
-                                    "পে ম্যাট্রিক্স লেভেল ৩ থেকে লেভেল ৫ অনুযায়ী নিয়মিত বেতন ও সুযোগ-সুবিধা।"
+                                    "JE/STA/Junior Surveyor পদে Level-6 (₹36,800–₹1,06,700); অন্যান্য পদের বেতন কাঠামো wbsetcl.in বিজ্ঞপ্তি অনুযায়ী।"
                             ],
                             "hi": [
                                     "स्थायी राज्य पीएसयू नौकरी और वेतन भत्ते।"
