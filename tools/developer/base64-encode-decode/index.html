@@ -83,10 +83,28 @@
     <meta property="og:description" content="Encode text and binary strings into Base64 format and decode Base64 strings back to UTF-8 plaintext with full Unicode support and client-side privacy.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
-    <!-- Fonts & CSS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Fonts & CSS (Non-blocking Preloaded Latin Poppins + Inline Font-Faces + CLS Reservations) -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2" crossorigin>
+    <style>
+        @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'Fira Code';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/firacode/v27/uU9NCBsR6Z2vfE9aq3bh3dSD.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'PoppinsFallback';font-style:normal;font-weight:400 500;src:local('Segoe UI');size-adjust:109.5%;ascent-override:96%;descent-override:32%;line-gap-override:9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'PoppinsFallback';font-style:normal;font-weight:600 800;src:local('Segoe UI Semibold'),local('Segoe UI Bold'),local('Segoe UI');size-adjust:112%;ascent-override:94%;descent-override:31%;line-gap-override:9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'PoppinsFallbackRoboto';font-style:normal;font-weight:400 800;src:local('Roboto');size-adjust:108%;ascent-override:97%;descent-override:32%;line-gap-override:9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'PoppinsFallbackArial';font-style:normal;font-weight:400 500;src:local('Arial'),local('Helvetica Neue');size-adjust:105.6%;ascent-override:99%;descent-override:33%;line-gap-override:9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        @font-face{font-family:'PoppinsFallbackArial';font-style:normal;font-weight:600 800;src:local('Arial Bold'),local('Helvetica Neue Bold'),local('Arial');size-adjust:106%;ascent-override:99%;descent-override:33%;line-gap-override:9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+        html body{font-family:'Poppins','PoppinsFallback','PoppinsFallbackRoboto','PoppinsFallbackArial',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important;}
+        i[data-lucide]{display:inline-block;width:15px;height:15px;vertical-align:-0.125em;flex-shrink:0;}
+        .tool-badge-row i[data-lucide]{width:14px;height:14px;}
+        #xestusTopLiveStats{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 14px;padding:6px 13px;border-radius:999px;border:1px solid rgba(16,185,129,0.32);background:rgba(16,185,129,0.08);color:var(--text-primary,#e2e8f0);font-size:12px;font-weight:600;text-decoration:none;min-height:34px;box-sizing:border-box;}
+        @media(max-width:640px){#xestusTopLiveStats{min-height:63px;border-radius:16px;}}
+    </style>
     <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
@@ -269,6 +287,14 @@
             <span class="breadcrumb-sep">/</span>
             <span class="breadcrumb-current">Base64 Encoder & Decoder</span>
         </nav>
+        <a id="xestusTopLiveStats" href="../../../about.html#live-usage">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;">
+                <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block;"></span>
+                <span>Live Status</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span>Syncing today &amp; total verified visitors...</span>
+        </a>
 
         <!-- Tool Header -->
         <header class="tool-header">
