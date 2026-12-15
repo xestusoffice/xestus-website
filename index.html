@@ -39,18 +39,33 @@
     </script>
     <script>
         (function () {
-            var gtmLoaded = false;
+            var gtmLoaded = false, fallbackTimer = null;
+            var events = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
             function loadGTM() {
-                if (gtmLoaded) return;
+                if (gtmLoaded || document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
                 gtmLoaded = true;
+                if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+                events.forEach(function (ev) { window.removeEventListener(ev, loadGTM); });
                 var s = document.createElement('script');
                 s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY';
                 s.async = true;
                 document.head.appendChild(s);
             }
-            ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) {
+            events.forEach(function (ev) {
                 window.addEventListener(ev, loadGTM, { once: true, passive: true });
             });
+            function scheduleFallback() {
+                if (gtmLoaded || fallbackTimer) return;
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(function () {
+                        if (!gtmLoaded && !fallbackTimer) fallbackTimer = setTimeout(loadGTM, 1500);
+                    }, { timeout: 3000 });
+                } else {
+                    fallbackTimer = setTimeout(loadGTM, 2500);
+                }
+            }
+            if (document.readyState === 'complete') scheduleFallback();
+            else window.addEventListener('load', scheduleFallback, { once: true });
         })();
     </script>
     <script defer src="js/cookie-consent.min.js?v=4.2.0"></script>

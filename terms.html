@@ -20,13 +20,39 @@
 
     <!-- Google Consent Mode v2 & Analytics -->
     <script defer src="js/cookie-consent.min.js?v=4.1.0"></script>
+    <!-- Google Consent Mode v2 & Google Analytics (gtag.js) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-EF3ZRR55YY');
+        (function(){
+            var consent = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 };
+            try {
+                var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
+                if (stored) {
+                    consent.ad_storage = stored.advertising ? 'granted' : 'denied';
+                    consent.ad_user_data = stored.advertising ? 'granted' : 'denied';
+                    consent.ad_personalization = stored.advertising ? 'granted' : 'denied';
+                    consent.analytics_storage = stored.analytics ? 'granted' : 'denied';
+                }
+            } catch (e) {}
+            gtag('consent', 'default', consent);
+            gtag('js', new Date());
+            gtag('config', 'G-EF3ZRR55YY');
+            function loadGA(){
+                if (window.__xestusGaLoaded) return;
+                window.__xestusGaLoaded = true;
+                var s = document.createElement('script');
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY';
+                s.async = true;
+                document.head.appendChild(s);
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', loadGA, { once: true });
+            } else {
+                loadGA();
+            }
+        })();
     </script>
-    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-EF3ZRR55YY"></script>
 
     
     
