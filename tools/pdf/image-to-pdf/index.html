@@ -178,18 +178,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is there a limit on how many images I can convert to PDF?",
+          "name": "Are my uploaded photos sent to any server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can convert multiple images at once. Because all processing occurs in your local browser memory, performance is fast and unrestricted."
+            "text": "No. Images are read locally using browser FileReader memory and compiled via your browser's native print-to-PDF engine without uploading files to any remote server."
           }
         },
         {
           "@type": "Question",
-          "name": "Are my uploaded photos sent to any server?",
+          "name": "Is there a limit on how many images I can convert to PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. All rendering and PDF compilation occur 100% locally inside your browser memory. Your images never leave your device."
+            "text": "There is no fixed page limit enforced by XESTUS. You can combine multiple JPG, PNG, WebP, or GIF files into one document, limited only by your device's available RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did nothing happen when I clicked Generate & Download PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the converter opens a clean print-ready preview window, an active browser popup blocker can stop the dialog. Allow popups for xestus.in in Chrome, Edge, or Safari and click Generate & Download PDF again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reduce the exported PDF file size for government or job portals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Phone camera photos at 12MP–48MP create large multi-megabyte PDFs. Resize or compress the source images first (150–200 DPI / under 300 KB per page) or compress the resulting PDF with the XESTUS PDF Compressor before portal upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I fix sideways image rotation or page sequence before saving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Rotate sideways smartphone scans upright in your Photos/Gallery app beforehand, and select images in the exact Page 1, Page 2, Page 3 order (for example Aadhaar Front first, then Back) before exporting."
           }
         }
       ]
@@ -394,21 +418,27 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
           </div>
 
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Technical Mechanics &amp; Specifications</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> DPI Resolution, Page Size &amp; Portal File-Size Planning</h2>
             <div class="guide-content">
-              <p>Client-side PDF stream assembly embeds image frames cleanly into ISO A4 coordinates with zero external uploads:</p>
+              <p>Because each image is embedded into an ISO A4 (<code>210 × 297 mm</code>) CSS <code>@page</code> layout, the final PDF size depends directly on your input photo dimensions and compression:</p>
               <div class="formula-box">
-                <strong>PDF Layout Specification</strong><br>
-                <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">• Standard Page Geometry: ISO 216 A4 (210mm x 297mm)
-• Rendering Context: CSS Paged Media Module Level 3 (@page rules)
-• Pixel Density Scaling: High-DPI preservation with object-fit: contain</pre>
+                <strong>Recommended Targets for Exam, Bank KYC &amp; Job Portals</strong><br>
+                <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">• Standard KYC / Mark Sheet Scan: ~150–200 DPI (1240 × 1754 px A4 @ ~150–350 KB/page)
+• Print-Quality Archive: ~300 DPI (2480 × 3508 px A4 — larger file size, sharp small print)
+• Portal Upload Limit Tip: If 12MP–48MP phone photos create a 10+ MB PDF, shrink photos first via Image Compressor or run the saved file through our PDF Compressor.</pre>
               </div>
-              <h3>Worked Example: Image to PDF Conversion</h3>
-              <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                <strong>Inputs:</strong> 3 JPG photos of handwritten class notes.<br>
-                <strong>Configuration:</strong> A4 Portrait, 10px page margins.<br>
-                <strong>Output:</strong> 1 combined multi-page PDF document ready for printing or instant email submission.
-              </div>
+              <h3>Device-Specific "Save as PDF" Instructions</h3>
+              <ul style="margin: 8px 0 12px 20px; line-height: 1.75;">
+                <li><strong>Windows / macOS (Chrome or Edge):</strong> After clicking <em>Generate &amp; Download PDF</em>, set <strong>Destination</strong> to <strong>Save as PDF</strong>, choose Paper Size <strong>A4</strong>, and uncheck <em>Headers and footers</em> under More Settings so URLs/dates do not print on your ID sheets.</li>
+                <li><strong>Android Chrome:</strong> In the Print preview dialog, tap the top printer dropdown, pick <strong>Save as PDF</strong>, then tap the circular PDF download button to store the file in <code>Downloads</code>.</li>
+                <li><strong>iPhone / iPad Safari:</strong> Wait for the Print Preview sheet, pinch-out (zoom) on the first page thumbnail or tap Share &rarr; <strong>Print</strong> &rarr; Share icon &rarr; <strong>Save to Files</strong>.</li>
+              </ul>
+              <h3>Rotation, Page Order &amp; Popup Troubleshooting</h3>
+              <ul style="margin: 8px 0 0 20px; line-height: 1.75;">
+                <li><strong>Popup Blocker Fix:</strong> If no print dialog appears, check your address bar for a blocked-popup icon, allow popups for <code>xestus.in</code>, and retry.</li>
+                <li><strong>Rotation &amp; Aspect Ratio:</strong> Rotate sideways phone photos upright in your Gallery app before adding them; use <em>Landscape (A4)</em> for wide horizontal tables or passbook spreads and <em>Portrait (A4)</em> for vertical certificates.</li>
+                <li><strong>Controlling Page Order:</strong> Thumbnails render sequentially in upload order—add Page 1 (e.g., Front ID) before Page 2 (Back ID), or click <strong>Add More</strong> and remove misplaced pages via the corner <strong>&times;</strong> button.</li>
+              </ul>
             </div>
           </div>
 
@@ -422,16 +452,43 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
                     <i data-lucide="chevron-down"></i>
                   </button>
                   <div class="faq-answer" style="display: block;">
-                    <p>No. All rendering and PDF compilation occur 100% locally inside your browser memory. Your images never leave your device.</p>
+                    <p>No. Images are read locally using browser FileReader memory and compiled via your browser's native print-to-PDF engine without uploading files to any remote server.</p>
                   </div>
                 </div>
                 <div class="faq-item">
                   <button class="faq-question" aria-expanded="false">
-                    <span>Can I convert multiple images at the same time?</span>
+                    <span>Is there a limit on how many images I can convert to PDF?</span>
                     <i data-lucide="chevron-down"></i>
                   </button>
                   <div class="faq-answer" style="display: none;">
-                    <p>Yes. You can select and combine as many images as you need into a single multi-page PDF.</p>
+                    <p>There is no fixed page limit enforced by XESTUS. You can combine multiple JPG, PNG, WebP, or GIF files into one document, limited only by your device's available RAM.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question" aria-expanded="false">
+                    <span>Why did nothing happen when I clicked Generate &amp; Download PDF?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>Because the converter opens a clean print-ready preview window, an active browser popup blocker can stop the dialog. Allow popups for <code>xestus.in</code> in Chrome, Edge, or Safari and click <strong>Generate &amp; Download PDF</strong> again.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question" aria-expanded="false">
+                    <span>How do I reduce the exported PDF file size for government or job portals?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>Phone camera photos at 12MP–48MP create large multi-megabyte PDFs. Resize or compress the source images first (150–200 DPI / under 300 KB per page via our <a href="../../image/image-compressor/" style="color:#38bdf8;">Image Compressor</a>) or compress the resulting PDF with the <a href="../pdf-compressor/" style="color:#38bdf8;">XESTUS PDF Compressor</a> before portal upload.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question" aria-expanded="false">
+                    <span>Can I fix sideways image rotation or page sequence before saving?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>Yes. Rotate sideways smartphone scans upright in your Photos/Gallery app beforehand, and select images in the exact Page 1, Page 2, Page 3 order (for example Aadhaar Front first, then Back) before exporting.</p>
                   </div>
                 </div>
               </div>
@@ -450,31 +507,18 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
           </div>
         </section>
     
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
+<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Document Scanning Tips">
 <div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
 
-<h2 class="guide-title">Pro Tips for Converting Phone Photos &amp; Scans into Clean A4 PDF Documents</h2>
+<h2 class="guide-title">Practical Checklist for Clean Multi-Page Scan Bundles</h2>
 <div class="guide-content">
-<p>Capturing documents on a mobile camera instead of a flatbed scanner is now standard practice for online registrations, scholarship renewals, and landlord KYC submissions. However, uneven shadows, rotated pages, or mismatching aspect ratios can make multi-page photo PDFs awkward to read and trigger manual rejection by verification desks.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Consistent A4 Page Scaling:</strong> Selecting standard A4 page sizing (`210 × 297 mm`) ensures your generated PDF opens cleanly on desktop office viewers and prints without cutting off edges or seals.</li>
-<li><strong>Capture Straight &amp; Bright Before Converting:</strong> Place your certificate on a dark contrasting surface near natural daylight, avoid direct overhead bulb glare on laminated sheets, and trim blank room backgrounds cleanly before generating the PDF.</li>
-<li><strong>Combining Both Sides of ID Cards:</strong> When a form asks for front-and-back Aadhaar or Ration Card inside one PDF, select both images cleanly in sequence—Page 1 Front, Page 2 Back—to generate a tidy two-page bundle instantly.</li>
+<p>Submitting smartphone document photos without flat lighting or clean cropping often leads to dark borders, tilted edges, and verification rejections on scholarship, banking, and employment portals.</p>
+<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0 0;">
+<li><strong>Avoid Glare on Laminated Cards:</strong> Shoot beside indirect window light on a contrasting dark surface so printed seals, QR codes, and Aadhaar barcodes stay sharp.</li>
+<li><strong>Combine Front &amp; Back IDs Cleanly:</strong> Keep both sides of PAN, Voter ID, or Ration Card inside one unified two-page Portrait A4 file with <em>Small Margin (15px)</em> so printer margins never clip signatures.</li>
+<li><strong>Compatible Formats Note:</strong> Select standard <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> files; if your iPhone saves <code>.heic</code> photos, convert or export as JPEG in iOS Files/Photos first so every browser renders cleanly.</li>
 </ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>What image types are supported?</strong> Standard JPG/JPEG, PNG, and WebP images decode cleanly inside modern Chrome, Edge, Firefox, and Safari browsers.</p>
-<p><strong>Does XESTUS upload my photos while building the PDF?</strong> No. Every image canvas byte is packed locally into a standard PDF container right inside your browser with zero external server uploads.</p>
 </div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Quality &amp; Orientation Tips Before Exporting A4 PDFs</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Creating submission-grade PDFs from smartphone photos requires attention to lighting and alignment so official authorities can verify seals without squinting. Place sheets horizontally on a flat dark desk beside bright window light, rotate any sideways snapshots upright beforehand, and arrange front/back identity pages in logical top-to-bottom sequence before exporting. Because decoding runs inside native Web APIs without uploading anything to remote converters, sensitive voter cards, PAN cards, and bank passbook spreads remain completely under your local control.
-</p>
 </div>
 </section>
 </main>
