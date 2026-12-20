@@ -182,23 +182,31 @@
       "name": "Why is 20% off plus an extra 10% off not equal to 30% off?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because the second discount (10%) is applied to the already discounted price, not the original price. For a $100 item, 20% off makes it $80; 10% off $80 is $8, making the final price $72 (a total discount of 28%, not 30%)."
+        "text": "Successive discounts compound on the reduced price rather than adding directly to the original price. On a $100 item, 20% off lowers the price to $80, and an extra 10% off $80 deducts $8 to reach $72—a combined 28% discount using d1 + d2 - (d1 x d2) / 100. Mathematically, applying 10% then 20% gives the same un-capped final price (0.90 x 0.80 = 0.72)."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I add sales tax to see the final checkout price?",
+      "name": "Does this calculator include flat currency coupons or sales tax / GST?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, you can specify your local sales tax rate to calculate the exact final total after applying discounts and adding tax."
+        "text": "No. This calculator computes percentage-based primary and optional secondary coupon discounts before taxes, shipping, or fixed-amount vouchers. To add GST after applying a discount, take your Final Sale Price and use the XESTUS GST Calculator separately."
       }
     },
     {
       "@type": "Question",
-      "name": "Is this calculator free with no ads or limits?",
+      "name": "How does the calculator round final prices and effective discount percentages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, all XESTUS utilities are 100% free with unlimited calculations and zero data tracking."
+        "text": "Final Sale Price and total savings display rounded to two decimal places while the combined savings percentage displays to one decimal place. For example, on 999 with 15% plus 5% off, exact unrounded sale price is 806.6925 (shown as 806.69) and exact 19.25% combined savings rounds to 19.3%. Store registers may apply different currency or merchant rounding rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with 0%, 100%, decimals, or manual out-of-range inputs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entering 0% leaves the original price unchanged, 100% reduces the sale price to 0.00, and fractional rates such as 12.5% or 33.33% compute immediately. Because typed values are not auto-clamped below 0 or above 100, typing a negative price or discount above 100% produces literal arithmetic results, so keep inputs within 0 to 100% for normal retail scenarios."
       }
     }
   ]
@@ -390,11 +398,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Discount & Sale Savings Calculator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> Original Price, Savings &amp; Final Sale Price Explained</h2>
             <div class="guide-content">
-              The <strong>XESTUS Discount Calculator</strong> is an intuitive financial tool built for smart shoppers, retail managers, and e-commerce buyers to calculate the exact final discounted price and total monetary savings on any purchase.
-
-It supports single percentage discounts (e.g., 25% off), flat price reductions (e.g., $15 off), and <strong>stacked multi-tier discounts</strong> (e.g., 30% storewide clearance plus an additional 10% promo code). With optional tax calculation, you can also see the exact out-of-pocket amount payable at checkout.
+              <p>The <strong>XESTUS Discount &amp; Savings Calculator</strong> computes three key shopping and billing numbers instantaneously in your browser from any currency: <strong>Final Sale Price</strong>, <strong>Original Price</strong>, and <strong>You Save</strong> (both exact currency savings and effective percentage saved).</p>
+              <p>Whenever a store advertises a headline percentage off—or stacks a seasonal sale markdown with an additional coupon percentage—this tool applies the primary discount to your original price first and then applies the extra percentage discount to the reduced subtotal. Note the exact scope: it models <em>percentage-based, pre-tax</em> discounts without fixed flat-cash voucher caps, shipping charges, or built-in GST/sales tax fields. If you also need post-discount tax calculation, run the resulting Final Sale Price through our <a href="../../../tools/calculators/gst-calculator/" style="color: var(--cyan-bright, #38bdf8); text-decoration: underline; text-underline-offset: 3px;">GST Calculator</a>.</p>
             </div>
           </div>
 
@@ -402,26 +409,26 @@ It supports single percentage discounts (e.g., 25% off), flat price reductions (
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Type the listed MRP, primary discount percentage, and optional extra coupon percentage to inspect net checkout cost:</p>
+              <p>All fields update live on every keystroke or currency change with zero page reloads:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Enter Original Retail Price</div>
-            <p class="step-desc">Type the original item list price or MRP before any discounts.</p>
+            <div class="step-title">Choose Currency &amp; Original Price</div>
+            <p class="step-desc">Select your preferred currency symbol (INR, USD, EUR, GBP, and more) and type the listed MRP or original retail price.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Specify Discount Percentage</div>
-            <p class="step-desc">Input the primary discount rate or toggle to flat currency deduction.</p>
+            <div class="step-title">Enter Primary Discount (%)</div>
+            <p class="step-desc">Type the storewide markdown percentage (for example, 30 or 12.5). Leave Extra Discount at 0 for single-tier sales.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Add Optional Stacked Promo Code</div>
-            <p class="step-desc">Include secondary coupon codes or sales tax rates for total checkout estimation.</p>
+            <div class="step-title">Add Extra Coupon (%)</div>
+            <p class="step-desc">Optionally enter a stacked voucher percentage to see Final Sale Price, total savings, and true combined discount %.</p>
           </div>
         
       </div>
@@ -429,68 +436,72 @@ It supports single percentage discounts (e.g., 25% off), flat price reductions (
             </div>
           </div>
 
-          <!-- Card 3: Formulas, Mechanics & Worked Example -->
+          <!-- Card 3: Formulas, Mechanics & Worked Examples -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Discount Formulas, Successive Stacking &amp; Worked Examples</h2>
             <div class="guide-content">
-              <p>Stacked discounts apply sequentially rather than additively, ensuring true compound percentage savings:</p>
+              <p>Shoppers often add two percentage discounts together by mistake (assuming 30% + 10% = 40% off). In reality, successive discounts compound on the shrinking balance, so combined savings are always slightly smaller than their simple sum:</p>
               
                 <div class="formula-box">
-                  <strong>Discount Calculation Formulas</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Single Discount:
-   Savings Amount = Original Price × (Discount Rate / 100)
-   Final Price = Original Price - Savings Amount
+                  <strong>Exact Single &amp; Successive Discount Formulas</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Single Percentage Discount (D1%):
+   Price After D1 = Original Price × (1 - D1 / 100)
+   Savings Amount = Original Price - Price After D1
 
-2. Stacked / Double Discount (e.g., D1% then D2%):
-   Intermediate Price = Original Price × (1 - (D1 / 100))
-   Final Price = Intermediate Price × (1 - (D2 / 100))
-   Effective Combined Discount % = 100 × (1 - (1 - D1/100) × (1 - D2/100))</pre>
+2. Successive / Stacked Discounts (D1% followed by D2%):
+   Final Sale Price = Original Price × (1 - D1 / 100) × (1 - D2 / 100)
+   Total Savings = Original Price - Final Sale Price
+   Effective Combined Discount % = D1 + D2 - (D1 × D2) / 100</pre>
                 </div>
               
-              
-                <h3>Worked Example: Stacked Discount Analysis</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  A laptop with an original price of <strong>$1,200</strong> is on a <strong>25% Black Friday Sale</strong> with an extra <strong>10% loyalty voucher</strong>:
-<ul>
-  <li><strong>Price after 25% off:</strong> $1,200 - $300 = $900</li>
-  <li><strong>Price after additional 10% voucher:</strong> $900 - $90 = $810</li>
-  <li><strong>Total Savings:</strong> $390.00 (32.5% effective combined discount, NOT 35%)</li>
-  <li><strong>Final Price to Pay:</strong> $810.00</li>
-</ul>
+                <h3 style="margin-top: 16px;">Verified Worked Examples</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Scenario</th><th>Original Price</th><th>Discounts (D1 + D2)</th><th>You Save</th><th>Final Sale Price</th><th>Naive Sum vs. True %</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Default Workspace</strong></td><td>&#8377;2,999.00</td><td>30% + 10%</td><td><code>&#8377;1,109.63</code></td><td><code>&#8377;1,889.37</code></td><td>Not 40% &rarr; <strong>37.0%</strong></td></tr>
+                      <tr><td><strong>Black Friday Laptop</strong></td><td>$1,200.00</td><td>25% + 10%</td><td><code>$390.00</code></td><td><code>$810.00</code></td><td>Not 35% &rarr; <strong>32.5%</strong></td></tr>
+                      <tr><td><strong>Festive Jacket</strong></td><td>&#8377;2,000.00</td><td>40% + 20%</td><td><code>&#8377;1,040.00</code></td><td><code>&#8377;960.00</code></td><td>Not 60% &rarr; <strong>52.0%</strong></td></tr>
+                      <tr><td><strong>Rounding Example</strong></td><td>&#8377;999.00</td><td>15% + 5%</td><td><code>&#8377;192.31</code></td><td><code>&#8377;806.69</code></td><td>19.25% &rarr; <strong>19.3%</strong></td></tr>
+                      <tr><td><strong>Decimal Rate</strong></td><td>&#8377;1,000.00</td><td>33.33% + 0%</td><td><code>&#8377;333.30</code></td><td><code>&#8377;666.70</code></td><td>Single &rarr; <strong>33.3%</strong></td></tr>
+                    </tbody>
+                  </table>
                 </div>
+
+                <p style="margin-top: 12px;"><strong>Does discount order matter?</strong> Mathematically, un-capped successive percentages multiply commutatively—applying 20% off then 10% off yields the exact same multiplier (<code>0.80 &times; 0.90 = 0.72</code>, or 28% off) as applying 10% off then 20% off (<code>0.90 &times; 0.80 = 0.72</code>). Only capped coupons or pre-tax vs. post-tax vouchers break symmetry.</p>
               
             </div>
           </div>
 
-          <!-- Card 4: Practical Real-World Use Cases -->
+          <!-- Card 4: Practical Use Cases, Rounding & Limitations -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Shopping Checks, Rounding &amp; Limitations</h2>
             <div class="guide-content">
-              <p>Practical retail, GST billing, and festive sale checks performed directly in the browser:</p>
+              <p>Keep these practical pricing rules and calculator limits in mind before checking out:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Holiday & Flash Sale Shopping</h4>
-              <p>Calculate exact savings on Black Friday, Cyber Monday, and festive e-commerce sales.</p>
+              <h4>Cashback Ceilings &amp; Minimum Cart Rules</h4>
+              <p>Many card or festive offers state caps such as <em>"10% instant bank discount up to &#8377;1,250 on orders above &#8377;10,000"</em>. That yields full 10% only up to a &#8377;12,500 cart; on a &#8377;40,000 laptop, the &#8377;1,250 ceiling produces just <strong>3.125%</strong> actual savings—always check fine-print rupee limits alongside headline percentages.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Retail Inventory Pricing</h4>
-              <p>Determine clearance markdowns and promotional pricing strategies for store merchandise.</p>
+              <h4>Decimal Rounding &amp; Store Register Rules</h4>
+              <p>The calculator displays currency amounts rounded to <strong>two decimal places</strong> and effective savings percentage rounded to <strong>one decimal place</strong>. For instance, &#8377;999 with 15% + 5% produces an exact sale price of &#8377;806.6925 (shown as &#8377;806.69) and exact savings of &#8377;192.3075 (shown as &#8377;192.31, <code>19.3%</code> vs exact <code>19.25%</code>). Checkout counters or zero-decimal currencies such as Japanese Yen may round differently.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Wholesale Volume Rebates</h4>
-              <p>Compute tiered buyer discounts for bulk procurement and supply chain orders.</p>
+              <h4>Pre-Tax Scope, Negative &amp; &gt;100% Inputs</h4>
+              <p>Discounts here compute pre-tax without shipping fees or GST—under Indian GST invoicing, genuine pre-agreed trade discounts reduce taxable value before GST applies, increasing total bill savings. Also note that numeric inputs allow typed values outside <code>0–100%</code> without clamping: entering negative prices or discounts above <code>100%</code> outputs literal arithmetic numbers (such as negative sale prices) rather than blocking input.</p>
             </div>
           </div>
         
@@ -507,32 +518,42 @@ It supports single percentage discounts (e.g., 25% off), flat price reductions (
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
+            <button type="button" class="faq-question" aria-expanded="true">
               <span>Why is 20% off plus an extra 10% off not equal to 30% off?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Because the second discount (10%) is applied to the already discounted price, not the original price. For a $100 item, 20% off makes it $80; 10% off $80 is $8, making the final price $72 (a total discount of 28%, not 30%).</p>
+              <p>Successive discounts compound on the reduced price rather than adding directly to the original price. On a $100 item, 20% off lowers the price to $80, and an extra 10% off $80 deducts $8 to reach $72—a combined 28% discount using d1 + d2 - (d1 x d2) / 100. Mathematically, applying 10% then 20% gives the same un-capped final price (0.90 x 0.80 = 0.72).</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can I add sales tax to see the final checkout price?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does this calculator include flat currency coupons or sales tax / GST?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes, you can specify your local sales tax rate to calculate the exact final total after applying discounts and adding tax.</p>
+              <p>No. This calculator computes percentage-based primary and optional secondary coupon discounts before taxes, shipping, or fixed-amount vouchers. To add GST after applying a discount, take your Final Sale Price and use the XESTUS GST Calculator separately.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Is this calculator free with no ads or limits?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does the calculator round final prices and effective discount percentages?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes, all XESTUS utilities are 100% free with unlimited calculations and zero data tracking.</p>
+              <p>Final Sale Price and total savings display rounded to two decimal places while the combined savings percentage displays to one decimal place. For example, on 999 with 15% plus 5% off, exact unrounded sale price is 806.6925 (shown as 806.69) and exact 19.25% combined savings rounds to 19.3%. Store registers may apply different currency or merchant rounding rules.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What happens with 0%, 100%, decimals, or manual out-of-range inputs?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Entering 0% leaves the original price unchanged, 100% reduces the sale price to 0.00, and fractional rates such as 12.5% or 33.33% compute immediately. Because typed values are not auto-clamped below 0 or above 100, typing a negative price or discount above 100% produces literal arithmetic results, so keep inputs within 0 to 100% for normal retail scenarios.</p>
             </div>
           </div>
         
@@ -553,45 +574,6 @@ It supports single percentage discounts (e.g., 25% off), flat price reductions (
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">How Double / Successive Discounts &amp; GST Stacking Work in Retail Shopping</h2>
-<div class="guide-content">
-<p>Retail stores, seasonal e-commerce sales, and showroom banners frequently promote multi-layered promotional tags such as <strong>"40% Off + Extra 20% Bank Discount"</strong>. Many shoppers assume the combined markdown equals 60%, only to feel surprised when final billing calculates <strong>52% effective savings</strong> instead.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Successive Discount Equation:</strong> Equivalent Discount = <code>d1 + d2 - (d1 × d2) / 100</code>. Applying 40% followed by an extra 20% equals <code>40 + 20 - (800 / 100) = 52%</code> off the original MRP. On a ₹2,000 jacket, 40% drops price to ₹1,200, and the second 20% applies strictly to ₹1,200 (-₹240), landing at <strong>₹960 payable</strong> (not ₹800).</li>
-<li><strong>Evaluating Flat-₹ Coupons vs Percentage Off:</strong> Comparing "Flat ₹350 Off above ₹1,499" vs "20% Off" becomes trivial once final sale price is calculated transparently beforehand.</li>
-<li><strong>Pre-GST vs Post-GST Discounts:</strong> Under Indian invoicing rules, genuine trade discounts agreed prior to supply deduct directly from taxable value before GST calculation, multiplying actual out-of-pocket savings slightly further.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Does order of applying stacked discounts matter?</strong> Mathematically, 20% off followed by 10% off yields the identical final net amount as 10% off followed by 20% off (<code>0.80 × 0.90 = 0.72</code>, a net 28% saving)—unless capped by a maximum rupee cashback ceiling.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Cashback Caps, MRP Comparison &amp; Coupon Audit Checklist</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-Before clicking checkout during festive electronics or appliance sales, verify two hidden constraints often buried in fine print: <strong>maximum cashback ceilings</strong> and <strong>minimum cart eligibility</strong>. For instance, an offer reading "10% Instant Bank Discount up to ₹1,250 on orders above ₹10,000" yields full 10% savings strictly on a ₹12,500 purchase; on a ₹40,000 laptop, the savings cap freezes at ₹1,250 (an actual <strong>3.125% effective reduction</strong>!).
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Entering both the headline store markdown percentage and the extra bank/coupon tier inside our calculator reveals genuine rupee savings immediately so shoppers never overpay due to inflated MRP tags or misleading double-discount graphics.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Practical Storefront Tip:</strong> During clearance events, compare final tax-adjusted out-of-pocket amounts rather than headline percentage banners alone—frequently an itemized store coupon paired with net pre-GST trade discount saves more than inflated flash-sale tags.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Why Browser-Local Math Protects Financial Habits:</strong> Shopping budgets, bulk wholesale quotes, and dealer trade discounts stay strictly on your own phone or laptop with zero tracking cookies recording what items you price-check.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
