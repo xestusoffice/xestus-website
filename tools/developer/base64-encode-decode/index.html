@@ -197,26 +197,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Base64 encoding a form of encryption?",
+      "name": "Is Base64 encoding a form of encryption or security?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Base64 is an encoding scheme, not encryption. It is designed to represent binary data in an ASCII format for safe transmission, not to hide or secure confidential information."
+        "text": "No. Base64 is a reversible text-encoding format defined in RFC 4648, not encryption. It uses no secret key, so anyone can decode a Base64 string back to its original data instantly. Never rely on Base64 to hide passwords, API keys, or confidential data."
       }
     },
     {
       "@type": "Question",
-      "name": "How does XESTUS handle Unicode characters (e.g. emojis or non-Latin text)?",
+      "name": "How does this tool handle UTF-8 Unicode characters and binary data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our encoder uses a robust UTF-8 byte stream encoder before applying Base64 algorithms, ensuring emojis and international alphabets encode and decode without corruption."
+        "text": "Encoding converts textarea input into UTF-8 bytes with TextEncoder before running btoa(), preventing legacy InvalidCharacterError failures on emojis or non-Latin scripts. Decoding uses TextDecoder('utf-8', { fatal: true }), so valid UTF-8 text round-trips cleanly while non-UTF-8 raw binary payloads return an error."
       }
     },
     {
       "@type": "Question",
-      "name": "What do the '=' characters at the end of a Base64 string mean?",
+      "name": "What do trailing '=' padding characters mean, and when should I use URL-Safe mode?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The '=' characters are padding bytes. Since Base64 processes data in 3-byte (24-bit) chunks, padding '=' characters are added if the original data length is not evenly divisible by 3."
+        "text": "Base64 encodes every 3 bytes (24 bits) into 4 six-bit ASCII characters. When input bytes are not divisible by 3, one or two '=' characters pad the output to a multiple of 4 characters. Enabling URL-Safe mode (RFC 4648 Section 5) swaps '+' and '/' for '-' and '_' and removes '=' padding for URLs, cookies, and JWT segments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with empty input, whitespace, or invalid Base64 strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicking Encode or Decode on empty input displays a clear validation prompt without overwriting output. During decoding, whitespace is stripped, URL-safe '-' and '_' characters are normalized, and missing '=' padding is restored where possible; malformed lengths or illegal characters return an invalid-input error."
       }
     }
   ]
@@ -411,11 +419,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Base64 Encoder & Decoder</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> Base64 Encoding vs. Encryption &amp; How It Works</h2>
             <div class="guide-content">
-              The <strong>XESTUS Base64 Encoder & Decoder</strong> is a high-speed developer utility for converting text, JSON payloads, and binary data into ASCII-safe Base64 strings and vice versa. Base64 encoding is widely used across web development, REST APIs, email protocols (MIME), data URI embeds, and authentication tokens to safely transmit binary data through text-only transmission channels.
-
-Unlike online tools that upload your text or credentials to a remote server, XESTUS runs entirely within your browser's local JavaScript environment, ensuring that API keys, passwords, and sensitive configurations remain completely private.
+              <p>The <strong>XESTUS Base64 Encoder &amp; Decoder</strong> converts UTF-8 text strings into printable ASCII Base64 representations and decodes valid Base64 or Base64URL strings back into UTF-8 text directly inside your browser using <code class="code-inline">TextEncoder</code>, <code class="code-inline">TextDecoder</code>, <code class="code-inline">btoa()</code>, and <code class="code-inline">atob()</code>.</p>
+              <p><strong>Base64 is encoding, not encryption or security:</strong> Base64 does not use a secret key and can be reversed by anyone in milliseconds. It exists to carry bytes safely through text-only protocols such as JSON, HTTP headers, email (MIME), and URLs—never use it to protect passwords, API secrets, or personal data. Note that this workspace processes UTF-8 text pasted into the editor; it does not accept direct file uploads or decode arbitrary non-UTF-8 binary blobs.</p>
             </div>
           </div>
 
@@ -423,26 +430,26 @@ Unlike online tools that upload your text or credentials to a remote server, XES
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Paste plain UTF-8 text or a Base64 payload, then switch between Encode and Decode modes with URL-safe toggle support:</p>
+              <p>Paste plain UTF-8 text or a Base64/Base64URL string into <strong>Input Data</strong>, choose standard or URL-safe formatting, and run conversion locally:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Choose Encode or Decode Mode</div>
-            <p class="step-desc">Select 'Encode' to generate Base64 or 'Decode' to restore the original UTF-8 plaintext.</p>
+            <div class="step-title">Enter Text or Base64</div>
+            <p class="step-desc">Paste UTF-8 plaintext, JSON, Unicode, or an encoded Base64 string into Input Data. Character and UTF-8 byte counts update live.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Input Text or Payload</div>
-            <p class="step-desc">Paste your raw text, JSON string, or Base64 code into the input workspace.</p>
+            <div class="step-title">Encode or Decode</div>
+            <p class="step-desc">Toggle URL-Safe mode if needed, then click Encode to Base64 or Decode from Base64. Decoding automatically strips whitespace.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Copy or Download Output</div>
-            <p class="step-desc">Instantly copy the converted string or download it with zero server roundtrips.</p>
+            <div class="step-title">Copy or Download</div>
+            <p class="step-desc">Use Copy Output to copy the result to your clipboard or Download to save it locally as a UTF-8 text file.</p>
           </div>
         
       </div>
@@ -450,65 +457,68 @@ Unlike online tools that upload your text or credentials to a remote server, XES
             </div>
           </div>
 
-          <!-- Card 3: Formulas, Mechanics & Worked Example -->
+          <!-- Card 3: Formulas, Mechanics & Worked Examples -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> RFC 4648 Mechanics, Padding &amp; Verified Test Vectors</h2>
             <div class="guide-content">
-              <p>Bytes convert cleanly through TextEncoder UTF-8 byte arrays before 6-bit RFC 4648 ASCII alphabet mapping:</p>
-              
-                <div class="formula-box">
-                  <strong>Base64 Encoding Algorithm Mechanics (RFC 4648)</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Convert input characters into 8-bit binary bytes (UTF-8).
-2. Group consecutive bytes into 24-bit chunks (3 bytes = 24 bits).
-3. Split each 24-bit chunk into four 6-bit integers (2^6 = 64 possible values).
-4. Map each 6-bit value (0-63) to the Base64 character set:
-   [A-Z = 0-25, a-z = 26-51, 0-9 = 52-61, + = 62, / = 63]
-5. Add '=' padding if input byte count is not divisible by 3.</pre>
+              <p>Base64 encodes every <code>3</code> raw 8-bit bytes (<code>24 bits</code>) into <code>4</code> printable 6-bit ASCII characters (<code>4 × 6 = 24 bits</code>), increasing output size by roughly <strong>33.3%</strong> (exact formula: <code>4 × ceil(bytes / 3)</code> characters before padding removal).</p>
+
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Variant</th><th>Characters 62 &amp; 63</th><th>Trailing <code>=</code> Padding</th><th>Typical Usage</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Standard Base64</strong> (RFC 4648 §4)</td><td><code>+</code> and <code>/</code></td><td>Required (padded to multiple of 4)</td><td>HTTP Basic Auth, MIME emails, HTML/CSS Data URIs</td></tr>
+                      <tr><td><strong>URL-Safe Base64URL</strong> (RFC 4648 §5)</td><td><code>-</code> and <code>_</code></td><td>Omitted when URL-Safe box is checked</td><td>JWT header/payload segments, OAuth2 PKCE, URL parameters</td></tr>
+                    </tbody>
+                  </table>
                 </div>
-              
-              
-                <h3>Worked Example: Base64 Encoding</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Encoding plaintext: <strong>"Hello XESTUS"</strong>
-<ul>
-  <li><strong>ASCII Bytes:</strong> 72 101 108 108 111 32 88 69 83 84 85 83</li>
-  <li><strong>Base64 Encoded:</strong> <code>SGVsbG8gWEVTVFVT</code></li>
-  <li><strong>Decoding:</strong> Decoding <code>SGVsbG8gWEVTVFVT</code> returns exactly <code>"Hello XESTUS"</code>.</li>
-</ul>
+
+                <h3 style="margin-top: 16px;">Verified RFC 4648 §10 &amp; UTF-8 Test Vectors</h3>
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 14px 18px; margin-top: 8px; word-break: break-all;">
+                  <ul style="margin: 0; padding-left: 18px; line-height: 1.75;">
+                    <li><strong>1-byte input <code>"f"</code>:</strong> <code>Zg==</code> (URL-safe: <code>Zg</code>) — 1 byte leaves 2 padding <code>=</code> signs.</li>
+                    <li><strong>2-byte input <code>"fo"</code>:</strong> <code>Zm8=</code> (URL-safe: <code>Zm8</code>) — 2 bytes leave 1 padding <code>=</code> sign.</li>
+                    <li><strong>3-byte input <code>"foo"</code>:</strong> <code>Zm9v</code> — exact 3-byte group requires zero padding.</li>
+                    <li><strong>ASCII phrase <code>"Hello XESTUS"</code> (12 bytes):</strong> <code>SGVsbG8gWEVTVFVT</code> (bytes <code>72 101 108 108 111 32 88 69 83 84 85 83</code>).</li>
+                    <li><strong>Multilingual UTF-8 <code>"বাংলা 🔐"</code> (20 UTF-8 bytes):</strong> <code>4Kas4Ka+4KaC4Kay4Ka+IPCflJA=</code> (URL-safe: <code>4Kas4Ka-4KaC4Kay4Ka-IPCflJA</code>).</li>
+                  </ul>
                 </div>
+
+                <h3 style="margin-top: 16px;">How UTF-8, Padding &amp; Invalid Input Work</h3>
+                <p>Calling JavaScript's built-in <code>btoa()</code> directly on Unicode characters such as Bengali or emoji throws <code>InvalidCharacterError</code> because code points exceed <code>U+00FF</code>. This tool runs <code>TextEncoder().encode()</code> first so every character becomes standard UTF-8 bytes before Base64 conversion. On decode, whitespace is removed, <code>-</code> and <code>_</code> convert back to <code>+</code> and <code>/</code>, missing <code>=</code> padding is appended when valid, and <code>TextDecoder('utf-8', { fatal: true })</code> rejects invalid UTF-8 byte sequences rather than silently substituting replacement characters. Valid padding <code>=</code> only ever appears at the very end of a Base64 string (never in the middle): zero remaining bytes need no padding, one byte leaves two <code>==</code> characters, and two bytes leave one <code>=</code> character.</p>
               
             </div>
           </div>
 
-          <!-- Card 4: Practical Real-World Use Cases -->
+          <!-- Card 4: Practical Real-World Use Cases & Limitations -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Use Cases &amp; Technical Limitations</h2>
             <div class="guide-content">
-              <p>Where API developers, DevOps engineers, and QA testers inspect safe transport strings locally:</p>
+              <p>Keep these practical engineering workflows and boundary conditions in mind:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>API Authentication Headers</h4>
-              <p>Encode username:password pairs for HTTP Basic Authentication headers.</p>
+              <h4>HTTP Basic Auth &amp; API Headers</h4>
+              <p>Quickly verify <code>username:password</code> headers for staging APIs (note: HTTP Basic Auth always relies on HTTPS TLS for transport confidentiality, never Base64 itself).</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Data URI Scheme Generation</h4>
-              <p>Embed small icons and SVGs directly inside HTML and CSS using inline Base64 data URIs.</p>
+              <h4>Data URIs, JWT Segments &amp; Webhooks</h4>
+              <p>Inspect small SVG Data URI text strings or decode unpadded Base64URL strings from URLs, OAuth PKCE parameters, and JWT segments without manual padding or percent-encoding (<code>%2B</code>, <code>%2F</code>, <code>%3D</code>) conflicts—for example, decoding header <code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</code> outputs <code>{"alg":"HS256","typ":"JWT"}</code>. Remember that large binary assets grow by ~33% in Base64 and are usually better served as binary files or multipart form uploads.</p>
             </div>
           </div>
-        
+
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Webhook & Payload Debugging</h4>
-              <p>Decode Base64 payloads received from Stripe, GitHub, or AWS webhooks during debugging.</p>
+              <h4>Limitations &amp; Troubleshooting Invalid Input</h4>
+              <p>If decoding fails with an invalid-string error, check for truncated characters (a Base64 string whose unpadded length leaves remainder 1 modulo 4 is impossible), non-Base64 symbols, or non-UTF-8 binary content (such as raw PNG/PDF bytes) that <code>TextDecoder(..., { fatal: true })</code> intentionally rejects.</p>
             </div>
           </div>
         
@@ -525,32 +535,42 @@ Unlike online tools that upload your text or credentials to a remote server, XES
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Is Base64 encoding a form of encryption?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Is Base64 encoding a form of encryption or security?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>No. Base64 is an encoding scheme, not encryption. It is designed to represent binary data in an ASCII format for safe transmission, not to hide or secure confidential information.</p>
+              <p>No. Base64 is a reversible text-encoding format defined in RFC 4648, not encryption. It uses no secret key, so anyone can decode a Base64 string back to its original data instantly. Never rely on Base64 to hide passwords, API keys, or confidential data.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does XESTUS handle Unicode characters (e.g. emojis or non-Latin text)?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does this tool handle UTF-8 Unicode characters and binary data?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Our encoder uses a robust UTF-8 byte stream encoder before applying Base64 algorithms, ensuring emojis and international alphabets encode and decode without corruption.</p>
+              <p>Encoding converts textarea input into UTF-8 bytes with TextEncoder before running btoa(), preventing legacy InvalidCharacterError failures on emojis or non-Latin scripts. Decoding uses TextDecoder('utf-8', { fatal: true }), so valid UTF-8 text round-trips cleanly while non-UTF-8 raw binary payloads return an error.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>What do the '=' characters at the end of a Base64 string mean?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What do trailing '=' padding characters mean, and when should I use URL-Safe mode?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>The '=' characters are padding bytes. Since Base64 processes data in 3-byte (24-bit) chunks, padding '=' characters are added if the original data length is not evenly divisible by 3.</p>
+              <p>Base64 encodes every 3 bytes (24 bits) into 4 six-bit ASCII characters. When input bytes are not divisible by 3, one or two '=' characters pad the output to a multiple of 4 characters. Enabling URL-Safe mode (RFC 4648 Section 5) swaps '+' and '/' for '-' and '_' and removes '=' padding for URLs, cookies, and JWT segments.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What happens with empty input, whitespace, or invalid Base64 strings?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Clicking Encode or Decode on empty input displays a clear validation prompt without overwriting output. During decoding, whitespace is stripped, URL-safe '-' and '_' characters are normalized, and missing '=' padding is restored where possible; malformed lengths or illegal characters return an invalid-input error.</p>
             </div>
           </div>
         
@@ -571,44 +591,6 @@ Unlike online tools that upload your text or credentials to a remote server, XES
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Inside Radix-64 Encoding: Why Base64 Grows Payload Size by ~33% &amp; UTF-8 Pitfalls</h2>
-<div class="guide-content">
-<p>Base64 converts raw arbitrary binary bytes into a safe 64-character ASCII alphabet (<code>A–Z</code>, <code>a–z</code>, <code>0–9</code>, <code>+</code>, '/') padded cleanly with '=' characters so binary data survives JSON payloads, HTTP Authorization headers, HTML Data URLs, and email MIME attachments without character corruption.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Why File Size Expands by 33%:</strong> Every group of <code>3</code> raw 8-bit bytes (<code>24 bits</code>) splits mathematically into <code>4</code> printable 6-bit Base64 symbols (<code>4 × 6 = 24 bits</code>). Therefore encoded Base64 text consistently measures ~33.3% larger than original raw binary data—important to remember before embedding large PNG photos inside Data URIs!</li>
-<li><strong>Handling Non-ASCII Bengali/Hindi/Emoji Characters:</strong> Legacy browser <code>btoa()</code> throws <code>InvalidCharacterError</code> on multi-byte Unicode text (<code>বাংলা</code>, <code>हिन्दी</code>). Our utility converts Unicode cleanly through <code>TextEncoder UTF-8</code> streams first so multilingual strings encode and decode flawlessly every time.</li>
-<li><strong>Base64 is NOT Encryption:</strong> Anyone can reverse Base64 back to readable plain text instantaneously. Never rely on Base64 alone to hide passwords, Aadhaar IDs, or private API keys.</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Base64URL Variant (-_) vs Standard Base64 (+/) in Web APIs &amp; Cookies</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-When passing tokens inside URL query parameters or HTTP cookies, standard Base64 symbols +, /, and padding = clash with URL query delimiters unless percent-encoded (%2B, %2F, %3D). That is why OAuth2, PKCE code verifiers, and JWT tokens adopt the <strong>Base64URL (RFC 4648 §5)</strong> alphabet, replacing + cleanly with -, / with _, and trimming optional = padding.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Always inspect decoded payloads offline inside client-side browser tabs so debug API keys, user IDs, or Bengali/Hindi webhook test payloads never enter external server logs.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Debugging Webhooks &amp; HTTP Basic Auth Safely:</strong> HTTP Basic Authentication headers combine username:password encoded into Base64 after the Basic  prefix. During API staging tests, verify whitespace and trailing newline trimming carefully (\n inside an un-trimmed terminal copy flips output suffix bytes completely!). Running conversions directly inside local browser tabs keeps internal test credentials strictly off third-party logging tools.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Troubleshooting Corrupt Padded Strings:</strong> Base64 byte length must remain divisible by four; missing trailing <code>=</code> characters or pasted terminal line breaks (<code>\n</code>) trigger invalid padding exceptions inside strict decoders, which our whitespace sanitizer repairs smoothly offline.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Testing Tip:</strong> Remember JSON REST endpoints accepting raw file uploads typically prefer multipart binary payloads over Base64 strings wherever bandwidth efficiency matters on 3G/4G connections, reserving inline Base64 primarily for small icons and OAuth tokens.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
