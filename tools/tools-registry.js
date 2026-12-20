@@ -445,7 +445,7 @@ window.XESTUS_TOOLS_REGISTRY = {
       title: "Instant Internet Speed Test",
       category: "productivity",
       icon: "gauge",
-      badge: "Zero Ads",
+      badge: "Network Tool",
       description: "Test real internet download speed, upload speed, latency (ping), and jitter in 10 seconds. Free lightweight broadband meter.",
       keywords: ["internet speed test", "broadband speed meter", "check wifi speed", "ping test online"],
       url: "/tools/productivity/speed-test/",
@@ -461,115 +461,115 @@ window.XESTUS_TOOLS_REGISTRY = {
       keywords: ["jpg to png", "png to jpg", "convert image format", "image converter online"],
       url: "/tools/image/jpg-to-png/",
       related: ["image-compressor", "image-resizer", "image-to-pdf"]
-    }    ,
-  {
-        "slug": "fire-calculator",
-        "title": "F.I.R.E. Retirement & Wealth Freedom Calculator",
-        "category": "calculators",
-        "icon": "flame",
-        "badge": "🔥 Financial Freedom",
-        "description": "Calculate your exact FIRE Number, early retirement age, compound wealth accumulation, and 4% Trinity Rule safe withdrawal corpus with live interactive charts.",
-        "keywords": [
-              "fire calculator",
-              "financial independence retire early",
-              "early retirement calculator",
-              "coast fire",
-              "trinity study 4 percent",
-              "wealth freedom"
-        ],
-        "url": "/tools/calculators/fire-calculator/",
-        "related": [
-              "emi-calculator",
-              "salary-calculator",
-              "percentage-calculator"
-        ]
-  }    ,
-  {
-        "slug": "student-credit-card",
-        "title": "WB Student Credit Card EMI & Repayment Planner",
-        "category": "calculators",
-        "icon": "graduation-cap",
-        "badge": "🎓 4% Govt Loan",
-        "description": "Calculate monthly EMI, simple interest during moratorium, and 1% prompt servicing rebate for the West Bengal Student Credit Card Scheme (up to ₹10 Lakhs).",
-        "keywords": [
-              "wb student credit card",
-              "wbscc emi calculator",
-              "student loan emi",
-              "moratorium calculator",
-              "higher education wb loan"
-        ],
-        "url": "/tools/calculators/student-credit-card/",
-        "related": [
-              "emi-calculator",
-              "salary-calculator",
-              "eligibility-matcher"
-        ]
-  }    ,
-  {
-        "slug": "code-visualizer",
-        "title": "Online Code Compiler & Interactive Studio",
-        "category": "developer",
-        "icon": "play-circle",
-        "badge": "⚡ Multi-Lang",
-        "description": "Write, compile, and run Python 3, JavaScript, C++, and Java online with real-time terminal output, live variable memory inspection, and smart error diagnosis.",
-        "keywords": [
-              "online compiler",
-              "python compiler online",
-              "javascript playground",
-              "c++ compiler online",
-              "java compiler online",
-              "programiz alternative",
-              "code visualizer"
-        ],
-        "url": "/compiler/",
-        "related": [
-              "json-formatter",
-              "regex-tester",
-              "diff-checker"
-        ]
-  }    ,
-  {
-        "slug": "eligibility-matcher",
-        "title": "Govt Scheme & Job Eligibility Matcher",
-        "category": "student",
-        "icon": "sparkles",
-        "badge": "🎯 30s Match",
-        "description": "Instantly check which West Bengal and Central Government jobs, welfare schemes, and scholarships you qualify for based on age, education, and category.",
-        "keywords": [
-              "job eligibility matcher",
-              "sarkari scheme matcher",
-              "wbpsc eligibility",
-              "wb govt scholarship eligibility",
-              "lakshmir bhandar qualification"
-        ],
-        "url": "/tools/student/eligibility-matcher/",
-        "related": [
-              "student-credit-card",
-              "age-calculator",
-              "cgpa-calculator"
-        ]
-  },
-  {
-        "slug": "omr-practice",
-        "title": "Digital OMR Practice Sheet & Exam Timer",
-        "category": "student",
-        "icon": "check-circle",
-        "badge": "🎯 Exam Mock",
-        "description": "Practice offline mock tests on an interactive A/B/C/D OMR bubble sheet with a live exam countdown timer and instant negative-marking score evaluation.",
-        "keywords": [
-              "digital omr sheet",
-              "online omr practice timer",
-              "wbpsc mock omr",
-              "ssc omr practice",
-              "neet omr timer",
-              "negative marking scorer"
-        ],
-        "url": "/tools/student/omr-practice/",
-        "related": [
-              "age-calculator",
-              "cgpa-calculator",
-              "image-resizer"
-        ]
-  }
+    },
+    {
+      "slug": "fire-calculator",
+      "title": "F.I.R.E. Retirement & Wealth Freedom Calculator",
+      "category": "calculators",
+      "icon": "flame",
+      "badge": "🔥 Financial Freedom",
+      "description": "Calculate your exact FIRE Number, early retirement age, compound wealth accumulation, and 4% Trinity Rule safe withdrawal corpus with live interactive charts.",
+      "keywords": [
+        "fire calculator",
+        "financial independence retire early",
+        "early retirement calculator",
+        "coast fire",
+        "trinity study 4 percent",
+        "wealth freedom"
+      ],
+      "url": "/tools/calculators/fire-calculator/",
+      "related": [
+        "emi-calculator",
+        "salary-calculator",
+        "percentage-calculator"
+      ]
+    },
+    {
+      "slug": "student-credit-card",
+      "title": "WB Student Credit Card EMI & Repayment Planner",
+      "category": "calculators",
+      "icon": "graduation-cap",
+      "badge": "🎓 4% Govt Loan",
+      "description": "Calculate monthly EMI, simple interest during moratorium, and 1% prompt servicing rebate for the West Bengal Student Credit Card Scheme (up to ₹10 Lakhs).",
+      "keywords": [
+        "wb student credit card",
+        "wbscc emi calculator",
+        "student loan emi",
+        "moratorium calculator",
+        "higher education wb loan"
+      ],
+      "url": "/tools/calculators/student-credit-card/",
+      "related": [
+        "emi-calculator",
+        "salary-calculator",
+        "eligibility-matcher"
+      ]
+    },
+    {
+      "slug": "code-visualizer",
+      "title": "Online Code Compiler & Interactive Studio",
+      "category": "developer",
+      "icon": "play-circle",
+      "badge": "⚡ Multi-Lang",
+      "description": "Write, compile, and run Python 3, JavaScript, C++, and Java online with real-time terminal output, live variable memory inspection, and smart error diagnosis.",
+      "keywords": [
+        "online compiler",
+        "python compiler online",
+        "javascript playground",
+        "c++ compiler online",
+        "java compiler online",
+        "programiz alternative",
+        "code visualizer"
+      ],
+      "url": "/compiler/",
+      "related": [
+        "json-formatter",
+        "regex-tester",
+        "diff-checker"
+      ]
+    },
+    {
+      "slug": "eligibility-matcher",
+      "title": "Govt Scheme & Job Eligibility Matcher",
+      "category": "student",
+      "icon": "sparkles",
+      "badge": "🎯 30s Match",
+      "description": "Instantly check which West Bengal and Central Government jobs, welfare schemes, and scholarships you qualify for based on age, education, and category.",
+      "keywords": [
+        "job eligibility matcher",
+        "sarkari scheme matcher",
+        "wbpsc eligibility",
+        "wb govt scholarship eligibility",
+        "lakshmir bhandar qualification"
+      ],
+      "url": "/tools/student/eligibility-matcher/",
+      "related": [
+        "student-credit-card",
+        "age-calculator",
+        "cgpa-calculator"
+      ]
+    },
+    {
+      "slug": "omr-practice",
+      "title": "Digital OMR Practice Sheet & Exam Timer",
+      "category": "student",
+      "icon": "check-circle",
+      "badge": "🎯 Exam Mock",
+      "description": "Practice offline mock tests on an interactive A/B/C/D OMR bubble sheet with a live exam countdown timer and instant negative-marking score evaluation.",
+      "keywords": [
+        "digital omr sheet",
+        "online omr practice timer",
+        "wbpsc mock omr",
+        "ssc omr practice",
+        "neet omr timer",
+        "negative marking scorer"
+      ],
+      "url": "/tools/student/omr-practice/",
+      "related": [
+        "age-calculator",
+        "cgpa-calculator",
+        "image-resizer"
+      ]
+    }
   ]
 };
