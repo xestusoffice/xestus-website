@@ -426,7 +426,637 @@
 
         <!-- Dynamic Tools Grid -->
         <section class="tools-catalog-grid" id="toolsGrid">
-            <!-- Populated dynamically via tools-registry.js -->
+            <!-- Static crawlable fallback for sitemap-listed tools (replaced by renderTools() on load) -->
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="calculator"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Popular</span>
+                        <button type="button" class="btn-fav-star" data-slug="gst-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add GST Calculator (India Inclusive &amp; Exclusive) to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/gst-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">GST Calculator (India Inclusive &amp; Exclusive)</h3>
+                    <p class="tool-card-desc">Calculate GST amount, total price, and CGST/SGST/IGST breakdown for standard rates (5%, 12%, 18%, 28%) or custom tax.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Essential</span>
+                        <button type="button" class="btn-fav-star" data-slug="percentage-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Percentage Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/percentage-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Percentage Calculator</h3>
+                    <p class="tool-card-desc">Calculate percentage of a number, percentage increase/decrease, and what percentage one number is of another in real time.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🎯 Govt Cut-Off</span>
+                        <button type="button" class="btn-fav-star" data-slug="age-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Age &amp; Govt Job Cut-Off Eligibility Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/age-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Age &amp; Govt Job Cut-Off Eligibility Calculator</h3>
+                    <p class="tool-card-desc">Calculate exact chronological age and verify cutoff eligibility for WBP Police, WBPSC, WBCS, SSC, Railway, and WBFR Farmer Registry with category relaxations.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="tag"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Shopping</span>
+                        <button type="button" class="btn-fav-star" data-slug="discount-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Discount &amp; Savings Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/discount-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Discount &amp; Savings Calculator</h3>
+                    <p class="tool-card-desc">Calculate final sale price, total savings, and double discounts instantly for shopping and retail stores.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="landmark"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Finance</span>
+                        <button type="button" class="btn-fav-star" data-slug="emi-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Loan EMI Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/emi-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Loan EMI Calculator</h3>
+                    <p class="tool-card-desc">Calculate monthly EMI, total interest payable, and loan amortization for home, personal, car, or business loans.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="banknote"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Trending</span>
+                        <button type="button" class="btn-fav-star" data-slug="salary-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add In-Hand Salary Calculator (India 2026) to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/salary-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">In-Hand Salary Calculator (India 2026)</h3>
+                    <p class="tool-card-desc">Calculate exact monthly take-home salary from annual CTC with New vs Old Tax Regime comparison, EPF, and tax deductions.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="scale"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Multi-Unit</span>
+                        <button type="button" class="btn-fav-star" data-slug="unit-converter" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Universal Unit Converter to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/unit-converter/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Universal Unit Converter</h3>
+                    <p class="tool-card-desc">Convert units of Length (km, m, ft, in), Weight (kg, g, lb), Temperature (°C, °F, K), Area, and Data Storage in real time.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Productivity</span>
+                        <button type="button" class="btn-fav-star" data-slug="word-counter" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Word &amp; Character Counter to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./office/word-counter/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Word &amp; Character Counter</h3>
+                    <p class="tool-card-desc">Count words, characters (with &amp; without spaces), sentences, paragraphs, reading time, and speaking time in real time.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="qr-code"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">High-Res</span>
+                        <button type="button" class="btn-fav-star" data-slug="qr-generator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add QR Code Generator (Custom &amp; Downloadable) to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./office/qr-generator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">QR Code Generator (Custom &amp; Downloadable)</h3>
+                    <p class="tool-card-desc">Create custom QR codes for URLs, WiFi, plain text, UPI payments, and phone numbers with custom color palette and PNG download.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="receipt"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Business</span>
+                        <button type="button" class="btn-fav-star" data-slug="invoice-generator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Simple Invoice &amp; Bill Generator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./office/invoice-generator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Simple Invoice &amp; Bill Generator</h3>
+                    <p class="tool-card-desc">Generate professional client invoices and receipts client-side with tax calculation, itemized tables, and instant print/PDF download.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">High Demand</span>
+                        <button type="button" class="btn-fav-star" data-slug="resume-builder" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Smart Resume &amp; Bio-Data Maker (English &amp; বাংলা) to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./office/resume-builder/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Smart Resume &amp; Bio-Data Maker (English &amp; বাংলা)</h3>
+                    <p class="tool-card-desc">Create professional job resumes, CVs, and government contractual bio-data in English and Bengali. Free instant A4 PDF download.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="image-down"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">100% In-Browser</span>
+                        <button type="button" class="btn-fav-star" data-slug="image-compressor" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Image Compressor &amp; Optimizer to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./image/image-compressor/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Image Compressor &amp; Optimizer</h3>
+                    <p class="tool-card-desc">Compress JPG, PNG, and WebP images to reduce file size without noticeable loss of quality. 100% client-side with instant download.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="crop"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Pixel Perfect</span>
+                        <button type="button" class="btn-fav-star" data-slug="image-resizer" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Image Dimension Resizer to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./image/image-resizer/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Image Dimension Resizer</h3>
+                    <p class="tool-card-desc">Resize photo dimensions by exact pixels, percentage, or aspect ratio. Perfect for passport photos, social media, and web assets.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-archive"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🎯 Govt Preset</span>
+                        <button type="button" class="btn-fav-star" data-slug="pdf-compressor" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add PDF Compressor (Govt Exam Form: Under 200KB &amp; 100KB) to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./pdf/pdf-compressor/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">PDF Compressor (Govt Exam Form: Under 200KB &amp; 100KB)</h3>
+                    <p class="tool-card-desc">Compress PDF files online to exact sizes (under 200KB, 100KB, 300KB) for WBPSC, WBP, SSC, UPSC, Railway &amp; AgriStack forms. 100% in-browser privacy.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-plus-2"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">⚡ In-Browser</span>
+                        <button type="button" class="btn-fav-star" data-slug="pdf-merge" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add PDF Merge &amp; Document Combiner to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./pdf/pdf-merge/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">PDF Merge &amp; Document Combiner</h3>
+                    <p class="tool-card-desc">Merge multiple PDF files into one document in seconds. Combine Aadhaar front and back, college marksheets, and job documents 100% privately.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-plus"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Clean Output</span>
+                        <button type="button" class="btn-fav-star" data-slug="image-to-pdf" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Image to PDF Converter to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./pdf/image-to-pdf/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Image to PDF Converter</h3>
+                    <p class="tool-card-desc">Convert single or multiple JPG/PNG images into a single, high-quality PDF document directly in your browser without uploading to servers.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Students</span>
+                        <button type="button" class="btn-fav-star" data-slug="cgpa-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add CGPA to Percentage &amp; GPA Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./student/cgpa-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">CGPA to Percentage &amp; GPA Calculator</h3>
+                    <p class="tool-card-desc">Convert 10-point and 4-point CGPA into percentage (CBSE, Mumbai Univ, VTU, KTU formulas) and calculate semester SGPA/CGPA.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="brackets"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Popular</span>
+                        <button type="button" class="btn-fav-star" data-slug="json-formatter" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add JSON Formatter &amp; Minifier to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/json-formatter/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">JSON Formatter &amp; Minifier</h3>
+                    <p class="tool-card-desc">Format, beautify, validate, and minify JSON with custom indentation, syntax error pointer, and instant copy/download.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="binary"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Fast</span>
+                        <button type="button" class="btn-fav-star" data-slug="base64-encode-decode" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Base64 Encoder &amp; Decoder to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/base64-encode-decode/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Base64 Encoder &amp; Decoder</h3>
+                    <p class="tool-card-desc">Encode and decode text or files to/from Base64 with full UTF-8 Unicode support and URL-safe mode toggle.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="key"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Security</span>
+                        <button type="button" class="btn-fav-star" data-slug="jwt-decoder" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add JWT Debugger &amp; Token Decoder to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/jwt-decoder/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">JWT Debugger &amp; Token Decoder</h3>
+                    <p class="tool-card-desc">Inspect JSON Web Tokens (JWT) client-side. Decode Header, Payload, and Signature with real-time expiration validation.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">WebCrypto</span>
+                        <button type="button" class="btn-fav-star" data-slug="hash-generator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Cryptographic Hash Generator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/hash-generator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Cryptographic Hash Generator</h3>
+                    <p class="tool-card-desc">Calculate SHA-256, SHA-512, SHA-384, SHA-1, and MD5 cryptographic checksums instantly using native Web Crypto API.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="lock"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">High Entropy</span>
+                        <button type="button" class="btn-fav-star" data-slug="password-generator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Strong Password Generator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/password-generator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Strong Password Generator</h3>
+                    <p class="tool-card-desc">Generate high-entropy passwords with custom length (8 to 64), symbols, numbers, and real-time brute-force crack time estimator.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Calendar</span>
+                        <button type="button" class="btn-fav-star" data-slug="date-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Date Difference &amp; Duration Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/date-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Date Difference &amp; Duration Calculator</h3>
+                    <p class="tool-card-desc">Calculate duration between two calendar dates, count working business days, and add/subtract days.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="gauge"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Zero Ads</span>
+                        <button type="button" class="btn-fav-star" data-slug="speed-test" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Instant Internet Speed Test to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./productivity/speed-test/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Instant Internet Speed Test</h3>
+                    <p class="tool-card-desc">Test real internet download speed, upload speed, latency (ping), and jitter in 10 seconds. Free lightweight broadband meter.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="file-output"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">Format</span>
+                        <button type="button" class="btn-fav-star" data-slug="jpg-to-png" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add JPG to PNG &amp; PNG to JPG Converter to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./image/jpg-to-png/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">JPG to PNG &amp; PNG to JPG Converter</h3>
+                    <p class="tool-card-desc">Convert JPG photographs to PNG or PNG images to JPG in seconds directly inside your browser.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="flame"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🔥 Financial Freedom</span>
+                        <button type="button" class="btn-fav-star" data-slug="fire-calculator" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add F.I.R.E. Retirement &amp; Wealth Freedom Calculator to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/fire-calculator/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">F.I.R.E. Retirement &amp; Wealth Freedom Calculator</h3>
+                    <p class="tool-card-desc">Calculate your exact FIRE Number, early retirement age, compound wealth accumulation, and 4% Trinity Rule safe withdrawal corpus with live interactive charts.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🎓 4% Govt Loan</span>
+                        <button type="button" class="btn-fav-star" data-slug="student-credit-card" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add WB Student Credit Card EMI &amp; Repayment Planner to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./calculators/student-credit-card/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">WB Student Credit Card EMI &amp; Repayment Planner</h3>
+                    <p class="tool-card-desc">Calculate monthly EMI, simple interest during moratorium, and 1% prompt servicing rebate for the West Bengal Student Credit Card Scheme (up to ₹10 Lakhs).</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="play-circle"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">⚡ Multi-Lang</span>
+                        <button type="button" class="btn-fav-star" data-slug="code-visualizer" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Online Code Compiler &amp; Interactive Studio to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./developer/code-visualizer/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Online Code Compiler &amp; Interactive Studio</h3>
+                    <p class="tool-card-desc">Write, compile, and run Python 3, JavaScript, C++, and Java online with real-time terminal output, live variable memory inspection, and smart error diagnosis.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🎯 30s Match</span>
+                        <button type="button" class="btn-fav-star" data-slug="eligibility-matcher" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Govt Scheme &amp; Job Eligibility Matcher to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./student/eligibility-matcher/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Govt Scheme &amp; Job Eligibility Matcher</h3>
+                    <p class="tool-card-desc">Instantly check which West Bengal and Central Government jobs, welfare schemes, and scholarships you qualify for based on age, education, and category.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-card-top">
+                    <div class="tool-card-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-card-badge">🎯 Exam Mock</span>
+                        <button type="button" class="btn-fav-star" data-slug="omr-practice" style="padding: 4px; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;" title="Add to My Tools" aria-label="Add Digital OMR Practice Sheet &amp; Exam Timer to My Tools">
+                            <i data-lucide="star" style="width: 15px; height: 15px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="./student/omr-practice/" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 class="tool-card-title">Digital OMR Practice Sheet &amp; Exam Timer</h3>
+                    <p class="tool-card-desc">Practice offline mock tests on an interactive A/B/C/D OMR bubble sheet with a live exam countdown timer and instant negative-marking score evaluation.</p>
+                    <div class="tool-card-action">
+                        <span>Open Tool</span>
+                        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </div>
+                </a>
+            </div>
         </section>
 
         <!-- Privacy & Security Guarantee -->
