@@ -179,10 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does resizing an image reduce its file size?",
+      "name": "How does resizing dimensions affect image file size and sharpness?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Reducing the pixel dimensions decreases the total pixel count, significantly reducing the file size."
+        "text": "Reducing width and height lowers the total pixel count proportionally, which shrinks file size cleanly while keeping shapes crisp. Conversely, enlarging a small image to much larger pixel dimensions cannot add new detail and makes edges look softer or blurred."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Lock Aspect Ratio and Smart Face/Center Fit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When Lock Aspect Ratio is checked, changing Width automatically calculates matching Height (and vice versa) so your original proportions never stretch. When switching to a fixed rectangular preset that unchecks Lock Aspect Ratio, Smart Face/Center Fit crops excess margins cleanly (with a 20% top bias on tall portraits) instead of squashing or stretching faces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Target Max Size (KB) switch PNG output to JPEG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lossless PNG compression ignores Canvas quality parameters, so browsers cannot hit an exact KB ceiling by adjusting quality alone. When you enable Compress to Exact Max Size (KB), the resizer uses JPEG (or WebP if chosen) and runs up to 7 quality search steps between 5% and 98% inside your browser to fit under your KB limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I still verify exam portal rules after using a preset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Built-in WBPSC, SSC, WBP, RRB, Passport, and Farmer ID presets reflect common circular specs for convenience, but recruitment commissions frequently update pixel ratios, Name/Date strips, and max KB caps between notifications. Always compare your downloaded preview against the latest official notification before uploading."
       }
     }
   ]
@@ -507,9 +531,8 @@
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="book-open"></i> About the Image Dimension Resizer</h2>
             <div class="guide-content">
-              The <strong>XESTUS Image Resizer</strong> is a high-speed photo scaling utility that adjusts image dimensions (width and height) with bilinear interpolation.
-
-It features automatic aspect ratio locking to prevent image stretching, percentage-based scaling, and custom pixel sizing for YouTube thumbnails, Instagram posts, passport forms, and website banners.
+              <p>The <strong>XESTUS Image Dimension Resizer</strong> resizes JPG, PNG, and WebP images directly inside your browser using HTML5 Canvas with zero file uploads to external servers.</p>
+              <p>It supports exact custom pixel dimensions (<strong>Width × Height px</strong>), automatic aspect-ratio locking, optional face-safe center cropping for rectangular presets, <strong>Target Max Size (KB)</strong> compression for JPEG/WebP, signature whitening, and an optional Name &amp; Date of Photo (DOP) footer strip.</p>
             </div>
           </div>
 
@@ -517,26 +540,26 @@ It features automatic aspect ratio locking to prevent image stretching, percenta
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Choose a preset Indian govt portal profile (WBSSC, WBPSC, SSC, UPSC) or custom pixel width/height and KB target (e.g. 20KB–50KB):</p>
+              <p>Upload a photo or signature scan, choose custom pixel dimensions or a preset portal button, and inspect the live file-size readout before downloading:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Upload Photo</div>
-            <p class="step-desc">Select any image file from your computer or smartphone.</p>
+            <div class="step-title">Upload Image Locally</div>
+            <p class="step-desc">Drop or select a valid JPG, PNG, or WebP file into the workspace (or use the Dual Pack loader).</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Enter New Dimensions</div>
-            <p class="step-desc">Input target width or height in pixels or select a scaling percentage.</p>
+            <div class="step-title">Set Pixels &amp; Format</div>
+            <p class="step-desc">Enter Width/Height in pixels, pick a portal preset, toggle Target Max KB if needed, and choose JPEG, PNG, or WebP.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Download Resized Image</div>
-            <p class="step-desc">Save the resized image instantly in your preferred format.</p>
+            <div class="step-title">Verify Preview &amp; Save</div>
+            <p class="step-desc">Check the pixel dimension, KB status badge, and visual sharpness in the live canvas preview before clicking Download.</p>
           </div>
         
       </div>
@@ -546,23 +569,29 @@ It features automatic aspect ratio locking to prevent image stretching, percenta
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Aspect Ratio, Formats &amp; Dimension Math</h2>
             <div class="guide-content">
-              <p>Canvas bilinear downscaling iterates JPEG quality until both exact pixel dimensions and strict KB bounds pass:</p>
+              <p>When <strong>Lock Aspect Ratio</strong> is active, changing either dimension scales the other proportionally to prevent distortion:</p>
               
                 <div class="formula-box">
-                  <strong>Aspect Ratio Preservation Formula</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Aspect Ratio R = Original Width / Original Height
-When Width changes: New Height = New Width / R
-When Height changes: New Width = New Height × R</pre>
+                  <strong>Proportion Locking &amp; Smart Crop Mechanics</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Locked Ratio:
+  New Height = Math.round((New Width / Original Width) * Original Height)
+  New Width  = Math.round((New Height / Original Height) * Original Width)
+Example (1920 × 1080 portrait/banner -> Width 1280 px):
+  New Height = Math.round((1280 / 1920) * 1080) = 720 px</pre>
                 </div>
               
-              
-                <h3>Worked Example: Aspect Ratio Resizing</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Original Dimensions: <strong>1920 × 1080 (16:9)</strong><br>
-Target Width: <strong>1280 px</strong><br>
-Calculated Height: <strong>720 px (1280 / 1.777)</strong>
+                <h3 style="margin-top: 16px;">Output Format &amp; Quality Behavior</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Format Option</th><th>Target KB Support</th><th>Transparency &amp; Best Use Case</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>JPEG (.jpg)</code></td><td>Yes (5%–98% binary search)</td><td>Draws onto solid white (<code>#ffffff</code>); standard choice for government exam photos, signatures, and scanned receipts.</td></tr>
+                      <tr><td><code>WebP (.webp)</code></td><td>Yes (5%–98% binary search)</td><td>Produces compact modern web thumbnails and blog images while preserving sharp text clarity.</td></tr>
+                      <tr><td><code>PNG (.png)</code></td><td>No (uses lossless encoding)</td><td>Draws on white canvas base; best for crisp screenshots or line art when portals explicitly demand <code>.png</code> without a tight KB ceiling.</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
             </div>
@@ -570,25 +599,25 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Portal Presets &amp; Realistic Limitations</h2>
             <div class="guide-content">
-              <p>Common competitive-exam form workflows where candidates prepare compliant passport photos and ink signatures:</p>
+              <p>Use built-in presets and form enhancers cleanly while accounting for real-world image quality constraints:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Social Media Banners</h4>
-              <p>Scale profile pictures and banners for LinkedIn, Twitter, Instagram, and YouTube.</p>
+              <h4>Built-In Recruitment &amp; Document Presets</h4>
+              <p>Quick buttons target common sizes including <strong>WBPSC</strong> (<code>350×450 px</code> photo, &le; 45 KB; <code>200×100 px</code> sign, &le; 18 KB), <strong>WBP Police</strong> (<code>138×177 px</code> photo, &le; 45 KB; <code>350×85 px</code> sign, &le; 18 KB), <strong>SSC</strong> (<code>350×450 px</code> photo, &le; 45 KB; <code>140×60 px</code> sign, &le; 18 KB), <strong>RRB</strong> (<code>350×450 px</code>, &le; 65 KB; <code>140×60 px</code>, &le; 50 KB), <strong>Passport 3.5×4.5 cm</strong> (<code>413×531 px</code>, &le; 95 KB), and <strong>Farmer ID / Khatian</strong> (<code>1000×1400 px</code>, &le; 95 KB). These are convenience baselines—always verify your circular's latest specs before submitting.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Online Application Forms</h4>
-              <p>Resize scanned photos to meet exact dimension requirements.</p>
+              <h4>Signature Whitening, Name/DOP Strip &amp; Realistic Limits</h4>
+              <p>Enable <strong>Whiten Paper &amp; Darken Signature</strong> to turn gray mobile photo backgrounds crisp white while sharpening pen ink; note this threshold filter is intended for scanned signatures and will wash out color portraits if enabled accidentally. Use <strong>Add Name &amp; Date on Photo</strong> only when required by a notification. Remember two limits: upscaling low-resolution images cannot restore missing detail, and if a high-pixel canvas still exceeds a very tiny KB cap even at minimum 5% quality, lowering Width/Height further is necessary.</p>
             </div>
           </div>
         
@@ -605,12 +634,42 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Does resizing an image reduce its file size?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>How does resizing dimensions affect image file size and sharpness?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Yes. Reducing the pixel dimensions decreases the total pixel count, significantly reducing the file size.</p>
+              <p>Reducing width and height lowers the total pixel count proportionally, which shrinks file size cleanly while keeping shapes crisp. Conversely, enlarging a small image to much larger pixel dimensions cannot add new detail and makes edges look softer or blurred.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What is the difference between Lock Aspect Ratio and Smart Face/Center Fit?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>When Lock Aspect Ratio is checked, changing Width automatically calculates matching Height (and vice versa) so your original proportions never stretch. When switching to a fixed rectangular preset that unchecks Lock Aspect Ratio, Smart Face/Center Fit crops excess margins cleanly (with a 20% top bias on tall portraits) instead of squashing or stretching faces.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Why does Target Max Size (KB) switch PNG output to JPEG?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Lossless PNG compression ignores Canvas quality parameters, so browsers cannot hit an exact KB ceiling by adjusting quality alone. When you enable Compress to Exact Max Size (KB), the resizer uses JPEG (or WebP if chosen) and runs up to 7 quality search steps between 5% and 98% inside your browser to fit under your KB limit.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Should I still verify exam portal rules after using a preset?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Yes. Built-in WBPSC, SSC, WBP, RRB, Passport, and Farmer ID presets reflect common circular specs for convenience, but recruitment commissions frequently update pixel ratios, Name/Date strips, and max KB caps between notifications. Always compare your downloaded preview against the latest official notification before uploading.</p>
             </div>
           </div>
         
@@ -631,49 +690,6 @@ Calculated Height: <strong>720 px (1280 / 1.777)</strong>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Complete 2026 Indian Government Exam Photo &amp; Signature Size Chart</h2>
-<div class="guide-content">
-<p>Every major central and state recruitment commission rejects blurry, stretched, or oversized photographs during online form submission. Matching both pixel width/height and strict KB size thresholds manually on generic editors is time-consuming. Below are the exact specification targets supported cleanly by our client-side presets:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>WBPSC (Clerkship, WBCS, IDO, Miscellaneous):</strong> Color photograph sized around <code>138 × 177 px</code> (3.5 × 4.5 cm equivalent) kept strictly under <code>20 KB – 50 KB</code> (or 100 KB per latest OTR rules) and black-ink signature on clean white paper under <code>10 KB – 20 KB</code>.</li>
-<li><strong>SSC (CGL, CHSL, MTS, GD Constable):</strong> Clear frontal photograph against white/light background at <code>3.5 cm × 4.5 cm</code> within <code>20 KB – 50 KB</code>, avoiding caps, spectacles glare, or cropped ears; signature sized around <code>4.0 cm × 2.0 cm</code> within <code>10 KB – 20 KB</code>.</li>
-<li><strong>WBP Police Constable &amp; SI (WBPRB):</strong> Clean white-background color portrait (<code>20 KB – 50 KB</code>) and sharp horizontal signature strip (<code>10 KB – 30 KB</code>). Use our built-in <em>Whiten Paper &amp; Darken Signature</em> toggle above when photographing hand-signed white sheets under indoor bulbs.</li>
-<li><strong>RRB Railway &amp; IBPS Banking Forms:</strong> Passport portrait generally within <code>20 KB – 50 KB</code> (<code>200 × 230 px</code> for IBPS) and signature strip within <code>10 KB – 20 KB</code> (<code>140 × 60 px</code>).</li>
-</ul>
-<h3>Step-by-Step Troubleshooting for Uploaded Photos</h3>
-<p><strong>1. Why does a grey mobile camera signature get rejected?</strong> Mobile cameras under tube lights turn white paper dull grey. Enable our <em>Whiten Paper &amp; Darken Signature</em> enhancer so the white margin clamps to bright <code>#FFFFFF</code> while the pen strokes remain crisp dark ink.</p>
-<p><strong>2. Does resizing reduce facial proportions?</strong> Keeping <em>Smart Face/Center Fit</em> checked prevents accidental stretching while resizing to strict rectangular portal dimensions.</p>
-<p><strong>3. Privacy Guarantee:</strong> All Canvas pixel resampling runs inside your browser RAM; zero personal photographs touch XESTUS servers.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Common Online Form Photo Rejection Causes &amp; How to Prevent Them</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Automated validation scripts used by WBPSC, SSC, RRB, and Police Recruitment boards scan more than just file size. Even a crisp 35 KB photograph gets flagged during scrutiny if background shadows create dark blotches behind your shoulders, if spectacles reflect overhead flash glare across the iris, or if aspect ratios stretch facial proportions horizontally. Taking three simple precautions guarantees clean approval: stand facing soft natural daylight in front of a plain white wall, keep both ears clearly visible with a neutral expression, and always inspect the resized preview canvas above before downloading.
-</p>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">
-For black-ink signatures, always sign cleanly inside an unruled white strip—ruled notebook lines often remain visible as noisy horizontal artifacts under low-KB compression and reduce automated scanner confidence.
-</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Final Verification Step</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Confirm your downloaded JPG matches your commission circular's exact pixel height/width and sits safely inside the 20 KB–50 KB bracket before uploading to psc.wb.gov.in or ssc.gov.in portals.
-</p>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
