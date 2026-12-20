@@ -167,7 +167,7 @@
           "name": "How is Employee Provident Fund (EPF) calculated from CTC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Employee PF is standardly 12% of your Basic Salary. Employers typically structure Basic Salary at 40% to 50% of your gross CTC."
+            "text": "In this calculator, both Employee EPF and Employer EPF are modeled at 12% of your Basic Salary, where Basic Salary defaults to 50% of CTC (adjustable between 40% and 50% or custom percentages in typical offer letters). Under Employer EPF rules shown here, contributions up to 12% of Basic and the ₹7,50,000 annual aggregate cap remain excluded from taxable gross salary."
           }
         }
       ]
@@ -449,14 +449,47 @@
         <!-- Educational Guide & Documentation -->
         <section class="tool-guide-section" aria-label="Educational Guide & Documentation">
             <div class="guide-card">
-                <h2 class="guide-title"><i data-lucide="book-open"></i> Understanding CTC vs. In-Hand Salary in India</h2>
+                <h2 class="guide-title"><i data-lucide="book-open"></i> CTC vs. Gross Salary vs. Take-Home Salary Explained</h2>
                 <div class="guide-content">
-                    <p>When you receive a job offer letter, the headline figure is your <strong>Cost to Company (CTC)</strong>. However, the amount credited to your bank account at the end of each month is your <strong>Net Take-Home (In-Hand) Salary</strong>.</p>
-                    <p>The difference between CTC and In-Hand Salary comes from two primary statutory categories:</p>
-                    <ul style="margin: 8px 0 0 20px; line-height: 1.6;">
-                        <li><strong>Retirement &amp; Social Security (EPF):</strong> 12% of your Basic Salary is contributed to the Employees' Provident Fund (EPF), which accumulates with high tax-free interest for your retirement.</li>
-                        <li><strong>Taxes (TDS &amp; Professional Tax):</strong> Income Tax calculated as per your chosen tax regime, plus monthly state Professional Tax (typically ₹200/month in Maharashtra, Karnataka, West Bengal, Telangana, etc.).</li>
+                    <p>When evaluating an Indian employment offer, three distinct figures govern how much you earn on paper versus what reaches your bank account each month:</p>
+                    <ul style="margin: 10px 0 12px 20px; line-height: 1.75;">
+                        <li><strong>Cost to Company (CTC):</strong> Your employer's total annual package budget. It bundles cash salary components (Basic Salary, HRA, Special Allowance) together with non-cash or deferred benefits such as Employer EPF, employer NPS, group insurance, or statutory gratuity.</li>
+                        <li><strong>Gross Salary (CTC &minus; Employer EPF):</strong> Total pay earned before employee-side deductions. Employers split Gross Salary across <strong>Basic Salary</strong> (often 40%–50% of CTC), <strong>House Rent Allowance (HRA)</strong>, and <strong>Special / Conveyance Allowances</strong>.</li>
+                        <li><strong>Take-Home (In-Hand) Salary:</strong> Gross Salary minus Employee EPF (12% of Basic), state Professional Tax (PT), and Income Tax TDS. This cash figure is credited to your bank account monthly.</li>
                     </ul>
+                    <div class="guide-table-wrap">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); text-align: left;">
+                                    <th style="padding: 8px;">Component</th>
+                                    <th style="padding: 8px;">In Cash Monthly?</th>
+                                    <th style="padding: 8px;">Tax Treatment in Calculator</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 8px;">Basic Pay, HRA &amp; Allowances</td>
+                                    <td style="padding: 8px;">Yes (part of Gross)</td>
+                                    <td style="padding: 8px;">Taxable salary (Standard Deduction applied)</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 8px;">Employer EPF (12% of Basic)</td>
+                                    <td style="padding: 8px;">No (PF account)</td>
+                                    <td style="padding: 8px;">Excluded from Gross up to 12% &amp; ₹7.5L cap</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 8px;">Employee EPF (12% of Basic)</td>
+                                    <td style="padding: 8px;">Deducted to PF</td>
+                                    <td style="padding: 8px;">Deductible under Old Regime (₹1.5L 80C cap) only</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;">Professional Tax (PT)</td>
+                                    <td style="padding: 8px;">Deducted monthly</td>
+                                    <td style="padding: 8px;">Deductible under Old Regime (up to ₹2,500) only</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -503,43 +536,68 @@
                         </tbody>
                     </table>
                     <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary);">
-                        *Salaried employees receive a flat <strong>₹75,000 Standard Deduction</strong> in the New Tax Regime (Old Regime remains ₹50,000). Resident individuals with taxable income up to <strong>₹12,00,000</strong> pay <strong>₹0 tax</strong> via Section 87A rebate (up to ₹60,000), meaning Gross Salary up to <strong>₹12,75,000</strong> attracts zero tax (marginal relief applies slightly above ₹12L taxable income). Employee EPF and Professional Tax are not tax-deductible in the New Regime, whereas Employer EPF is excluded from Gross Salary up to 12% of Basic and the ₹7.5L/year combined aggregate ceiling. Note: 4% Health &amp; Education Cess applies; surcharge above ₹50L and special-rate incomes are excluded.
+                        *Salaried employees receive a flat <strong>₹75,000 Standard Deduction</strong> in the New Tax Regime (Old Regime remains ₹50,000). Resident individuals with taxable income up to <strong>₹12,00,000</strong> pay <strong>₹0 tax</strong> via Section 87A rebate (up to ₹60,000), meaning Gross Salary up to <strong>₹12,75,000</strong> attracts zero tax (marginal relief applies slightly above ₹12L taxable income). Note: 4% Health &amp; Education Cess applies; surcharge above ₹50L and special-rate incomes are excluded.
                     </p>
                 </div>
             </div>
 
-            <!-- FAQs -->
+            <div class="guide-card">
+                <h2 class="guide-title"><i data-lucide="calculator"></i> Worked Example, Usage Guide &amp; Calculation Limitations</h2>
+                <div class="guide-content">
+                    <p><strong>Worked Illustration (₹10,00,000 CTC | Basic 50% | PT ₹2,400 | New Tax Regime FY 2026-27):</strong></p>
+                    <ol style="margin: 8px 0 14px 20px; line-height: 1.75;">
+                        <li><strong>Basic Pay (50% of CTC):</strong> ₹5,00,000/year.</li>
+                        <li><strong>Employer EPF (12% of Basic, inside CTC):</strong> ₹60,000 &rarr; <strong>Gross Salary:</strong> ₹10,00,000 &minus; ₹60,000 = <strong>₹9,40,000</strong>.</li>
+                        <li><strong>Net Taxable Income (New Regime):</strong> ₹9,40,000 &minus; ₹75,000 Standard Deduction = <strong>₹8,65,000</strong> (Employee EPF &amp; PT do not reduce New Regime taxable income).</li>
+                        <li><strong>Annual Income Tax:</strong> <strong>₹0</strong> (within the ₹12,00,000 Section 87A taxable limit for residents).</li>
+                        <li><strong>Estimated Take-Home Pay:</strong> ₹9,40,000 &minus; ₹60,000 (Employee EPF) &minus; ₹2,400 (PT) = <strong>₹8,77,600/year</strong>, or approximately <strong>₹73,133/month</strong>.</li>
+                    </ol>
+                    <p><strong>How to Use Effectively &amp; Scope Limits:</strong> Adjust your annual CTC, Basic % (typically 40%–50%), and state PT first, then switch between <em>New Regime</em> and <em>Old Regime</em> to enter optional Section 80C and 80D amounts. This estimator is provided for planning purposes only and does <em>not</em> guarantee exact payroll TDS: HR structures vary (variable bonuses paid quarterly/annually, gratuity or insurance premiums bundled inside CTC, capped ₹1,800/month PF options, or Old Regime HRA exemptions are not modeled automatically). Confirm your final offer breakup and Form 16 computation with HR or a qualified tax professional.</p>
+                </div>
+            </div>
+
+            <!-- FAQs (1:1 Match with FAQPage JSON-LD) -->
             <div class="guide-card">
                 <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
                 <div class="guide-content">
                     <div class="faq-accordion">
                         <div class="faq-item">
-                            <button class="faq-question" aria-expanded="true">
-                                <span>Why is my in-hand salary lower than CTC divided by 12?</span>
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                <span>What is the difference between CTC and In-Hand Salary?</span>
                                 <i data-lucide="chevron-down"></i>
                             </button>
                             <div class="faq-answer" style="display: block;">
-                                <p>CTC includes statutory contributions made by the company (like employer EPF, gratuity, and insurance) that are not paid as direct monthly cash. Additionally, Employee EPF (12% of basic), Professional Tax, and Income Tax (TDS) are deducted before money is credited to your bank.</p>
+                                <p>Cost to Company (CTC) is the total annual expenditure an employer spends on an employee, including basic salary, allowances, employer PF contributions, bonuses, and gratuity. In-Hand Salary (Take-Home Pay) is the actual net amount credited to the employee bank account every month after statutory deductions like Employee PF, Professional Tax, and Income Tax (TDS).</p>
                             </div>
                         </div>
 
                         <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                <span>Can I opt out of Employee Provident Fund (EPF)?</span>
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>What is the Standard Deduction and Section 87A tax-free limit in the New Tax Regime (FY 2026-27)?</span>
                                 <i data-lucide="chevron-down"></i>
                             </button>
                             <div class="faq-answer" style="display: none;">
-                                <p>If your Basic Salary at the time of joining your first job is higher than ₹15,000 per month, you can choose to opt out of EPF by submitting Form 11, subject to your company HR policies.</p>
+                                <p>For FY 2026-27 (AY 2027-28), the New Tax Regime provides a Standard Deduction of ₹75,000 for salaried employees and a Section 87A rebate up to ₹60,000 on taxable income up to ₹12,00,000 (with marginal relief slightly above ₹12,00,000). This makes Gross Salary up to ₹12,75,000 effectively tax-free for resident salaried individuals (excluding special-rate incomes). Employee EPF and Professional Tax are not deductible under the New Tax Regime.</p>
                             </div>
                         </div>
 
                         <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                <span>How does HRA exemption work in the Old Tax Regime?</span>
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Which Tax Regime is better for FY 2026-27: New or Old?</span>
                                 <i data-lucide="chevron-down"></i>
                             </button>
                             <div class="faq-answer" style="display: none;">
-                                <p>Under the Old Regime, House Rent Allowance (HRA) is exempt up to the minimum of: 1) Actual HRA received, 2) Rent paid minus 10% of basic salary, or 3) 50% of basic salary (metro) / 40% (non-metro).</p>
+                                <p>For most salaried individuals in FY 2026-27, the default New Tax Regime offers lower slab rates, a ₹75,000 Standard Deduction, and zero income tax up to ₹12,00,000 taxable income (₹12,75,000 Gross Salary) via Section 87A rebate. The Old Regime is generally beneficial only at higher incomes where combined eligible deductions (HRA, 80C capped at ₹1.5L, 80D, home loan interest) outweigh the New Regime rate advantage.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How is Employee Provident Fund (EPF) calculated from CTC?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>In this calculator, both Employee EPF and Employer EPF are modeled at 12% of your Basic Salary, where Basic Salary defaults to 50% of CTC (adjustable between 40% and 50% or custom percentages in typical offer letters). Under Employer EPF rules shown here, contributions up to 12% of Basic and the ₹7,50,000 annual aggregate cap remain excluded from taxable gross salary.</p>
                             </div>
                         </div>
                     </div>
@@ -552,45 +610,6 @@
             <h2 class="related-tools-title"><i data-lucide="grid"></i> Related Financial &amp; Productivity Tools</h2>
             <div class="tools-grid-responsive" id="relatedToolsGrid"></div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Cost-to-Company (CTC) vs In-Hand Take-Home Salary Breakdown Explained (India)</h2>
-<div class="guide-content">
-<p>Fresh graduates receiving an offer letter stating an annual package of ₹6,00,000 CTC often assume their monthly bank credit equals ₹50,000, yet actual in-hand salary lands closer to ₹43,500–₹46,000. Understanding statutory deductions reconciles CTC vs net pay clearly:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Basic Salary &amp; Allowances:</strong> Employers split gross salary into Basic Pay (typically 40%–50% of CTC), House Rent Allowance (HRA), Special/Conveyance Allowances, and Variable Performance Bonuses.</li>
-<li><strong>Employees' Provident Fund (EPF):</strong> Both employee and employer contribute typically 12% of Basic Pay toward PF. Crucially, the <strong>Employer PF contribution + Gratuity</strong> form part of headline CTC even though they do not arrive inside monthly cash transfers.</li>
-<li><strong>Professional Tax (PT) &amp; TDS Income Tax:</strong> States such as West Bengal levy tiered monthly Professional Tax slabs (up to ₹200/month), alongside applicable Income Tax TDS deducted monthly under either the default New Tax Regime (with Standard Deduction relief) or Old Tax Regime deductions depending on your annual income bracket.</li>
-</ul>
-<h3>Compare Offers Wisely Before Joining</h3>
-<p>Always ask HR for a written monthly Fixed-Pay vs Variable-Bonus breakup sheet before resigning from a current role. Run clean numbers locally inside XESTUS without sharing personal CTC figures with cloud recruitment portals.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Comparing West Bengal &amp; All-India Take-Home Components Across Offer Letters</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-When switching jobs or reviewing your first corporate/state offer package, examine four hidden payroll clauses that shift monthly bank credit substantially: (1) <strong>Variable Performance Pay (10%–20% of CTC)</strong> paid quarterly or annually rather than monthly; (2) <strong>Both-Side PF Deduction</strong> where employers count both employee and employer 12% Provident Fund contributions inside the advertised CTC headline; (3) <strong>Health Insurance &amp; Meal Card Reimbursements</strong> subtracted before net cash payout; and (4) <strong>State Professional Tax Slabs</strong> (such as ₹150–₹200/month across mid-to-senior salary tiers in West Bengal).
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Evaluating both Old vs New Tax Regime options carefully before filing annual Form-16 investment declarations helps maximize legitimate post-tax savings every financial year.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>New vs Old Tax Regime Planning Note:</strong> Under Indian Finance Act rules, individuals claiming negligible Section 80C/80D/home-loan deductions typically retain higher monthly net take-home cash under the simplified New Tax Regime slabs plus Standard Deduction, whereas employees paying heavy medical/education/rent commitments should compare annual tax liabilities cleanly before submitting payroll declarations to HR every April.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Employer PF vs Employee PF Clarity:</strong> Always verify whether Gratuity (<code>4.81%</code> of Basic Pay) and Medical Insurance premium sit inside your CTC headline so negotiating base salary increments during job switches relies on exact take-home cash comparisons.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Footer -->
