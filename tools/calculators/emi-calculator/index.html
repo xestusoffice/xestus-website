@@ -199,34 +199,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is an Equated Monthly Installment (EMI)?",
+      "name": "What is an Equated Monthly Installment (EMI) and how is it calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An EMI is a fixed monthly payment comprising both principal repayment and accrued interest, structured so the entire loan is paid off by the end of the tenure."
+        "text": "An EMI is a fixed monthly installment combining principal repayment and monthly interest on the reducing outstanding balance, calculated as EMI = [P x r x (1 + r)^n] / [(1 + r)^n - 1], where P is loan principal, r is monthly interest rate (annual rate / 12 / 100), and n is tenure in months. Total repayment equals unrounded EMI x n."
       }
     },
     {
       "@type": "Question",
-      "name": "How does loan tenure affect total interest paid?",
+      "name": "How does loan tenure change monthly EMI versus total interest paid?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A longer tenure lowers your monthly EMI amount but significantly increases the total interest paid over the life of the loan. A shorter tenure increases monthly EMI but minimizes total interest expense."
+        "text": "Extending loan tenure reduces each monthly EMI but sharply increases total interest because interest accrues across more months. For example, on Rs 10,00,000 at 8.5% p.a., a 10-year tenure has a Rs 12,399 EMI and Rs 4,87,828 total interest, whereas a 20-year tenure lowers EMI to Rs 8,678 while raising total interest to Rs 10,82,776."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this calculator support floating vs fixed interest rates?",
+      "name": "Why might a bank's repayment schedule differ slightly from this calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The calculator computes EMI based on the prevailing interest rate. If your loan has a floating interest rate that changes in the future, your monthly EMI or tenure will adjust accordingly."
+        "text": "This tool models fixed-rate monthly reducing-balance loans without extra charges. Actual lender schedules can vary due to floating interest rate resets, processing fees, GST on charges, insurance premiums, broken-period interest between disbursement and first billing date, daily vs monthly compounding conventions, and rupee rounding rules."
       }
     },
     {
       "@type": "Question",
-      "name": "How can I reduce my total loan interest?",
+      "name": "How does amortization shift over time, and how can borrowers cut interest?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Making periodic principal prepayments, opting for a shorter tenure, or negotiating a lower interest rate can save significant interest over the life of the loan."
+        "text": "In reducing-balance amortization, early installments mostly pay interest on the large initial principal—for instance, in Year 1 of a Rs 30,00,000 20-year home loan at 8.5% p.a., roughly 81% of payments go toward interest. Opting for a shorter tenure, negotiating a lower rate, or making early principal prepayments (where lender terms permit without penalty) lowers cumulative interest."
       }
     }
   ]
@@ -488,11 +488,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Loan EMI & Amortization Calculator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> Understanding EMI, Principal, Interest &amp; Amortization</h2>
             <div class="guide-content">
-              The <strong>XESTUS Loan EMI Calculator</strong> is an advanced financial planning instrument that calculates your Equated Monthly Installment (EMI), total interest outflow, and overall loan repayment cost for home loans, vehicle loans, education loans, and personal loans.
-
-Equated Monthly Installment (EMI) is the fixed payment amount made by a borrower to a lender at a specified date each calendar month. By adjusting principal amounts, interest rates, and loan tenures, this calculator empowers borrowers to evaluate affordability, compare bank offers, and minimize long-term interest burdens.
+              <p>The <strong>XESTUS Loan EMI Calculator</strong> computes your <strong>Equated Monthly Installment (EMI)</strong>, total interest payable, overall repayment cost, principal-to-interest ratio, and year-by-year amortization table for home, vehicle, personal, or education loans directly in your browser.</p>
+              <p>Every monthly installment combines two shifting parts: an <strong>interest component</strong> (calculated monthly on the remaining unpaid principal) and a <strong>principal repayment component</strong> (the remainder of your EMI that lowers the loan balance). As outstanding principal drops each month—known as <strong>reducing-balance amortization</strong>—the interest share shrinks while the principal share grows until the balance reaches zero at the end of the tenure.</p>
             </div>
           </div>
 
@@ -500,32 +499,32 @@ Equated Monthly Installment (EMI) is the fixed payment amount made by a borrower
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Adjust loan principal, annual interest rate, and tenure months using sliders or exact numeric fields to inspect repayment schedules:</p>
+              <p>Pick a currency, load a preset or type your own loan figures, and inspect your monthly obligation and yearly amortization table:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Enter Loan Principal</div>
-            <p class="step-desc">Input the total sanctioned loan amount you plan to borrow.</p>
+            <div class="step-title">Select Currency &amp; Principal</div>
+            <p class="step-desc">Choose your currency symbol (e.g. INR, USD, EUR) and enter Loan Amount P using the numeric input, slider, or preset buttons.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Set Annual Interest Rate</div>
-            <p class="step-desc">Enter the lender's annual percentage interest rate (p.a.).</p>
+            <div class="step-title">Set Annual Rate (% P.A.)</div>
+            <p class="step-desc">Enter the annual reducing-balance interest rate quoted by your bank (supports decimal values such as 8.5% or 9.25%).</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Choose Loan Duration</div>
-            <p class="step-desc">Specify the tenure in years or months using the slider or numeric input.</p>
+            <div class="step-title">Choose Years or Months</div>
+            <p class="step-desc">Toggle between Years and Months to match short personal loans (e.g. 18 months) or long housing loans (e.g. 20–30 years).</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">4</div>
-            <div class="step-title">Analyze Repayment Split</div>
-            <p class="step-desc">Inspect your monthly installment, principal portion, and interest burden.</p>
+            <div class="step-title">Inspect Amortization &amp; Copy</div>
+            <p class="step-desc">Click View Yearly Amortization to inspect annual principal vs. interest payoff and remaining balance, or Copy Breakdown.</p>
           </div>
         
       </div>
@@ -533,75 +532,80 @@ Equated Monthly Installment (EMI) is the fixed payment amount made by a borrower
             </div>
           </div>
 
-          <!-- Card 3: Formulas, Mechanics & Worked Example -->
+          <!-- Card 3: Formulas, Mechanics & Worked Examples -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> EMI Formula, Variable Definitions &amp; Verified Examples</h2>
             <div class="guide-content">
-              <p>Monthly instalments use standard reducing-balance amortization so interest declines as principal is repaid:</p>
+              <p>Standard bank EMI calculations use monthly compounding on the reducing loan balance:</p>
               
                 <div class="formula-box">
-                  <strong>Standard Loan EMI Mathematical Formula</strong><br>
+                  <strong>Standard Reducing-Balance EMI Formula</strong><br>
                   <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1]
 Where:
-- P = Principal Loan Amount
-- r = Monthly Interest Rate (Annual Rate / 12 / 100)
-- n = Loan Tenure in Months (Years × 12)
-Total Payment = EMI × n
+- P = Principal loan amount (disbursed amount excluding upfront fees)
+- r = Monthly interest rate = (Annual Interest Rate / 12) / 100
+- n = Total monthly installments (Years × 12, or entered directly in months)
+Total Payment = Unrounded EMI × n
 Total Interest Payable = Total Payment - P</pre>
                 </div>
-              
-              
-                <h3>Worked Example: Home Loan EMI</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Home loan of <strong>₹30,00,000</strong> at <strong>8.5% annual interest</strong> for <strong>20 years (240 months)</strong>:
-<ul>
-  <li><strong>Monthly EMI:</strong> ₹26,035</li>
-  <li><strong>Principal Loan:</strong> ₹30,00,000 (48.1%)</li>
-  <li><strong>Total Interest Payable:</strong> ₹32,48,335 (51.9%)</li>
-  <li><strong>Total Amount Repaid:</strong> ₹62,48,335</li>
-</ul>
+
+                <h3 style="margin-top: 16px;">Worked Examples (Independently Verified)</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Loan Scenario</th><th>Rate &amp; Tenure (n)</th><th>Monthly EMI (Rounded)</th><th>Total Interest</th><th>Total Repayment</th><th>Split (P / I)</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Home Loan:</strong> &#8377;30,00,000</td><td>8.5% p.a. / 20Y (240)</td><td><code>&#8377;26,035</code> (exact &#8377;26,034.70)</td><td><code>&#8377;32,48,327</code></td><td><code>&#8377;62,48,327</code></td><td>48% / 52%</td></tr>
+                      <tr><td><strong>Preset Home:</strong> &#8377;25,00,000</td><td>8.5% p.a. / 20Y (240)</td><td><code>&#8377;21,696</code> (exact &#8377;21,695.58)</td><td><code>&#8377;27,06,939</code></td><td><code>&#8377;52,06,939</code></td><td>48% / 52%</td></tr>
+                      <tr><td><strong>Car Loan:</strong> &#8377;8,00,000</td><td>9.0% p.a. / 5Y (60)</td><td><code>&#8377;16,607</code> (exact &#8377;16,606.68)</td><td><code>&#8377;1,96,401</code></td><td><code>&#8377;9,96,401</code></td><td>80% / 20%</td></tr>
+                      <tr><td><strong>Personal Loan:</strong> &#8377;2,00,000</td><td>12.5% p.a. / 3Y (36)</td><td><code>&#8377;6,691</code> (exact &#8377;6,690.73)</td><td><code>&#8377;40,866</code></td><td><code>&#8377;2,40,866</code></td><td>83% / 17%</td></tr>
+                      <tr><td><strong>Tenure 10Y:</strong> &#8377;10,00,000</td><td>8.5% p.a. / 10Y (120)</td><td><code>&#8377;12,399</code> (exact &#8377;12,398.57)</td><td><code>&#8377;4,87,828</code></td><td><code>&#8377;14,87,828</code></td><td>67% / 33%</td></tr>
+                      <tr><td><strong>Tenure 20Y:</strong> &#8377;10,00,000</td><td>8.5% p.a. / 20Y (240)</td><td><code>&#8377;8,678</code> (exact &#8377;8,678.23)</td><td><code>&#8377;10,82,776</code></td><td><code>&#8377;20,82,776</code></td><td>48% / 52%</td></tr>
+                    </tbody>
+                  </table>
                 </div>
+
+                <p style="margin-top: 12px;"><em>Rounding &amp; amortization note:</em> The calculator displays rounded whole-currency values while computing total interest from exact unrounded EMI (<code>&#8377;26,034.70 &times; 240 = &#8377;62,48,327</code>), which differs slightly from multiplying a rounded EMI (<code>&#8377;26,035 &times; 240 = &#8377;62,48,400</code>). Because Year 1 of the &#8377;30,00,000 home loan begins at full principal, roughly <strong>81%</strong> (<code>&#8377;2,52,709</code> interest vs. <code>&#8377;59,707</code> principal) goes toward interest in Year 1 alone. Explore deeper math in <a href="../../../blog/how-compound-interest-and-emi-work/" style="color: var(--cyan-bright, #38bdf8); text-decoration: underline; text-underline-offset: 3px;">The Mathematics of Loan EMI &amp; Compound Interest</a>.</p>
               
             </div>
           </div>
 
-          <!-- Card 4: Practical Real-World Use Cases -->
+          <!-- Card 4: Assumptions, Fees, Floating Rates & Limitations -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Assumptions, Lender Differences &amp; Flat-Rate Pitfalls</h2>
             <div class="guide-content">
-              <p>How homebuyers, car borrowers, and education-loan students compare bank offers before signing:</p>
+              <p>Keep these practical financing differences in mind when comparing calculator estimates against bank sanction letters:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h3>Home Loan Planning</h3>
-              <p>Evaluate housing loan eligibility, tenure options, and down payment requirements.</p>
+              <h3>Reducing-Balance Basis vs. "Flat Rate" Loans</h3>
+              <p>This calculator strictly assumes a <strong>reducing-balance interest rate</strong>, where monthly interest applies only to unpaid principal. Some auto, appliance, or personal lenders advertise lower-looking <em>flat</em> rates calculated on the original loan amount for the entire tenure—for example, an 8% flat rate on &#8377;1,00,000 over 3 years charges &#8377;24,000 interest (&#8377;3,444/month), equivalent to <strong>14.55% p.a.</strong> on a reducing-balance loan.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h3>Car & Auto Loans</h3>
-              <p>Compare automobile dealer financing versus private bank interest rates.</p>
+              <h3>Excluded Fees, Taxes &amp; Upfront Charges</h3>
+              <p>EMI results cover principal and interest only. They exclude loan processing fees, GST on lender charges, stamp duty, legal/valuation fees, mortgage or credit-life insurance, documentation charges, late-payment penalties, and prepayment/foreclosure fees (which depend on lender policy and loan type).</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h3>Personal & Education Loans</h3>
-              <p>Plan monthly budgets for higher education, medical, or debt consolidation loans.</p>
+              <h3>Floating Interest Rates &amp; Rate Resets</h3>
+              <p>Most housing loans carry floating rates linked to external benchmarks (such as repo-linked rates). This calculator holds the entered rate constant across the entire tenure; if your lender revises rates upward or downward later, either your monthly EMI or remaining tenure changes.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h3>Prepayment & Balance Transfer</h3>
-              <p>Evaluate savings from reducing loan tenure or refinancing at lower interest rates.</p>
+              <h3>Lender-Specific Billing &amp; Zero-Input Limits</h3>
+              <p>Banks may adjust your first installment for broken-period interest between disbursement date and billing cycle, apply custom rounding, or use daily reducing vs. monthly reducing conventions. Also note that entering zero or invalid principal, rate, or tenure resets summary tiles to zero rather than modeling a 0% interest installment plan.</p>
             </div>
           </div>
         
@@ -618,42 +622,42 @@ Total Interest Payable = Total Payment - P</pre>
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>What is an Equated Monthly Installment (EMI)?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>What is an Equated Monthly Installment (EMI) and how is it calculated?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>An EMI is a fixed monthly payment comprising both principal repayment and accrued interest, structured so the entire loan is paid off by the end of the tenure.</p>
+              <p>An EMI is a fixed monthly installment combining principal repayment and monthly interest on the reducing outstanding balance, calculated as EMI = [P x r x (1 + r)^n] / [(1 + r)^n - 1], where P is loan principal, r is monthly interest rate (annual rate / 12 / 100), and n is tenure in months. Total repayment equals unrounded EMI x n.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does loan tenure affect total interest paid?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does loan tenure change monthly EMI versus total interest paid?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>A longer tenure lowers your monthly EMI amount but significantly increases the total interest paid over the life of the loan. A shorter tenure increases monthly EMI but minimizes total interest expense.</p>
+              <p>Extending loan tenure reduces each monthly EMI but sharply increases total interest because interest accrues across more months. For example, on Rs 10,00,000 at 8.5% p.a., a 10-year tenure has a Rs 12,399 EMI and Rs 4,87,828 total interest, whereas a 20-year tenure lowers EMI to Rs 8,678 while raising total interest to Rs 10,82,776.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Does this calculator support floating vs fixed interest rates?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Why might a bank's repayment schedule differ slightly from this calculator?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>The calculator computes EMI based on the prevailing interest rate. If your loan has a floating interest rate that changes in the future, your monthly EMI or tenure will adjust accordingly.</p>
+              <p>This tool models fixed-rate monthly reducing-balance loans without extra charges. Actual lender schedules can vary due to floating interest rate resets, processing fees, GST on charges, insurance premiums, broken-period interest between disbursement and first billing date, daily vs monthly compounding conventions, and rupee rounding rules.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How can I reduce my total loan interest?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does amortization shift over time, and how can borrowers cut interest?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Making periodic principal prepayments, opting for a shorter tenure, or negotiating a lower interest rate can save significant interest over the life of the loan.</p>
+              <p>In reducing-balance amortization, early installments mostly pay interest on the large initial principal—for instance, in Year 1 of a Rs 30,00,000 20-year home loan at 8.5% p.a., roughly 81% of payments go toward interest. Opting for a shorter tenure, negotiating a lower rate, or making early principal prepayments (where lender terms permit without penalty) lowers cumulative interest.</p>
             </div>
           </div>
         
@@ -674,35 +678,6 @@ Total Interest Payable = Total Payment - P</pre>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Reducing Balance EMI Formula, Flat-Rate Loan Trap &amp; Prepayment Strategy</h2>
-<div class="guide-content">
-<p>Before signing any home loan, car loan, education loan, or mobile EMI contract, understanding how banks compute monthly installments protects borrowers from steep long-term interest payouts.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Standard Reducing Balance Formula:</strong> <code>EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)</code>, where <code>P</code> equals loan principal, <code>r</code> equals monthly rate (<code>Annual % / 12 / 100</code>), and <code>n</code> equals total monthly installments. Each month interest charges strictly on remaining outstanding principal.</li>
-<li><strong>Watch Out for "Flat Rate" Marketing:</strong> Some informal consumer appliance or used-vehicle financers quote a tempting "8% Flat Rate" where interest computes on the <em>entire starting principal</em> every year rather than reducing balances. An 8% flat 3-year loan actually mirrors roughly a <strong>14.5%–15% reducing APR</strong>!</li>
-<li><strong>Power of Prepaying Just 1 Extra EMI Yearly:</strong> Because early loan installments pay predominantly interest rather than principal, directing an annual bonus toward direct principal prepayment on a 20-year home loan can cut tenure by 3–4 years and save lakhs in cumulative interest charges.</li>
-</ul>
-<p>Explore our complete step-by-step mathematical walkthrough in <a href="../../../blog/how-compound-interest-and-emi-work/" style="color: var(--cyan-bright, #38bdf8); text-decoration: underline; text-underline-offset: 3px;">The Mathematics of Loan EMI &amp; Compound Interest</a> guide.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Loan Amortization Takeaways: Interest-Heavy Early Years vs Principal Acceleration</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-During the opening 36 months of a typical 15-to-20 year home loan at 8.5%–9.5% interest, roughly 70%–80% of every fixed monthly EMI goes strictly toward interest charges while outstanding principal shrinks slowly. That front-loaded amortization curve explains why making even modest lump-sum principal prepayments in Years 1 to 5 saves significantly more total money than prepaying identical amounts in Year 14.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Before committing to a loan tenure, adjust tenure sliders above to compare a 10-year vs 20-year payoff—keep total household EMIs comfortably under 35%–40% of monthly net take-home pay so emergency savings stay protected.
-</p>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
