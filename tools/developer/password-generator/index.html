@@ -179,18 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What makes a password cryptographically secure?",
+      "name": "Why does this generator use crypto.getRandomValues() instead of Math.random()?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A password is secure when it is generated using a true cryptographic random generator (CSPRNG) with sufficient length (16+ characters) and high character diversity."
+        "text": "JavaScript's Math.random() is designed for speed rather than unpredictability. window.crypto.getRandomValues() requests random bytes from the browser and operating system's cryptographically secure pseudo-random number generator (CSPRNG), paired here with rejection sampling to avoid modulo bias."
       }
     },
     {
       "@type": "Question",
-      "name": "Are the generated passwords saved or tracked anywhere?",
+      "name": "Does high password entropy guarantee an account cannot be compromised?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Never. Passwords are generated exclusively inside your browser's RAM and are never sent over the network or saved to disk."
+        "text": "No password is ever unhackable. Long random passwords strongly resist offline brute-force and dictionary guessing, but attackers can still steal credentials via phishing, keylogging malware, password reuse across breached sites, or server-side vulnerabilities—so pair unique passwords with a password manager and MFA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are password length and entropy bits calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool estimates pool entropy as L multiplied by log2(R), where L is password length (8 to 128) and R is the active character pool size (up to 88 characters across uppercase, lowercase, digits, and the 26 supported symbols). Note that enforcing one character per selected set slightly narrows strict theoretical permutations compared with pure independent draws."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are generated passwords stored or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Password generation happens inside your browser tab's memory and disappears when you leave or regenerate. When you click Copy, the selected password goes to your device clipboard, so paste it into an encrypted password manager rather than plain text files."
       }
     }
   ]
@@ -303,7 +319,7 @@
             </div>
             <h1 class="tool-title">Strong Password Generator</h1>
             <p class="tool-description">
-                Generate high-entropy passwords with custom length (8 to 64), symbols, numbers, and real-time brute-force crack time estimator.
+                Generate high-entropy passwords locally using <code>crypto.getRandomValues()</code> with custom length (8 to 128), character-set controls, and live bit-entropy estimation.
             </p>
         </header>
 
@@ -390,11 +406,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Strong Password Generator & Entropy Checker</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Client-Side Password Generator</h2>
             <div class="guide-content">
-              The <strong>XESTUS Strong Password Generator</strong> produces cryptographically random, high-entropy passwords to protect your accounts against brute-force attacks, dictionary attacks, and credential stuffing.
-
-Using the browser's hardware-backed <code class="code-inline">window.crypto.getRandomValues()</code> cryptographic pseudo-random number generator (CSPRNG), this tool avoids the predictability flaws of standard random functions. It also calculates mathematical <strong>password entropy in bits</strong> in compliance with <strong>NIST SP 800-63B guidelines</strong>.
+              <p>The <strong>XESTUS Strong Password Generator</strong> creates unpredictable, high-entropy strings in browser memory to help defend personal and developer accounts against dictionary guessing and credential stuffing.</p>
+              <p>Instead of predictable standard math functions, the script calls the Web Crypto API's <code class="code-inline">window.crypto.getRandomValues()</code> cryptographically secure pseudo-random number generator (CSPRNG), applies rejection sampling to eliminate modulo bias, shuffles selected characters with Fisher–Yates, and displays estimated pool entropy in bits.</p>
             </div>
           </div>
 
@@ -402,26 +417,26 @@ Using the browser's hardware-backed <code class="code-inline">window.crypto.getR
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Set desired length (12–64 characters) and character pools, then copy strong passphrases generated using hardware CSPRNG entropy:</p>
+              <p>Adjust character length (8 to 128) and character-pool checkboxes, then copy your generated string directly into an encrypted vault:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Select Length & Character Sets</div>
-            <p class="step-desc">Choose your desired password length (12 to 64 chars) and include uppercase, lowercase, numbers, and symbols.</p>
+            <div class="step-title">Set Length &amp; Character Pools</div>
+            <p class="step-desc">Pick 8 to 128 characters (16+ recommended) and toggle uppercase, lowercase, numbers, or symbols.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Generate Secure Password</div>
-            <p class="step-desc">Click Generate to invoke CSPRNG random generation.</p>
+            <div class="step-title">Handle Strict Portals</div>
+            <p class="step-desc">Toggle <strong>Exclude Ambiguous</strong> to omit lookalikes (<code>I, O, l, 0, 1</code>), or uncheck symbols if blocked.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Copy with One Click</div>
-            <p class="step-desc">Copy the secure password directly to your clipboard.</p>
+            <div class="step-title">Save in a Manager</div>
+            <p class="step-desc">Click <strong>New Password</strong> or <strong>Copy</strong>, then save it uniquely per website inside a password manager.</p>
           </div>
         
       </div>
@@ -431,34 +446,34 @@ Using the browser's hardware-backed <code class="code-inline">window.crypto.getR
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> CSPRNG Rejection Sampling &amp; Entropy Math</h2>
             <div class="guide-content">
-              <p>Every character index draws from window.crypto.getRandomValues() with rejection sampling to eliminate modulo bias:</p>
+              <p>Every character index uses <code>Uint32Array(1)</code> rejection sampling so every character in the selected pool has an exact uniform probability:</p>
               
                 <div class="formula-box">
-                  <strong>Password Entropy & Brute-Force Resistance Formula</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Password Information Entropy E = L × log2(R)
-Where:
-- L = Password Length (number of characters)
-- R = Character Pool Size:
-  * Lowercase only: R = 26
-  * Lowercase + Uppercase: R = 52
-  * Alphanumeric: R = 62
-  * Full Symbols: R = 94
-Entropy Classification:
-- < 40 bits: Weak / Vulnerable
-- 40 - 64 bits: Moderate
-- 65 - 80 bits: Strong
-- > 80 bits: Very Strong (Resistant to supercomputer brute-forcing)</pre>
+                  <strong>Implemented Pool Sizes &amp; Entropy Estimate</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Estimated Entropy = Math.round(L × log2(R))
+Implemented Pool Sizes (R):
+- Lowercase only: R = 26 (25 without 'l')
+- Uppercase + Lowercase: R = 52 (49 without I, O, l)
+- Alphanumeric (A-Z, a-z, 0-9): R = 62 (57 without ambiguous)
+- All 4 sets (+ 26 symbols): R = 88 (83 without ambiguous)
+Display Tiers:
+- &lt; 40 bits: Weak | 40–64 bits: Moderate | 65–79 bits: Strong | &gt;= 80 bits: Very Strong</pre>
                 </div>
               
               
-                <h3>Worked Example: Password Strength Comparison</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <ul>
-  <li><strong>8-char simple password:</strong> <code>pass1234</code> -> ~28 bits entropy (Cracked in seconds)</li>
-  <li><strong>16-char high-entropy password:</strong> <code>k9#Xm$8Q!vP2@wL7</code> -> ~105 bits entropy (Billions of years to crack)</li>
-</ul>
+                <h3 style="margin-top: 16px;">Length vs. Character Pool Comparison</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Configuration</th><th>Length (L)</th><th>Pool (R)</th><th>Displayed Entropy</th></tr></thead>
+                    <tbody>
+                      <tr><td>Alphanumeric only (too short)</td><td>8 chars</td><td>62</td><td>~48 bits (Moderate)</td></tr>
+                      <tr><td>Alphanumeric (legacy symbol-free portal)</td><td>18 chars</td><td>62</td><td>~107 bits (Very Strong)</td></tr>
+                      <tr><td>Full character sets (All 4 checked)</td><td>16 chars</td><td>88</td><td>~103 bits (Very Strong)</td></tr>
+                      <tr><td>Default setting</td><td>24 chars</td><td>88</td><td>~155 bits (Very Strong)</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
             </div>
@@ -466,29 +481,47 @@ Entropy Classification:
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Password Safety &amp; Limitations</h2>
             <div class="guide-content">
-              <p>Everyday account-hardening and service-credential workflows that keep secrets inside browser memory:</p>
+              <p>Strong randomness protects against offline brute-force guessing, but comprehensive account security requires layered habits:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Database & Server Credentials</h4>
-              <p>Generate strong root passwords and API secret keys for cloud infrastructure.</p>
+              <h4>Unique Passwords + Multi-Factor Authentication (MFA)</h4>
+              <p>No password is unhackable on its own: credential phishing, keyloggers, malicious browser extensions, or server-side breaches can leak any string. Always generate a distinct random password for banking, email, GitHub, and cloud dashboards, store credentials inside an encrypted password manager, and turn on authenticator-app TOTP or hardware passkeys.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Password Manager Setup</h4>
-              <p>Create unique master credentials for 1Password, Bitwarden, or KeePass.</p>
+              <h4>Workarounds for Strict Banking &amp; Exam Portals</h4>
+              <p>If an older portal rejects punctuation symbols or caps passwords at 16 characters, uncheck <strong>Special Symbols</strong> and use 16–20 alphanumeric characters (~95–119 bits) rather than falling back to predictable words or birthdates.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>How Rejection Sampling &amp; Exclude Ambiguous Work</h4>
+              <p>When choosing a random character from a pool of size <code>R</code> (such as 88 characters), simply doing <code>uint32 % 88</code> would slightly favor lower indices because <code>2^32</code> is not evenly divisible by <code>88</code>. Calling <code>secureRandIndex(R)</code> discards any sampled integer at or above <code>Math.floor(2^32 / R) * R</code> so every index stays strictly uniform. Checking <strong>Exclude Ambiguous</strong> strips uppercase <code>I</code>, uppercase <code>O</code>, lowercase <code>l</code>, digit <code>0</code>, and digit <code>1</code> across active sets to prevent transcription errors when typing credentials manually across separate screens or recovery sheets.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Storage, Rotation &amp; Compromised Credential Response</h4>
+              <p>Because each character set guarantees at least one character when selected and characters shuffle cleanly via CSPRNG Fisher–Yates, avoid reusing generated strings across separate services. Store high-entropy passwords in an encrypted manager (such as Bitwarden, KeePassXC, or your OS keychain), enable FIDO2 security keys or authenticator apps on primary accounts, monitor breach notifications, and rotate any affected secret immediately after an upstream service incident or suspected device exposure.</p>
             </div>
           </div>
         
       </div>
+
+              <p style="margin-top: 12px;">Note on offline use and credential lifecycle: <code>window.crypto.getRandomValues()</code> queries your local browser/OS entropy source directly with zero network requests once the page loads, so generating recovery keys or database tokens works identically offline. When generating API secrets or SSH passphrases, avoid sharing screenshots, clear temporary clipboard history when switching tasks on shared computers, and audit account recovery methods regularly alongside encrypted password storage.</p>
     
             </div>
           </div>
@@ -501,22 +534,42 @@ Entropy Classification:
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>What makes a password cryptographically secure?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Why does this generator use crypto.getRandomValues() instead of Math.random()?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>A password is secure when it is generated using a true cryptographic random generator (CSPRNG) with sufficient length (16+ characters) and high character diversity.</p>
+              <p>JavaScript's Math.random() is designed for speed rather than unpredictability. window.crypto.getRandomValues() requests random bytes from the browser and operating system's cryptographically secure pseudo-random number generator (CSPRNG), paired here with rejection sampling to avoid modulo bias.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Are the generated passwords saved or tracked anywhere?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does high password entropy guarantee an account cannot be compromised?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Never. Passwords are generated exclusively inside your browser's RAM and are never sent over the network or saved to disk.</p>
+              <p>No password is ever unhackable. Long random passwords strongly resist offline brute-force and dictionary guessing, but attackers can still steal credentials via phishing, keylogging malware, password reuse across breached sites, or server-side vulnerabilities—so pair unique passwords with a password manager and MFA.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How are password length and entropy bits calculated?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>The tool estimates pool entropy as L multiplied by log2(R), where L is password length (8 to 128) and R is the active character pool size (up to 88 characters across uppercase, lowercase, digits, and the 26 supported symbols). Note that enforcing one character per selected set slightly narrows strict theoretical permutations compared with pure independent draws.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Are generated passwords stored or sent anywhere?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>No. Password generation happens inside your browser tab's memory and disappears when you leave or regenerate. When you click Copy, the selected password goes to your device clipboard, so paste it into an encrypted password manager rather than plain text files.</p>
             </div>
           </div>
         
@@ -537,52 +590,6 @@ Entropy Classification:
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Password Entropy Mathematics &amp; Why Web Crypto CSPRNG Beats Predictable Math</h2>
-<div class="guide-content">
-<p>Choosing memorable words combined with a birth year or <code>@123</code> exposes personal banking, DigiLocker, and developer cloud accounts to dictionary cracking rigs testing billions of combinations per second. True cryptographic defense depends on <strong>Information Entropy (measured in bits)</strong> combined with unpredictable random generation:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Entropy Formula <code>E = L × log2(R)</code>:</strong> Where <code>L</code> is character length and <code>R</code> is the available character pool size (for instance, lowercase + uppercase + digits + 28 symbols ≈ <code>90</code> unique glyphs). A random 16-character string drawn from 90 characters generates <code>16 × 6.49 ≈ 103.8 bits</code> of entropy—virtually uncrackable via brute force!</li>
-<li><strong>Why <code>crypto.getRandomValues()</code> Matters:</strong> Ordinary JavaScript <code>Math.random()</code> relies on predictable software PRNG state unsuitable for security credentials. XESTUS draws randomness exclusively from your operating system's hardware-seeded Cryptographically Secure Pseudo-Random Number Generator (CSPRNG) via Web Crypto APIs cleanly offline.</li>
-<li><strong>Enable Hardware/App 2FA Wherever Possible:</strong> Pair unique high-entropy passwords per site (stored securely inside an encrypted local password vault) with TOTP authenticator apps or passkeys for layered protection.</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Password Hygiene Across Banking, Government &amp; Developer Accounts</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:12px;">
-Credential-stuffing bots routinely replay passwords leaked from one small forum breach across high-value banking, UPI, DigiLocker, and cloud dashboards. Following three disciplined habits closes almost every account takeover vector:
-</p>
-<ul style="line-height:1.85; padding-left:20px; margin:0 0 12px;">
-<li><strong>Zero Password Reuse Across Sites:</strong> Generate an independent random 14–20 character secret for email, net banking, income-tax e-filing, and GitHub/hosting panels so no single breach compromises adjacent accounts.</li>
-<li><strong>Handling Strict Legacy Portal Symbol Rules:</strong> Some Indian government and banking portals restrict symbols like &lt;, &gt;, quotes, or spaces. Toggle character-set checkboxes cleanly above (Uppercase + Lowercase + Digits at 16+ length still exceeds 95 bits of entropy even without awkward symbols!).</li>
-<li><strong>Prefer High Length Over Cryptic Substitutions:</strong> Writing P@ssw0rd! only yields ~30 bits against rule-based cracking dictionaries, whereas a truly unpredictable 16-character CSPRNG sequence requires centuries to exhaust.</li>
-</ul>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">Generated strings exist exclusively inside your local device memory and vanish immediately upon tab close.</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Passphrase vs Random Character Mode:</strong> When typing recovery codes manually on smart TVs or mobile screens where complex punctuation ({}[]|~) feels tedious, generating an 18–22 character alphanumeric mixed-case credential still delivers over 105 bits of brute-force resistance cleanly while avoiding keyboard typos. Combine unique randomly generated secrets per portal with reputable local open-source vaults rather than writing shared passwords on sticky notes or browser plain-text files.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">
-<strong>Offline Safety Verification:</strong> Even if you disconnect Wi-Fi completely after opening this page, window.crypto.getRandomValues() keeps working identically inside your device hardware sandbox.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Avoiding Lookalike Character Confusion:</strong> When reading passwords aloud or transcribing recovery keys onto paper backups, carefully distinguish zero (<code>0</code>) vs uppercase <code>O</code> and lowercase <code>l</code> vs numeral <code>1</code>—copy directly into an encrypted manager whenever supported.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Account Recovery Best Practice:</strong> Pair strong unique passwords generated here cleanly with verified recovery phone numbers, backup recovery codes stored offline safely, and hardware/app-based two-factor verification on your primary Gmail, GitHub, AdSense, and domain registrar consoles.</p>
-<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Rotating critical administrative passwords at regular intervals and auditing third-party app permissions keeps cloud accounts, developer repositories, and personal email inboxes safe year round.</p>
-<p data-xestus-last4b="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Keep your digital banking, government DigiLocker, email, and GitHub logins protected year-round using strong unpredictable CSPRNG secrets created strictly on your own hardware.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->

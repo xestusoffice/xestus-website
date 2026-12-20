@@ -179,18 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is it safe to paste production JWTs into this tool?",
+      "name": "Should I paste production JWTs or secret tokens into this decoder?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Unlike other token debuggers, XESTUS performs 100% of Base64URL parsing inside your web browser. No token data ever leaves your computer."
+        "text": "No. Even though XESTUS runs Base64URL decoding locally in your browser without server uploads, never paste live production credentials, active user session tokens, or private secrets into any web tool—use sample, expired, or redacted tokens instead to protect against browser extensions, clipboard history, or screen sharing."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this tool verify the cryptographic signature?",
+      "name": "Does this tool verify cryptographic JWT signatures?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "This tool decodes the header and payload claims. Cryptographic signature verification requires your private/public asymmetric key or symmetric shared secret."
+        "text": "No. This debugger only Base64URL-decodes the Header and Payload segments and displays the raw Signature segment. Verifying authenticity requires checking the cryptographic signature server-side with your symmetric secret or JWKS public key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Base64URL decoding and encryption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard JWS tokens are Base64URL-encoded, not encrypted. Anyone who obtains a standard signed JWT can decode and read its Header and Payload JSON claims without any key, which is why sensitive passwords or secrets should never be stored inside JWT claims."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the tool check JWT expiration (exp)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Registered JWT time claims such as exp and iat store Unix epoch seconds since 1970-01-01 UTC. When an exp claim is present, this inspector converts it to milliseconds, compares it against your device clock, and labels the token as ACTIVE or EXPIRED."
       }
     }
   ]
@@ -303,7 +319,7 @@
             </div>
             <h1 class="tool-title">JWT Debugger & Token Decoder</h1>
             <p class="tool-description">
-                Inspect JSON Web Tokens (JWT) client-side. Decode Header, Payload, and Signature with real-time expiration validation.
+                Decode JSON Web Token (JWT) Header and Payload claims locally in your browser and inspect <code>exp</code> expiration timestamps without server uploads.
             </p>
         </header>
 
@@ -365,11 +381,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the JWT Decoder & Claims Inspector</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> About the JWT Decoder &amp; Claims Inspector</h2>
             <div class="guide-content">
-              The <strong>XESTUS JWT (JSON Web Token) Decoder</strong> is a secure, client-side utility built for software engineers and security researchers to parse and inspect JSON Web Tokens (RFC 7519). JWTs are the industry standard for stateless user authentication, OAuth2 / OpenID Connect authorization flows, and single sign-on (SSO) systems.
-
-This decoder breaks down any standard compact JWT into its three constituent segments: <strong>Header (algorithm & token type)</strong>, <strong>Payload (subject, issuer, audience, expiration claims)</strong>, and <strong>Signature status</strong> without transmitting your secret tokens over the internet.
+              <p>The <strong>XESTUS JWT (JSON Web Token) Decoder</strong> is a browser-based inspection utility for developers debugging RFC 7519 tokens in OAuth 2.0, OpenID Connect (OIDC), and REST API authentication flows.</p>
+              <p>A compact JWT consists of three dot-separated Base64URL segments: <strong>Header</strong> (token type and declared signing algorithm), <strong>Payload</strong> (claims and metadata), and the raw <strong>Signature</strong> string. All Base64URL parsing runs inside your active browser tab using <code>atob()</code> and <code>TextDecoder</code> without transmitting pasted input to XESTUS servers. <strong>Important:</strong> this utility decodes UTF-8 JSON claims and compares <code>payload.exp</code> against local system time only—it does <em>not</em> perform cryptographic HMAC, RSA, or ECDSA signature verification and cannot prove that an unverified token is authentic.</p>
             </div>
           </div>
 
@@ -377,26 +392,26 @@ This decoder breaks down any standard compact JWT into its three constituent seg
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Paste any three-part Base64Url JSON Web Token (header.payload.signature) to inspect claims and human-readable exp/iat timestamps:</p>
+              <p>Load the built-in sample JWT or paste a non-production/test three-part token (<code>header.payload.signature</code>) to inspect claims locally:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Paste Encoded JWT</div>
-            <p class="step-desc">Paste the Bearer token or raw JWT string into the input field.</p>
+            <div class="step-title">Use Sample or Test JWT</div>
+            <p class="step-desc">Click <strong>Sample Token</strong> or paste a redacted/staging JWT string (without <code>Bearer </code> prefix).</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Inspect Header & Claims</div>
-            <p class="step-desc">Review formatted JSON representing token metadata, user permissions, and timestamps.</p>
+            <div class="step-title">Inspect Decoded JSON</div>
+            <p class="step-desc">Click <strong>Decode Token</strong> to parse Header metadata, Payload claims, and raw Base64URL signature text.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Check Expiration Status</div>
-            <p class="step-desc">Verify whether the token is currently active or expired based on the 'exp' claim.</p>
+            <div class="step-title">Review Expiry Status</div>
+            <p class="step-desc">Compare the decoded <code>exp</code> UTC timestamp against your system clock before checking backend keys.</p>
           </div>
         
       </div>
@@ -406,33 +421,35 @@ This decoder breaks down any standard compact JWT into its three constituent seg
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Base64URL Decoding vs. Signature Verification</h2>
             <div class="guide-content">
-              <p>JWT inspection splits dot-delimited segments, normalizes URL-safe characters (+ /), and decodes UTF-8 JSON offline:</p>
+              <p>Understanding what Base64URL decoding reveals—and what requires server-side key verification—prevents critical authentication mistakes:</p>
               
                 <div class="formula-box">
-                  <strong>JWT Structure & Anatomy (RFC 7519)</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">JWT Format = <Header>.<Payload>.<Signature>
-1. Header: Base64UrlEncoded({"alg": "RS256", "typ": "JWT"})
-2. Payload: Base64UrlEncoded({
-     "sub": "1234567890",
-     "name": "John Doe",
-     "iat": 1516239022,
-     "exp": 1516242622
-   })
-3. Signature: HMACSHA256(Header + "." + Payload, secret) OR RSASHA256(...)</pre>
+                  <strong>JWT Compact Structure (RFC 7519)</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Compact JWT = &lt;Header&gt;.&lt;Payload&gt;.&lt;Signature&gt;
+1. Decoding (What this tool performs):
+   Replace '-' -&gt; '+' and '_' -&gt; '/', restore '=' padding, decode UTF-8 JSON.
+   Result: Readable Header and Payload objects (NO secret key needed).
+2. Cryptographic Verification (NOT performed here):
+   Recompute HMAC-SHA256 / verify RSA/ECDSA over "&lt;Header&gt;.&lt;Payload&gt;"
+   using your server secret or issuer JWKS public key.</pre>
                 </div>
               
               
-                <h3>Worked Example: JWT Claims Breakdown</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Standard claims parsed by the inspector:
-<ul>
-  <li><code>iss</code> (Issuer): Identifies the authorization server that issued the token.</li>
-  <li><code>sub</code> (Subject): Unique user or client identifier.</li>
-  <li><code>exp</code> (Expiration Time): Unix timestamp when the token becomes invalid.</li>
-  <li><code>iat</code> (Issued At): Unix timestamp when the token was created.</li>
-</ul>
+                <h3 style="margin-top: 16px;">Common Registered JWT Claims Explained</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Claim Key</th><th>Full Name</th><th>Purpose &amp; Validation Notes</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>iss</code></td><td>Issuer</td><td>Identifies the authorization server or tenant that issued the token.</td></tr>
+                      <tr><td><code>sub</code></td><td>Subject</td><td>Unique user, account, or service principal ID described by the token.</td></tr>
+                      <tr><td><code>aud</code></td><td>Audience</td><td>Target API or resource server intended to accept the token.</td></tr>
+                      <tr><td><code>exp</code></td><td>Expiration Time</td><td>Unix epoch seconds after which the token must be rejected as expired.</td></tr>
+                      <tr><td><code>nbf</code> / <code>iat</code></td><td>Not Before / Issued At</td><td>Unix epoch seconds indicating earliest valid time and creation timestamp (displayed as raw JSON here).</td></tr>
+                      <tr><td><code>jti</code></td><td>JWT ID</td><td>Unique token identifier useful for replay detection and audit logging.</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
             </div>
@@ -440,25 +457,41 @@ This decoder breaks down any standard compact JWT into its three constituent seg
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Security Warning &amp; Practical Debugging Guidance</h2>
             <div class="guide-content">
-              <p>How security-conscious developers inspect OAuth2 bearer claims locally without pasting secrets onto external servers:</p>
+              <p>Keep production credentials safe while diagnosing OAuth, SSO, and microservice authorization bugs:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Auth0 / Firebase / AWS Cognito Debugging</h4>
-              <p>Inspect user ID tokens and session claims during development.</p>
+              <h4>Do Not Paste Production Secrets or Live Tokens</h4>
+              <p>Even though XESTUS executes decoding locally inside your browser and sends zero token bytes over the network, never paste live customer access tokens, admin bearer credentials, refresh tokens, or API secrets into any browser utility. Browser extensions, clipboard managers, shared machines, and screen shares can still expose pasted data—always prefer staging, expired, or masked sample tokens.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Role-Based Access Control (RBAC)</h4>
-              <p>Verify that access tokens contain required user scopes and organizational roles.</p>
+              <h4>Debugging Staging Claims, Scopes &amp; Expiry Drift</h4>
+              <p>Inspect staging identity tokens to confirm nested role claims, spot millisecond-vs-second <code>exp</code> bugs, or check why a local clock shows a token as expired. Remember that an unverified decoded token showing <code>"role": "admin"</code> proves nothing until your backend verifies the signature using a pinned algorithm (never allow untrusted <code>"alg": "none"</code> headers in production middleware).</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Sample Token Inspection &amp; Common Error Modes</h4>
+              <p>Clicking <strong>Sample Token</strong> loads a harmless demo JWT whose Header declares <code>"alg": "HS256"</code> and <code>"typ": "JWT"</code>, while its Payload carries <code>sub</code>, <code>name</code>, <code>role</code>, <code>iat</code>, and <code>exp</code> (year 2030 UTC). If you paste an opaque session token or OAuth refresh token that lacks two dots separating three Base64URL segments, the inspector reports an invalid 3-segment structure error—this is normal because not all API bearer tokens use the JWT format. Similarly, encrypted JWE tokens contain five dot-separated segments and cannot be read by a standard 3-part JWS decoder.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Signing Algorithms &amp; Key Rotation Checklist</h4>
+              <p>When migrating tokens from symmetric <code>HS256</code> secrets to asymmetric <code>RS256</code> or <code>ES256</code> certificates, check the decoded Header for <code>kid</code> (Key ID) so backend services fetch the matching JSON Web Key Set (JWKS) key during zero-downtime key rotation. Also strip any leading HTTP <code>Bearer </code> prefix before clicking <strong>Decode Token</strong>, and redact sensitive email or customer identifiers prior to sharing debugging screenshots with teammates or pasting examples into issue trackers.</p>
             </div>
           </div>
         
@@ -475,22 +508,42 @@ This decoder breaks down any standard compact JWT into its three constituent seg
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Is it safe to paste production JWTs into this tool?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Should I paste production JWTs or secret tokens into this decoder?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Yes. Unlike other token debuggers, XESTUS performs 100% of Base64URL parsing inside your web browser. No token data ever leaves your computer.</p>
+              <p>No. Even though XESTUS runs Base64URL decoding locally in your browser without server uploads, never paste live production credentials, active user session tokens, or private secrets into any web tool—use sample, expired, or redacted tokens instead to protect against browser extensions, clipboard history, or screen sharing.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Does this tool verify the cryptographic signature?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does this tool verify cryptographic JWT signatures?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>This tool decodes the header and payload claims. Cryptographic signature verification requires your private/public asymmetric key or symmetric shared secret.</p>
+              <p>No. This debugger only Base64URL-decodes the Header and Payload segments and displays the raw Signature segment. Verifying authenticity requires checking the cryptographic signature server-side with your symmetric secret or JWKS public key.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What is the difference between Base64URL decoding and encryption?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Standard JWS tokens are Base64URL-encoded, not encrypted. Anyone who obtains a standard signed JWT can decode and read its Header and Payload JSON claims without any key, which is why sensitive passwords or secrets should never be stored inside JWT claims.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does the tool check JWT expiration (exp)?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Registered JWT time claims such as exp and iat store Unix epoch seconds since 1970-01-01 UTC. When an exp claim is present, this inspector converts it to milliseconds, compares it against your device clock, and labels the token as ACTIVE or EXPIRED.</p>
             </div>
           </div>
         
@@ -511,54 +564,6 @@ This decoder breaks down any standard compact JWT into its three constituent seg
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">JSON Web Token (JWT) Structure (<code>Header.Payload.Signature</code>) &amp; Security Best Practices</h2>
-<div class="guide-content">
-<p>JSON Web Tokens carry compact, URL-safe authentication claims between web clients, OAuth2 identity providers, and stateless API microservices. Each token contains three Base64Url-encoded segments separated strictly by two dots (<code>.</code>):</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>1. Header:</strong> Identifies signing algorithm (<code>HS256</code>, <code>RS256</code>, <code>ES256</code>) and token type (<code>JWT</code>).</li>
-<li><strong>2. Payload Claims:</strong> Holds user metadata alongside standard registered time/identity claims including <code>sub</code> (Subject ID), <code>iss</code> (Issuer), <code>iat</code> (Issued At Unix timestamp), and critical <code>exp</code> (Expiration timestamp).</li>
-<li><strong>3. Cryptographic Signature:</strong> Computed over encoded Header + Payload using the server's secret key or private RSA/ECDSA key so attackers cannot forge tampered admin roles undetected.</li>
-</ul>
-<h3>Never Paste Production JWTs Onto Server-Logged Decoders</h3>
-<p>Remember: JWT Payload segments are merely Base64Url encoded—NOT encrypted! And pasting live production tokens onto server-side debugging websites risks handing session tokens to third-party access logs. Inspect tokens strictly offline inside XESTUS client-side browser memory, and never decode secrets in shared screen-recordings.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Troubleshooting Common JWT Validation Errors (exp, nbf, Clock Skew &amp; alg:none)</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:12px;">
-Authentication failures (401 Unauthorized) in single-page React/Next.js frontends and mobile apps almost always trace back to stale or mismatched JWT payload claims:
-</p>
-<ul style="line-height:1.85; padding-left:20px; margin:0 0 12px;">
-<li><strong>Token Expiration (exp) &amp; System Clock Drift:</strong> Unix timestamps inside JWTs count seconds since Jan 1, 1970 UTC (not milliseconds!). Inspect the decoded human-readable expiration timestamp cleanly to spot expired access tokens or local container clock skew immediately.</li>
-<li><strong>Audience (aud) &amp; Issuer (iss) Mismatches:</strong> Staging microservices often reject tokens minted by development OAuth tenants when strict aud URL validation enforces exact trailing-slash matches.</li>
-<li><strong>Never Trust Unsigned (alg: "none") Tokens in Backend Middleware:</strong> Always verify signatures server-side using pinned explicit verification algorithms (HS256 or RS256) rather than blindly trusting whatever alg header a client supplies.</li>
-</ul>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">All Base64Url decoding happens locally in your browser without sending sensitive bearer headers across third-party servers.</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Access Token vs Refresh Token Lifetimes:</strong> Best security architecture keeps stateless JWT access tokens intentionally short-lived (5 to 15 minutes) inside memory while rotating HttpOnly SameSite-Strict refresh tokens securely server-side. Whenever debugging 403 Forbidden permission failures inside API gateways, inspect both the decoded scope / roles claim array and exp timestamp locally inside XESTUS without sending live user sessions across third-party web endpoints.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">
-<strong>Signature Checking Clarification:</strong> Decoding reveals readable Header and Payload JSON; cryptographic verification always requires your backend's secret or JWKS public key.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Handling Nested Microservice Roles Cleanly:</strong> Modern IAM systems (Keycloak, Auth0, Firebase Auth, Cognito) embed nested permission claims (<code>realm_access.roles</code>, <code>org_id</code>, <code>email_verified</code>) directly inside decoded payloads—inspecting claims cleanly saves hours when wiring role-based route guards.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Debugging Clock Skew Across Containers:</strong> Whenever deploying microservices across Docker containers or serverless workers, allow a small 30-second <code>clockTolerance</code> leeway cleanly during signature verification so minor NTP time drift never triggers spurious logout waves for active web visitors.</p>
-<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Pair token inspection cleanly with strict server-side key verification and HTTPS transport so session tokens remain protected against replay attacks or accidental leakage across public Wi-Fi routers.</p>
-<p data-xestus-last4b="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Bookmark this local decoder cleanly for fast OAuth2 PKCE token inspection, claim expiry checks, and staging API troubleshooting offline anytime.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->

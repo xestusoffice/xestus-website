@@ -179,26 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Why does my JSON fail to format?",
+      "name": "Why does my JSON fail to format under RFC 8259?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Common JSON syntax errors include trailing commas after the last array/object item, single quotes instead of double quotes around keys and strings, and unescaped line breaks."
+        "text": "RFC 8259 JSON forbids trailing commas after the last property or array item, single quotes instead of double quotes around keys and strings, JavaScript comments (// or /* */), unescaped line breaks inside strings, and literals like undefined or NaN."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this formatter support large JSON files?",
+      "name": "What is the difference between JSON formatting and JSON Schema validation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Our browser-optimized parser handles multi-megabyte JSON payloads with sub-second execution speeds."
+        "text": "Syntax validation checks whether input follows RFC 8259 grammar and can be parsed by JSON.parse(). Schema validation checks domain rules such as required fields, enum values, or value types against a schema—which this syntax formatter does not evaluate."
       }
     },
     {
       "@type": "Question",
-      "name": "Are my confidential API responses or tokens safe?",
+      "name": "Can formatting change large integer IDs or key ordering?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Processing runs entirely in your local browser runtime. No data is stored, logged, or sent over the network."
+        "text": "Standard JavaScript JSON.parse() converts numeric values to IEEE-754 doubles, so unquoted integers larger than 9007199254740991 (2^53 - 1) lose precision unless stored as strings. Also, JavaScript object iteration places integer-like string keys first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are API responses pasted here sent to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing and serialization run locally inside your browser runtime using native JSON.parse() and JSON.stringify(). Still, avoid pasting live secret keys or production customer PII on shared devices."
       }
     }
   ]
@@ -389,11 +397,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the JSON Formatter & Beautifier</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> About the JSON Formatter &amp; Minifier</h2>
             <div class="guide-content">
-              The <strong>XESTUS JSON Formatter & Beautifier</strong> is an essential daily developer tool designed to transform minified, unformatted, or raw API JSON strings into clean, human-readable, beautifully indented JSON structures.
-
-It validates syntax against the <strong>RFC 8259 standard</strong>, highlights key-value pairs, detects missing quotation marks or trailing commas, and allows instant switching between <strong>Beautify (2-space / 4-space)</strong> and <strong>Minify / Compact</strong> modes for bandwidth optimization.
+              <p>The <strong>XESTUS JSON Formatter &amp; Minifier</strong> parses and serializes JavaScript Object Notation (RFC 8259) directly inside your browser runtime with zero server uploads.</p>
+              <p>Use <strong>Beautify JSON</strong> with 2-space, 4-space, or tab indentation to make dense API responses readable, switch to <strong>Minify / Compact</strong> to strip unnecessary whitespace before transmission, or download clean <code>.json</code> files after verifying syntax via native <code>JSON.parse()</code>.</p>
             </div>
           </div>
 
@@ -401,26 +408,26 @@ It validates syntax against the <strong>RFC 8259 standard</strong>, highlights k
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Paste minified or unformatted JSON text, pick 2-space or 4-space indentation, or click Minify for compact API payloads:</p>
+              <p>Paste raw JSON or load the sample object, choose indentation spacing, and review syntax feedback in the status bar:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Paste JSON Code</div>
-            <p class="step-desc">Insert your raw, minified, or messy JSON payload into the input editor.</p>
+            <div class="step-title">Paste or Load Sample JSON</div>
+            <p class="step-desc">Paste your JSON string into <strong>Input JSON</strong> or click <strong>Sample JSON</strong>.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Select Formatting Options</div>
-            <p class="step-desc">Choose 2-space or 4-space indentation or select Minify to compact your payload.</p>
+            <div class="step-title">Beautify or Minify</div>
+            <p class="step-desc">Choose 2-space, 4-space, or tab indentation, or click <strong>Minify / Compact</strong>.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Validate and Copy</div>
-            <p class="step-desc">Verify syntax error locations (if any) and copy the formatted JSON with one click.</p>
+            <div class="step-title">Fix Errors &amp; Export</div>
+            <p class="step-desc">Check the status banner if <code>JSON.parse()</code> rejects syntax, then copy or download <code>formatted-data.json</code>.</p>
           </div>
         
       </div>
@@ -430,32 +437,55 @@ It validates syntax against the <strong>RFC 8259 standard</strong>, highlights k
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> RFC 8259 Rules &amp; Common Syntax Fixes</h2>
             <div class="guide-content">
-              <p>The browser parser validates strict double-quoted keys, escapes control bytes, and reconstructs indented trees cleanly:</p>
+              <p>RFC 8259 defines six JSON value types—objects, arrays, strings, numbers, booleans (<code>true</code>/<code>false</code>), and <code>null</code>—and prohibits shorthand JavaScript syntax:</p>
               
-                <div class="formula-box">
-                  <strong>JSON AST Parsing & Serialization Standard (RFC 8259)</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Parsing: Raw String -> Abstract Syntax Tree (AST) via JSON.parse()
-2. Beautification: JSON.stringify(AST, null, indentSpaces)
-   - 2 Spaces: Optimal for modern web APIs and git commits
-   - 4 Spaces: Traditional readable formatting
-3. Minification: JSON.stringify(AST) -> Strips all whitespace, tabs, and line breaks</pre>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Common Broken Input</th><th>Why RFC 8259 Rejects It</th><th>Corrected Valid JSON</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>{'id': 1,}</code></td><td>Single quotes and trailing comma</td><td><code>{"id": 1}</code></td></tr>
+                      <tr><td><code>{status: "ok"}</code></td><td>Unquoted property key</td><td><code>{"status": "ok"}</code></td></tr>
+                      <tr><td><code>{"path": "C:\app"}</code></td><td>Unescaped backslash (<code>\a</code>)</td><td><code>{"path": "C:\\app"}</code></td></tr>
+                      <tr><td><code>{"x": undefined}</code></td><td><code>undefined</code> / <code>NaN</code> unsupported</td><td><code>{"x": null}</code></td></tr>
+                      <tr><td><code>{"v": 1} // note</code></td><td><code>//</code> comments invalid in JSON</td><td><code>{"v": 1}</code></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
               
-                <h3>Worked Example: Beautify vs Minify</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <strong>Raw Input:</strong> <code>{"name":"XESTUS","status":"active","tools":30}</code><br><br>
-<strong>Beautified (2-Space Indent):</strong>
-<pre style="background:rgba(0,0,0,0.3); padding:10px; border-radius:6px; color:#00ff88; font-family:'Fira Code',monospace;">
-{
-  "name": "XESTUS",
-  "status": "active",
-  "tools": 30
-}
-</pre>
+                <h3 style="margin-top: 16px;">Syntax Validation vs. Schema Validation</h3>
+                <p>Calling <code>JSON.parse()</code> verifies strict grammatical structure only: balanced braces/brackets, double-quoted keys/strings, and legal number/escape tokens. It does <em>not</em> check whether business fields match a JSON Schema (such as required keys or string formats), nor does it preserve integer precision above <code>Number.MAX_SAFE_INTEGER</code> (<code>9007199254740991</code>) when unquoted.</p>
+
+                <h3 style="margin-top: 16px;">Formatting Options: 2 Spaces, 4 Spaces, Tab &amp; Minify</h3>
+                <p>Selecting <strong>2 Spaces</strong> keeps deeply nested REST payloads compact in code editors and Git diffs, while <strong>4 Spaces</strong> adds clearer visual indentation for documentation snippets. Choosing <strong>Tab Character</strong> emits literal <code>\t</code> indentation characters, and clicking <strong>Minify / Compact</strong> calls <code>JSON.stringify(parsed)</code> with zero whitespace to shrink HTTP payload size. Clicking <strong>Clear</strong> resets both panes and clears previous status messages.</p>
+
+                <h3 style="margin-top: 16px;">Required JSON String Escape Sequences</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Escape Token</th><th>Represents</th><th>When Required in RFC 8259</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>\"</code></td><td>Quotation mark</td><td>Every literal double quote inside a string value</td></tr>
+                      <tr><td><code>\\</code></td><td>Reverse solidus</td><td>Windows directory paths, regex strings, and literal backslashes</td></tr>
+                      <tr><td><code>\n</code> / <code>\r</code> / <code>\t</code></td><td>Newline, CR, Tab</td><td>Multi-line text blocks or tab-delimited values (raw control newlines are forbidden)</td></tr>
+                      <tr><td><code>\uXXXX</code></td><td>Unicode code point</td><td>4-hex-digit UTF-16 escape for control characters or ASCII-safe serialization</td></tr>
+                    </tbody>
+                  </table>
                 </div>
+
+                <h3 style="margin-top: 16px;">Sample Beautified Output Example</h3>
+                <pre style="background:rgba(0,0,0,0.3); padding:12px; border-radius:8px; color:#00ff88; font-family:'Fira Code',monospace; overflow:auto;">{
+  "platform": "XESTUS Tools",
+  "privacy": {
+    "clientSideOnly": true,
+    "serverLogs": false
+  },
+  "features": [
+    "JSON Beautifier",
+    "JSON Minifier"
+  ]
+}</pre>
               
             </div>
           </div>
@@ -464,35 +494,45 @@ It validates syntax against the <strong>RFC 8259 standard</strong>, highlights k
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
             <div class="guide-content">
-              <p>Where backend engineers and frontend developers inspect REST responses and config files offline:</p>
+              <p>Where web developers inspect configs and API payloads cleanly in browser memory:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>REST API & GraphQL Debugging</h4>
-              <p>Format server responses and inspect complex nested payloads with clean hierarchy.</p>
+              <h4>REST Payload Inspection &amp; Error Triage</h4>
+              <p>Pretty-print compact one-line API responses or webhook fixtures with 2-space or 4-space indents to isolate missing brackets or malformed escapes immediately. When the browser rejects invalid input, read the native <code>SyntaxError</code> position or token hint shown in the status bar.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Configuration Management</h4>
-              <p>Format package.json, tsconfig.json, and cloud deployment configuration files.</p>
+              <h4>Configuration Hygiene &amp; Minification</h4>
+              <p>Strip comments or trailing commas accidentally copied from TypeScript/JSONC configs into strict <code>package.json</code> manifests, or minify payloads to shrink transfer bytes before saving cleanly with <strong>Download</strong> (<code>formatted-data.json</code>).</p>
             </div>
           </div>
-        
+
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Payload Size Reduction</h4>
-              <p>Minify JSON data before transmitting across networks to reduce bandwidth consumption.</p>
+              <h4>Handling Large IDs &amp; Duplicate Keys</h4>
+              <p>In JavaScript engines, if a JSON object repeats the same key name, <code>JSON.parse()</code> keeps the last value without throwing an error, and object keys that look like non-negative array integers reorder before string keys. Keep Snowflake IDs and invoice references quoted as strings so client code never loses trailing digits during formatting.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Character &amp; Line Statistics &amp; Clipboard Privacy</h4>
+              <p>Live counters above both textareas update character counts and line totals immediately after pasting or formatting, making it easy to compare minified wire size against indented source size. Avoid pasting live API bearer tokens, payment secrets, or personal customer records on shared computers. When moving formatted configs between staging environments, double-check that numeric strings, ISO-8601 timestamps, null placeholders, and boolean flags retain their intended types before deploying API updates.</p>
             </div>
           </div>
         
       </div>
+
+              <p style="margin-top: 12px;">When migrating configuration manifests from YAML or JavaScript object literals into strict JSON, watch carefully for trailing commas inside nested arrays, unquoted object property names, and single-quoted strings—RFC 8259 parsers in Go, Python, Rust, Java, and Node reject all three immediately. Keep a quick visual pass over numeric IDs, escape sequences, and boolean flags before saving formatted fixtures or copying configs into production repositories.</p>
     
             </div>
           </div>
@@ -505,32 +545,42 @@ It validates syntax against the <strong>RFC 8259 standard</strong>, highlights k
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Why does my JSON fail to format?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Why does my JSON fail to format under RFC 8259?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Common JSON syntax errors include trailing commas after the last array/object item, single quotes instead of double quotes around keys and strings, and unescaped line breaks.</p>
+              <p>RFC 8259 JSON forbids trailing commas after the last property or array item, single quotes instead of double quotes around keys and strings, JavaScript comments (// or /* */), unescaped line breaks inside strings, and literals like undefined or NaN.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Does this formatter support large JSON files?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What is the difference between JSON formatting and JSON Schema validation?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes. Our browser-optimized parser handles multi-megabyte JSON payloads with sub-second execution speeds.</p>
+              <p>Syntax validation checks whether input follows RFC 8259 grammar and can be parsed by JSON.parse(). Schema validation checks domain rules such as required fields, enum values, or value types against a schema—which this syntax formatter does not evaluate.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Are my confidential API responses or tokens safe?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can formatting change large integer IDs or key ordering?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes. Processing runs entirely in your local browser runtime. No data is stored, logged, or sent over the network.</p>
+              <p>Standard JavaScript JSON.parse() converts numeric values to IEEE-754 doubles, so unquoted integers larger than 9007199254740991 (2^53 - 1) lose precision unless stored as strings. Also, JavaScript object iteration places integer-like string keys first.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Are API responses pasted here sent to any server?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>No. Parsing and serialization run locally inside your browser runtime using native JSON.parse() and JSON.stringify(). Still, avoid pasting live secret keys or production customer PII on shared devices.</p>
             </div>
           </div>
         
@@ -551,51 +601,6 @@ It validates syntax against the <strong>RFC 8259 standard</strong>, highlights k
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Debugging Common JSON Syntax Pitfalls, Schema Validation &amp; Minification</h2>
-<div class="guide-content">
-<p>JavaScript Object Notation (RFC 8259) powers modern REST APIs, webhooks, configuration manifests, and browser storage, yet strict JSON grammar forbids small conveniences developers casually type inside regular JS files:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>1. Trailing Commas Trigger Parse Crashes:</strong> Leaving a comma after the final property inside an object (<code>{"id": 1,}</code>) or array is valid JavaScript, yet fails strict <code>JSON.parse()</code> across Python, Go, Java, and Node parsers immediately.</li>
-<li><strong>2. Double Quotes Mandatory:</strong> Both property keys and string values must use double quotes (<code>"key": "value"</code>)—single quotes (<code>'key'</code>) or unquoted keys throw instant syntax errors.</li>
-<li><strong>3. Zero Comments Allowed:</strong> Standard JSON prohibits <code>//</code> or <code>/* ... */</code> comments; strip documentation annotations before deploying configuration files cleanly.</li>
-<li><strong>4. Beautify vs Minify:</strong> Indenting nested objects with 2–4 spaces helps human debugging during development, while stripping whitespace cuts API wire payload size cleanly in production.</li>
-</ul>
-<p>All parsing occurs purely inside client-side memory—safe for staging API payloads, configuration trees, and bearer debug dumps without leaking data to cloud formatters.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Complete Checklist for Fixing Broken JSON Payloads in Microservices &amp; REST APIs</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:12px;">
-Inspecting dense unformatted 10-KB API responses compressed onto a single line wastes time when hunting missing brackets or mismatched types. Beautifying payloads instantly reveals indentation hierarchy and locates syntax errors down to the exact unexpected token:
-</p>
-<ul style="line-height:1.85; padding-left:20px; margin:0 0 12px;">
-<li><strong>Unescaped Line Breaks &amp; Backslashes Inside Strings:</strong> Raw Windows file paths (C:\Users\Docs) or pasted multi-line prose inside JSON string values must double-escape backslashes (\\) and encode newlines cleanly as \n.</li>
-<li><strong>Unsupported Types in Strict RFC 8259:</strong> JavaScript literals like undefined, NaN, Infinity, and Date objects are invalid inside pure JSON—always serialize optional properties cleanly as explicit null or ISO-8601 date strings.</li>
-<li><strong>Large 64-Bit Integer Precision:</strong> Standard JS IEEE-754 numbers safely represent integers strictly up to 2^53 - 1 (9007199254740991); APIs returning Snowflake IDs or payment transaction IDs above 16 digits should wrap those IDs inside string quotes ("id": "1844674407370955161").</li>
-</ul>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">Switch cleanly between 2-space pretty-print formatting during code reviews and compact zero-whitespace minification before committing static configuration files.</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Schema &amp; Localization Best Practice:</strong> Ensure APIs serving Unicode languages such as Bengali (বাংলা) or Hindi (हिन्दी) serialize UTF-8 cleanly without forcing broken ASCII double-escaping inside response streams. Formatting payloads visually before copying mock fixtures into Jest/Playwright automated tests immediately spots null fields, mismatched array brackets, and unexpected type shifts between staging and production deployments cleanly offline.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Comparing Production vs Staging Configs:</strong> Pair beautified JSON trees side by side during debugging to catch boolean vs string mismatches (<code>"true"</code> vs <code>true</code>), accidental duplicate object keys, or unclosed nested brackets prior to microservice deployment.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Developer Workflow Tip:</strong> After validating nested JSON payloads cleanly here, double-check API response Content-Type headers (<code>application/json; charset=utf-8</code>) and handle missing optional arrays gracefully inside frontend UI components so production web apps never throw runtime undefined property crashes.</p>
-<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Developers testing webhook event schemas can format minified webhook test events right before inspecting nested headers, avoiding syntax typos when committing fixtures into automated unit test suites.</p>
-<p data-xestus-last4b="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Bookmark this zero-upload formatter cleanly for day-to-day frontend API payload debugging across React, Angular, Vue, Python FastAPI, and Node Express development.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->

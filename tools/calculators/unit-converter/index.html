@@ -179,10 +179,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What standards are used for metric and imperial conversion factors?",
+      "name": "How do the Metric (SI) and Imperial systems differ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our conversion factors adhere strictly to the International System of Units (SI) and National Institute of Standards and Technology (NIST) constants."
+        "text": "The International System of Units (SI) uses powers of 10 (1 km = 1,000 m, 1 kg = 1,000 g), whereas Imperial and US Customary units use historical ratios (1 mile = 1,760 yards = 5,280 feet, 1 pound = 16 ounces). Modern imperial units are anchored to SI definitions such as 1 inch = 2.54 cm and 1 lb = 0.45359237 kg."
       }
     },
     {
@@ -190,15 +190,23 @@
       "name": "How does temperature conversion work between Celsius, Fahrenheit, and Kelvin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because temperature scales have different zero points and degree steps, conversions use linear affine formulas (°F = °C × 1.8 + 32) rather than direct proportional multipliers."
+        "text": "Because temperature scales have different zero points and step sizes, conversion requires offset formulas rather than pure multipliers: °F = (°C × 9/5) + 32, K = °C + 273.15, and °C = (°F − 32) × 5/9."
       }
     },
     {
       "@type": "Question",
-      "name": "Are binary (1024) or decimal (1000) prefixes used for data storage?",
+      "name": "Does Data Storage here use decimal (1000) or binary (1024) prefixes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard binary notation (1 KB = 1024 Bytes, 1 MB = 1024 KB) is used to accurately match operating system storage reporting."
+        "text": "The Data Storage tab uses decimal SI multiples of 1,000 (1 KB = 1,000 Bytes, 1 MB = 1,000 KB, 1 GB = 1,000 MB), matching drive-manufacturer labels. Operating systems often report binary IEC equivalents (KiB/MiB/GiB) based on powers of 1,024, which makes formatted capacities look smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What rounding and precision limits apply to converted results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Displayed values use standard IEEE-754 floating-point math rounded to at most 6 decimal places via toFixed(6). In addition, several Area constants use rounded factors (such as 0.092903 m² per sq ft and 4046.86 m² per acre), so lab or legal surveys should verify exact statutory factors."
       }
     }
   ]
@@ -369,9 +377,8 @@
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="book-open"></i> About the Universal Unit Converter</h2>
             <div class="guide-content">
-              The <strong>XESTUS Universal Unit Converter</strong> is an all-in-one scientific and daily measurement converter engineered for engineers, students, scientists, and professionals. It provides real-time bi-directional conversions across 7 major physical dimensions: <strong>Length</strong>, <strong>Mass & Weight</strong>, <strong>Temperature</strong>, <strong>Area</strong>, <strong>Speed</strong>, <strong>Volume</strong>, and <strong>Digital Data Storage</strong>.
-
-Built with high-precision IEEE 754 floating-point standard conversion constants, this tool prevents rounding errors and delivers instant conversions across Metric (SI) and Imperial (US Customary) systems.
+              <p>The <strong>XESTUS Universal Unit Converter</strong> provides instant client-side conversions across <strong>6 unit categories</strong>: <strong>Length</strong>, <strong>Weight / Mass</strong>, <strong>Temperature</strong>, <strong>Area</strong>, <strong>Data Storage</strong>, and <strong>Speed</strong>, rendering an All Equivalents Matrix simultaneously.</p>
+              <p>It bridges Metric (SI) units with Imperial / US Customary measurements inside your browser. Calculations run with standard JavaScript IEEE-754 floating-point math and round displayed outputs to at most <strong>6 decimal places</strong>.</p>
             </div>
           </div>
 
@@ -379,26 +386,26 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Choose a measurement category (Length, Weight, Temperature, Area, Speed, or Digital Storage) and enter any value to convert live:</p>
+              <p>Pick a category tab above, enter any numeric value, and read both the target output and the full All Equivalents Matrix below:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Select Measurement Category</div>
-            <p class="step-desc">Choose Length, Weight, Temperature, Area, Speed, Volume, or Digital Storage.</p>
+            <div class="step-title">Choose Unit Category</div>
+            <p class="step-desc">Select Length, Weight / Mass, Temperature, Area, Data Storage, or Speed.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Select Source & Target Units</div>
-            <p class="step-desc">Pick input and output measurement units from the dropdown menus.</p>
+            <div class="step-title">Pick Units or Swap</div>
+            <p class="step-desc">Choose source and target units in the dropdowns, or click <strong>Swap</strong> to reverse them.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Enter Amount</div>
-            <p class="step-desc">Type the numeric value to receive instantaneous conversion with precise decimals.</p>
+            <div class="step-title">Inspect Matrix Equivalents</div>
+            <p class="step-desc">Enter your value to see every supported unit in that category updated live.</p>
           </div>
         
       </div>
@@ -408,28 +415,32 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Metric vs. Imperial Systems &amp; Conversion Reference Tables</h2>
             <div class="guide-content">
-              <p>Conversions normalize each input through SI base units before scaling precisely into the selected target unit:</p>
+              <p>All categories except Temperature normalize the input through a base unit (<code>baseVal = value × fromFactor</code>, then <code>baseVal / toFactor</code>), while Temperature converts through Celsius using offset formulas:</p>
               
-                <div class="formula-box">
-                  <strong>Key Scientific Conversion Factors</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Length: 1 Inch = 2.54 cm | 1 Meter = 3.28084 Feet | 1 Mile = 1.60934 km
-2. Mass: 1 Kilogram = 2.20462 Pounds (lbs) | 1 Ounce = 28.3495 Grams
-3. Temperature: °F = (°C × 9/5) + 32 | K = °C + 273.15
-4. Digital Storage: 1 MB = 1,024 KB | 1 GB = 1,024 MB = 1,048,576 KB</pre>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Category</th><th>Metric (SI) Units</th><th>Imperial / Other Units Included</th><th>Implemented Key Factor</th></tr></thead>
+                    <tbody>
+                      <tr><td>Length</td><td>m, km, cm, mm</td><td>Miles, Yards, Feet, Inches</td><td><code>1 in = 0.0254 m</code>; <code>1 mi = 1,609.344 m</code></td></tr>
+                      <tr><td>Weight / Mass</td><td>kg, g, mg, Metric Ton (t)</td><td>Pounds (lbs), Ounces (oz), Quintal (q)</td><td><code>1 lb = 0.45359237 kg</code>; <code>1 q = 100 kg</code></td></tr>
+                      <tr><td>Temperature</td><td>Celsius (°C), Kelvin (K)</td><td>Fahrenheit (°F)</td><td><code>°F = (°C × 9/5) + 32</code>; <code>K = °C + 273.15</code></td></tr>
+                      <tr><td>Area</td><td>m², km², Hectares (ha)</td><td>Square Feet, Square Yards, Acres</td><td><code>1 acre ≈ 4,046.86 m²</code>; <code>1 ha = 10,000 m²</code></td></tr>
+                      <tr><td>Data Storage</td><td>B, KB, MB, GB, TB, PB</td><td>Decimal SI base-1000 scaling</td><td><code>1 KB = 1,000 B</code>; <code>1 MB = 1,000 KB</code></td></tr>
+                      <tr><td>Speed</td><td>km/h, m/s</td><td>Miles/Hour (mph), Knots (nautical mi/h)</td><td><code>1 m/s = 3.6 km/h</code>; <code>1 knot = 1.852 km/h</code></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
-              
-                <h3>Worked Example: Unit Conversion</h3>
+                <h3 style="margin-top: 16px;">Worked Example: 100 km/h Speed Matrix Output</h3>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Converting <strong>100 Kilometers per Hour (km/h)</strong> into other speed units:
-<ul>
-  <li><strong>Miles per Hour (mph):</strong> 62.1371 mph</li>
-  <li><strong>Meters per Second (m/s):</strong> 27.7778 m/s</li>
-  <li><strong>Knots (nautical):</strong> 53.9957 knots</li>
-  <li><strong>Feet per Second (ft/s):</strong> 91.1344 ft/s</li>
-</ul>
+                  Entering <code>100</code> Kilometers/Hour (km/h) produces these rounded (6-decimal max) equivalents in the matrix:
+                  <ul style="margin: 8px 0 0; padding-left: 20px;">
+                    <li><strong>Meters/Second (m/s):</strong> <code>27.777778 m/s</code></li>
+                    <li><strong>Miles/Hour (mph):</strong> <code>62.137119 mph</code></li>
+                    <li><strong>Knots (nautical mi/h):</strong> <code>53.99568 knots</code></li>
+                  </ul>
                 </div>
               
             </div>
@@ -437,37 +448,53 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Precision, Rounding &amp; Practical Limitations</h2>
             <div class="guide-content">
-              <p>Where engineering students, travelers, and land-record readers cross-check metric and imperial figures:</p>
+              <p>Keep these measurement conventions and rounding limits in mind when using converted figures for engineering, IT, or land checks:</p>
               
-      <div class="use-cases-list">
+              <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Engineering & Physics Calculations</h4>
-              <p>Convert technical schematics between metric and imperial specifications.</p>
+              <h4>Six-Decimal Display Rounding &amp; Area Factors</h4>
+              <p>Every output passes through <code>Number(result.toFixed(6))</code>, so extremely tiny ratios (such as converting <code>1 Milligram</code> to <code>Metric Ton</code>, which equals <code>1e-9</code>) display as <code>0</code> due to 6-decimal rounding. Likewise, <code>Square Feet (0.092903)</code>, <code>Square Yards (0.836127)</code>, and <code>Acres (4046.86)</code> use rounded constants—retain full unrounded factors for legal land deeds or lab tolerances.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Culinary & Cooking Recipes</h4>
-              <p>Translate international recipe measurements between grams, ounces, cups, and milliliters.</p>
+              <h4>Decimal Storage (1,000) vs. OS Binary Capacities (1,024)</h4>
+              <p>Hardware drives and the Data Storage tab define <code>1 GB = 1,000 MB</code> (decimal SI), whereas Windows and memory specs often report binary gibibytes (<code>1 GiB = 1,024 MiB</code>). Use this distinction when comparing disk labels with OS free-space readouts.</p>
             </div>
           </div>
-        
+
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Data Storage & Networking</h4>
-              <p>Convert bandwidth and disk storage sizes between Megabytes (MB), Gigabytes (GB), and Terabytes (TB).</p>
+              <h4>Supported Categories Notice</h4>
+              <p>This utility covers Length, Weight/Mass, Temperature, Area, Data Storage, and Speed only; it does not include Volume, Currency, Pressure, or regional Indian land units (such as Bigha/Katha/Satak).</p>
             </div>
           </div>
         
       </div>
+
+              <h3 style="margin-top: 16px;">Quick Metric &amp; Imperial Reference Benchmarks</h3>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead><tr><th>Measurement Pair</th><th>Reference Value</th><th>Notes on Exact vs. Rounded Output</th></tr></thead>
+                  <tbody>
+                    <tr><td>Inches &harr; Centimeters</td><td><code>1 in = 2.54 cm</code></td><td>Exact international inch definition; 1 ft = 30.48 cm</td></tr>
+                    <tr><td>Miles &harr; Kilometers</td><td><code>1 mi = 1.609344 km</code></td><td>Displays to 6 decimals; 1 km &approx; 0.621371 mi</td></tr>
+                    <tr><td>Pounds &harr; Kilograms</td><td><code>1 lb = 0.453592 kg</code></td><td>Internal constant <code>0.45359237</code>; 1 kg &approx; 2.204623 lbs</td></tr>
+                    <tr><td>Water Freezing / Boiling</td><td><code>0 &deg;C = 32 &deg;F = 273.15 K</code></td><td>Boiling at 1 atm: <code>100 &deg;C = 212 &deg;F = 373.15 K</code></td></tr>
+                    <tr><td>Hectares &harr; Acres</td><td><code>1 ha = 10,000 m&sup2;</code></td><td>Using <code>4046.86 m&sup2;/acre</code>, 1 ha &approx; 2.471052 acres</td></tr>
+                    <tr><td>Metric Ton &harr; Quintal</td><td><code>1 t = 1,000 kg = 10 q</code></td><td>Widely used across agricultural produce weight sheets</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Before copying calculated figures into civil estimates or laboratory worksheets, verify both source unit selection and target unit rounding, and remember that clicking <strong>Swap</strong> preserves your numeric input while exchanging source and destination units cleanly.</p>
     
             </div>
           </div>
@@ -480,32 +507,42 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>What standards are used for metric and imperial conversion factors?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>How do the Metric (SI) and Imperial systems differ?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Our conversion factors adhere strictly to the International System of Units (SI) and National Institute of Standards and Technology (NIST) constants.</p>
+              <p>The International System of Units (SI) uses powers of 10 (1 km = 1,000 m, 1 kg = 1,000 g), whereas Imperial and US Customary units use historical ratios (1 mile = 1,760 yards = 5,280 feet, 1 pound = 16 ounces). Modern imperial units are anchored to SI definitions such as 1 inch = 2.54 cm and 1 lb = 0.45359237 kg.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
+            <button type="button" class="faq-question" aria-expanded="false">
               <span>How does temperature conversion work between Celsius, Fahrenheit, and Kelvin?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Because temperature scales have different zero points and degree steps, conversions use linear affine formulas (°F = °C × 1.8 + 32) rather than direct proportional multipliers.</p>
+              <p>Because temperature scales have different zero points and step sizes, conversion requires offset formulas rather than pure multipliers: °F = (°C × 9/5) + 32, K = °C + 273.15, and °C = (°F − 32) × 5/9.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Are binary (1024) or decimal (1000) prefixes used for data storage?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does Data Storage here use decimal (1000) or binary (1024) prefixes?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Standard binary notation (1 KB = 1024 Bytes, 1 MB = 1024 KB) is used to accurately match operating system storage reporting.</p>
+              <p>The Data Storage tab uses decimal SI multiples of 1,000 (1 KB = 1,000 Bytes, 1 MB = 1,000 KB, 1 GB = 1,000 MB), matching drive-manufacturer labels. Operating systems often report binary IEC equivalents (KiB/MiB/GiB) based on powers of 1,024, which makes formatted capacities look smaller.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What rounding and precision limits apply to converted results?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Displayed values use standard IEEE-754 floating-point math rounded to at most 6 decimal places via toFixed(6). In addition, several Area constants use rounded factors (such as 0.092903 m² per sq ft and 4046.86 m² per acre), so lab or legal surveys should verify exact statutory factors.</p>
             </div>
           </div>
         
@@ -526,48 +563,6 @@ Built with high-precision IEEE 754 floating-point standard conversion constants,
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Metric, Imperial &amp; Indian Land Measurement Reference Guide</h2>
-<div class="guide-content">
-<p>Converting cleanly between scientific SI units, daily kitchen/workshop measures, and Indian land area standards eliminates costly estimation mistakes across engineering homework, construction budgeting, and property checks:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Length &amp; Engineering Standards:</strong> <code>1 Inch = 2.54 cm</code> (exact statutory definition), <code>1 Foot = 0.3048 m</code>, and <code>1 Kilometer ≈ 0.62137 Miles</code>. Carpenters, CAD drafters, and students frequently convert millimeters to inches when reading hardware specifications.</li>
-<li><strong>West Bengal Property &amp; Land Conversion Ratios (Square Feet / Satak / Katha):</strong> While <code>1 Acre = 43,560 sq.ft = 100 Satak (Decimal)</code> universally across India, local Bengal records commonly quote <code>1 Satak = 435.6 sq.ft</code>, <code>1 Katha (WB Standard) = 720 sq.ft = 16 Chatak</code>, and <code>1 Bigha (WB Standard) = 20 Katha = 14,400 sq.ft ≈ 33.06 Satak</code>. Always verify regional municipal vs rural mouza scales against your BanglarBhumi Certified Porcha.</li>
-<li><strong>Temperature Scales:</strong> Convert Celsius to Fahrenheit instantly via <code>(°C × 9/5) + 32</code>, or shift to thermodynamic Kelvin by adding <code>273.15</code>.</li>
-</ul>
-<p>Check West Bengal plot Khatian steps cleanly in our companion <a href="../../../digital-seva/banglarbhumi/" style="color: var(--cyan-bright, #38bdf8);">BanglarBhumi Citizen Guide</a>.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Everyday Conversion Shortcuts &amp; Agricultural / Civil Engineering Precision</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-Civil engineers, students, carpenters, and rural landowners rely on fast error-free unit conversions when blueprints mix metric (meters, kilograms, liters) with imperial (feet, pounds, gallons) or local land measures. For structural and construction estimates, remember <strong>1 Cubic Meter = 35.3147 Cubic Feet</strong>, while standard brick/tile work quotes floor area in square feet (1 sq.m ≈ 10.764 sq.ft).
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-In West Bengal land documentation, verify local mouza records carefully: while statutory revenue portals express areas in Decimal/Satak and Acre (1 Acre = 100 Decimal), local buyers frequently negotiate plots using Bigha and Katha (1 WB Bigha = 20 Katha = 33.0578 Decimal = 14,400 sq.ft). Converting both directions prevents expensive mispricing during deed drafting or bank valuation checks.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Need to convert temperatures across cooking or science lab assignments? Double-check critical reference points: water freezes at 0°C / 32°F / 273.15 K and boils at standard pressure at 100°C / 212°F / 373.15 K.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Engineering &amp; Measurement Consistency FAQ:</strong> Always retain full precision floating digits inside intermediate physics, chemistry, or construction quantity worksheets before rounding final material estimates. For instance, rounding 1 Acre = 4046.86 m² prematurely down to 4000 m² creates noticeable area discrepancies across multi-acre agricultural plot valuations or site layout estimates. Verify converted area figures offline before finalizing property agreements.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Mobile Readiness for Field Surveys &amp; Classes:</strong> Bookmark this converter in Chrome or install XESTUS as an offline-friendly web app so students, masons, contractors, and farmers access unit ratios smoothly even on low-signal rural highways.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Practical Planning Reminder:</strong> Always double-check whether architectural drawings specify nominal inches or exact millimeters (<code>25.4 mm = 1 inch</code>) before cutting sheet metal, timber, or PVC framing.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
