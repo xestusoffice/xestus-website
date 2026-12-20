@@ -751,7 +751,7 @@
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
             { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
             { "@type": "ListItem", "position": 3, "name": "Developer Tools", "item": "https://xestus.in/tools/developer/" },
-            { "@type": "ListItem", "position": 4, "name": "Online Compiler & Studio", "item": "https://xestus.in/tools/developer/code-visualizer/" }
+            { "@type": "ListItem", "position": 4, "name": "Online Compiler & Studio", "item": "https://xestus.in/compiler/" }
         ]
     }
     </script>
@@ -1300,7 +1300,7 @@
                     exams, campus placement coding rounds, or GATE/DSA interview problem-solving, learning how memory
                     frames, loop boundaries, and asymptotic time complexities interact saves hours of guesswork:
                 </p>
-                <ul style="margin: 0 0 12px; color: #94a3b8; font-size: 13.5px; line-height: 1.85; padding-left: 20px;">
+                <ul style="margin: 0 0 16px; color: #94a3b8; font-size: 13.5px; line-height: 1.85; padding-left: 20px;">
                     <li><strong>Off-by-One Loop Errors:</strong> Always inspect boundary conditions carefully
                         (<code>i < n</code> vs <code>i <= n</code>) using the built-in <strong>Visual Execution</strong>
                         stepper above to verify exact array indices before reading unallocated memory or hitting
@@ -1313,6 +1313,42 @@
                     <li><strong>Debugging With Error Doctor:</strong> Whenever syntax brackets, missing semicolons, or
                         Python indentation mismatches interrupt compilation, open the <strong>Error Doctor</strong>
                         output tab to pinpoint the line number and fix root causes independently.</li>
+                </ul>
+
+                <h4 style="margin: 0 0 10px; color: #f8fafc; font-size: 1.1rem;">Common Logic Bugs Spotted via Visual Step Inspection</h4>
+                <div style="overflow-x: auto; margin-bottom: 18px;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; color: #cbd5e1;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #38bdf8;">
+                                <th style="padding: 8px 10px;">Bug Pattern</th>
+                                <th style="padding: 8px 10px;">Why Terminal Output Hides It</th>
+                                <th style="padding: 8px 10px;">What Step Inspector Reveals</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                <td style="padding: 8px 10px; font-weight: 700; color: #fff;">Off-by-One Loop Bound</td>
+                                <td style="padding: 8px 10px;">Final sum looks slightly off or prints unexpected values once</td>
+                                <td style="padding: 8px 10px;">Line-by-line variable trace highlights loop boundary assignment progression</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                <td style="padding: 8px 10px; font-weight: 700; color: #fff;">Accumulator Reset Inside Loop</td>
+                                <td style="padding: 8px 10px;">Program runs cleanly yet outputs only the last iteration's total</td>
+                                <td style="padding: 8px 10px;">Active variable grid shows <code>total</code> resetting repeatedly</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 10px; font-weight: 700; color: #fff;">Swap Clobber Without Temp</td>
+                                <td style="padding: 8px 10px;">Adjacent elements overwrite cleanly without throwing an exception</td>
+                                <td style="padding: 8px 10px;">Assignment step reveals the overwritten value before the second write</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 style="margin: 0 0 8px; color: #fbbf24; font-size: 1.05rem;">Dry-Run Checklist for Computer Science Lab Exams</h4>
+                <ul style="margin: 0; color: #94a3b8; font-size: 13.5px; line-height: 1.85; padding-left: 20px;">
+                    <li><strong>Boundary Edge Inputs:</strong> Test empty arrays (<code>[]</code>), single-element slices (<code>[42]</code>), and reverse-sorted arrays (<code>[9, 5, 2, 1]</code>) alongside normal inputs.</li>
+                    <li><strong>Iterative vs. Recursive Dry-Runs:</strong> Compare built-in Sorting, Factorial, and Two-Pointer examples across Python 3 and JavaScript (note: Visual Execution performs statement-level local assignment tracking rather than full multi-frame recursion visualization).</li>
                 </ul>
             </div>
         </section>

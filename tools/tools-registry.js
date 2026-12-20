@@ -521,7 +521,7 @@ window.XESTUS_TOOLS_REGISTRY = {
               "programiz alternative",
               "code visualizer"
         ],
-        "url": "/tools/developer/code-visualizer/",
+        "url": "/compiler/",
         "related": [
               "json-formatter",
               "regex-tester",

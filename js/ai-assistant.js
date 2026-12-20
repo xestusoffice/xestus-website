@@ -51,8 +51,7 @@
             title: "Interactive Online Code Compiler",
             summary: "Practice Python, JavaScript, C, C++, and HTML/CSS right in your browser using the XESTUS Online Code Compiler & Step-by-Step Code Visualizer—zero sign-up or local setup required.",
             actions: [
-                { label: "Open Code Compiler →", route: "/compiler/" },
-                { label: "Open Code Visualizer →", route: "/tools/developer/code-visualizer/" }
+                { label: "Open Code Compiler →", route: "/compiler/" }
             ]
         },
         bharsha: {
