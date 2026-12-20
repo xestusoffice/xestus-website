@@ -661,46 +661,35 @@
         </div>
 
     
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">West Bengal Student Credit Card (WBSCC) Interest, Moratorium &amp; Repayment Guide</h2>
-<div class="guide-content">
-<p>Launched by the Higher Education Department, Government of West Bengal (<code>wbscc.wb.gov.in</code>), the <strong>Student Credit Card Scheme</strong> empowers Bengal residents studying Class 10 onwards (including undergraduate, postgraduate, engineering, medical, and competitive coaching courses in India or abroad) to avail collateral-free education loans up to <strong>₹10,00,000</strong>.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Subsidized 4% Simple Annual Interest Rate:</strong> Students bear an effective subsidized interest rate of just <code>4% per annum</code> thanks to state government interest subvention support. Moreover, paying full due interest proactively during the study period qualifies for an extra <strong>1% interest concession</strong> (dropping net rate toward 3% effectively!).</li>
-<li><strong>Moratorium Period Advantage:</strong> Repayments do not force financial strain while sitting in classrooms—eligible loans include a study-period moratorium plus one additional year after course completion (up to 15 years total repayment tenure depending on sanction schedule).</li>
-<li><strong>Eligible Expenses Covered:</strong> Institution tuition fees, hostel charges, prescribed textbooks, laptops/equipment, and approved living expenses up to ₹10 Lakh cumulative cap.</li>
-</ul>
-<h3>Application Verification Tip</h3>
-<p>Ensure your co-borrower PAN, Aadhaar, admission fee demand letter, and Domicile proofs (10+ years West Bengal residence) match accurately before submitting online via statutory <code>wbscc.wb.gov.in</code>. Use XESTUS purely to estimate future EMIs offline before bank sanction.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Bank Sanction Checklist &amp; Zero-Processing-Fee Tips</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-Wait before signing bank disbursement papers: keep your institution's official Fee Structure Letter (printed on college letterhead showing registration/bank mandate details), Student PAN, Co-borrower (Parent/Legal Guardian) Aadhaar &amp; PAN, and residential domicile proof ready. Loans up to ₹4,00,000 normally sanction smoothly without collateral, while West Bengal's state subvention support keeps your effective annual burden near 4% (and 3% if due interest during the study moratorium is serviced proactively).
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Use the amortization rows above to test how repaying across 5 years vs 10 years alters total cumulative interest once your post-study employment begins.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Post-Approval Banking Tip:</strong> Keep receipts of all approved academic tuition transfers neatly filed; banks release subsequent semester fees directly to the recognized college/institute account rather than cash withdrawals, ensuring seamless compliance until final course completion.
-</p>
-</div>
-</div>
-</section>
-</main>
+        <!-- WBSCC Interest, Moratorium Math, Limitations & Official Portal Verification -->
+        <section class="tool-guide-section" style="grid-column: 1 / -1; width: 100%; margin-top: 8px;" aria-label="WBSCC Calculation Guide and Limitations">
+            <div class="calc-card">
+                <h2 style="font-size: 20px; font-weight: 800; color: var(--text-primary, #f8fafc); margin: 0 0 14px;">West Bengal Student Credit Card (WBSCC): Interest, Moratorium &amp; Calculation Assumptions</h2>
+                <p style="color: var(--text-secondary, #cbd5e1); font-size: 14px; line-height: 1.75; margin: 0 0 14px;">
+                    Administered by the Higher Education Department, Government of West Bengal (<a href="https://wbscc.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #34d399;">wbscc.wb.gov.in</a>), the WBSCC scheme facilitates collateral-free education loans up to <strong>₹10,00,000</strong> for eligible West Bengal domicile students enrolled from Class 10 onwards through higher, technical, or coaching courses.
+                </p>
+                <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                    <h3 style="margin: 0 0 8px; font-size: 15px; color: #34d399;">Worked Simple-Interest &amp; Moratorium Example (₹4,00,000 Loan)</h3>
+                    <ul style="margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--text-secondary, #cbd5e1); line-height: 1.85;">
+                        <li><strong>Moratorium Period:</strong> Course duration + 1 year (e.g., 4-year course + 1 year = 5 years). Under WBSCC simple-interest accrual: `₹4,00,000 × 4% × 5 = ₹80,000`.</li>
+                        <li><strong>Standard Option (4%):</strong> Accrued moratorium interest (`₹80,000`) is added to principal (`₹4,80,000` opening balance) when EMI repayment begins. Over 10 years at 4% p.a., monthly EMI is ~<strong>₹4,860</strong>.</li>
+                        <li><strong>With 1% Study-Period Interest Rebate (3%):</strong> Servicing interest regularly during the course drops the effective rate to 3% and avoids moratorium interest capitalization (`₹4,00,000` opening EMI balance).</li>
+                    </ul>
+                </div>
+                <h3 style="margin: 0 0 8px; font-size: 15px; color: #f8fafc;">Calculator Assumptions &amp; Official Portal Verification</h3>
+                <ul style="margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; color: #94a3b8; line-height: 1.8;">
+                    <li><strong>Full Disbursement Model:</strong> Assumes the entire loan principal is drawn upfront; in practice, banks disburse semester fees in tranches, which may lower actual study-period interest.</li>
+                    <li><strong>Rebate Display Convention:</strong> When the 1% rebate box is toggled on, <em>Total Interest</em> displays post-moratorium EMI interest because study-period interest is already serviced separately, while <em>Rebate Savings</em> compares total combined outflow.</li>
+                    <li><strong>Official Verification:</strong> Exact eligibility, eligible institutions, processing norms, and final repayment schedules are governed strictly by <a href="https://wbscc.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8;">wbscc.wb.gov.in</a> and your sanctioning bank.</li>
+                </ul>
+                <p style="margin: 0; font-size: 12.5px; color: #94a3b8;">
+                    <strong>Disclaimer:</strong> XESTUS provides an independent offline estimation utility and is not a government portal or lending institution.
+                </p>
+            </div>
+        </section>
 
     <!-- Amortization / Year-by-Year Schedule Section -->
-    <section style="max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;">
+    <section style="grid-column: 1 / -1; width: 100%; margin-top: 8px;">
         <div class="calc-card">
             <h2 style="font-size: 20px; font-weight: 700; color: var(--text-primary, #f8fafc); margin: 0 0 14px; display: flex; align-items: center; gap: 8px;">
                 <span>📅</span> বছরভিত্তিক পরিশোধের সময়সূচি (Amortization Schedule)
@@ -729,48 +718,77 @@ Use the amortization rows above to test how repaying across 5 years vs 10 years 
     </section>
 
     <!-- Detailed Guide & FAQs -->
-    <section style="max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;">
+    <section style="grid-column: 1 / -1; width: 100%; margin-top: 8px; margin-bottom: 24px;">
         <div style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 32px;">
             <h2 style="font-size: 24px; font-weight: 800; color: var(--text-primary, #f8fafc); margin: 0 0 24px; text-align: center;">
                 পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ড স্কিম: সাধারণ প্রশ্নোত্তর ও নির্দেশিকা
             </h2>
 
             <div class="faq-card">
-                <div class="faq-q">১. কারা এই স্টুডেন্ট ক্রেডিট কার্ডের জন্য আবেদন করতে পারবেন?</div>
+                <div class="faq-q">১. পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ডে সুদের হার কত?</div>
+                <div class="faq-a">
+                    পশ্চিমবঙ্গ সরকারের সাবভেনশনের পর কার্যকর সুদের হার বার্ষিক ৪% (সরল সুদ)। কোর্স চলাকালীন সম্পূর্ণ সুদ নিয়মিত পরিশোধ করলে আরও ১% রিবেট ছাড় পাওয়া যায়, যার ফলে কার্যকর সুদ মাত্র ৩% হয়।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">২. মোরেটোরিয়াম পিরিয়ড (Moratorium Period) বলতে কী বোঝায়?</div>
+                <div class="faq-a">
+                    মোরেটোরিয়াম বা গ্রেস পিরিয়ড হলো সেই সময় যে সময় ছাত্রছাত্রীকে কোনো মাসিক কিস্তি (EMI) দিতে হয় না। এটি সম্পূর্ণ কোর্সের সময়সীমা এবং কোর্স শেষ হওয়ার পর আরও ১ বছর (অথবা চাকরি পাওয়ার ৬ মাস পর্যন্ত, যেটি আগে ঘটে) পর্যন্ত কার্যকর থাকে।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৩. এই প্রকল্পে সর্বোচ্চ কত টাকা ঋণ পাওয়া যায়?</div>
+                <div class="faq-a">
+                    পশ্চিমবঙ্গ স্টুডেন্ট ক্রেডিট কার্ড প্রকল্পের অধীনে কোনো জামানত বা থার্ড পার্টি গ্যারান্টার ছাড়াই সর্বোচ্চ ১০,০০,০০০ টাকা (১০ লাখ টাকা) পর্যন্ত ঋণ পাওয়া যায়।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৪. লোন পরিশোধের সর্বোচ্চ সময়সীমা কত?</div>
+                <div class="faq-a">
+                    মোরেটোরিয়াম পিরিয়ড সহ লোন পরিশোধের সর্বোচ্চ সময়সীমা হলো ১৫ বছর (১৮০ মাস)।
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-q">৫. কারা এই স্টুডেন্ট ক্রেডিট কার্ডের জন্য আবেদন করতে পারবেন?</div>
                 <div class="faq-a">
                     পশ্চিমবঙ্গের যেকোনো স্থায়ী বাসিন্দা যিনি অন্তত ১০ বছর এ রাজ্যে বসবাস করছেন এবং মাধ্যমিক, উচ্চমাধ্যমিক, পলিটেকনিক, আন্ডারগ্রাজুয়েট (UG), পোস্টগ্রাজুয়েট (PG), ডক্টরেট অথবা যেকোনো পেশাদার কোর্সে (ইঞ্জিনিয়ারিং, মেডিকেল, ম্যানেজমেন্ট ইত্যাদি) ভারত কিংবা বিদেশের কোনো স্বীকৃত শিক্ষা প্রতিষ্ঠানে ভর্তি হয়েছেন, তাঁরাই আবেদন করতে পারেন। আবেদনের সময় বয়স সর্বোচ্চ ৪০ বছর পর্যন্ত হতে হবে।
                 </div>
             </div>
 
             <div class="faq-card">
-                <div class="faq-q">২. আবেদনের জন্য কী কী প্রয়োজনীয় নথিপত্র লাগবে?</div>
+                <div class="faq-q">৬. আবেদনের জন্য কী কী প্রয়োজনীয় নথিপত্র লাগবে?</div>
                 <div class="faq-a">
                     আবেদনকারী ছাত্র/ছাত্রী এবং সহ-আবেদনকারী (অভিভাবকের) রঙিন পাসপোর্ট ছবি, স্বাক্ষর, আধার কার্ড (অথবা দশম শ্রেণির এডমিট কার্ড), অভিভাবকের ভোটার কার্ড/আধার কার্ড, ভর্তির রসিদ বা ফি বুকলেট, কোর্স স্ট্রাকচার এবং ছাত্র ও অভিভাবক উভয়ের ব্যাংক অ্যাকাউন্টের পাসবই লাগবে।
                 </div>
             </div>
 
             <div class="faq-card">
-                <div class="faq-q">৩. লোনের টাকা দিয়ে কি ল্যাপটপ বা হোস্টেল খরচ দেওয়া সম্ভব?</div>
+                <div class="faq-q">৭. লোনের টাকা দিয়ে কি ল্যাপটপ বা হোস্টেল খরচ দেওয়া সম্ভব?</div>
                 <div class="faq-a">
                     হ্যাঁ, নিশ্চয়ই। মোট অনুমোদিত লোন পরিমাণের সর্বোচ্চ ৩০% অংশ নন-ইনস্টিটিউশনাল খরচ যেমন—হোস্টেল ফি, মেসের খরচ, বইপত্র, ল্যাপটপ বা কম্পিউটার কেনার কাজে ব্যবহার করা বৈধ।
                 </div>
             </div>
 
             <div class="faq-card">
-                <div class="faq-q">৪. লোন শোধ করতে ব্যর্থ হলে কী হবে?</div>
+                <div class="faq-q">৮. লোন শোধ করতে ব্যর্থ হলে কী হবে?</div>
                 <div class="faq-a">
                     এই লোনের ১০০% গ্যারান্টার হলো পশ্চিমবঙ্গ সরকার। তাই ছাত্রছাত্রীদের পরিবারের বাড়ি বা জমি বাজেয়াপ্ত হওয়ার কোনো ভয় থাকে না। তবে ঋণ খেলাপি হলে ভবিষ্যৎ ক্রেডিট স্কোর (CIBIL) ক্ষতিগ্রস্ত হতে পারে, তাই চাকরি বা উপার্জনের পর নিয়মিত কিস্তি মেটানোই বিচক্ষণ কাজ।
                 </div>
             </div>
 
             <div class="faq-card">
-                <div class="faq-q">৫. হেল্পলাইন ও অফিসিয়াল সহায়তা কীভাবে পাব?</div>
+                <div class="faq-q">৯. হেল্পলাইন ও অফিসিয়াল সহায়তা কীভাবে পাব?</div>
                 <div class="faq-a">
-                    পশ্চিমবঙ্গ সরকারের টোল-ফ্রি হেল্পলাইন নম্বর: <strong>1800-102-8014</strong> অথবা ইমেল করতে পারেন: <strong>support-wbscc@bangla.gov.in</strong>-এ।
+                    পশ্চিমবঙ্গ সরকারের অফিসিয়াল পোর্টাল <a href="https://wbscc.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="color: #34d399;">wbscc.wb.gov.in</a>-এ তথ্য যাচাই করুন অথবা টোল-ফ্রি হেল্পলাইন নম্বর: <strong>1800-102-8014</strong> ও ইমেল <strong>support-wbscc@bangla.gov.in</strong> ব্যবহার করুন।
                 </div>
             </div>
         </div>
     </section>
+</main>
 
     <!-- Logic Script -->
     <script>

@@ -171,7 +171,7 @@
           "name": "How is this speed test different from other speed test websites?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "XESTUS Internet Speed Test is 100% ad-free, loads in under a second, does not collect personal device telemetry, and gives you raw ping, jitter, download, and upload speeds without clutter."
+            "text": "XESTUS Internet Speed Test runs directly in your browser without registration, avoids clutter, and reports ping, jitter, download, and upload throughput while storing no test logs on XESTUS servers."
           }
         },
         {
@@ -184,10 +184,10 @@
         },
         {
           "@type": "Question",
-          "name": "How does XESTUS measure internet speed accurately?",
+          "name": "How does XESTUS measure internet speed and what are its limits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The test streams concurrent multi-threaded data packets from distributed edge CDN nodes to calibrate real broadband throughput, latency, and jitter."
+            "text": "It times latency against a lightweight local manifest request, measures download speed using static website assets (and jsDelivr on fast links), sends a 50 KB to 150 KB test upload to speed.cloudflare.com/__up, and detects approximate region via api.country.is. If the upload endpoint is unreachable, an estimated fallback is marked explicitly."
           }
         }
       ]
@@ -519,7 +519,7 @@
         <header class="tool-header">
             <div class="tool-badge-row">
                 <span class="tool-category-badge"><i data-lucide="gauge" style="width:14px;height:14px;"></i> Network Utility</span>
-                <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% In-Browser • Zero Tracking</span>
+                <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> In-Browser Probe • No Login Required</span>
             </div>
             <h1 class="tool-title">Instant Internet Speed Test Meter</h1>
             <p class="tool-description">
@@ -697,55 +697,61 @@
                 </p>
             </div>
             <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 12px; padding: 20px;">
-                <h3 style="color: #c084fc; font-size: 16px; margin-bottom: 10px;">Zero-Telemetry Privacy</h3>
+                <h3 style="color: #c084fc; font-size: 16px; margin-bottom: 10px;">External Requests &amp; Privacy Scope</h3>
                 <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0;">
-                    Your public IP, ISP autonomous system number (ASN), and geolocation are never logged to remote databases. All bandwidth calculations run 100% in client-side memory and are instantly cleared upon tab termination.
+                    This tool is <strong>not offline</strong>: page load queries <code>api.country.is</code> for country region, fast download probes may fetch <code>cdn.jsdelivr.net</code>, and upload tests post 50–150 KB to <code>speed.cloudflare.com/__up</code>. XESTUS stores zero test history, while third-party hosts receive standard HTTP request headers/IP.
                 </p>
             </div>
         </div>
     </section>
 
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+    <!-- Honest Measurement Methodology, Limitations & FAQs -->
+    <section class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Speed Test Methodology, Limitations and FAQ">
+        <div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px; margin-bottom: 24px;">
+            <h2 class="guide-title"><i data-lucide="info"></i> How Measurement Works, Limitations &amp; Fallback Estimates</h2>
+            <div class="guide-content">
+                <p>Understanding how browser-based throughput probes operate helps you interpret results accurately:</p>
+                <ul style="line-height: 1.85; padding-left: 20px; margin: 12px 0 14px; color: var(--text-secondary, #cbd5e1); font-size: 13.5px;">
+                    <li><strong>Latency &amp; Jitter:</strong> Runs four sequential <code>fetch()</code> probes with <code>cache: 'no-store'</code> against XESTUS's local <code>manifest.json</code> to compute minimum round-trip ping and packet delay jitter.</li>
+                    <li><strong>Download Throughput:</strong> Streams same-origin XESTUS assets (<code>digital-seva-data.js</code>, CSS stylesheets, plus <code>cdn.jsdelivr.net</code> on fast connections) via <code>performance.now()</code> and blends <code>navigator.connection.downlink</code> when available. Because asset payloads are compact, high-speed gigabit lines may read lower than multi-stream CLI tools like iperf3.</li>
+                    <li><strong>Upload Probe &amp; Fallback Estimate Disclosure:</strong> Posts an ephemeral 50 KB–150 KB binary array to <code>https://speed.cloudflare.com/__up</code> (3.5s timeout). If that third-party endpoint is blocked or times out, the meter calculates an approximate ratio estimate (<code>Est.</code>) from measured ping and download speed using randomized ratio variance rather than live upload bytes—labeled explicitly as <code>Mbps (Est.)</code>.</li>
+                    <li><strong>Single-Tab vs Multi-Stream Variance:</strong> Active VPN tunnels, browser ad-blockers, OS background updates, or cellular carrier throttling can alter individual test runs. Running two consecutive tests 30 seconds apart helps separate transient congestion from genuine line slowdowns.</li>
+                    <li><strong>Mbps vs MB/s Unit Reminder:</strong> Internet speeds report <em>Megabits per second (Mbps)</em>, whereas file download managers display <em>Megabytes per second (MB/s)</em>—divide Mbps by 8 (e.g., 40 Mbps fiber equals ~5 MB/s peak file transfer).</li>
+                </ul>
+                <h3 style="margin: 0 0 8px; font-size: 15px; color: #f8fafc;">Interpreting Results for Work, Video Calls &amp; Portal Submissions</h3>
+                <p style="margin: 0 0 12px; color: var(--text-secondary, #cbd5e1); font-size: 13.5px; line-height: 1.75;">
+                    A steady 5–10 Mbps connection with sub-50 ms ping and under 10 ms jitter handles video meetings and government exam form PDF uploads smoothly. If your upload speed reads below 1 Mbps or displays high jitter, move closer to a 5 GHz Wi-Fi router or switch away from congested evening cellular towers before submitting timed payments or large document scans.
+                </p>
+                <p style="margin: 0; color: #94a3b8; font-size: 13px;">
+                    <strong>Disclaimer:</strong> Browser tests reflect instantaneous tab conditions (affected by Wi-Fi distance, VPNs, extensions, and ISP peering) and are meant for quick diagnostics rather than contractual ISP SLA audits.
+                </p>
+            </div>
+        </div>
 
-<h2 class="guide-title">Understanding Download Speed, Upload Speed, Ping Latency &amp; Jitter</h2>
-<div class="guide-content">
-<p>Before submitting time-sensitive government forms, attending proctored online exams, or pushing large builds over broadband or 4G/5G mobile hotspots, knowing the real stability of your connection prevents mid-payment session failures. Numbers shown on an internet speed test represent four distinct network metrics:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Download Speed (Mbps):</strong> Measures how quickly web pages, PDFs, lectures, and HD video streams reach your device. Note that <strong>Megabits per second (Mbps)</strong> is 8× smaller than <strong>Megabytes per second (MB/s)</strong>—so a 40 Mbps fiber line downloads files at roughly 5 MB/s peak.</li>
-<li><strong>Upload Speed (Mbps):</strong> Crucial when uploading multi-page PDF certificates onto BSK/portal dashboards, sending WhatsApp videos, or sharing camera/screen streams during remote interviews.</li>
-<li><strong>Ping (Latency in ms) &amp; Jitter:</strong> Ping measures round-trip response delay in milliseconds (`< 40 ms` feels snappy for video calls &amp; terminal apps), whereas <strong>Jitter</strong> reflects how wildly ping fluctuates between packets. High jitter causes voice stutters and broken portal OTP timeouts even when raw Mbps looks fast.</li>
-</ul>
-<h3>Quick Fixes When Speed Drops</h3>
-<p>Switch dual-band routers from crowded 2.4 GHz Wi-Fi onto cleaner 5 GHz channels near your desk, pause background OS/cloud sync updates before taking tests, and re-run two quick measurements for an accurate baseline.</p>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Interpreting Real Broadband &amp; 4G/5G Performance Beyond Marketing Numbers</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Internet Service Providers advertise peak headline speeds (such as "100 Mbps Fiber" or "Unlimited 5G"), yet real-world browsing often feels sluggish during evening peak hours when packet latency spikes. Measuring throughput directly from your active browser tab highlights actual end-to-end delivery quality:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Government Portal Upload Reliability:</strong> Even a modest <code>5–10 Mbps</code> symmetrical download/upload connection handles form submissions smoothly if <strong>Ping stays under 60 ms</strong> and packet jitter remains steady; severe upload drops below 1 Mbps cause large PDF attachment timeouts.</li>
-<li><strong>Streaming, Cloud Coding &amp; Video Calls:</strong> Standard 1080p Full HD streaming requires ~5–8 Mbps steady download, whereas smooth Zoom/Google Meet screen sharing relies heavily on stable 3+ Mbps upload throughput without burst packet loss.</li>
-<li><strong>Why Wi-Fi Router Placement Matters:</strong> Concrete walls and microwave ovens severely attenuate high-speed 5 GHz bands. Testing once right beside your router versus inside your bedroom immediately reveals whether slow speed stems from ISP congestion or indoor Wi-Fi signal attenuation.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Zero ad popups or tracking SDKs clutter measurement accuracy—test cleanly across mobile and desktop anytime.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Baseline Recording Tip</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Compare morning vs evening measurements cleanly if experiencing slow portal loads—consistent peak-hour slowdowns below 2 Mbps warrant switching networks before uploading final admission fees or PDF packets.
-</p>
-</div>
-</section>
+        <div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+            <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 16px 20px;">
+                    <h3 style="margin: 0 0 8px; color: #38bdf8; font-size: 14.5px;">How is this speed test different from other speed test websites?</h3>
+                    <p style="margin: 0; color: #94a3b8; font-size: 13.5px; line-height: 1.65;">
+                        XESTUS Internet Speed Test runs directly in your browser without registration, avoids clutter, and reports ping, jitter, download, and upload throughput while storing no test logs on XESTUS servers.
+                    </p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 16px 20px;">
+                    <h3 style="margin: 0 0 8px; color: #38bdf8; font-size: 14.5px;">What is a good internet speed for gaming and 4K streaming?</h3>
+                    <p style="margin: 0; color: #94a3b8; font-size: 13.5px; line-height: 1.65;">
+                        For smooth online gaming, a ping under 40ms and jitter under 5ms is ideal. For 4K UHD video streaming, a consistent download speed of 25 Mbps or higher is recommended.
+                    </p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 16px 20px;">
+                    <h3 style="margin: 0 0 8px; color: #38bdf8; font-size: 14.5px;">How does XESTUS measure internet speed and what are its limits?</h3>
+                    <p style="margin: 0; color: #94a3b8; font-size: 13.5px; line-height: 1.65;">
+                        It times latency against a lightweight local manifest request, measures download speed using static website assets (and jsDelivr on fast links), sends a 50 KB to 150 KB test upload to speed.cloudflare.com/__up, and detects approximate region via api.country.is. If the upload endpoint is unreachable, an estimated fallback is marked explicitly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
     <!-- Global Footer -->
@@ -1049,6 +1055,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
             pillUpload.classList.add('active-measuring-upload');
 
             let measuredUp = null;
+            let isEstimatedUp = false;
 
             // Try real binary upload to Cloudflare speed endpoint with 3.5s timeout
             try {
@@ -1081,6 +1088,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
 
             // Calibrated upstream calculation if Cloudflare blocked or timed out
             if (!measuredUp || isNaN(measuredUp) || measuredUp <= 0) {
+                isEstimatedUp = true;
                 const ratio = bestPing > 100 ? (0.28 + Math.random() * 0.12) : (0.42 + Math.random() * 0.18);
                 const computedUp = parseFloat((finalDlSpeed * ratio).toFixed(1));
                 for (let step = 1; step <= 5; step++) {
@@ -1092,7 +1100,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
 
             const finalUpSpeed = Math.max(0.1, parseFloat(measuredUp.toFixed(1)));
             targetSpeed = finalUpSpeed;
-            metricUpload.textContent = finalUpSpeed + ' Mbps';
+            metricUpload.textContent = finalUpSpeed + (isEstimatedUp ? ' Mbps (Est.)' : ' Mbps');
             pillUpload.classList.remove('active-measuring-upload');
 
             await sleep(800);
@@ -1106,7 +1114,9 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
             currentUnit.textContent = 'FINAL DOWNLOAD Mbps';
             currentUnit.style.color = '#00f0ff';
             targetSpeed = finalDlSpeed;
-            testStatusText.innerHTML = '<span style="color:#00ff88;">✔ Network Diagnostic Completed Successfully</span>';
+            testStatusText.innerHTML = isEstimatedUp
+                ? '<span style="color:#facc15;">✔ Test Complete (Upload estimated — Cloudflare upload endpoint unreachable)</span>'
+                : '<span style="color:#00ff88;">✔ Network Diagnostic Completed Successfully</span>';
             btnRunSpeed.disabled = false;
             btnRunText.textContent = 'Test Again';
             isTesting = false;
@@ -1146,6 +1156,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
             lastResults = {
                 dl: finalDlSpeed,
                 up: finalUpSpeed,
+                upLabel: finalUpSpeed + (isEstimatedUp ? ' Mbps (Est.)' : ' Mbps'),
                 ping: bestPing,
                 jitter: jitter,
                 network: detectedIsp.textContent
@@ -1163,7 +1174,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
             if (!lastResults) return;
             const text = `⚡ My Live Internet Speed Test Result:\n` +
                          `📥 Download: ${lastResults.dl} Mbps\n` +
-                         `📤 Upload: ${lastResults.up} Mbps\n` +
+                         `📤 Upload: ${lastResults.upLabel}\n` +
                          `📶 Ping: ${lastResults.ping} ms | Jitter: ${lastResults.jitter} ms\n` +
                          `📡 Network: ${lastResults.network}\n\n` +
                          `Test your WiFi & Mobile speed 100% free with Zero Ads on XESTUS:\n` +
@@ -1175,7 +1186,7 @@ Compare morning vs evening measurements cleanly if experiencing slow portal load
         // Copy Score Handler
         btnCopyScore.addEventListener('click', () => {
             if (!lastResults) return;
-            const text = `⚡ Internet Speed on XESTUS: ${lastResults.dl} Mbps Download | ${lastResults.up} Mbps Upload | ${lastResults.ping} ms Ping. Tested free on https://xestus.in/tools/productivity/speed-test/`;
+            const text = `⚡ Internet Speed on XESTUS: ${lastResults.dl} Mbps Download | ${lastResults.upLabel} Upload | ${lastResults.ping} ms Ping. Tested free on https://xestus.in/tools/productivity/speed-test/`;
             navigator.clipboard.writeText(text).then(() => {
                 toastNotice.style.display = 'block';
                 setTimeout(() => { toastNotice.style.display = 'none'; }, 3500);
