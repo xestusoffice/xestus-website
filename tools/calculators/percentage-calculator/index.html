@@ -182,31 +182,31 @@
       "name": "What is the difference between percentage change and percentage difference?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Percentage change has a clear direction from an initial value to a final value (e.g. from 100 to 150 is a +50% increase). Percentage difference compares two values without a direction by dividing their absolute difference by their average."
+        "text": "Percentage change is directional from an initial value X to a final value Y using ((Y - X) / |X|) x 100 (for example, 500 to 750 is +50.00% Increase, while 750 to 500 is -33.33% Decrease). Percentage difference symmetrically compares two values A and B without direction using (|A - B| / ((|A| + |B|) / 2)) x 100 (for example, 120 and 150 differ by 22.22%)."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I calculate reverse percentage?",
+      "name": "How do percentage points (pp) differ from percentage change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If an item costs $85 after a 15% discount, it represents 85% of original price. The original price is calculated as $85 / (85/100) = $100."
+        "text": "Percentage points measure the simple arithmetic subtraction between two percentage rates, whereas percentage change measures the relative shift compared with the starting rate. If an interest rate rises from 8% to 10%, it increases by 2 percentage points (10 - 8), which equals a +25.00% relative percentage increase ((10 - 8) / 8 x 100)."
       }
     },
     {
       "@type": "Question",
-      "name": "Can this calculator handle negative percentages or decrease values?",
+      "name": "How do I calculate reverse percentage from a discounted or tax-inclusive price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. If the final value is lower than the initial value, the calculator automatically displays a negative percentage change indicating a decrease."
+        "text": "In Module 4 (X is P% of what number?), divide the known part X by (P / 100). If a product costs 85 after a 15% discount, 85 equals 85% of the original price, so Original = 85 / (85 / 100) = 100. Similarly, on an 18% GST-inclusive invoice of 1,180, the total equals 118% of base value: 1,180 / (118 / 100) = 1,000."
       }
     },
     {
       "@type": "Question",
-      "name": "Why is percentage useful in financial decision-making?",
+      "name": "How are rounding, negative values, and divide-by-zero inputs handled?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Percentages standardize comparisons across different scales, enabling investors and business owners to compare performance regardless of company size."
+        "text": "Modules 1 and 4 format results with commas up to 4 decimal places, while Modules 2, 3, and 5 format strictly to 2 decimal places. Negative values compute directly—for instance, dropping below the initial value shows a negative Decrease percentage—and any zero divisor (such as Y = 0 in Module 2 or From = 0 in Module 3) displays 0.00% or 0 safely instead of NaN or Infinity, even though division by zero is mathematically undefined."
       }
     }
   ]
@@ -400,11 +400,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Percentage Calculator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> Five Percentage Operations Explained Clearly</h2>
             <div class="guide-content">
-              The <strong>XESTUS Multi-Mode Percentage Calculator</strong> is a comprehensive mathematical utility designed to solve every common percentage calculation instantly. Whether you are analyzing sales growth, computing exam score percentages, adjusting employee salaries, calculating discounts, or determining profit margins, this tool provides instant answers with formulas.
-
-Unlike basic calculators that only support simple multiplication, this utility features dedicated modules for <strong>Percentage of a Value</strong>, <strong>Percentage Increase & Decrease</strong>, <strong>Percentage Difference</strong>, <strong>Reverse Percentage</strong>, and <strong>Value as a Ratio of Another</strong>.
+              <p>The <strong>XESTUS Multi-Mode Percentage Calculator</strong> runs five independent percentage tools simultaneously in your browser so you never have to switch pages or rearrange equations manually:</p>
+              <p><strong>1. Percentage of a Number</strong> finds a fraction of a base value (e.g., 15% of 2,500 = 375). <strong>2. Ratio to Percentage</strong> converts any score or part into a percent of a whole (e.g., 45 out of 180 = 25.00%). <strong>3. Percentage Increase or Decrease</strong> tracks directional change from an initial value to a new value (+50.00% Increase or -20.00% Decrease). <strong>4. Reverse Percentage</strong> recovers the unknown 100% original base when you know a final part and its share (e.g., 450 is 18% of 2,500). <strong>5. Percentage Difference</strong> compares two values symmetrically without treating either as the "old" baseline.</p>
             </div>
           </div>
 
@@ -412,26 +411,26 @@ Unlike basic calculators that only support simple multiplication, this utility f
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Choose one of the five percentage calculators below—part-of-whole, % change, or reverse base price—to compute values immediately:</p>
+              <p>Each of the five cards updates live as you type integers, decimals, or negative numbers into its fields:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Select Calculation Type</div>
-            <p class="step-desc">Choose whether you want to find a percentage of a number, calculate percentage change, or find ratios.</p>
+            <div class="step-title">Pick the Matching Card</div>
+            <p class="step-desc">Use Card 1 for X% of Y, Card 2 for exam/ratio share, Card 3 for directional growth/drop, Card 4 for reverse base value, or Card 5 for symmetric difference.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Enter Input Values</div>
-            <p class="step-desc">Input the base numbers, initial values, or target percentages in the respective numeric fields.</p>
+            <div class="step-title">Type Numbers or Decimals</div>
+            <p class="step-desc">Enter whole numbers, fractional decimals (such as 12.5 or 33.33), or negative numbers directly in either input box.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Get Instant Mathematical Results</div>
-            <p class="step-desc">Review the calculated percentage, change delta, and step-by-step breakdown instantly.</p>
+            <div class="step-title">Read Live Formatted Output</div>
+            <p class="step-desc">Results update immediately on every input event—notice Cards 1 and 4 show up to 4 decimals, while Cards 2, 3, and 5 format to 2 decimals.</p>
           </div>
         
       </div>
@@ -439,78 +438,69 @@ Unlike basic calculators that only support simple multiplication, this utility f
             </div>
           </div>
 
-          <!-- Card 3: Formulas, Mechanics & Worked Example -->
+          <!-- Card 3: Formulas, Mechanics & Worked Examples -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Exact Formulas, Worked Examples &amp; Asymmetry Rules</h2>
             <div class="guide-content">
-              <p>Each mode isolates numerator, denominator, or percentage delta cleanly without rounding drift until display:</p>
+              <p>Every module maps directly to its standard algebraic expression without hidden offsets:</p>
               
                 <div class="formula-box">
-                  <strong>Core Percentage Mathematical Formulas</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. What is P% of X?
-   Result = (P / 100) × X
-
-2. What percentage is X of Y?
-   Percentage = (X / Y) × 100
-
-3. Percentage Increase / Decrease from X to Y:
-   Percentage Change = ((Y - X) / |X|) × 100
-
-4. Reverse Percentage (X is P% of what number?):
-   Original Number = X / (P / 100)</pre>
+                  <strong>All 5 Supported Percentage Formulas</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. What is X% of Y?              = (X × Y) / 100
+2. X is what percent of Y?       = (X / Y) × 100                      [0.00% if Y = 0]
+3. Percentage Change (X to Y)    = ((Y - X) / |X|) × 100              [0.00% if X = 0]
+4. Reverse (X is P% of what?)    = X / (P / 100)                      [0 if P = 0]
+5. Percentage Difference (A, B)  = (|A - B| / ((|A| + |B|) / 2)) × 100 [0.00% if avg = 0]</pre>
                 </div>
               
-              
-                <h3>Worked Example: Percentage Calculations</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <strong>1. Percentage of Value:</strong> What is 15% of ₹25,000?<br>
-<code>(15 / 100) × 25,000 = ₹3,750</code><br><br>
-<strong>2. Percentage Growth:</strong> Revenue increased from $40,000 to $58,000:<br>
-<code>((58,000 - 40,000) / 40,000) × 100 = +45.00% growth</code><br><br>
-<strong>3. Ratio to Percentage:</strong> Student scored 468 marks out of 600:<br>
-<code>(468 / 600) × 100 = 78.00%</code>
+                <h3 style="margin-top: 16px;">Verified Worked Examples (Matching Workspace Defaults &amp; Real Cases)</h3>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Operation / Module</th><th>Inputs</th><th>Exact Calculation</th><th>Displayed Result</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>1. % of Number (Default)</strong></td><td>15% of 2,500</td><td><code>(15 &times; 2,500) / 100</code></td><td><code>375</code></td></tr>
+                      <tr><td><strong>2. Ratio % (Marks / Default)</strong></td><td>45 of 180 / 518 of 700</td><td><code>(45 / 180) &times; 100</code> / <code>(518 / 700) &times; 100</code></td><td><code>25.00%</code> / <code>74.00%</code></td></tr>
+                      <tr><td><strong>3. Growth vs. Drop</strong></td><td>500 &rarr; 750 vs. 125 &rarr; 100</td><td><code>+250 / 500</code> vs. <code>-25 / 125</code></td><td><code>+50.00% Increase</code> / <code>-20.00% Decrease</code></td></tr>
+                      <tr><td><strong>4. Reverse Base (Default &amp; GST)</strong></td><td>450 is 18% / 2,360 is 118%</td><td><code>450 / 0.18</code> / <code>2,360 / 1.18</code></td><td><code>2,500</code> / <code>2,000</code></td></tr>
+                      <tr><td><strong>5. Symmetric Difference</strong></td><td>120 and 150 (avg 135)</td><td><code>|120 - 150| / 135 &times; 100</code></td><td><code>22.22%</code></td></tr>
+                    </tbody>
+                  </table>
                 </div>
+
+                <p style="margin-top: 12px;"><strong>Two classic traps to avoid:</strong> First, percentage increase and decrease are <em>asymmetric</em>—if a ₹100 price rises <code>+25.00%</code> to ₹125, dropping back to ₹100 is a <code>-20.00%</code> decrease (not -25%), because the denominator shifts from 100 to 125. Second, to remove 18% GST from a ₹1,180 tax-inclusive bill, use Reverse Percentage with <code>118%</code> (<code>1,180 / 1.18 = 1,000</code>), never subtract 18% directly from ₹1,180.</p>
               
             </div>
           </div>
 
-          <!-- Card 4: Practical Real-World Use Cases -->
+          <!-- Card 4: Percentage Points, Rounding & Edge-Case Limitations -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Percentage Points vs. Percentage Change, Rounding &amp; Limits</h2>
             <div class="guide-content">
-              <p>Quick classroom mark conversions, business margin checks, and tax comparisons performed locally:</p>
+              <p>Keep these statistical distinctions, precision rules, and mathematical edge cases in mind:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Academic & Exam Marks</h4>
-              <p>Convert exam total scores and semester marks into overall percentages and grades.</p>
+              <h4>Percentage Points (pp) vs. Percentage Change (%)</h4>
+              <p>Never confuse an absolute percentage-point gap with a relative percentage change. If a loan interest rate rises from <code>8%</code> to <code>10%</code>, the difference is <strong>+2 percentage points</strong> (<code>10 - 8</code>), but the relative percentage increase entered in Module 3 (<code>8</code> to <code>10</code>) is <strong>+25.00% Increase</strong> (<code>2 / 8 &times; 100</code>).</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Business Growth & ROI Analysis</h4>
-              <p>Compute month-over-month (MoM) revenue growth, customer churn rate, and investment returns.</p>
+              <h4>Rounding, Comma Formatting &amp; Negative Signs</h4>
+              <p>Modules 1 and 4 format outputs with <code>en-US</code> commas and up to <strong>4 decimal places</strong>, whereas Modules 2, 3, and 5 format percentages strictly to <strong>2 decimal places</strong> (<code>.toFixed(2)</code>). Notice Module 3 divides by <code>|From|</code> so negative starting values keep intuitive sign direction (<code>-100</code> to <code>-50</code> = <code>+50.00% Increase</code>), and Module 5 averages magnitudes <code>(|A| + |B|) / 2</code> so opposite-sign pairs like <code>-10</code> and <code>10</code> return <code>200.00%</code> without zero-average division errors.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Salary Increments & Appraisals</h4>
-              <p>Calculate exact annual appraisal hike percentages and resulting revised monthly compensation.</p>
-            </div>
-          </div>
-        
-          <div class="use-case-item">
-            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
-            <div class="use-case-text">
-              <h4>Retail Markups & Profit Margins</h4>
-              <p>Determine cost-of-goods markups, wholesale discounts, and net profit margins on retail inventory.</p>
+              <h4>Zero-Divisor Guards &amp; Scope Boundaries</h4>
+              <p>When a denominator is zero (<code>Y = 0</code> in Module 2, <code>From = 0</code> in Module 3, <code>P = 0</code> in Module 4, or both <code>A = 0</code> and <code>B = 0</code> in Module 5), the calculator safely displays <code>0.00%</code> or <code>0</code> rather than throwing <code>NaN</code> or <code>Infinity</code>—keep in mind that mathematically, percent change from a zero base is undefined. Also empty or non-numeric inputs default to <code>0</code>, and each card handles single-step calculations rather than chained multi-period compounding.</p>
             </div>
           </div>
         
@@ -527,42 +517,42 @@ Unlike basic calculators that only support simple multiplication, this utility f
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
+            <button type="button" class="faq-question" aria-expanded="true">
               <span>What is the difference between percentage change and percentage difference?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>Percentage change has a clear direction from an initial value to a final value (e.g. from 100 to 150 is a +50% increase). Percentage difference compares two values without a direction by dividing their absolute difference by their average.</p>
+              <p>Percentage change is directional from an initial value X to a final value Y using ((Y - X) / |X|) x 100 (for example, 500 to 750 is +50.00% Increase, while 750 to 500 is -33.33% Decrease). Percentage difference symmetrically compares two values A and B without direction using (|A - B| / ((|A| + |B|) / 2)) x 100 (for example, 120 and 150 differ by 22.22%).</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How do I calculate reverse percentage?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How do percentage points (pp) differ from percentage change?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>If an item costs $85 after a 15% discount, it represents 85% of original price. The original price is calculated as $85 / (85/100) = $100.</p>
+              <p>Percentage points measure the simple arithmetic subtraction between two percentage rates, whereas percentage change measures the relative shift compared with the starting rate. If an interest rate rises from 8% to 10%, it increases by 2 percentage points (10 - 8), which equals a +25.00% relative percentage increase ((10 - 8) / 8 x 100).</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can this calculator handle negative percentages or decrease values?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How do I calculate reverse percentage from a discounted or tax-inclusive price?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Yes. If the final value is lower than the initial value, the calculator automatically displays a negative percentage change indicating a decrease.</p>
+              <p>In Module 4 (X is P% of what number?), divide the known part X by (P / 100). If a product costs 85 after a 15% discount, 85 equals 85% of the original price, so Original = 85 / (85 / 100) = 100. Similarly, on an 18% GST-inclusive invoice of 1,180, the total equals 118% of base value: 1,180 / (118 / 100) = 1,000.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Why is percentage useful in financial decision-making?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How are rounding, negative values, and divide-by-zero inputs handled?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>Percentages standardize comparisons across different scales, enabling investors and business owners to compare performance regardless of company size.</p>
+              <p>Modules 1 and 4 format results with commas up to 4 decimal places, while Modules 2, 3, and 5 format strictly to 2 decimal places. Negative values compute directly—for instance, dropping below the initial value shows a negative Decrease percentage—and any zero divisor (such as Y = 0 in Module 2 or From = 0 in Module 3) displays 0.00% or 0 safely instead of NaN or Infinity, even though division by zero is mathematically undefined.</p>
             </div>
           </div>
         
@@ -583,43 +573,6 @@ Unlike basic calculators that only support simple multiplication, this utility f
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Essential Percentage Formulas, Exam Marks Math &amp; Everyday Applications</h2>
-<div class="guide-content">
-<p>Percentage arithmetic underpins everything from calculating board exam marks and GST tax splits to measuring mutual fund CAGR and monthly budget growth. Rather than guessing which number belongs in the denominator during percentage change comparisons, rely on three fundamental equations:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>1. Exam Marks Percentage:</strong> Divide marks obtained by maximum total marks and multiply by 100. For instance, scoring <code>432</code> out of <code>600</code> gives <code>(432 / 600) × 100 = 72.00%</code>.</li>
-<li><strong>2. Percentage Increase &amp; Decrease (Base Sensitivity):</strong> Formula <code>((New - Old) / Old) × 100</code> always uses the original <em>Old</em> value as base. Notice a classic asymmetry trap: a price rising 25% (₹100 ➔ ₹125) requires only a <strong>20% drop</strong> (<code>25 / 125</code> = 20%) to return to ₹100—not 25%!</li>
-<li><strong>3. Reverse Percentage Lookup:</strong> When finding an original pre-tax base from a tax-inclusive bill (such as 18% GST included inside ₹1,180), divide by <code>1.18</code> rather than subtracting 18% from ₹1,180.</li>
-</ul>
-<h3>Competitive Exam Speed Trick &amp; Privacy Notice</h3>
-<p>Remember reciprocity: <code>X% of Y = Y% of X</code>. Computing <code>16% of 50</code> feels tricky mentally, whereas <code>50% of 16</code> immediately equals <code>8</code>. All calculations on XESTUS execute instantaneously inside browser RAM without tracking financial figures.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Detailed Worked Scenarios for Academic &amp; Financial Percentage Decisions</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-Suppose an applicant scored <strong>518 marks out of 700</strong> in state board examinations and wants exact two-decimal eligibility for SVMCM scholarship cutoffs (60% threshold): dividing <code>518 ÷ 700 × 100</code> gives <code>74.00%</code>, clearly clearing requirements. In reverse, if a merchant invoice reads ₹2,360 inclusive of 18% GST and you need the taxable base value before filing monthly GST returns, divide <code>2360 ÷ 1.18</code> cleanly to recover <strong>₹2,000 base value</strong> and <strong>₹360 total tax</strong> (split equally as ₹180 CGST + ₹180 SGST within West Bengal).
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Students preparing for arithmetic sections in WBPSC Clerkship and SSC CHSL should also track successive percent changes carefully—always verify whether the question measures net change over starting value rather than final subtotal.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Tip on Rounding &amp; Precision:</strong> When filling bank or scholarship portals requiring percentages up to two decimal places, never truncate intermediate fractions manually; always read the exact percentage computed above and follow your exam board's official rounding circular cleanly.
-</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
