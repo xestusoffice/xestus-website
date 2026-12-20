@@ -87,7 +87,7 @@
     <!-- SEO Metadata -->
     <title>In-Hand Salary Calculator (2026) — Monthly Take Home from CTC | XESTUS</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Calculate your exact monthly in-hand take-home salary from annual CTC for New vs Old Tax Regime (Budget 2024-2026). Includes EPF, Standard Deduction, Professional Tax, and Income Tax.">
+    <meta name="description" content="Calculate your exact monthly in-hand take-home salary from annual CTC for New vs Old Tax Regime (FY 2026-27 / AY 2027-28). Includes Employer &amp; Employee EPF, Standard Deduction, Section 87A Rebate, Marginal Relief, and Professional Tax.">
     <meta name="keywords" content="in hand salary calculator, ctc to in hand calculator, take home salary calculator, salary calculator india 2026, new tax regime salary calculator, ctc to monthly salary">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://xestus.in/tools/calculators/salary-calculator/">
@@ -148,18 +148,18 @@
         },
         {
           "@type": "Question",
-          "name": "What is the Standard Deduction in the New Tax Regime for 2024-2026?",
+          "name": "What is the Standard Deduction and Section 87A tax-free limit in the New Tax Regime (FY 2026-27)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under the Union Budget 2024 revised New Tax Regime, the Standard Deduction for salaried employees was raised to ₹75,000 (up from ₹50,000). Combined with Section 87A rebate, salaried employees earning up to ₹7.75 Lakhs annual CTC pay ₹0 income tax."
+            "text": "For FY 2026-27 (AY 2027-28), the New Tax Regime provides a Standard Deduction of ₹75,000 for salaried employees and a Section 87A rebate up to ₹60,000 on taxable income up to ₹12,00,000 (with marginal relief slightly above ₹12,00,000). This makes Gross Salary up to ₹12,75,000 effectively tax-free for resident salaried individuals (excluding special-rate incomes). Employee EPF and Professional Tax are not deductible under the New Tax Regime."
           }
         },
         {
           "@type": "Question",
-          "name": "Which Tax Regime is better: New or Old?",
+          "name": "Which Tax Regime is better for FY 2026-27: New or Old?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For most individuals with annual deductions (80C, 80D, HRA, home loan interest) under ₹3,75,000, the New Tax Regime yields higher monthly take-home pay due to lower tax slab rates. If you have significant investments exceeding ₹3.75 Lakhs, the Old Tax Regime may be more beneficial."
+            "text": "For most salaried individuals in FY 2026-27, the default New Tax Regime offers lower slab rates, a ₹75,000 Standard Deduction, and zero income tax up to ₹12,00,000 taxable income (₹12,75,000 Gross Salary) via Section 87A rebate. The Old Regime is generally beneficial only at higher incomes where combined eligible deductions (HRA, 80C capped at ₹1.5L, 80D, home loan interest) outweigh the New Regime rate advantage."
           }
         },
         {
@@ -259,7 +259,7 @@
         <header class="tool-header">
             <div class="tool-badge-row">
                 <span class="tool-category-badge"><i data-lucide="calculator" style="width:14px;height:14px;"></i> Calculators &amp; Finance</span>
-                <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% In-Browser • Budget 2024-2026 Compliant • Zero Logs</span>
+                <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% In-Browser • FY 2026-27 (AY 2027-28) Rules • Zero Logs</span>
                 
                 <div class="tool-meta-actions">
                     <button type="button" class="btn-fav-star" id="btnToggleFav">
@@ -309,7 +309,7 @@
                     <div class="calc-field-group">
                         <label>Income Tax Regime</label>
                         <div class="tool-btn-group" style="width:100%;">
-                            <button type="button" class="tool-btn tool-btn-primary" id="btnRegimeNew" style="flex:1;">New Regime (2024-26 Budget)</button>
+                            <button type="button" class="tool-btn tool-btn-primary" id="btnRegimeNew" style="flex:1;">New Regime (FY 2026-27)</button>
                             <button type="button" class="tool-btn tool-btn-secondary" id="btnRegimeOld" style="flex:1;">Old Regime (with 80C/80D)</button>
                         </div>
                     </div>
@@ -339,7 +339,7 @@
                             </div>
 
                             <div class="calc-field-group" id="oldDeductionsGroup" style="display:none;">
-                                <label for="sec80c">Section 80C Investments (PPF, ELSS, EPF, LIC - Max ₹1.5L)</label>
+                                <label for="sec80c">Additional Section 80C Investments (PPF, ELSS, LIC — Employee EPF + Others capped at ₹1.5L)</label>
                                 <div class="calc-input-wrap">
                                     <span class="calc-input-prefix">₹</span>
                                     <input type="number" id="sec80c" class="calc-input has-prefix" value="150000" min="0" max="150000" step="5000">
@@ -358,59 +358,70 @@
                 <div class="calc-result-panel">
                     <div class="calc-summary-hero">
                         <div class="summary-lbl">Monthly In-Hand Cash in Bank</div>
-                        <div class="summary-val" id="resMonthlyInHand" style="color:#00ff88;">₹ 73,817</div>
+                        <div class="summary-val" id="resMonthlyInHand" style="color:#00ff88;">₹ 73,133</div>
                         <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
-                            Annual Take-Home: <strong id="resAnnualInHand" style="color: var(--text-primary, #f8fafc);">₹ 8,85,800</strong>
+                            Annual Take-Home: <strong id="resAnnualInHand" style="color: var(--text-primary, #f8fafc);">₹ 8,77,600</strong>
                         </div>
                     </div>
 
                     <!-- Regime Comparison Badge -->
                     <div id="regimeComparisonBanner" style="padding: 10px 14px; background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.25); border-radius: 8px; font-size: 13px; color: #00ff88; display: flex; align-items: center; gap: 8px;">
                         <i data-lucide="check-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
-                        <span id="comparisonText">New Tax Regime gives you higher monthly in-hand pay!</span>
+                        <span id="comparisonText">New Tax Regime saves you approx. ₹ 62,150 more tax annually!</span>
                     </div>
 
                     <!-- Visual Split Ratio Bar -->
                     <div style="margin-top: 14px;">
                         <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
                             <span style="color: #00ff88;">Take-Home (<span id="takeHomePct">88%</span>)</span>
-                            <span style="color: #ff5555;">Income Tax (<span id="taxPct">6%</span>)</span>
-                            <span style="color: #38d6ff;">EPF &amp; Deductions (<span id="deductPct">6%</span>)</span>
+                            <span style="color: #ff5555;">Income Tax (<span id="taxPct">0%</span>)</span>
+                            <span style="color: #38d6ff;">EPF &amp; Deductions (<span id="deductPct">12%</span>)</span>
                         </div>
                         <div style="height: 10px; border-radius: 5px; background: #222; display: flex; overflow: hidden;">
                             <div id="barTakeHome" style="background: #00ff88; width: 88%; transition: width 0.3s ease;"></div>
-                            <div id="barTax" style="background: #ff5555; width: 6%; transition: width 0.3s ease;"></div>
-                            <div id="barDeduct" style="background: #38d6ff; width: 6%; transition: width 0.3s ease;"></div>
+                            <div id="barTax" style="background: #ff5555; width: 0%; transition: width 0.3s ease;"></div>
+                            <div id="barDeduct" style="background: #38d6ff; width: 12%; transition: width 0.3s ease;"></div>
                         </div>
                     </div>
 
                     <!-- Detailed Breakdown -->
                     <div class="calc-breakdown-list" style="margin-top: 14px;">
                         <div class="calc-breakdown-row">
-                            <span class="row-lbl">Gross CTC:</span>
+                            <span class="row-lbl">Annual CTC:</span>
                             <span class="row-val" id="resGrossCtc">₹ 10,00,000</span>
+                        </div>
+                        <div class="calc-breakdown-row">
+                            <span class="row-lbl">Employer EPF (12% of Basic, in CTC):</span>
+                            <span class="row-val" id="resEmployerEpf" style="color: #38d6ff;">- ₹ 60,000</span>
+                        </div>
+                        <div class="calc-breakdown-row">
+                            <span class="row-lbl">Gross Salary (CTC &minus; Employer EPF):</span>
+                            <span class="row-val" id="resGrossSalary">₹ 9,40,000</span>
                         </div>
                         <div class="calc-breakdown-row">
                             <span class="row-lbl">Employee EPF (12% of Basic):</span>
                             <span class="row-val" id="resEpf" style="color: #38d6ff;">- ₹ 60,000</span>
                         </div>
                         <div class="calc-breakdown-row">
-                            <span class="row-lbl">Professional Tax:</span>
+                            <span class="row-lbl">Professional Tax (from pay):</span>
                             <span class="row-val" id="resPt" style="color: #38d6ff;">- ₹ 2,400</span>
                         </div>
                         <div class="calc-breakdown-row">
-                            <span class="row-lbl">Standard Deduction:</span>
+                            <span class="row-lbl" id="resTaxDeductLabel">Standard Deduction (New Regime):</span>
                             <span class="row-val" id="resStdDeduct" style="color: #00bfff;">- ₹ 75,000</span>
                         </div>
                         <div class="calc-breakdown-row">
                             <span class="row-lbl">Net Taxable Income:</span>
-                            <span class="row-val" id="resTaxable">₹ 8,62,600</span>
+                            <span class="row-val" id="resTaxable">₹ 8,65,000</span>
                         </div>
                         <div class="calc-breakdown-row">
                             <span class="row-lbl">Total Income Tax (with 4% Cess):</span>
-                            <span class="row-val" id="resTotalTax" style="color: #ff5555;">- ₹ 51,800</span>
+                            <span class="row-val" id="resTotalTax" style="color: #ff5555;">₹ 0</span>
                         </div>
                     </div>
+                    <p id="salaryAssumptionNote" style="margin: 10px 0 0; font-size: 11.8px; line-height: 1.5; color: var(--text-muted, #94a3b8);">
+                        <strong>FY 2026-27 Assumptions:</strong> Resident individual below 60, standard salary income only (no special-rate capital gains or surcharge above ₹50L). Employer EPF is exempt up to 12% of Basic &amp; ₹7.5L/yr combined cap (EPF+NPS+superannuation); excess is added to taxable salary. Employee EPF &amp; PT reduce take-home pay in both regimes but are deductible only under Old Regime (80C combined cap ₹1.5L; PT cap ₹2,500/yr).
+                    </p>
 
                     <!-- Action Buttons -->
                     <div class="tool-btn-group" style="margin-top: 14px;">
@@ -450,45 +461,49 @@
             </div>
 
             <div class="guide-card">
-                <h2 class="guide-title"><i data-lucide="cpu"></i> New vs. Old Tax Regime Slabs (Budget 2024-2026)</h2>
+                <h2 class="guide-title"><i data-lucide="cpu"></i> New vs. Old Tax Regime Slabs (FY 2026-27 / AY 2027-28)</h2>
                 <div class="guide-content">
-                    <p>Under the Union Budget 2024 revision of the <strong>New Tax Regime (Section 115BAC)</strong>, tax slabs are structured as follows:</p>
+                    <p>Under the applicable <strong>New Tax Regime (Section 115BAC)</strong> for <strong>FY 2026-27 (AY 2027-28)</strong>, slab rates are structured as follows:</p>
                     <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;">
                         <thead>
                             <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); text-align: left;">
-                                <th style="padding: 8px;">Income Slab (New Regime)</th>
+                                <th style="padding: 8px;">Taxable Income Slab (New Regime)</th>
                                 <th style="padding: 8px; text-align: right;">Tax Rate</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                <td style="padding: 8px;">Up to ₹3,00,000</td>
+                                <td style="padding: 8px;">Up to ₹4,00,000</td>
                                 <td style="padding: 8px; text-align: right; color: #00ff88;">Nil (0%)</td>
                             </tr>
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                <td style="padding: 8px;">₹3,00,001 to ₹7,00,000</td>
+                                <td style="padding: 8px;">₹4,00,001 to ₹8,00,000</td>
                                 <td style="padding: 8px; text-align: right;">5%</td>
                             </tr>
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                <td style="padding: 8px;">₹7,00,001 to ₹10,00,000</td>
+                                <td style="padding: 8px;">₹8,00,001 to ₹12,00,000</td>
                                 <td style="padding: 8px; text-align: right;">10%</td>
                             </tr>
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                <td style="padding: 8px;">₹10,00,001 to ₹12,00,000</td>
+                                <td style="padding: 8px;">₹12,00,001 to ₹16,00,000</td>
                                 <td style="padding: 8px; text-align: right;">15%</td>
                             </tr>
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                <td style="padding: 8px;">₹12,00,001 to ₹15,00,000</td>
+                                <td style="padding: 8px;">₹16,00,001 to ₹20,00,000</td>
                                 <td style="padding: 8px; text-align: right;">20%</td>
                             </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 8px;">₹20,00,001 to ₹24,00,000</td>
+                                <td style="padding: 8px; text-align: right;">25%</td>
+                            </tr>
                             <tr>
-                                <td style="padding: 8px;">Above ₹15,00,000</td>
+                                <td style="padding: 8px;">Above ₹24,00,000</td>
                                 <td style="padding: 8px; text-align: right; color: #ff5555;">30%</td>
                             </tr>
                         </tbody>
                     </table>
                     <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary);">
-                        *Salaried employees receive a flat <strong>₹75,000 Standard Deduction</strong>. With Section 87A rebate, annual taxable income up to ₹7,00,000 (total CTC up to ₹7.75 Lakhs) pays zero tax.
+                        *Salaried employees receive a flat <strong>₹75,000 Standard Deduction</strong> in the New Tax Regime (Old Regime remains ₹50,000). Resident individuals with taxable income up to <strong>₹12,00,000</strong> pay <strong>₹0 tax</strong> via Section 87A rebate (up to ₹60,000), meaning Gross Salary up to <strong>₹12,75,000</strong> attracts zero tax (marginal relief applies slightly above ₹12L taxable income). Employee EPF and Professional Tax are not tax-deductible in the New Regime, whereas Employer EPF is excluded from Gross Salary up to 12% of Basic and the ₹7.5L/year combined aggregate ceiling. Note: 4% Health &amp; Education Cess applies; surcharge above ₹50L and special-rate incomes are excluded.
                     </p>
                 </div>
             </div>
@@ -668,8 +683,11 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
         const barDeduct = document.getElementById('barDeduct');
 
         const resGrossCtc = document.getElementById('resGrossCtc');
+        const resEmployerEpf = document.getElementById('resEmployerEpf');
+        const resGrossSalary = document.getElementById('resGrossSalary');
         const resEpf = document.getElementById('resEpf');
         const resPt = document.getElementById('resPt');
+        const resTaxDeductLabel = document.getElementById('resTaxDeductLabel');
         const resStdDeduct = document.getElementById('resStdDeduct');
         const resTaxable = document.getElementById('resTaxable');
         const resTotalTax = document.getElementById('resTotalTax');
@@ -678,33 +696,44 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
             return '₹ ' + Math.round(val).toLocaleString('en-IN');
         }
 
+        // FY 2026-27 (AY 2027-28) New Tax Regime (Section 115BAC)
         function calculateTaxNew(taxable) {
-            if (taxable <= 300000) return 0;
+            if (taxable <= 400000) return 0;
             let tax = 0;
-            // 3L - 7L @ 5%
-            if (taxable > 300000) {
-                tax += Math.min(taxable - 300000, 400000) * 0.05;
+            // 4L - 8L @ 5%
+            if (taxable > 400000) {
+                tax += Math.min(taxable - 400000, 400000) * 0.05;
             }
-            // 7L - 10L @ 10%
-            if (taxable > 700000) {
-                tax += Math.min(taxable - 700000, 300000) * 0.10;
+            // 8L - 12L @ 10%
+            if (taxable > 800000) {
+                tax += Math.min(taxable - 800000, 400000) * 0.10;
             }
-            // 10L - 12L @ 15%
-            if (taxable > 1000000) {
-                tax += Math.min(taxable - 1000000, 200000) * 0.15;
-            }
-            // 12L - 15L @ 20%
+            // 12L - 16L @ 15%
             if (taxable > 1200000) {
-                tax += Math.min(taxable - 1200000, 300000) * 0.20;
+                tax += Math.min(taxable - 1200000, 400000) * 0.15;
             }
-            // Above 15L @ 30%
-            if (taxable > 1500000) {
-                tax += (taxable - 1500000) * 0.30;
+            // 16L - 20L @ 20%
+            if (taxable > 1600000) {
+                tax += Math.min(taxable - 1600000, 400000) * 0.20;
+            }
+            // 20L - 24L @ 25%
+            if (taxable > 2000000) {
+                tax += Math.min(taxable - 2000000, 400000) * 0.25;
+            }
+            // Above 24L @ 30%
+            if (taxable > 2400000) {
+                tax += (taxable - 2400000) * 0.30;
             }
 
-            // Section 87A Rebate in New Regime: If taxable income <= 7,00,000, tax is NIL
-            if (taxable <= 700000) {
+            // Section 87A Rebate (New Regime FY 2026-27): up to ₹60,000 for resident taxable income <= ₹12,00,000
+            if (taxable <= 1200000) {
                 tax = 0;
+            } else {
+                // Marginal Relief above ₹12,00,000: slab tax cannot exceed income exceeding ₹12,00,000
+                const excessOver12L = taxable - 1200000;
+                if (tax > excessOver12L) {
+                    tax = excessOver12L;
+                }
             }
 
             // 4% Health & Education Cess
@@ -736,52 +765,60 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
         }
 
         function compute() {
-            const ctc = parseFloat(ctcInput.value) || 0;
-            const basicPct = parseFloat(basicPctInput.value) || 50;
-            const pt = parseFloat(ptInput.value) || 0;
+            const ctc = Math.max(0, parseFloat(ctcInput.value) || 0);
+            const basicPct = Math.max(0, Math.min(100, parseFloat(basicPctInput.value) || 50));
+            const pt = Math.max(0, parseFloat(ptInput.value) || 0);
 
             const basicAnnual = ctc * (basicPct / 100);
-            const epfAnnual = basicAnnual * 0.12; // 12% of basic
+            const employeeEpf = basicAnnual * 0.12; // 12% of Basic
+            const employerEpf = basicAnnual * 0.12; // 12% of Basic (Employer share inside CTC)
 
-            // Standard Deduction: ₹75,000 (New Regime Budget 2024), ₹50,000 (Old Regime)
-            const stdDeduct = isNewRegime ? 75000 : 50000;
+            // Gross Salary excludes Employer EPF; Employer EPF exceeding ₹7.5L aggregate cap is taxable perquisite
+            const grossSalary = Math.max(0, ctc - employerEpf);
+            const excessEmployerEpf = Math.max(0, employerEpf - 750000);
+            const taxableGrossSalary = grossSalary + excessEmployerEpf;
 
-            // Extra Deductions for Old Regime
-            let oldDeductions = 0;
-            if (!isNewRegime) {
-                const s80c = parseFloat(sec80cInput.value) || 0;
-                const s80d = parseFloat(sec80dInput.value) || 0;
-                oldDeductions = s80c + s80d;
-            }
+            // Standard Deduction: ₹75,000 (New Regime), ₹50,000 (Old Regime)
+            const stdDeductNew = 75000;
+            const stdDeductOld = 50000;
 
-            // Taxable Income Calculation
-            let taxable = ctc - epfAnnual - pt - stdDeduct - oldDeductions;
-            if (taxable < 0) taxable = 0;
+            // Section 80C combined cap ₹1,50,000 (Employee EPF + additional 80C), Section 80D, and PT (Section 16(iii) max ₹2,500) apply ONLY under Old Regime
+            const s80cExtra = Math.max(0, parseFloat(sec80cInput.value) || 0);
+            const s80d = Math.max(0, parseFloat(sec80dInput.value) || 0);
+            const allowed80cTotal = Math.min(150000, employeeEpf + s80cExtra);
+            const allowedPtOld = Math.min(pt, 2500);
+            const oldRegimeAllowedTotal = stdDeductOld + allowedPtOld + allowed80cTotal + s80d;
 
-            // Tax Calculation
-            const currentTax = isNewRegime ? calculateTaxNew(taxable) : calculateTaxOld(taxable);
+            // Taxable Income Calculation (New Regime allows ONLY Standard Deduction, NOT Employee EPF or PT)
+            const newTaxable = Math.max(0, taxableGrossSalary - stdDeductNew);
+            const oldTaxable = Math.max(0, taxableGrossSalary - oldRegimeAllowedTotal);
 
-            // Compute the other regime for side-by-side comparison
-            let otherTaxable = isNewRegime ? 
-                Math.max(0, ctc - epfAnnual - pt - 50000 - 175000) : 
-                Math.max(0, ctc - epfAnnual - pt - 75000);
-            let otherTax = isNewRegime ? calculateTaxOld(otherTaxable) : calculateTaxNew(otherTaxable);
+            const taxable = isNewRegime ? newTaxable : oldTaxable;
+            const newTax = calculateTaxNew(newTaxable);
+            const oldTax = calculateTaxOld(oldTaxable);
+            const currentTax = isNewRegime ? newTax : oldTax;
+            const otherTax = isNewRegime ? oldTax : newTax;
 
-            const annualTakeHome = ctc - epfAnnual - pt - currentTax;
+            const annualTakeHome = Math.max(0, grossSalary - employeeEpf - pt - currentTax);
             const monthlyTakeHome = annualTakeHome / 12;
 
             // Update UI elements
             resGrossCtc.textContent = formatINR(ctc);
-            resEpf.textContent = '- ' + formatINR(epfAnnual);
+            resEmployerEpf.textContent = '- ' + formatINR(employerEpf);
+            resGrossSalary.textContent = formatINR(grossSalary);
+            resEpf.textContent = '- ' + formatINR(employeeEpf);
             resPt.textContent = '- ' + formatINR(pt);
-            resStdDeduct.textContent = '- ' + formatINR(stdDeduct);
+            resTaxDeductLabel.textContent = isNewRegime
+                ? 'Standard Deduction (New Regime):'
+                : 'Deductions (Std ₹50k + PT + 80C[cap] + 80D):';
+            resStdDeduct.textContent = '- ' + formatINR(isNewRegime ? stdDeductNew : oldRegimeAllowedTotal);
             resTaxable.textContent = formatINR(taxable);
-            resTotalTax.textContent = '- ' + formatINR(currentTax);
+            resTotalTax.textContent = currentTax > 0 ? ('- ' + formatINR(currentTax)) : '₹ 0';
 
             resMonthlyInHand.textContent = formatINR(monthlyTakeHome);
             resAnnualInHand.textContent = formatINR(annualTakeHome);
 
-            // Percentages for Visual Ratio Bar
+            // Percentages for Visual Ratio Bar (Denominator: Total CTC)
             if (ctc > 0) {
                 const pTakeHome = Math.round((annualTakeHome / ctc) * 100);
                 const pTax = Math.round((currentTax / ctc) * 100);
@@ -801,16 +838,18 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
             if (isNewRegime) {
                 if (currentTax < otherTax) {
                     comparisonText.textContent = '✨ New Regime saves you approx. ' + formatINR(diff) + ' more tax annually!';
-                } else if (currentTax === otherTax) {
-                    comparisonText.textContent = 'Both regimes give identical tax for this income level.';
+                } else if (Math.round(currentTax) === Math.round(otherTax)) {
+                    comparisonText.textContent = 'Both regimes result in identical tax (' + formatINR(currentTax) + ') for these inputs.';
                 } else {
-                    comparisonText.textContent = 'Old Regime might save ' + formatINR(diff) + ' if you maximize 80C & 80D investments.';
+                    comparisonText.textContent = 'Old Regime could save ' + formatINR(diff) + ' with your ₹1.5L 80C & 80D deductions.';
                 }
             } else {
                 if (currentTax < otherTax) {
-                    comparisonText.textContent = '✨ Old Regime saves you approx. ' + formatINR(diff) + ' more tax with your investments.';
+                    comparisonText.textContent = '✨ Old Regime saves you approx. ' + formatINR(diff) + ' more tax with your deductions.';
+                } else if (Math.round(currentTax) === Math.round(otherTax)) {
+                    comparisonText.textContent = 'Both regimes result in identical tax (' + formatINR(currentTax) + ') for these inputs.';
                 } else {
-                    comparisonText.textContent = '✨ New Tax Regime would save you approx. ' + formatINR(diff) + ' more with zero investment hassle!';
+                    comparisonText.textContent = '✨ New Tax Regime (FY 2026-27) saves approx. ' + formatINR(diff) + ' more without lock-in investments!';
                 }
             }
         }
@@ -881,12 +920,12 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
             const ctc = resGrossCtc.textContent;
             const inHandMo = resMonthlyInHand.textContent;
             const inHandYr = resAnnualInHand.textContent;
-            const tax = resTotalTax.textContent;
-            const text = 'XESTUS Salary Calculation (India 2026)\n' +
-                'Gross CTC: ' + ctc + '\n' +
+            const tax = resTotalTax.textContent.replace(/^-\s*/, '');
+            const text = 'XESTUS Salary Calculation (India FY 2026-27)\n' +
+                'Annual CTC: ' + ctc + '\n' +
                 'Monthly In-Hand: ' + inHandMo + '\n' +
                 'Annual Take-Home: ' + inHandYr + '\n' +
-                'Income Tax: ' + tax + '\n' +
+                'Income Tax Deduction: ' + tax + '\n' +
                 'Calculate yours: https://xestus.in/tools/calculators/salary-calculator/';
             navigator.clipboard.writeText(text).then(() => {
                 const btnText = document.getElementById('copySalaryText');
@@ -898,7 +937,7 @@ Evaluating both Old vs New Tax Regime options carefully before filing annual For
         document.getElementById('btnShareWhatsAppSalary').addEventListener('click', () => {
             const inHandMo = resMonthlyInHand.textContent;
             const ctc = resGrossCtc.textContent;
-            const msg = encodeURIComponent('My calculated in-hand monthly salary for ' + ctc + ' CTC is ' + inHandMo + ' on XESTUS In-Hand Salary Calculator (Budget 2026 New Tax Regime). Check yours here: https://xestus.in/tools/calculators/salary-calculator/');
+            const msg = encodeURIComponent('My calculated in-hand monthly salary for ' + ctc + ' CTC is ' + inHandMo + ' on XESTUS In-Hand Salary Calculator (FY 2026-27 New Tax Regime). Check yours here: https://xestus.in/tools/calculators/salary-calculator/');
             window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
         });
 
