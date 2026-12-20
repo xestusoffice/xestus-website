@@ -182,7 +182,31 @@
       "name": "Are my photos uploaded to any server during compression?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All compression is executed locally inside your web browser using HTML5 Canvas. Your images never leave your computer or phone."
+        "text": "No. Compression runs locally inside your web browser using the HTML5 Canvas API. Your photos and scanned documents never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which output format and dimensions does Image Compressor produce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It accepts JPG, PNG, and WebP files and re-encodes them as JPEG (image/jpeg) at your chosen quality percentage while keeping the original pixel width and height."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use JPEG compression or keep a PNG file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG works best for camera photos, portraits, and scanned certificates that need small KB sizes, whereas PNG is better when you need lossless crisp UI screenshots, sharp text diagrams, or transparent backgrounds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is lowering pixel dimensions sometimes better than low JPEG quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Crushing quality below 40% on a large 4000px image creates heavy block artifacts around text and signatures. Resizing pixel dimensions first (via a dimension resizer) lets you keep 70% to 80% quality while still meeting 50 KB limits."
       }
     }
   ]
@@ -356,9 +380,9 @@
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="book-open"></i> About the Client-Side Image Compressor</h2>
             <div class="guide-content">
-              The <strong>XESTUS In-Browser Image Compressor</strong> reduces image file sizes for web performance, SEO optimization, and email attachments without uploading your photos to an external server.
+              The <strong>XESTUS In-Browser Image Compressor</strong> shrinks image file sizes for job portals, email attachments, and web publishing without uploading your photos to an external server.
 
-Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantization algorithms, this tool strips heavy metadata (EXIF) and optimizes pixel density locally on your device, delivering up to <strong>80% reduction in file size</strong> while preserving crisp visual fidelity.
+Using your browser's native HTML5 Canvas engine (<code>canvas.toBlob</code>), it accepts JPG, PNG, or WebP images, strips embedded camera EXIF metadata (location, device model), and exports size-optimized <strong>JPEG (<code>image/jpeg</code>)</strong> files locally on your device.
             </div>
           </div>
 
@@ -366,26 +390,26 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Drop JPG, PNG, or WebP images onto the canvas, adjust target quality or KB ceiling, and compare live visual preview vs byte size:</p>
+              <p>Select any JPG, PNG, or WebP file, adjust the JPEG quality slider while watching live byte savings, and download cleanly:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Upload Image</div>
-            <p class="step-desc">Drag and drop or select any JPG, PNG, or WebP file from your device.</p>
+            <div class="step-title">Select Image</div>
+            <p class="step-desc">Drop or pick any JPG, PNG, or WebP file from your phone or computer.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Adjust Quality Slider</div>
-            <p class="step-desc">Fine-tune compression levels to balance image sharpness and file size.</p>
+            <div class="step-title">Adjust JPEG Quality</div>
+            <p class="step-desc">Slide between 10% and 100% quality while checking compressed file size.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Download Compressed File</div>
-            <p class="step-desc">Instantly download the optimized image file directly from your browser.</p>
+            <div class="step-title">Inspect &amp; Download</div>
+            <p class="step-desc">Verify sharpness in the side-by-side preview and save the compressed JPEG.</p>
           </div>
         
       </div>
@@ -395,54 +419,111 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> JPEG vs. PNG, Quality, Dimensions &amp; File-Size Trade-offs</h2>
             <div class="guide-content">
-              <p>HTML5 offscreen Canvas re-encodes raster pixels directly in local RAM without transmitting photos over any network:</p>
+              <p>Understanding how lossy JPEG compression interacts with resolution and format prevents blurry text on strict 20 KB–200 KB uploads:</p>
               
                 <div class="formula-box">
                   <strong>Client-Side Compression Pipeline</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Image Loading: File API -> HTML5 Image Element
-2. Canvas Rendering: Draw to offscreen HTML5 Canvas context
-3. Quantization: canvas.toBlob(callback, 'image/jpeg', qualityRatio)
-4. EXIF Stripping: Removes GPS, camera serials, and unneeded metadata automatically</pre>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. File Loading: FileReader loads local JPG, PNG, or WebP image into RAM
+2. Canvas Draw: Renders at original pixel width &times; height onto HTML5 Canvas
+3. JPEG Encoding: canvas.toBlob(cb, 'image/jpeg', quality / 100)
+4. Metadata Removal: Camera EXIF tags (GPS, serial, lens) are omitted automatically</pre>
                 </div>
               
               
-                <h3>Worked Example: Image Compression</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <strong>Input Photo:</strong> 4.2 MB high-resolution JPEG<br>
-<strong>Settings:</strong> 75% quality target<br>
-<strong>Output Photo:</strong> 680 KB (83.8% file size savings) with virtually indistinguishable visual difference.
+                <h3 style="margin-top: 16px;">JPEG vs. PNG &amp; Dimension Trade-off Comparison</h3>
+                <div style="overflow-x: auto; margin-top: 8px;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                      <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: var(--cyan-bright, #38bdf8);">
+                        <th style="padding: 8px;">Factor</th>
+                        <th style="padding: 8px;">Lossy JPEG Output (This Tool)</th>
+                        <th style="padding: 8px;">Lossless PNG Alternative</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                        <td style="padding: 8px;">Best Content</td>
+                        <td style="padding: 8px;">Photographs, ID portraits, scanned color certificates</td>
+                        <td style="padding: 8px;">Flat logos, UI diagrams, sharp monochrome text</td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                        <td style="padding: 8px;">File Size Control</td>
+                        <td style="padding: 8px;">Adjustable via quality slider (e.g. 75% cuts size sharply)</td>
+                        <td style="padding: 8px;">No quality slider; photos often weigh 2&times;–6&times; larger</td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                        <td style="padding: 8px;">Transparency</td>
+                        <td style="padding: 8px;">Not supported; transparent pixels flatten without alpha</td>
+                        <td style="padding: 8px;">Full 8-bit alpha transparency supported</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 8px;">Pixel Dimensions</td>
+                        <td style="padding: 8px;">Preserved here (resize dimensions separately if needed)</td>
+                        <td style="padding: 8px;">Lossless per pixel; size scales strongly with resolution</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
+
+                <h3 style="margin-top: 16px;">Practical Guidelines for Choosing Quality &amp; Resolution</h3>
+                <ul style="line-height: 1.85; padding-left: 20px; margin: 8px 0 0;">
+                  <li><strong>Recommended Quality Range (65%–85%):</strong> Setting quality around <code>75%–82%</code> typically trims photo weight significantly while keeping small certificate text and signatures clean. Dropping below <code>40%</code> introduces visible JPEG block halos around edges.</li>
+                  <li><strong>Why Dimensions Matter Just as Much as Quality:</strong> This compressor preserves original width and height. On a 4000 &times; 3000 px phone photo, even 30% quality can still exceed 250 KB. To fit strict 20 KB–50 KB exam photo slots cleanly, first scale pixel dimensions down (e.g. 400–600 px) with our <a href="../image-resizer/" style="color: var(--cyan-bright, #38bdf8);">Image Dimension Resizer</a>, then adjust quality.</li>
+                  <li><strong>Already Compressed Files:</strong> Re-saving a tiny pre-compressed 30 KB JPEG at 95% quality can occasionally increase file size because the canvas decodes and re-encodes at higher quality than the original file used. Always check the compressed byte readout before downloading.</li>
+                </ul>
               
             </div>
           </div>
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases &amp; Quality-Size Targets</h2>
             <div class="guide-content">
-              <p>How applicants shrink scans, blog thumbnails, and portfolio photos locally without privacy exposure:</p>
+              <p>Inspect compressed previews at 100% zoom before submitting forms to confirm roll numbers, QR codes, and ink signatures remain crisp. Because this compressor keeps original pixel dimensions and re-encodes using <code>canvas.toBlob</code> JPEG compression, choosing the right quality slider setting depends heavily on document detail and portal file-size caps:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Web Speed & Page Speed Optimization</h4>
-              <p>Shrink image assets to improve Core Web Vitals (LCP) and boost SEO rankings.</p>
+              <h4>Web Speed &amp; Email Attachments (65%–75% Quality)</h4>
+              <p>Shrink large 4 MB–8 MB smartphone camera JPEGs locally before attaching receipts, sharing project photos over messaging apps, or publishing blog thumbnails. At 70%–75% quality, visual banding is minimal on textured photos while payload size drops sharply.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Government & Job Applications</h4>
-              <p>Compress passport photos and signature scans to meet strict file size limits (e.g. under 50KB).</p>
+              <h4>Government, Scholarship &amp; Exam Portals (50 KB–200 KB Caps)</h4>
+              <p>Recruitment portals often reject crisp 4000×3000 phone photos even at 20% quality, or introduce compression artifacts around small text. If an image still exceeds 100 KB at 60%–70% quality, lower its pixel dimensions first with an image resizer, then fine-tune JPEG quality around 75%–85% for clean, readable certificates and passport photos.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Pre-Upload Verification Checklist</h4>
+              <p>Always compare the Before and After byte readout, check that transparent PNG areas were not expected to stay transparent (JPEG converts transparency against canvas background), and verify printed seal stamps or serial numbers remain legible after downloading.</p>
             </div>
           </div>
         
       </div>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead><tr><th>Document Type</th><th>Recommended Quality</th><th>When to Resize Dimensions First</th></tr></thead>
+                  <tbody>
+                    <tr><td>Passport Photo &amp; Signature</td><td>75%–85%</td><td>Crop or resize to portal pixel spec before compressing</td></tr>
+                    <tr><td>Scanned Certificates &amp; IDs</td><td>70%–80%</td><td>Downscale 12 MP camera scans to ~1200–1600 px width</td></tr>
+                    <tr><td>Blog Thumbnails &amp; Photos</td><td>65%–75%</td><td>Match display container width (e.g., 800–1200 px)</td></tr>
+                    <tr><td>Receipts &amp; Email Proofs</td><td>60%–70%</td><td>Keep text legible; avoid below 50% on small fonts</td></tr>
+                    <tr><td>Handwritten Signatures (Blue/Black Ink)</td><td>75%–90%</td><td>Crop tightly around signature margins before compressing</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>If an uploaded PNG diagram or flat monochrome scan actually grows slightly at 95%–100% JPEG quality, lower the slider to 75%–85% or pre-scale large dimensions first—this reflects how JPEG chroma subsampling encodes sharp contrast edges.</p>
     
             </div>
           </div>
@@ -455,12 +536,42 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
+            <button type="button" class="faq-question" aria-expanded="true">
               <span>Are my photos uploaded to any server during compression?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>No. All compression is executed locally inside your web browser using HTML5 Canvas. Your images never leave your computer or phone.</p>
+              <p>No. Compression runs locally inside your web browser using the HTML5 Canvas API. Your photos and scanned documents never leave your device.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Which output format and dimensions does Image Compressor produce?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>It accepts JPG, PNG, and WebP files and re-encodes them as JPEG (<code>image/jpeg</code>) at your chosen quality percentage while keeping the original pixel width and height.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Should I use JPEG compression or keep a PNG file?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>JPEG works best for camera photos, portraits, and scanned certificates that need small KB sizes, whereas PNG is better when you need lossless crisp UI screenshots, sharp text diagrams, or transparent backgrounds.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Why is lowering pixel dimensions sometimes better than low JPEG quality?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Crushing quality below 40% on a large 4000px image creates heavy block artifacts around text and signatures. Resizing pixel dimensions first (via a dimension resizer) lets you keep 70% to 80% quality while still meeting 50 KB limits.</p>
             </div>
           </div>
         
@@ -481,59 +592,6 @@ Using the browser's native HTML5 Canvas rendering engine and WebP/JPEG quantizat
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">How Smart Image Compression Works Without Destroying Document Legibility</h2>
-<div class="guide-content">
-<p>Online exam portals, scholarship dashboards, and KYC verification pages routinely impose strict upper limits (such as 50 KB, 100 KB, or 200 KB) even though modern smartphone cameras produce 4 MB to 12 MB JPEG images. Naive quality crunching often makes roll numbers, marks, and signatures unreadable. Understanding how resolution scaling works alongside JPEG quantization delivers sharp files at less than 3% of the original disk footprint:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Chroma Subsampling &amp; DCT Quantization:</strong> JPEG compression discards subtle color variations the human eye rarely notices while preserving luminance sharpness around dark text and black-ink signatures.</li>
-<li><strong>Optimal Quality Window (0.65 – 0.85):</strong> Compressing a standard mark sheet or passport photo within the 65% to 82% quality slider typically cuts file weight by 70%–85% before visible block artifacts appear around printed numbers.</li>
-<li><strong>JPG vs PNG vs WebP Tradeoffs:</strong> Always choose <code>JPEG</code> for camera photographs and scanned color certificates (high compression ratio), reserve <code>PNG</code> strictly for sharp flat diagrams/logos requiring lossless sharp edges or transparent backgrounds, and select <code>WebP</code> when optimizing personal blogs for fast Core Web Vitals.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Can compressing an already blurred image make text clearer?</strong> No—compression reduces byte size by simplifying frequency data. Always capture source document scans outdoors or under bright indirect white lighting at flat angles first, then compress safely inside your browser.</p>
-<p><strong>Are my Aadhaar or Mark Sheet scans saved after compression?</strong> Never. Compression uses the native HTML5 <code>canvas.toBlob()</code> API directly inside your browser tab memory and vanishes the moment you close the window.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Recommended File Size Brackets Across Indian Portals &amp; Web Workflows</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Balancing readability against tight upload byte limits is key when submitting documents online. Rather than guessing compression strength repeatedly, match your output to verified category targets:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Passport Portraits (20 KB – 50 KB):</strong> Ideal for WBPSC, SSC, Bank IBPS, and university exam portals. Start at Quality <code>0.78</code>; if weight still exceeds 50 KB, first resize dimensions down below 600 px rather than crushing quality below <code>0.40</code>.</li>
-<li><strong>Scanned ID Proofs &amp; Certificates (80 KB – 200 KB):</strong> Land deeds, Aadhaar front-back scans, and income certificates carry fine registration numbers. Keep text crisp around 1000 px–1400 px width and <code>0.72 – 0.85</code> quality so inspectors read every seal cleanly.</li>
-<li><strong>Blog &amp; E-Commerce Product Images (60 KB – 150 KB WebP):</strong> Compressing hero thumbnails cleanly improves Google Core Web Vitals Largest Contentful Paint (LCP) noticeably on 4G mobile devices.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;"><strong>Zero-Trace Guarantee:</strong> Close the browser tab and temporary object URLs are instantly freed by your operating system with zero remote server logs.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Pre-Upload Quality Checklist for Mobile Scanners</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Before exporting final JPEG outputs for scholarships or exam uploads, inspect compressed previews at 100% zoom to confirm Aadhaar QR modules, application roll numbers, and inked signatures remain sharp and dark. If text begins graying at very tight KB targets (under 30 KB), scale pixel resolution down moderately first (for example 800 px width) before lowering quality below 0.65—this preserves edge crispness dramatically better than extreme low-quality JPEG quantization alone.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Tip on Transparent PNG Logos:</strong> Note that compressing transparent icons as JPEG automatically fills transparent background regions white; preserve transparent alpha edges strictly inside PNG/WebP formats when preparing UI badges or digital letterheads cleanly.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Why Chrome/Edge Mobile Rendering Excels:</strong> Modern hardware-accelerated smartphone canvases resample megapixel captures down cleanly under strict exam KB limits within under half a second offline without eating precious 4G/5G mobile data quotas.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->

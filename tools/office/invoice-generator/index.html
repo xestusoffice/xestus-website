@@ -182,7 +182,31 @@
       "name": "Is my client or financial data saved on your servers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The invoice generator operates 100% inside your browser. All invoice generation and PDF rendering happens locally on your computer."
+        "text": "No. The invoice generator runs locally inside your browser. Line totals, client details, and Print-to-PDF rendering happen on your device without sending billing records to XESTUS servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between HSN and SAC codes on an invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under India's GST framework, HSN (Harmonized System of Nomenclature) classifies physical goods, while SAC (Services Accounting Code) classifies services. You can enter applicable codes directly inside each line item description."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do businesses show CGST + SGST versus IGST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For intra-state supplies within the same state, GST-registered suppliers split the tax rate equally into CGST and SGST. For inter-state supplies across states, the full rate is shown as IGST. Only GST-registered suppliers may charge GST; unregistered businesses should leave tax at 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this PDF replace statutory e-invoicing or accounting compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This utility prepares clean printable commercial or service bills for quick formatting. Confirm GST registration thresholds, HSN digit rules, e-invoice IRN rules, and tax slabs with official GST portal notices or a qualified Chartered Accountant."
       }
     }
   ]
@@ -419,38 +443,38 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Free GST Invoice & Receipt Generator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Free Invoice &amp; Tax Bill Generator</h2>
             <div class="guide-content">
-              The <strong>XESTUS Free Invoice Generator</strong> is a client-side billing tool for freelancers, small business owners, contractors, and agencies.
+              The <strong>XESTUS Free Invoice Generator</strong> is a client-side billing tool for freelancers, small businesses, consultants, and service providers.
 
-Create clean, professional, GST-compliant invoices with custom business logos, itemized billing lines, tax breakdowns (CGST/SGST/IGST), currency symbols, discounts, and terms of service. Download your finalized invoice as a printable PDF instantly without signing up.
+Enter your business details (including GSTIN where applicable), client billing address, sequential invoice number, currency, line-item quantities, rates, and applicable tax percentages, plus payment notes. Export cleanly via your browser's <em>Print &rarr; Save as PDF</em> with zero signup.
             </div>
           </div>
 
           <!-- Card 2: How to Use & Steps -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
+            <h2 class="guide-title"><i data-lucide="list-ordered"></i> Key Invoice Fields &amp; Step-by-Step Usage</h2>
             <div class="guide-content">
-              <p>Enter seller/buyer GSTIN details, line items, quantities, and tax rates to preview and export a clean printable A4 PDF invoice:</p>
+              <p>Complete each standard commercial field below, review automated subtotals, and save an A4 PDF bill:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Fill Business & Client Details</div>
-            <p class="step-desc">Enter your company name, GSTIN, client address, and invoice date.</p>
+            <div class="step-title">Seller, Buyer &amp; Invoice ID</div>
+            <p class="step-desc">Enter business name, address/GSTIN, sequential invoice #, issue date, and client details.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Add Line Items</div>
-            <p class="step-desc">Add products or services with quantities, rates, and tax percentages.</p>
+            <div class="step-title">Line Items, Rate &amp; Tax %</div>
+            <p class="step-desc">Add service/product descriptions (include HSN/SAC code if needed), Qty, Rate, and Tax %.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Print or Download PDF</div>
-            <p class="step-desc">Generate an invoice PDF ready for email dispatch.</p>
+            <div class="step-title">Payment Notes &amp; PDF</div>
+            <p class="step-desc">Add UPI/bank instructions in Notes and click Print / Save PDF in A4 layout.</p>
           </div>
         
       </div>
@@ -460,27 +484,26 @@ Create clean, professional, GST-compliant invoices with custom business logos, i
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Calculation Formulas, GST Splits &amp; HSN/SAC Basics</h2>
             <div class="guide-content">
-              <p>Automatic sub-totals split CGST/SGST or IGST cleanly and generate crisp vector print layouts with zero server storage:</p>
+              <p>Every row multiplies quantity by unit rate and applies its entered tax percentage, summing subtotal, total tax, and grand total live:</p>
               
                 <div class="formula-box">
-                  <strong>Invoice Financial Mathematics</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Line Total = (Quantity × Unit Price) - Line Discount
-Subtotal = Sum(Line Totals)
-Taxable Value = Subtotal - Global Discount
-Tax Amount = Taxable Value × (Tax Rate / 100)
-Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
+                  <strong>Implemented Line-Item Mathematics</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Line Subtotal = Quantity &times; Unit Rate
+Line Tax = Line Subtotal &times; (Tax % / 100)
+Line Amount = Line Subtotal + Line Tax
+Grand Total = Sum(Line Subtotals) + Sum(Line Taxes)</pre>
                 </div>
               
               
-                <h3>Worked Example: Freelance Invoice</h3>
+                <h3 style="margin-top: 16px;">GST &amp; HSN/SAC Basics (General Reference Only)</h3>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <ul>
-  <li><strong>Service:</strong> Web UI Engineering (40 hrs @ ₹1,500/hr) = ₹60,000</li>
-  <li><strong>GST (18% Intra-State):</strong> CGST ₹5,400 + SGST ₹5,400 = ₹10,800</li>
-  <li><strong>Grand Total Payable:</strong> ₹70,800.00</li>
-</ul>
+                  <ul style="margin: 0; padding-left: 20px; line-height: 1.85;">
+                    <li><strong>How This Form Handles Tax %:</strong> The table provides a single combined <code>Tax %</code> column per item (no separate CGST/SGST columns or shipping/discount boxes). For non-GST bills by unregistered small providers, keep <code>Tax %</code> at <code>0</code>. When issuing a GST invoice, specify whether the tax covers equal intra-state CGST + SGST or inter-state IGST inside the Payment Notes.</li>
+                    <li><strong>HSN vs. SAC Classification:</strong> Under Indian GST rules, <strong>HSN</strong> (Harmonized System of Nomenclature) identifies physical goods, whereas <strong>SAC</strong> (Services Accounting Code) identifies services. You can type the relevant HSN/SAC code directly alongside each item description (for instance, <code>Web Consulting (SAC 9983)</code>).</li>
+                    <li><strong>Worked Example:</strong> 1 Consulting Service @ ₹5,000 with 18% Tax % = ₹5,000 Subtotal + ₹900 Total Tax = <strong>₹5,900.00 Grand Total</strong>. Check inclusive vs. exclusive tax splits anytime with our <a href="../../calculators/gst-calculator/" style="color: var(--cyan-bright, #38bdf8);">GST Calculator</a>.</li>
+                  </ul>
                 </div>
               
             </div>
@@ -488,29 +511,50 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Checklist &amp; Compliance Disclaimer</h2>
             <div class="guide-content">
-              <p>How freelancers, small Indian traders, and consultants prepare GST-ready invoices on mobile or desktop:</p>
+              <p>Keep client billing records consistent across freelance, consulting, and small-business deliveries, and verify statutory rules before issuing formal tax invoices:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Freelance & Consulting Billing</h4>
-              <p>Send professional invoices for software development, design, and writing services.</p>
+              <h4>Clean Sequential Numbering &amp; A4 Export</h4>
+              <p>Use consistent invoice IDs (e.g. <code>INV-2026-001</code>) across your financial year, and in your browser print dialog choose <strong>Save as PDF</strong>, Paper Size <strong>A4</strong>, and disable browser headers/footers so page URLs and timestamps do not print along the margins.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Small Business Sales Receipts</h4>
-              <p>Generate sales receipts and proforma invoices for retail and wholesale clients.</p>
+              <h4>Adding GSTIN, HSN/SAC &amp; Payment Terms Safely</h4>
+              <p>Include your registered business name and GSTIN inside the Business Details box, place client GSTIN and billing state under Bill To, note relevant HSN (goods) or SAC (services) codes directly in item descriptions or Notes, and specify UPI/bank account instructions or payment due dates cleanly in the Notes section.</p>
+            </div>
+          </div>
+
+          <div class="use-case-item">
+            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="use-case-text">
+              <h4>Official Tax &amp; Accounting Disclaimer</h4>
+              <p>This client-side tool is a layout and line-item arithmetic aid that calculates per-row tax percentages and totals directly in your browser. It does not register invoices on government portals, validate GSTINs, generate e-invoice IRN/QR codes, or verify state-specific CGST/SGST vs IGST rules. Confirm statutory compliance via <code>gst.gov.in</code> or with a qualified Chartered Accountant.</p>
             </div>
           </div>
         
       </div>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead><tr><th>Invoice Section</th><th>Recommended Details to Include</th><th>Where to Enter in Tool</th></tr></thead>
+                  <tbody>
+                    <tr><td>Supplier &amp; Tax ID</td><td>Legal/trade name, office address, GSTIN (if registered)</td><td>Business Name &amp; Address fields</td></tr>
+                    <tr><td>Customer Details</td><td>Client name, billing address, state, client GSTIN (for B2B)</td><td>Bill To Name &amp; Address fields</td></tr>
+                    <tr><td>Line Items &amp; Codes</td><td>Service/goods description, HSN/SAC code, Qty, Rate, Tax %</td><td>Invoice Items table rows</td></tr>
+                    <tr><td>Payment &amp; Terms</td><td>Bank/UPI info, due date, reverse-charge or supply notes</td><td>Notes &amp; Payment Instructions</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Before exporting the final PDF, cross-check each item quantity, unit rate, tax percentage, and subtotal on screen—especially for mixed-tax invoices containing exempt and 18% GST items—and keep copies stored safely in your local accounting folder.</p>
     
             </div>
           </div>
@@ -523,12 +567,42 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
+            <button type="button" class="faq-question" aria-expanded="true">
               <span>Is my client or financial data saved on your servers?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>No. The invoice generator operates 100% inside your browser. All invoice generation and PDF rendering happens locally on your computer.</p>
+              <p>No. The invoice generator runs locally inside your browser. Line totals, client details, and Print-to-PDF rendering happen on your device without sending billing records to XESTUS servers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What is the difference between HSN and SAC codes on an invoice?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Under India's GST framework, HSN (Harmonized System of Nomenclature) classifies physical goods, while SAC (Services Accounting Code) classifies services. You can enter applicable codes directly inside each line item description.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>When do businesses show CGST + SGST versus IGST?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>For intra-state supplies within the same state, GST-registered suppliers split the tax rate equally into CGST and SGST. For inter-state supplies across states, the full rate is shown as IGST. Only GST-registered suppliers may charge GST; unregistered businesses should leave tax at 0%.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does this PDF replace statutory e-invoicing or accounting compliance?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>No. This utility prepares clean printable commercial or service bills for quick formatting. Confirm GST registration thresholds, HSN digit rules, e-invoice IRN rules, and tax slabs with official GST portal notices or a qualified Chartered Accountant.</p>
             </div>
           </div>
         
@@ -549,59 +623,6 @@ Grand Total = Taxable Value + Tax Amount + Shipping Charges</pre>
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Essential Indian GST Billing &amp; Small Business Invoice Checklist</h2>
-<div class="guide-content">
-<p>Cyber cafes, local shops, freelance web developers, tuition institutes, and independent service providers regularly need clean, numbered bills for clients without paying expensive monthly accounting subscriptions. Generating accurate GST and sub-total invoices locally protects customer data while preventing embarrassing arithmetic mistakes before sending a PDF receipt.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Mandatory Invoice Elements:</strong> Every professional invoice should clearly list Seller Name/Address (plus 15-digit GSTIN if GST-registered), Buyer Name, Unique Sequential Invoice Number, Invoice Date, itemized description with Quantity and Unit Price, applicable Tax Rate %, and clear Total Payable amount.</li>
-<li><strong>Intrastate (CGST + SGST) vs Interstate (IGST):</strong> Under Indian GST rules, sales within the same state split tax equally (for instance, 18% GST = 9% CGST + 9% SGST), whereas cross-state supplies apply full 18% IGST. Unregistered small composition/exempt shops below turnover limits must omit GST collection and issue simple Cash/Service Bills cleanly.</li>
-<li><strong>Payment Clarity Reduces Delays:</strong> Adding explicit bank transfer/UPI terms, due date, and authorized notes at the footer speeds up client settlement noticeably.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Are client names or billing totals uploaded to XESTUS servers?</strong> No. All item math and print-to-PDF rendering happen purely inside your local browser with zero telemetry or invoicing database retention.</p>
-<p><strong>Need quick GST exclusive/inclusive breakdowns beforehand?</strong> Verify base vs tax amounts in seconds via our companion <a href="../../calculators/gst-calculator/" style="color: var(--cyan-bright, #38bdf8);">GST Calculator</a>.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Practical Invoicing Tips for Small Shops, Freelancers &amp; Service Providers</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Clean itemized billing builds client trust and simplifies annual Income Tax or GST reconciliation. Follow four practical habits on every invoice you export:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Sequential Invoice Numbering:</strong> Always maintain strictly sequential yearly IDs (for example, <code>INV-2026-001</code>, <code>INV-2026-002</code>) without gaps or duplicates so quarterly accounting stays effortless.</li>
-<li><strong>Accurate Tax Split vs Exempt Billing:</strong> Registered dealers supplying goods or services within their home state divide applicable GST rate cleanly into equal <code>CGST</code> and <code>SGST</code> lines, whereas inter-state clients see single <code>IGST</code> billing. Unregistered composition/exempt small businesses below registration thresholds should keep tax set at <code>0%</code> on non-GST service bills.</li>
-<li><strong>Clear Item Descriptions &amp; Payment Terms:</strong> List tangible scope lines (such as "Form Typing &amp; Document Scan Package" or "Monthly Maintenance Retainer") alongside exact quantity, unit rate, due date, and official UPI ID / bank transfer reference details.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Use your browser Print Dialog (<em>Save as PDF</em> at A4 size with Background Graphics enabled) to issue crisp watermark-free bills instantly with full privacy.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Invoice Record-Keeping Reminder</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Save a cleanly dated PDF copy of every issued bill inside a dedicated monthly folder (for example <code>Invoices/2026-12/</code>) so year-end revenue reconciliation, client payment follow-ups, and tax filings remain organized without external accounting software lock-in.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Mobile Print Export Tip:</strong> On Android Chrome, tap Print/Download PDF, select "Save as PDF," switch paper size from Letter to <strong>ISO A4</strong>, and uncheck browser header/footer URLs so your client receives an executive clean invoice free of browser timestamps.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Clear GST &amp; Tax Transparency:</strong> Always verify HSN/SAC goods and service codes alongside registered billing state codes on tax invoices before filing monthly GST summaries so client input-tax credits reconcile seamlessly.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
