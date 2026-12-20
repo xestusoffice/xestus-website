@@ -119,9 +119,9 @@
     <link rel="stylesheet" href="../style.min.css?v=5.9.0">
     <link rel="stylesheet" href="../tools/tools.min.css?v=4.8.1">
 
-    <!-- Progressive In-Browser Python Runtime (Skulpt) -->
-    <script async src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
-    <script async src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <!-- Progressive In-Browser Python Runtime (Skulpt, strict defer order) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js" onerror="window.__xestusSkulptError='Failed to load Skulpt core runtime.'"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js" onerror="window.__xestusSkulptError=window.__xestusSkulptError||'Failed to load Skulpt standard library.'"></script>
 
     <style>
         :root {
@@ -1757,39 +1757,86 @@
                 return String(arg);
             }
 
-            // 2. Python Engine (Skulpt Progressive + Built-in Fallback)
+            // 2. Python Engine (Skulpt Ordered Runtime Guard)
+            function isSkulptReady() {
+                return Boolean(
+                    window.Sk &&
+                    typeof window.Sk.importMainWithBody === 'function' &&
+                    window.Sk.builtinFiles &&
+                    window.Sk.builtinFiles.files
+                );
+            }
+
+            function executeWithSkulpt(code, startTime, stdoutLogs) {
+                window.Sk.configure({
+                    output: function (text) {
+                        if (text && text !== '\n') {
+                            stdoutLogs.push({ type: 'stdout', text: text.replace(/\n$/, '') });
+                        }
+                    },
+                    read: function (x) {
+                        if (window.Sk.builtinFiles === undefined || window.Sk.builtinFiles["files"][x] === undefined)
+                            throw "File not found: '" + x + "'";
+                        return window.Sk.builtinFiles["files"][x];
+                    },
+                    inputfun: function (promptText) {
+                        var answer = window.prompt(promptText || 'Enter Python input:');
+                        if (answer === null) throw new Error('Input cancelled by user.');
+                        if (promptText) {
+                            stdoutLogs.push({ type: 'stdout', text: String(promptText) + String(answer) });
+                        }
+                        return answer;
+                    },
+                    inputfunTakesPrompt: true
+                });
+
+                window.Sk.misceval.asyncToPromise(function () {
+                    return window.Sk.importMainWithBody("<stdin>", false, code, true);
+                }).then(function () {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    renderStdout(stdoutLogs, elapsed, true);
+                    doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
+                }, function (err) {
+                    var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                    stdoutLogs.push({ type: 'stderr', text: err.toString() });
+                    renderStdout(stdoutLogs, elapsed, false);
+                    handleErrorDiagnosis('Python', err.toString());
+                });
+            }
+
+            function reportSkulptUnavailable(startTime, stdoutLogs, detail) {
+                var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
+                var msg = (detail || 'Python runtime (Skulpt) failed to load.') + ' Check your internet connection or reload the page.';
+                stdoutLogs.push({ type: 'stderr', text: 'RuntimeError: ' + msg });
+                renderStdout(stdoutLogs, elapsed, false);
+                handleErrorDiagnosis('Python Runtime', msg);
+            }
+
             function runPythonEngine(code, startTime) {
                 var stdoutLogs = [];
 
-                if (window.Sk && typeof window.Sk.importMainWithBody === 'function') {
-                    window.Sk.configure({
-                        output: function (text) {
-                            if (text && text !== '\n') {
-                                stdoutLogs.push({ type: 'stdout', text: text.replace(/\n$/, '') });
-                            }
-                        },
-                        read: function (x) {
-                            if (window.Sk.builtinFiles === undefined || window.Sk.builtinFiles["files"][x] === undefined)
-                                throw "File not found: '" + x + "'";
-                            return window.Sk.builtinFiles["files"][x];
-                        }
-                    });
-
-                    window.Sk.misceval.asyncToPromise(function () {
-                        return window.Sk.importMainWithBody("<stdin>", false, code, true);
-                    }).then(function () {
-                        var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
-                        renderStdout(stdoutLogs, elapsed, true);
-                        doctorMessage.innerHTML = '<div style="color: #34d399;"><strong>✓ Success:</strong> ' + UI_TEXT[currentUILang].noError + '</div>';
-                    }, function (err) {
-                        var elapsed = ((performance.now() - startTime) / 1000).toFixed(3);
-                        stdoutLogs.push({ type: 'stderr', text: err.toString() });
-                        renderStdout(stdoutLogs, elapsed, false);
-                        handleErrorDiagnosis('Python', err.toString());
-                    });
-                } else {
-                    runPythonFallback(code, startTime);
+                if (isSkulptReady()) {
+                    executeWithSkulpt(code, startTime, stdoutLogs);
+                    return;
                 }
+
+                if (window.__xestusSkulptError) {
+                    reportSkulptUnavailable(startTime, stdoutLogs, window.__xestusSkulptError);
+                    return;
+                }
+
+                stdoutStream.innerHTML = '<div class="stdout-info">&gt; Waiting for Python runtime (Skulpt) to finish loading...</div>';
+                var attempts = 0;
+                var timer = setInterval(function () {
+                    attempts++;
+                    if (isSkulptReady()) {
+                        clearInterval(timer);
+                        executeWithSkulpt(code, startTime, stdoutLogs);
+                    } else if (window.__xestusSkulptError || attempts >= 40) {
+                        clearInterval(timer);
+                        reportSkulptUnavailable(startTime, stdoutLogs, window.__xestusSkulptError || 'Timed out waiting for Skulpt Python runtime.');
+                    }
+                }, 150);
             }
 
             // Fallback lightweight Python runner
