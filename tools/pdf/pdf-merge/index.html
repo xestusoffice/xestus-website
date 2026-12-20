@@ -110,7 +110,7 @@
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
 
     <!-- PDF-Lib for 100% Client-Side In-Memory PDF Merging -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.9/pdf-lib.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
     <!-- Schema.org Multi-Entity JSON-LD -->
     <script type="application/ld+json">
@@ -174,18 +174,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Are my uploaded PDF files safe when merging on XESTUS?",
+          "name": "Are my PDF files safe when merging on XESTUS, and does it require internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, 100%. Unlike other websites that upload your files to remote cloud servers, the XESTUS PDF Merge tool runs entirely inside your device's web browser using client-side WebAssembly/JavaScript. Your documents never leave your phone or computer."
+            "text": "Your PDF files stay strictly in local browser memory and are never uploaded to any server. Note that loading the page requires an active internet connection so your browser can fetch the pdf-lib library (v1.17.1) from cdnjs.cloudflare.com before merging."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I merge Aadhaar Card front and back into one PDF?",
+          "name": "Why does PDF Merge fail on password-protected or encrypted PDFs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Simply upload the front PDF and back PDF, ensure they are ordered correctly, and click 'Merge PDFs'. A single 2-page PDF will be generated immediately."
+            "text": "Client-side pdf-lib cannot merge user-password or strongly encrypted PDFs (such as locked UIDAI e-Aadhaar or protected bank statements) directly. Open the document in Chrome or Edge using its password, save or Print-to-PDF an unlocked copy locally if allowed, and then merge the unencrypted PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I merge Aadhaar Card front and back or reorder pages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add multiple unencrypted PDFs, arrange their exact sequence using the Up and Down buttons beside each filename, and click Merge PDFs to export a single combined file."
           }
         },
         {
@@ -193,7 +201,7 @@
           "name": "How to reduce the file size of the merged PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "After merging your PDF files, use the XESTUS Smart PDF Compressor (xestus.in/tools/pdf/pdf-compressor/) to reduce the file size under 200KB or 100KB for government job portals."
+            "text": "After merging your PDF files, use the XESTUS PDF Compressor (/tools/pdf/pdf-compressor/) to bring oversized files under portal caps such as 200 KB or 100 KB."
           }
         }
       ]
@@ -432,10 +440,10 @@
             Traditional online PDF merger tools require uploading your sensitive legal contracts, bank statements, and tax receipts to third-party cloud servers. This exposes confidential information to data mining, unencrypted server storage, and accidental leaks.
           </p>
           <p style="margin-bottom: 14px;">
-            <strong>XESTUS PDF Merger</strong> operates on a fundamentally different paradigm. Using <em>pdf-lib</em> compiled to client-side WebAssembly, your documents are parsed into binary cross-reference tables (XRef) and content streams directly inside your local browser's memory space. Merging, re-indexing page objects, and synthesizing the new PDF catalog occurs entirely on your device's CPU with <strong>zero bytes transmitted over the network</strong>.
+            <strong>XESTUS PDF Merger</strong> uses the open-source JavaScript library <em>pdf-lib</em> (v1.17.1) inside your browser's local memory space. Original page objects, vector text, and layout geometry are copied directly into the combined PDF catalog on your device without sending your private files to any remote upload server.
           </p>
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #94a3b8;">
-            <strong style="color: #38bdf8;">Privacy Guarantee:</strong> Disconnect your internet Wi-Fi or turn on Airplane Mode after loading the page — the PDF merger will continue to function flawlessly offline!
+            <strong style="color: #38bdf8;">External CDN &amp; Privacy Disclosure:</strong> Opening this page requires an internet connection to load <code>pdf-lib.min.js</code> from <code>cdnjs.cloudflare.com</code>. Once loaded, your selected PDFs are read locally in RAM and never leave your device.
           </div>
         </div>
       </div>
@@ -457,82 +465,105 @@
                     <div class="faq-accordion">
                         <div class="faq-item">
                             <button type="button" class="faq-question" aria-expanded="true">
-                                <span>Is there any file limit or daily quota?</span>
+                                <span>Are my PDF files safe when merging on XESTUS, and does it require internet?</span>
                                 <i data-lucide="chevron-down"></i>
                             </button>
                             <div class="faq-answer" style="display: block;">
-                                <p>No. You can merge as many PDF documents as you need completely free of charge. Because processing occurs entirely on your device, there are no artificial limits or paywalls.</p>
+                                <p>Your PDF files stay strictly in local browser memory and are never uploaded to any server. Note that loading the page requires an active internet connection so your browser can fetch the <code>pdf-lib</code> library (v1.17.1) from <code>cdnjs.cloudflare.com</code> before merging.</p>
                             </div>
                         </div>
 
                         <div class="faq-item">
                             <button type="button" class="faq-question" aria-expanded="false">
-                                <span>How do I reorder pages or documents?</span>
+                                <span>Why does PDF Merge fail on password-protected or encrypted PDFs?</span>
                                 <i data-lucide="chevron-down"></i>
                             </button>
                             <div class="faq-answer" style="display: none;">
-                                <p>After uploading your PDF files, use the 'Up' (↑) and 'Down' (↓) buttons beside each file in the list to rearrange them into your preferred sequence before clicking 'Merge & Download'.</p>
+                                <p>Client-side <code>pdf-lib</code> cannot merge user-password or strongly encrypted PDFs (such as locked UIDAI e-Aadhaar or protected bank statements) directly. Open the document in Chrome or Edge using its password, save or Print-to-PDF an unlocked copy locally if allowed, and then merge the unencrypted PDF.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Can I merge Aadhaar Card front and back or reorder pages?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>Yes. Add multiple unencrypted PDFs, arrange their exact sequence using the Up (↑) and Down (↓) buttons beside each filename, and click Merge PDFs to export a single combined file.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How to reduce the file size of the merged PDF?</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>After merging your PDF files, use the <a href="../pdf-compressor/" style="color: var(--cyan-bright, #38bdf8);">XESTUS PDF Compressor</a> to bring oversized files under portal caps such as 200 KB or 100 KB.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
 
-<h2 class="guide-title">Merging Multiple Certificates &amp; Mark Sheets into One Submission-Ready PDF</h2>
-<div class="guide-content">
-<p>Indian scholarship applications, university admissions, and recruitment document verification portals frequently ask candidates to upload <em>"All Semesters Mark Sheets in a Single PDF"</em> or <em>"Combined Identity &amp; Residence Proof PDF."</em> Having five separate files forces applicants onto unreliable, ad-filled websites or paid mobile apps just to stitch pages together.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Recommended Page Order Checklist:</strong> When combining academic mark sheets for SVMCM or verification, arrange pages strictly in chronological order: latest semester/year first (or Class 10 Admit/Mark Sheet ➔ Class 12 ➔ Semester 1–6 per specific portal notification), followed by any Gazette backlog/conversion circular.</li>
-<li><strong>Size Management After Merging:</strong> Merging 5 high-resolution PDFs can create a file larger than 2 MB. Immediately inspect the final merged file size shown on screen—if it exceeds your target portal cap, run the merged output once through our companion <a href="../pdf-compressor/" style="color: var(--cyan-bright, #38bdf8);">PDF Compressor</a> or convert heavy images beforehand.</li>
-<li><strong>Zero Quality Loss:</strong> Client-side page copying preserves original vector fonts, official QR codes, and digital watermarks intact without re-rasterizing clean text into blurry bitmaps.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Is there a limit on how many PDF files I can merge?</strong> Because merging runs locally in your own device memory (`pdf-lib`), there are no artificial server limits or watermarks. Practical file capacity simply depends on your smartphone or desktop RAM (typically 20–50+ pages easily).</p>
-<p><strong>Can I reorder documents before exporting?</strong> Yes—review the file queue order cleanly before triggering your instant browser download.</p>
-</div>
-</div>
-</section>
+        <!-- PDF Ordering, Encryption Limitations & Troubleshooting -->
+        <section class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="PDF Ordering and Troubleshooting Guide">
+            <div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+                <h2 class="guide-title">Document Ordering, Encrypted PDF Limits &amp; Troubleshooting</h2>
+                <div class="guide-content" style="color: var(--text-secondary, #cbd5e1); font-size: 14px; line-height: 1.75;">
+                    <p>
+                        Government scholarships, job document-verification camps, and bank KYC portals commonly require a single combined PDF instead of multiple attachments. Following a clean assembly workflow prevents rejected uploads and corruption errors:
+                    </p>
+                    <ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+                        <li><strong>Ordering Multi-Document Packets:</strong> Use the queue's Up (↑) and Down (↓) controls before merging. For academic applications, place the latest consolidated mark sheet or Class 10–12 certificates in chronological sequence followed by category/domicile proofs; for Aadhaar IDs, keep front and back pages consecutive.</li>
+                        <li><strong>Encrypted &amp; Permission-Locked PDF Limitation:</strong> Standard password-protected PDFs (e.g., UIDAI e-Aadhaar, locked salary slips, bank statements) and certain DRM-restricted forms fail to parse in client-side <code>pdf-lib</code>. Unlock them locally first via browser Print-to-PDF where permitted before adding to the queue.</li>
+                        <li><strong>Mixed Page Sizes &amp; Orientation:</strong> Merging A4 scans with mobile portrait captures keeps each source page's native dimensions intact rather than forcefully cropping content. Always open the merged output in Chrome or Edge PDF viewer to verify rotation and margins.</li>
+                        <li><strong>Memory &amp; File-Size Caveats:</strong> Because processing happens inside browser RAM without server offloading, merging 50+ high-resolution camera-scan pages on low-RAM mobile devices may slow down the tab. If the combined PDF exceeds portal caps (e.g. 400 KB or 2 MB), pass it through our <a href="../pdf-compressor/" style="color: var(--cyan-bright, #38bdf8);">PDF Compressor</a> or rebuild from compressed JPGs using <a href="../image-to-pdf/" style="color: var(--cyan-bright, #38bdf8);">Image to PDF</a>.</li>
+                    </ul>
 
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Best Practices for Academic, Employment &amp; Legal PDF Bundles</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Sending five unorganized attachments in an email or trying to upload multiple semester mark sheets into a single-file portal slot creates needless frustration. Merging documents cleanly in your browser keeps applications cohesive and professional:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Scholarship &amp; Counselling Order:</strong> Most state boards expect Front Mark Sheet (odd + even semesters) combined chronologically from Semester 1 up to the latest completed semester, followed cleanly by institution conversion proof if applying with CGPA/DGPA scores.</li>
-<li><strong>Job Verification Portfolio:</strong> Bundle your printable Resume/Bio-Data on Page 1, followed by Madhyamik Admit Card, Graduation Degree, Category Certificate, and Experience Letters in sequence for instant HR or interview-panel review.</li>
-<li><strong>Property &amp; Land Document Packets:</strong> Combine BanglarBhumi Certified Porcha pages alongside tax receipts cleanly without mixing page orientations or cropping statutory stamps.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">After merging, if a portal enforces a strict 1 MB cap, simply pass the combined file through our <a href="../pdf-compressor/" style="color: var(--cyan-bright, #38bdf8);">PDF Compressor</a> cleanly offline in your tab.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Safe Merging Checklist for Multi-Page Applications</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Before exporting final merged documents for scholarship portals, bank KYC, or university admissions, verify that zero pages appear upside down, remove accidental blank scanner sheets, and check that signature stamps on final pages remain unobstructed inside standard A4 margins. Keeping clean sequential filenames (such as <code>Academic-Certificates-2026.pdf</code>) ensures hassle-free document verification later.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Handling Password-Protected Aadhaar PDFs:</strong> UIDAI e-Aadhaar PDFs open using an 8-character password (first 4 CAPITAL letters of your name + Year of Birth). Print or save an unlocked local copy via your local PDF viewer first before merging alongside mark sheets or bank passbooks inside browser memory safely.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Avoiding Corrupted File Rejections After Merging:</strong> Wait for the complete client-side generation progress bar to finish before opening your merged download, and verify every attached page renders crisply inside Chrome or Edge PDF preview prior to portal submission.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Smooth Submission Check:</strong> Review final page order, orientation, and byte count carefully before uploading merged bundles to admission portals, employment exchanges, or scholarship verification dashboards cleanly.</p>
-<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Organizing multi-page certificates into neatly named, cleanly ordered PDF bundles prevents last-minute Cyber Cafe rushes and speeds up verification officer reviews across scholarship and recruitment portals.</p>
-</div>
-</div>
-</section>
+                    <h3 style="margin: 16px 0 8px; font-size: 15px; color: var(--text-primary, #f8fafc);">Common Bundle Order &amp; Merge Troubleshooting Reference</h3>
+                    <div style="overflow-x: auto; margin-bottom: 14px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: var(--cyan-bright, #38bdf8);">
+                                    <th style="padding: 8px;">Document Packet</th>
+                                    <th style="padding: 8px;">Recommended Page Order</th>
+                                    <th style="padding: 8px;">Typical Portal Check</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 8px;">Semester Mark Sheets</td>
+                                    <td style="padding: 8px;">Sem 1 through final semester (chronological)</td>
+                                    <td style="padding: 8px;">Include back-side CGPA rule if required</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 8px;">KYC / Identity Proof</td>
+                                    <td style="padding: 8px;">Front ID scan followed immediately by back scan</td>
+                                    <td style="padding: 8px;">Remove password from e-Aadhaar first</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;">Job Verification Set</td>
+                                    <td style="padding: 8px;">Admit/Age proof, Degree, Caste/EWS, Experience</td>
+                                    <td style="padding: 8px;">Verify no blank pages or rotated sheets</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="margin: 0 0 10px;">
+                        <strong>If Merge Fails or Output Looks Blank:</strong> (1) Check whether any input file prompts for an open password or carries owner edit-locks; (2) verify the file actually ends with valid PDF structure rather than a renamed <code>.jpg</code>; (3) split huge 100 MB scan batches on budget smartphones into smaller steps before combining; and (4) confirm no zero-byte incomplete download or corrupted browser attachment was selected by mistake before clicking merge.
+                    </p>
+                    <h3 style="margin: 14px 0 8px; font-size: 15px; color: var(--text-primary, #f8fafc);">Unlocking Password-Protected PDFs Locally Before Merging</h3>
+                    <p style="margin: 0 0 10px;">
+                        Official documents such as UIDAI e-Aadhaar (password format: first 4 CAPITAL letters of your name plus your 4-digit birth year) or encrypted bank e-statements use PDF encryption that prevents client-side <code>pdf-lib</code> from copying their internal streams directly. Where portal rules allow an unencrypted PDF bundle, open the protected file locally inside Chrome, Edge, or Adobe Reader with your password, choose <em>Print &rarr; Save as PDF</em> on your own computer to create a clean unencrypted local copy, and then merge that copy safely alongside your mark sheets or application proofs inside this page without uploading anything to third-party unlocking websites. Always review page sequence and final megabyte size carefully before submitting documents.
+                    </p>
+                    <p style="margin: 0; color: #94a3b8; font-size: 13px;">
+                        <strong>Disclaimer:</strong> Always keep uncompressed original certificates backed up offline before combining or compressing documents for third-party portal submissions.
+                    </p>
+                </div>
+            </div>
+        </section>
 </main>
 
     <!-- Global Footer -->

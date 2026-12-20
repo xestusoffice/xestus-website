@@ -177,15 +177,31 @@
           "name": "How to compress a PDF to less than 200 KB for WBPSC / WBP / SSC forms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Simply choose or drag & drop your PDF file onto XESTUS PDF Compressor, click the 'Govt ID Preset (≤ 200 KB)' button, and click 'Compress & Download PDF'. It takes less than 3 seconds without uploading your confidential document to any external server."
+            "text": "Select or drag and drop your PDF file onto XESTUS PDF Compressor, choose the Govt ID Preset (<= 200 KB) or target quality slider, and click Compress & Download PDF. Your pages stay inside your browser memory without file uploads."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my Aadhaar or Voter card safe when compressing PDF on XESTUS?",
+          "name": "Is my Aadhaar or Voter ID safe, and does the page use external scripts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "100% Yes. Unlike other websites that upload your personal documents to remote cloud servers, XESTUS compresses PDFs strictly inside your computer or smartphone browser memory. Nothing is sent over the internet."
+            "text": "Yes, your PDF document itself never leaves your device or touches XESTUS servers. Note that your browser requires an internet connection on initial page load to fetch the PDF.js rendering library (v3.11.174) from cdnjs.cloudflare.com, after which page processing happens locally in Canvas memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will text inside my compressed PDF remain selectable and searchable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. To achieve strict 100 KB to 200 KB targets on scanned or mixed PDFs, this tool rasterizes each PDF page onto an HTML5 Canvas and re-encodes it as a compressed JPEG page image. Vector fonts become flat images, so text selection, search (Ctrl+F), and clickable hyperlinks are removed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress multi-page PDFs or password-protected Aadhaar files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for multi-page unencrypted PDFs such as marksheets and certificates. However, password-locked PDFs (such as UIDAI e-Aadhaar) cannot be read directly unless you first unlock/save an unencrypted copy in a local PDF viewer."
           }
         }
       ]
@@ -477,9 +493,9 @@
             <div class="guide-grid-3col">
                 <div class="guide-card">
                     <div class="guide-card-icon" style="background: rgba(0,240,255,0.1); color: #00f0ff;"><i data-lucide="shield-check"></i></div>
-                    <h3 class="guide-card-title">100% Client-Side Privacy</h3>
+                    <h3 class="guide-card-title">Local Processing &amp; CDN Disclosure</h3>
                     <p class="guide-card-text">
-                        Unlike other PDF compression websites that transmit your private documents to third-party cloud servers, XESTUS compresses PDFs completely in your browser memory. Nothing is sent over the internet.
+                        Your selected PDF files stay strictly in local browser memory and are never uploaded. An internet connection is only needed when opening the page so your browser can load the <code>pdf.js</code> library from <code>cdnjs.cloudflare.com</code>.
                     </p>
                 </div>
                 <div class="guide-card">
@@ -508,85 +524,105 @@
                         <i data-lucide="chevron-down" class="faq-chevron"></i>
                     </button>
                     <div class="faq-answer" style="display: none;">
-                        <p>Simply select or drag and drop your PDF file onto XESTUS PDF Compressor, click the '🎯 Govt ID Preset (≤ 200 KB)' button, and click 'Compress PDF Now'. The system renders each page at optimized DPI and produces a compliant PDF under 200 KB within seconds.</p>
+                        <p>Select or drag and drop your PDF file onto XESTUS PDF Compressor, choose the Govt ID Preset (&le; 200 KB) or target quality slider, and click Compress &amp; Download PDF. Your pages stay inside your browser memory without file uploads.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button type="button" class="faq-question" aria-expanded="false">
-                        <span>Is my Aadhaar or Voter ID confidential and safe?</span>
+                        <span>Is my Aadhaar or Voter ID safe, and does the page use external scripts?</span>
                         <i data-lucide="chevron-down" class="faq-chevron"></i>
                     </button>
                     <div class="faq-answer" style="display: none;">
-                        <p>100% Yes. XESTUS uses modern HTML5 Web APIs and Canvas memory. Your files never leave your device and are never uploaded to any remote server or database.</p>
+                        <p>Yes, your PDF document itself never leaves your device or touches XESTUS servers. Note that your browser requires an internet connection on initial page load to fetch the PDF.js rendering library (v3.11.174) from <code>cdnjs.cloudflare.com</code>, after which page processing happens locally in Canvas memory.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button type="button" class="faq-question" aria-expanded="false">
-                        <span>Can I compress multi-page PDF documents or scanned marksheets?</span>
+                        <span>Will text inside my compressed PDF remain selectable and searchable?</span>
                         <i data-lucide="chevron-down" class="faq-chevron"></i>
                     </button>
                     <div class="faq-answer" style="display: none;">
-                        <p>Yes. XESTUS supports both single-page documents (Aadhaar, Voter, Admit Card) and multi-page marksheets, certificates, and land records.</p>
+                        <p>No. To achieve strict 100 KB to 200 KB targets on scanned or mixed PDFs, this tool rasterizes each PDF page onto an HTML5 Canvas and re-encodes it as a compressed JPEG page image. Vector fonts become flat images, so text selection, search (Ctrl+F), and clickable hyperlinks are removed.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Can I compress multi-page PDFs or password-protected Aadhaar files?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer" style="display: none;">
+                        <p>Yes for multi-page unencrypted PDFs such as marksheets and certificates. However, password-locked PDFs (such as UIDAI e-Aadhaar) cannot be read directly unless you first unlock/save an unencrypted copy in a local PDF viewer.</p>
                     </div>
                 </div>
             </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
 
-<h2 class="guide-title">Practical Guide to Compressing PDFs Under 200KB–2MB for Official Portals</h2>
-<div class="guide-content">
-<p>Government portals including West Bengal e-District, BanglarBhumi, Swami Vivekananda Scholarship (SVMCM), and central university counselling dashboards regularly cap supporting PDF uploads (income certificates, mark sheets, cast certificates, or land deeds) strictly between <strong>200 KB and 2 MB</strong>. Scanning a 3-page document on a printer or phone scanner at 300 DPI frequently generates a bulky 6 MB–15 MB file that times out during submission.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Optimize Embedded Page Streams &amp; Streams:</strong> Client-side PDF optimization strips redundant object metadata, unused font subsets, and bloated image wrappers while preserving clear, legible text and official stamps.</li>
-<li><strong>Handling Mixed Mobile Scans:</strong> Before converting mobile camera photos into a PDF, crop away unnecessary bedsheet or wooden table margins—excess background area wastes up to 40% of compressed PDF budget.</li>
-<li><strong>Prevent Over-Compression Rejection:</strong> Never shrink dense 4-page land deeds down to unreadable blurry specks just to force 50 KB. Aim for the maximum safe portal allowance (for instance, aim for ~180 KB when the portal cap is 200 KB, or ~450 KB when the cap is 500 KB) so verification officers can read every registration number effortlessly.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Is it safe to compress confidential certificates here?</strong> Yes. Unlike cloud PDF sites that upload bank passbooks and Aadhaar PDFs onto third-party servers, this utility processes raw PDF byte buffers purely inside your browser memory using client-side JavaScript (`pdf-lib`).</p>
-<p><strong>What if a digitally signed Aadhaar e-PDF has a password lock?</strong> Unlock protected PDFs locally or export via Print-to-PDF first only if permitted by portal rules; encrypted password-locked streams cannot be re-compressed without decryption.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Troubleshooting Oversized PDF Rejections on Scholarship &amp; e-District Portals</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Students filling Swami Vivekananda Merit-cum-Means (SVMCM) scholarships, e-District domicile/income applications, or college admission uploads often hit the strict <strong>400 KB or 2 MB PDF limit</strong> right after scanning multi-page transcripts at 300–600 DPI. Here is how to get sharp, approved PDFs consistently:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Step 1 — Strip Redundant Streams:</strong> Run the PDF through our local browser compressor first to discard bloated printer XMP metadata, duplicate font streams, and uncompressed wrappers while keeping text crisp.</li>
-<li><strong>Step 2 — Pre-Optimize Source Scans:</strong> If your PDF consists of five high-resolution 12-megapixel phone photos simply wrapped inside a PDF container, resize or compress the photos down to ~150 KB each via our <a href="../../image/image-compressor/" style="color: var(--cyan-bright, #38bdf8);">Image Compressor</a> first, then rebuild cleanly with <a href="../image-to-pdf/" style="color: var(--cyan-bright, #38bdf8);">Image to PDF</a>.</li>
-<li><strong>Step 3 — Verify Final Legibility:</strong> Always open the downloaded compressed PDF at 100% zoom and read tiny certificate serial numbers, QR codes, and officer signatures clearly before uploading to a statutory portal.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Every byte transformation remains completely inside your device memory—ideal for bank passbooks, IT returns, and Aadhaar-linked proofs.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Quick Compliance Note Before Final Upload</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Always verify final compressed byte weight directly inside your device file manager alongside target portal limits (200 KB, 400 KB, or 2 MB) so submissions upload cleanly on rural mobile networks without connection timeouts or partial packet errors.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Cyber Cafe Backup Tip:</strong> Always retain one uncompressed original master copy of your academic certificates, birth certificate, and land deeds safely offline before generating multiple size-tuned uploads for different portals.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Document Upload Etiquette for Public Portals:</strong> Name your finished compressed file without spaces or special symbols (for example <code>Income_Certificate_2026.pdf</code>), avoiding <code>%</code> or <code>&</code> characters which strict legacy government portals sometimes reject.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>Mobile Upload Verification:</strong> Confirm compressed pages retain crisp stamps before clearing camera originals cleanly.</p>
-</div>
-</div>
-</section>
+        <!-- Technical Mechanics, Rasterization Trade-offs & Portal Sizing Guide -->
+        <section class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Compression Mechanics and Limitations">
+            <div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+                <h2 class="guide-title">How Compression Works, JPEG Rasterization Trade-offs &amp; Portal Size Targets</h2>
+                <div class="guide-content" style="color: var(--text-secondary, #cbd5e1); font-size: 14px; line-height: 1.75;">
+                    <p>
+                        Unlike server-side object optimizers that strip duplicate fonts while keeping vector text intact, this browser utility uses <strong>Mozilla PDF.js (v3.11.174)</strong> to render each page onto an HTML5 Canvas and packages calibrated JPEG image streams into a fresh PDF container. That approach guarantees predictable file-size reduction on bloated phone scans and 600 DPI flatbed PDFs, with clear trade-offs to keep in mind:
+                    </p>
+                    <ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
+                        <li><strong>Important Limitation — Non-Selectable Output Text:</strong> Because pages are rasterized into JPEG images, compressed PDFs lose selectable text (<code>Ctrl+F</code> searchability), embedded digital signature validity, and clickable links. Always archive your original vector master separately and avoid re-compressing digitally signed certificates unless a portal only inspects scanned visual pages.</li>
+                        <li><strong>External CDN Network Requirement:</strong> The page loads <code>pdf.min.js</code> and <code>pdf.worker.min.js</code> from <code>cdnjs.cloudflare.com</code>. Active internet connectivity is needed when loading the page (or until browser cache holds the scripts), though uploaded document bytes stay strictly local in RAM.</li>
+                        <li><strong>Choosing Safe Quality vs. KB Caps:</strong> Use the highest allowable target budget rather than compressing blindly—aim near <strong>170–195 KB</strong> for 200 KB ID limits, <strong>80–95 KB</strong> for strict 100 KB portals, and <strong>350–450 KB</strong> for multi-page scholarship mark sheets (SVMCM / e-District). Multi-page files split the KB budget across pages, so a 6-page PDF forced under 100 KB will drop sharply in clarity.</li>
+                        <li><strong>Pre-Crop Camera Margins &amp; Large Photos:</strong> Trimming empty table backgrounds before building a PDF often cuts file size by 30–40% without lowering text sharpness. If starting from phone photos, shrink images first with our <a href="../../image/image-compressor/" style="color: var(--cyan-bright, #38bdf8);">Image Compressor</a> and combine via <a href="../image-to-pdf/" style="color: var(--cyan-bright, #38bdf8);">Image to PDF</a>.</li>
+                    </ul>
+                    <h3 style="font-size: 15.5px; color: #f8fafc; margin: 16px 0 8px;">Compression Target vs. Readability Reference</h3>
+                    <div style="overflow-x: auto; margin-bottom: 14px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: var(--cyan-bright, #38bdf8);">
+                                    <th style="padding: 8px;">Portal Limit</th>
+                                    <th style="padding: 8px;">Suggested Target</th>
+                                    <th style="padding: 8px;">Best Suited Document Type</th>
+                                    <th style="padding: 8px;">Caution</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 8px;">&le; 100 KB</td>
+                                    <td style="padding: 8px;">80–95 KB</td>
+                                    <td style="padding: 8px;">1-page Voter/PAN/Signature proof</td>
+                                    <td style="padding: 8px;">Avoid shrinking 4+ dense pages under 100 KB</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 8px;">&le; 200 KB</td>
+                                    <td style="padding: 8px;">170–195 KB</td>
+                                    <td style="padding: 8px;">Aadhaar, Admit Card, Caste Certificate</td>
+                                    <td style="padding: 8px;">Check registration IDs and stamps at 100% zoom</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 8px;">&le; 400–500 KB</td>
+                                    <td style="padding: 8px;">360–460 KB</td>
+                                    <td style="padding: 8px;">Multi-page SVMCM mark sheets &amp; passbooks</td>
+                                    <td style="padding: 8px;">More pages share total bytes per page</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;">&le; 2 MB</td>
+                                    <td style="padding: 8px;">1.2–1.8 MB</td>
+                                    <td style="padding: 8px;">Land Khatian/Deeds &amp; multi-semester bundles</td>
+                                    <td style="padding: 8px;">Keep original digital vector copy archived</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3 style="font-size: 15.5px; color: #f8fafc; margin: 16px 0 8px;">Pre-Upload Legibility &amp; Signed-Document Checklist</h3>
+                    <p style="margin: 0 0 10px;">
+                        Open the downloaded file at 100% zoom and confirm candidate names, registration numbers, QR barcodes, and officer seals remain crisp. Use clean alphanumeric filenames (such as <code>Marksheet_2026.pdf</code>) avoiding special symbols before portal upload. Always verify whether the destination portal accepts rasterized scanned PDFs or requires digitally signed native text.
+                    </p>
+                    <p style="margin: 0;">
+                        <strong>Note on Digitally Signed &amp; Smartphone-Scanned Files:</strong> Because PDF.js rasterization flattens pages into JPEG bitmaps, green cryptographic digital signature checkmarks embedded in e-Aadhaar or income certificates are not preserved as verifiable digital signatures. If a portal specifically mandates cryptographic signature verification, submit the original signed file directly; otherwise, inspect visual clarity carefully at full zoom before uploading. For 12-megapixel camera photos, cropping blank table borders beforehand improves text readability noticeably at equal KB targets.
+                    </p>
+                </div>
+            </div>
+        </section>
 </main>
 
     <!-- Footer -->

@@ -179,10 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Why does CBSE use a 9.5 multiplier for CGPA to percentage conversion?",
+      "name": "Does the 9.5 CGPA multiplier apply to all universities and colleges?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CBSE analyzed previous examination score distributions and established that a 9.5 multiplier most accurately reflects the average percentage score of students within each grade point band."
+        "text": "No. The 9.5 multiplier is an indicative CBSE Class 10 and 12 conversion rule derived from board score distributions. Engineering and state universities use their own statutory rules, such as (CGPA - 0.75) x 10 at MAKAUT and VTU, (CGPA - 0.5) x 10 at KTU, or university-specific tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does MAKAUT (WBUT) convert CGPA or DGPA into percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to official Controller of Examinations conversion norms (makautexam.net), MAKAUT converts its 7-point/10-point CGPA or DGPA using Percentage = (CGPA - 0.75) x 10, so a 7.25 grade point corresponds to 65.00% and 8.25 corresponds to 75.00%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I confirm my university's official CGPA conversion formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the back side of your consolidated semester mark sheet, inspect your university examination portal for an official conversion circular, or request an official Percentage Conversion Certificate from your Controller of Examinations before filling recruitment forms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 4.0 US GPA result accepted for foreign university evaluations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, the displayed 4.0 GPA uses simple proportional scaling ((CGPA / 10) x 4.0) for quick reference only. International admissions and credential agencies such as WES evaluate individual subject credits and grade distributions separately."
       }
     }
   ]
@@ -384,38 +408,36 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the CGPA to Percentage & GPA Calculator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> About Institution-Specific CGPA &amp; GPA Conversions</h2>
             <div class="guide-content">
-              The <strong>XESTUS CGPA to Percentage & GPA Calculator</strong> is an academic grade computation utility built for students across high schools, engineering colleges, and universities.
-
-It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and provides instant conversion to percentage marks based on standard formulas (such as the <strong>CBSE 9.5 multiplier</strong> and <strong>AICTE 10-point scale formula</strong>) for job applications, scholarship forms, and higher education admissions.
+              The <strong>XESTUS CGPA to Percentage &amp; GPA Calculator</strong> computes credit-weighted cumulative GPA across semesters and translates 10-point grades using common institutional presets (<strong>CBSE &times;9.5</strong>, <strong>Direct &times;10</strong>, <strong>Mumbai University</strong>, <strong>(CGPA &minus; 0.75) &times; 10</strong> used by VTU/MAKAUT, and <strong>KTU (CGPA &minus; 0.5) &times; 10</strong>). Because conversion formulas vary across boards and universities, always match your transcript's official circular rather than applying a generic rule blindly.
             </div>
           </div>
 
           <!-- Card 2: How to Use & Steps -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
+            <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use &amp; Verify Your Formula</h2>
             <div class="guide-content">
-              <p>Pick your university formula (UGC 10-point, CBSE ×9.5, MAKAUT (CGPA−0.75)×10, or VTU) and enter GPA or SGPA semesters:</p>
+              <p>Choose your board or university preset (note that MAKAUT/WBUT shares the <code>(CGPA &minus; 0.75) &times; 10</code> formula option in the dropdown) or switch to Semester SGPA mode for credit-weighted averages:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Enter Semester Credits & Grades</div>
-            <p class="step-desc">Input subject grades and corresponding credit points.</p>
+            <div class="step-title">Confirm Institution Formula</div>
+            <p class="step-desc">Read your mark sheet reverse or official university circular before choosing a rule.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Select Conversion Standard</div>
-            <p class="step-desc">Choose CBSE 9.5 multiplier, AICTE standard, or custom percentage multiplier.</p>
+            <div class="step-title">Select Preset &amp; Enter CGPA</div>
+            <p class="step-desc">Pick CBSE &times;9.5, Direct &times;10, Mumbai, VTU/MAKAUT (&minus;0.75 &times; 10), or KTU.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">View Overall Grade & Percentage</div>
-            <p class="step-desc">Get calculated CGPA, equivalent percentage, and division rank.</p>
+            <div class="step-title">Compute Weighted SGPA</div>
+            <p class="step-desc">Use multi-semester mode when semesters have unequal credit totals.</p>
           </div>
         
       </div>
@@ -425,30 +447,75 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Why &times;9.5 Is Not Universal + Verified MAKAUT &amp; University Rules</h2>
             <div class="guide-content">
-              <p>Institutional conversion formulas apply board-specific offsets rather than naive ×10 multiplication where prescribed:</p>
+              <p>
+                A widespread mistake on WBPSC, SSC, and PSU recruitment portals is multiplying every college CGPA by <code>9.5</code> or <code>10</code>. The <strong>&times;9.5 rule applies specifically to CBSE Class 10/12 grading</strong> and does not reflect engineering or state university grading distributions:
+              </p>
               
                 <div class="formula-box">
-                  <strong>Standard Academic Grade Formulas</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Weighted CGPA Formula:
-   CGPA = Sum(Credit_i × GradePoint_i) / Sum(Credit_i)
-
-2. CBSE 10-Point Scale to Percentage:
-   Percentage (%) = CGPA × 9.5
-
-3. AICTE / Technical University Standard Conversion:
-   Percentage (%) = (CGPA - 0.75) × 10</pre>
+                  <strong>Institution-Specific Percentage Formulas</strong><br>
+                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">1. Credit-Weighted CGPA:  CGPA = Sum(Credits_i &times; SGPA_i) / Sum(Credits_i)
+2. CBSE Class 10/12:      Percentage = CGPA &times; 9.5  (Not universal for colleges)
+3. MAKAUT / WBUT &amp; VTU:   Percentage = (CGPA - 0.75) &times; 10  (Verified per makautexam.net circulars)
+4. KTU (Kerala Tech):     Percentage = (CGPA - 0.5) &times; 10
+5. Mumbai University:     Percentage = (7.1 &times; CGPA) + 11
+6. Indicative US 4.0 GPA: (CGPA / 10) &times; 4.0  (Proportional estimate only, not WES)</pre>
                 </div>
               
               
-                <h3>Worked Example: CGPA Conversion</h3>
+                <h3>MAKAUT-Specific Verification, Institutional Comparison &amp; Worked Examples</h3>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  A student with an <strong>8.4 CGPA</strong> on a 10-point scale:
-<ul>
-  <li><strong>CBSE Standard:</strong> 8.4 × 9.5 = <strong>79.80%</strong></li>
-  <li><strong>AICTE Standard:</strong> (8.4 - 0.75) × 10 = <strong>76.50%</strong></li>
-</ul>
+                  <div style="overflow-x: auto; margin-bottom: 12px;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                      <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: var(--cyan-bright, #38bdf8);">
+                          <th style="padding: 8px;">Board / University</th>
+                          <th style="padding: 8px;">Official Formula</th>
+                          <th style="padding: 8px;">At 8.40 CGPA</th>
+                          <th style="padding: 8px;">Verification Source</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                          <td style="padding: 8px;">CBSE Class 10/12</td>
+                          <td style="padding: 8px;">CGPA &times; 9.5</td>
+                          <td style="padding: 8px;">79.80%</td>
+                          <td style="padding: 8px;">CBSE mark sheet note</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                          <td style="padding: 8px;">MAKAUT (WBUT) &amp; VTU</td>
+                          <td style="padding: 8px;">(CGPA &minus; 0.75) &times; 10</td>
+                          <td style="padding: 8px;">76.50%</td>
+                          <td style="padding: 8px;">MAKAUT CoE circular (<code>makautexam.net</code>)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                          <td style="padding: 8px;">KTU (Kerala)</td>
+                          <td style="padding: 8px;">(CGPA &minus; 0.5) &times; 10</td>
+                          <td style="padding: 8px;">79.00%</td>
+                          <td style="padding: 8px;">KTU academic ordinance</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                          <td style="padding: 8px;">Mumbai University</td>
+                          <td style="padding: 8px;">(7.1 &times; CGPA) + 11</td>
+                          <td style="padding: 8px;">70.64%</td>
+                          <td style="padding: 8px;">MU 10-point circular</td>
+                        </tr>
+                        <tr>
+                          <td style="padding: 8px;">Direct 10x Scale</td>
+                          <td style="padding: 8px;">CGPA &times; 10</td>
+                          <td style="padding: 8px;">84.00%</td>
+                          <td style="padding: 8px;">Where transcript specifies &times;10 explicitly</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
+                    <li><strong>MAKAUT / WBUT Official Circulars (makautexam.net):</strong> MAKAUT's Controller of Examinations specifies <code>Percentage = (DGPA/CGPA &minus; 0.75) &times; 10</code> on its 7-point/10-point grading system (for example, Grade Point <strong>6.25 = 55% minimum</strong>, <strong>7.25 = 65%</strong>, <strong>8.00 = 72.50%</strong>, <strong>8.25 = 75%</strong>). In our dropdown, choose the <code>(CGPA - 0.75) &times; 10</code> option to compute MAKAUT scores accurately.</li>
+                    <li><strong>How to Confirm Your Official Formula:</strong> Never assume <code>&times;9.5</code> or <code>&times;10</code> applies to your college. Check the reverse side of your consolidated final mark sheet, download your university's official Registrar/Controller of Examinations conversion notice (e.g., Calcutta, Burdwan, or Vidyasagar University CBCS rules), or obtain a formal Conversion Certificate from your college/university before filling recruitment forms.</li>
+                    <li><strong>Credit-Weighted SGPA Note &amp; Rounding:</strong> When semesters carry unequal total credits (for example, 20 vs. 24 credits), switch to the Semester SGPA tab so cumulative CGPA weights each SGPA by earned credits. Enter exact two-decimal figures without rounding upward unless an application form explicitly allows rounding.</li>
+                    <li><strong>Division &amp; Class Threshold Note:</strong> The calculator displays general Indian reference bands (<strong>75%+</strong> First Class with Distinction, <strong>60%+</strong> First Class, <strong>50%+</strong> Second Class, <strong>40%+</strong> Pass Division). Individual universities may prescribe distinct Honours or First Class cutoffs (for example, specific minimum grade-point thresholds without rounding), so always quote the division printed on your official degree certificate and verify aggregate cutoffs directly from the recruiting board's advertisement notice before form submission.</li>
+                  </ul>
                 </div>
               
             </div>
@@ -491,12 +558,42 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Why does CBSE use a 9.5 multiplier for CGPA to percentage conversion?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Does the 9.5 CGPA multiplier apply to all universities and colleges?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>CBSE analyzed previous examination score distributions and established that a 9.5 multiplier most accurately reflects the average percentage score of students within each grade point band.</p>
+              <p>No. The 9.5 multiplier is an indicative CBSE Class 10 and 12 conversion rule derived from board score distributions. Engineering and state universities use their own statutory rules, such as <code>(CGPA &minus; 0.75) &times; 10</code> at MAKAUT and VTU, <code>(CGPA &minus; 0.5) &times; 10</code> at KTU, or university-specific tables.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does MAKAUT (WBUT) convert CGPA or DGPA into percentage?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>According to official Controller of Examinations conversion norms (<code>makautexam.net</code>), MAKAUT converts its 7-point/10-point CGPA or DGPA using <code>Percentage = (CGPA &minus; 0.75) &times; 10</code>, so a 7.25 grade point corresponds to 65.00% and 8.25 corresponds to 75.00%.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How do I confirm my university's official CGPA conversion formula?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Check the back side of your consolidated semester mark sheet, inspect your university examination portal for an official conversion circular, or request an official Percentage Conversion Certificate from your Controller of Examinations before filling recruitment forms.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Is the 4.0 US GPA result accepted for foreign university evaluations?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>No, the displayed 4.0 GPA uses simple proportional scaling (<code>(CGPA / 10) &times; 4.0</code>) for quick reference only. International admissions and credential agencies such as WES evaluate individual subject credits and grade distributions separately.</p>
             </div>
           </div>
         
@@ -517,56 +614,6 @@ It supports standard university credit-weighted GPA calculations (SGPA/CGPA) and
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Official Indian University &amp; Board CGPA to Percentage Conversion Formulas</h2>
-<div class="guide-content">
-<p>When applying for WBPSC, SSC, Railway, IBPS, or PSU jobs, online forms require entering exact <strong>Aggregate Percentage Marks (%)</strong> up to two decimal places even if your university semester mark sheet only prints <strong>SGPA / DGPA / CGPA</strong> on a 10-point scale. Multiplying blindly by 10 is frequently wrong and can trigger strict document-verification mismatch notices! Always apply your exact university or board gazette rule:</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>MAKAUT / WBUT (West Bengal B.Tech / BCA / BBA):</strong> Official Maulana Abul Kalam Azad University of Technology conversion formula subtracts 0.75 first: <code>Percentage = (DGPA or CGPA - 0.75) × 10</code>. For example, a <code>8.25 DGPA</code> converts cleanly to <code>(8.25 - 0.75) × 10 = 75.00%</code>.</li>
-<li><strong>CBSE Class 10 / 12 Grading Rule:</strong> Central Board of Secondary Education uses an official multiplier of 9.5: <code>Percentage = CGPA × 9.5</code>. Thus a <code>9.0 CGPA</code> equals <code>85.50%</code>.</li>
-<li><strong>Calcutta University, Vidyasagar University &amp; Burdwan University (CBCS):</strong> Check the back page of your consolidated final transcript—under standard UGC 10-point CBCS guidelines without subtraction clauses, universities either define <code>CGPA × 10</code> or follow institutional conversion tables. Always attach a photocopy of the transcript back-side conversion notice at Document Verification.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>Should I round 74.98% up to 75% on government job forms?</strong> Never round percentages upward artificially when a form asks for two decimal places—enter the exact formula output (<code>74.98%</code>) matching your university conversion circular.</p>
-<p><strong>Are semester grades uploaded to XESTUS servers?</strong> No—every calculation runs locally inside your browser tab.</p>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Worked Examples &amp; Document Verification Precautions for University Transcripts</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Let us trace real transcript scenarios frequently seen during West Bengal campus placements and government document verification camps so you never enter disputed figures:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Worked Example 1 (MAKAUT Engineering / BCA):</strong> Suppose your final 8-semester consolidated mark sheet shows <code>DGPA = 7.85</code>. Applying the official MAKAUT formula <code>(DGPA - 0.75) × 10</code> gives <code>(7.85 - 0.75) × 10 = 71.00%</code>. Do not enter 78.5%—verification boards require matching institutional formulas strictly.</li>
-<li><strong>Worked Example 2 (CBSE Class 10 Board):</strong> If your CBSE CGPA stands at <code>8.6</code>, multiplying by statutory factor <code>9.5</code> yields <code>8.6 × 9.5 = 81.70%</code>. Note that individual subject marks are also calculated similarly using subject grade points × 9.5 where printed.</li>
-<li><strong>Credit-Weighted Cumulative Calculation:</strong> Whenever semesters carry unequal total credits (e.g., Semester 1 has 20 credits while Semester 6 has 24 credits), true CGPA equals <code>Σ(SGPA_i × Credits_i) / Σ(Credits_i)</code> rather than a simple unweighted average. Enter exact credit weights above whenever computing cumulative totals across semesters.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Need to calculate loan EMIs for higher education next? Try our <a href="../../calculators/student-credit-card/" style="color: var(--cyan-bright, #38bdf8);">WB Student Credit Card EMI Calculator</a>.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Transcript Verification Reminder</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Always retain an official digital/printed copy of your university grading-scheme circular whenever converting SGPA or DGPA grades on competitive examination portals so verification officers can validate your exact multiplier formula effortlessly.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Tip on Rounding Rules:</strong> Whenever application instructions do not specify integer rounding, input exact decimals down to two places (such as <code>76.45%</code>) directly from your official conversion formula.
-</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->

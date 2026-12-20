@@ -182,7 +182,31 @@
       "name": "Do these QR codes ever expire?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. These are static QR codes that embed your data directly into the matrix pattern. They never expire and do not require any redirect servers."
+        "text": "No. These are static QR codes that embed your URL, text, UPI handle, or Wi-Fi string directly into the matrix pattern. They never expire and do not depend on redirect servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does QR generation work completely offline or require external scripts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your entered text, UPI ID, and Wi-Fi password stay inside your browser memory and are never uploaded. However, opening this page requires internet access so your browser can load the qrcode-generator library (v1.4.4) from cdn.jsdelivr.net."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which QR error correction level does this generator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool encodes QR matrices using ISO/IEC 18004 Level M (Medium, ~15% codeword recovery), which balances compact dot density for quick scanning against resistance to minor print smudges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might a custom-colored or small QR code fail to scan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Low contrast (such as light ink on a white background), inverted dark backgrounds without a bright quiet-zone border, glossy reflections, or printing dense strings smaller than 3 cm x 3 cm can prevent phone cameras from focusing cleanly."
       }
     }
   ]
@@ -383,9 +407,9 @@
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="book-open"></i> About the Custom QR Code Generator</h2>
             <div class="guide-content">
-              The <strong>XESTUS Custom QR Code Generator</strong> creates high-resolution, scannable Quick Response (QR) codes in <strong>PNG</strong> and vector <strong>SVG</strong> formats according to the <strong>ISO/IEC 18004 standard</strong>.
+              The <strong>XESTUS Custom QR Code Generator</strong> creates high-resolution, scannable Quick Response (QR) codes exported as crisp <strong>PNG</strong> images (256px, 512px, or 1024px) following the <strong>ISO/IEC 18004 standard</strong>.
 
-Generate custom QR codes for website links, UPI payment handles, Wi-Fi login credentials, vCard contact cards, email messages, and plain text. With selectable Reed-Solomon error correction levels (Low, Medium, Quartile, High), your QR codes remain scannable even if partially damaged or printed on textured surfaces.
+Generate static QR codes for website URLs, plain text, NPCI UPI payment handles (<code>upi://pay</code>), and Wi-Fi network credentials (WPA/WPA2, WEP, or open SSIDs). Codes are rendered locally onto an HTML5 Canvas using <strong>Error Correction Level M (~15% recovery)</strong> via the <code>qrcode-generator</code> JavaScript library loaded from <code>cdn.jsdelivr.net</code> when the page opens—so your typed Wi-Fi passwords and UPI strings never leave your device.
             </div>
           </div>
 
@@ -393,26 +417,26 @@ Generate custom QR codes for website links, UPI payment handles, Wi-Fi login cre
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Enter a URL, UPI payment string, Wi-Fi SSID, or vCard contact block and customize foreground/background colors before exporting PNG/SVG:</p>
+              <p>Select URL, Plain Text, UPI Payment, or Wi-Fi Access, customize foreground/background colors and resolution, then download your PNG:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
             <div class="step-title">Select Content Type</div>
-            <p class="step-desc">Choose URL, Plain Text, Wi-Fi Network, Email, or UPI Payment.</p>
+            <p class="step-desc">Choose URL, Plain Text, UPI Payment, or Wi-Fi Network Access.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Customize Visuals</div>
-            <p class="step-desc">Adjust QR code dimensions, background colors, and error correction levels.</p>
+            <div class="step-title">Customize Contrast &amp; Size</div>
+            <p class="step-desc">Pick high-contrast dark/light colors and 256px, 512px, or 1024px PNG resolution.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Download PNG or SVG</div>
-            <p class="step-desc">Save high-resolution vector or raster images for print and digital use.</p>
+            <div class="step-title">Verify &amp; Download PNG</div>
+            <p class="step-desc">Test the live preview with your phone camera, then save the PNG file.</p>
           </div>
         
       </div>
@@ -422,34 +446,35 @@ Generate custom QR codes for website links, UPI payment handles, Wi-Fi login cre
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> Error Correction Levels (L, M, Q, H) &amp; Technical Mechanics</h2>
             <div class="guide-content">
-              <p>Reed-Solomon error correction (L/M/Q/H levels) keeps scannability resilient even on printed flyers or small labels:</p>
+              <p>ISO/IEC 18004 defines four Reed-Solomon error correction levels that trade module density for damage resilience. <strong>This generator defaults to Level M (Medium)</strong> so codes stay uncluttered for fast budget-camera scanning:</p>
               
                 <div class="formula-box">
                   <strong>QR Code Error Correction Standards (ISO/IEC 18004)</strong><br>
                   <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Reed-Solomon Error Correction Levels:
-- Level L (Low): Recovers ~7% of damaged codewords (Highest data capacity)
-- Level M (Medium): Recovers ~15% of damaged data (Standard for web URLs)
-- Level Q (Quartile): Recovers ~25% of damaged data (Ideal for industrial labels)
-- Level H (High): Recovers ~30% of damaged data (Best for codes with embedded center logos)</pre>
+- Level L (Low, ~7% recovery): Lowest density, best for long URLs in clean digital views
+- Level M (Medium, ~15% recovery — used by XESTUS): Balanced density and everyday reliability
+- Level Q (Quartile, ~25% recovery): Higher redundancy for rough packaging or outdoor labels
+- Level H (High, ~30% recovery): Densest grid; typically used when overlaying a center logo</pre>
                 </div>
               
               
-                <h3>Worked Example: Wi-Fi QR Code Format</h3>
+                <h3>Worked Example: Wi-Fi &amp; UPI QR Payload Formats</h3>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  <strong>Payload:</strong> <code>WIFI:S:MyHomeWiFi;T:WPA;P:SecretPassword123;;</code><br>
-Scanning this QR code on any smartphone instantly connects the device to the Wi-Fi network without manual password entry.
+                  <strong>Wi-Fi Payload:</strong> <code>WIFI:S:MyHomeWiFi;T:WPA;P:SecretPassword123;;</code><br>
+                  <strong>UPI Payload:</strong> <code>upi://pay?pa=merchant@bank&amp;pn=ShopName&amp;cu=INR</code><br>
+                  Keep printed QR standees at least <strong>3 cm &times; 3 cm</strong>, preserve crisp dark-on-light contrast with white outer margin, and use matte lamination instead of glossy sleeves to prevent tube-light glare. Always scan UPI stickers with a live ₹1 test before counter placement.
                 </div>
               
             </div>
           </div>
 
-          <!-- Card 4: Practical Real-World Use Cases -->
+          <!-- Card 4: Practical Real-World Use Cases & Print/Scan Guide -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases &amp; Print Size Guidelines</h2>
             <div class="guide-content">
-              <p>How shopkeepers, event organizers, and developers create high-contrast scannable QR codes offline:</p>
+              <p>Common scenarios for shopkeepers, educators, and developers creating permanent static QR PNGs:</p>
               
       <div class="use-cases-list">
         
@@ -470,6 +495,47 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
           </div>
         
       </div>
+
+              <h3 style="margin: 18px 0 8px; font-size: 15px; color: var(--text-primary, #f8fafc);">Print Size, Contrast &amp; UPI Security Troubleshooting</h3>
+              <div style="overflow-x: auto; margin-bottom: 12px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: var(--cyan-bright, #38bdf8);">
+                      <th style="padding: 8px;">Placement Type</th>
+                      <th style="padding: 8px;">Recommended PNG</th>
+                      <th style="padding: 8px;">Min Print Size</th>
+                      <th style="padding: 8px;">Key Scanning Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                      <td style="padding: 8px;">Visiting Cards &amp; Labels</td>
+                      <td style="padding: 8px;">256 &times; 256 px</td>
+                      <td style="padding: 8px;">2.5 &times; 2.5 cm</td>
+                      <td style="padding: 8px;">Keep URLs short so Level M blocks stay large</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                      <td style="padding: 8px;">Shop UPI Counter Standees</td>
+                      <td style="padding: 8px;">512 &times; 512 px</td>
+                      <td style="padding: 8px;">5 &times; 5 cm</td>
+                      <td style="padding: 8px;">Verify exact payee name &amp; run a ₹1 live check first</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px;">Posters &amp; Classroom Boards</td>
+                      <td style="padding: 8px;">1024 &times; 1024 px</td>
+                      <td style="padding: 8px;">10 &times; 10 cm</td>
+                      <td style="padding: 8px;">Use matte lamination to avoid ceiling-light glare</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul style="line-height: 1.8; padding-left: 20px; margin: 0;">
+                <li><strong>Quiet-Zone Margin Rule:</strong> Always preserve an uncluttered white border around all four sides of the QR matrix so mobile camera scanners separate finder squares from nearby flyer artwork or text.</li>
+                <li><strong>High Foreground Contrast:</strong> Dark ink (`#000000` or navy) on a pure white background (`#ffffff`) gives the highest autofocus reliability under dim shop lighting. Avoid pastel foregrounds, yellow modules, or low-contrast color pairs.</li>
+                <li><strong>UPI &amp; Wi-Fi Input Tips:</strong> For UPI codes, avoid adding extra spaces inside the VPA (`id@bank`); for Wi-Fi SSIDs or passwords containing semicolons or colons, test scanning on both Android Google Lens and Apple Camera before printing.</li>
+                <li><strong>Security Reminder Against Tampering:</strong> Inspect printed shop-counter UPI QR standees periodically to confirm no fraudulent sticker has been pasted over your genuine payment code.</li>
+                <li><strong>Choosing Resolution &amp; Payload Length:</strong> Select <code>256 &times; 256 px</code> for clean digital sharing or small visiting cards, <code>512 &times; 512 px</code> for shop counter standees, and <code>1024 &times; 1024 px</code> before scaling onto brochures. Keep long query tracking parameters (`utm_...`) out of printed URLs; shorter links produce larger square modules that focus faster on older budget smartphone cameras. Avoid special line breaks inside Wi-Fi passwords where routers do not support them cleanly, and test saved PNGs across at least two camera apps before bulk printing flyers or packaging stickers.</li>
+              </ul>
     
             </div>
           </div>
@@ -482,12 +548,42 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
+            <button type="button" class="faq-question" aria-expanded="true">
               <span>Do these QR codes ever expire?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>No. These are static QR codes that embed your data directly into the matrix pattern. They never expire and do not require any redirect servers.</p>
+              <p>No. These are static QR codes that embed your URL, text, UPI handle, or Wi-Fi string directly into the matrix pattern. They never expire and do not depend on redirect servers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does QR generation work completely offline or require external scripts?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Your entered text, UPI ID, and Wi-Fi password stay inside your browser memory and are never uploaded. However, opening this page requires internet access so your browser can load the <code>qrcode-generator</code> library (v1.4.4) from <code>cdn.jsdelivr.net</code>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Which QR error correction level does this generator use?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>This tool encodes QR matrices using ISO/IEC 18004 Level M (Medium, ~15% codeword recovery), which balances compact dot density for quick scanning against resistance to minor print smudges.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Why might a custom-colored or small QR code fail to scan?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>Low contrast (such as light ink on a white background), inverted dark backgrounds without a bright quiet-zone border, glossy reflections, or printing dense strings smaller than 3 cm &times; 3 cm can prevent phone cameras from focusing cleanly.</p>
             </div>
           </div>
         
@@ -508,59 +604,6 @@ Scanning this QR code on any smartphone instantly connects the device to the Wi-
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Detailed Usage Guide & FAQ">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">How to Create Reliable, High-Scan QR Codes for Links, Wi-Fi &amp; UPI</h2>
-<div class="guide-content">
-<p>Quick Response (QR) matrices encode text, website URLs, Wi-Fi login credentials, or merchant UPI payment strings inside two-dimensional finder patterns readable within milliseconds by standard smartphone cameras. Yet poorly generated QR codes often fail to scan under shop lighting or expire unexpectedly when created using paid "dynamic redirect" generators.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Static Direct QR Codes Never Expire:</strong> Unlike tracking-heavy third-party QR websites that force monthly subscriptions or disable your printed poster after 14 days, our browser utility encodes your exact direct string (`https://...` or `upi://pay?...`) cleanly inside a permanent static matrix—working indefinitely offline and online.</li>
-<li><strong>Contrast &amp; Quiet Zone Rules:</strong> Always preserve crisp dark modules against pure white padding (`#FFFFFF` quiet zone around all four edges). Never invert colors into light-yellow on white or squeeze text directly against the square border, or mobile cameras will struggle to lock focus.</li>
-<li><strong>Test Before Bulk Printing:</strong> After downloading your QR PNG/SVG image, scan the screen preview using two different phones (Android + iPhone camera) to verify destination text accurately before printing posters or visiting cards.</li>
-</ul>
-<h3>Frequently Asked Questions</h3>
-<p><strong>What UPI string format works across Google Pay, PhonePe, Paytm, and BHIM?</strong> Standard NPCI deep links use the syntax `upi://pay?pa=yourid@bank&pn=ShopName&cu=INR`—and always test a small ₹1 transfer first after printing shop standees.</p>
-<p><strong>Is my Wi-Fi password sent over the internet?</strong> Never—QR matrix encoding runs strictly in client-side JavaScript inside your own device.</p>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-guide="4c2a" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 36px; padding: 0 20px;" aria-label="Extended Practical Guide">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h3 style="font-size: 1.2rem; margin: 0 0 10px; color: var(--text-primary, #fff);">Real-World QR Code Error Correction, Sizing &amp; Security Checks</h3>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin-bottom: 12px;">
-Whether printing table tent cards for a neighborhood shop, embedding direct portal links inside tuition handouts, or sharing guest Wi-Fi access without reading long passwords aloud, well-formed QR geometry makes scanning effortless across low-end smartphone cameras:
-</p>
-<ul style="color: var(--text-secondary, #cbd5e1); line-height: 1.85; padding-left: 20px; margin-bottom: 12px;">
-<li><strong>Minimum Print Physical Size:</strong> For shop counters and handouts scanned from ~1–2 feet away, export high-resolution QR graphics and print at least <code>3 cm × 3 cm</code> (never shrink dense long-URL QR codes onto tiny 1 cm corners where modules blur together).</li>
-<li><strong>Keep URLs Concise When Possible:</strong> Longer text strings force denser dot grids that require steadier hands to focus; concise direct HTTPS links (<code>https://xestus.in/tools/</code>) produce clean spacious blocks that scan instantly even under dim evening lighting.</li>
-<li><strong>Verify Authentic Payment Destinations:</strong> Before pasting printed UPI standees at cash counters, always verify that scanning shows your exact verified merchant/bank payee name cleanly, protecting shopkeepers from counterfeit QR sticker tampering.</li>
-</ul>
-<p style="color: var(--text-secondary, #cbd5e1); line-height: 1.75; margin: 0;">Unlike ad-gated tracker generators, XESTUS produces zero third-party short-link hops—every scan reads your exact payload directly.</p>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Fast Print &amp; Digital Sharing Tips</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-When embedding downloaded QR codes inside tuition flyers, resumes, or shop posters, avoid placing decorative text icons inside the corner alignment squares—those three corner patterns let mobile cameras orient upside-down or tilted scans reliably within milliseconds under any lighting condition.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Long-Term Display Checklist:</strong> Laminate printed UPI payment QR posters with matte clear film rather than glossy reflective sleeves whenever mounting near bright sunlight or tube lamps—glossy reflections blind older camera sensors during quick countertop scans.
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Cross-Platform Camera Compatibility:</strong> Every QR matrix generated here complies strictly with ISO/IEC 18004 standards, guaranteeing instant scanning across Android Google Lens, Apple iOS Camera, Paytm, PhonePe, and desktop webcam scanners cleanly.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
