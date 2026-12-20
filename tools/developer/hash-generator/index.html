@@ -179,26 +179,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can a cryptographic hash like SHA-256 be reversed back to plain text?",
+      "name": "Can a hash like SHA-256 or MD5 be reversed or decrypted back to plain text?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Cryptographic hash functions are mathematically one-way. You cannot 'decrypt' a hash; you can only verify whether a candidate plaintext produces the matching hash."
+        "text": "No. Cryptographic hashing is mathematically one-way compression into a fixed-length digest, not reversible encryption. You cannot decrypt a hash back into its original text; verification only checks whether a candidate input produces the identical digest."
       }
     },
     {
       "@type": "Question",
-      "name": "Is MD5 still secure for password storage?",
+      "name": "How do MD5, SHA-1, and SHA-256 differ in collision resistance and size?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. MD5 has known collision vulnerabilities and should only be used for legacy checksums or non-security file integrity checks. For security, use SHA-256, SHA-512, or salted hash algorithms like bcrypt/Argon2."
+        "text": "MD5 outputs 128 bits (32 hex chars) and SHA-1 outputs 160 bits (40 hex chars), and both have proven practical collision attacks that make them unsuitable for security-sensitive integrity, TLS certificates, or digital signatures. SHA-256 produces 256 bits (64 hex chars) as part of the SHA-2 family and remains widely trusted for collision-resistant checksums."
       }
     },
     {
       "@type": "Question",
-      "name": "How does the Web Crypto API guarantee privacy?",
+      "name": "Should MD5, SHA-1, or bare SHA-256 be used to store passwords?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Web Crypto API is built directly into your browser engine. Computation executes entirely on your device with zero network calls."
+        "text": "No. Even though SHA-256 resists collisions, fast unsalted hashes compute billions of guesses per second on modern GPUs. Authentication systems should store salted passwords using adaptive memory-hard key derivation functions such as Argon2id, bcrypt, or scrypt rather than raw MD5, SHA-1, or SHA-256."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this tool compute hashes without uploading input?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page encodes your textarea input as UTF-8 inside your browser, computes SHA-256, SHA-512, SHA-384, and SHA-1 natively using window.crypto.subtle.digest(), and computes MD5 locally in JavaScript with zero server requests. Still avoid pasting live production secrets on shared or untrusted devices."
       }
     }
   ]
@@ -397,11 +405,10 @@
           
           <!-- Card 1: Overview & Architecture -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About the Cryptographic Hash Generator</h2>
+            <h2 class="guide-title"><i data-lucide="book-open"></i> Hashing vs. Encryption &amp; How This Tool Works</h2>
             <div class="guide-content">
-              The <strong>XESTUS Cryptographic Hash Generator</strong> is a client-side hashing utility designed for security engineers, system administrators, and web developers. It computes one-way cryptographic message digests for any input string across standard hashing algorithms, including <strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-384</strong>, <strong>SHA-1</strong>, and <strong>MD5</strong>.
-
-Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<code class="code-inline">crypto.subtle</code>), hashing is performed directly on your local CPU without sending plaintext or hashes over the internet.
+              <p>The <strong>XESTUS Cryptographic Hash Generator</strong> computes five fixed-length lowercase hexadecimal digests simultaneously from UTF-8 text inside your browser: <strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-384</strong>, <strong>SHA-1</strong>, and <strong>MD5</strong>.</p>
+              <p><strong>Hashing is not encryption:</strong> encryption uses a key so ciphertext can later be decrypted back into plaintext, whereas a hash function compresses arbitrary-length text one way into a fixed fingerprint that cannot be reversed or "decrypted." SHA-256, SHA-384, SHA-512, and SHA-1 execute locally via the native <strong>Web Crypto API</strong> (<code class="code-inline">window.crypto.subtle.digest</code> over UTF-8 <code>TextEncoder</code> bytes), while legacy MD5 uses an inline local JavaScript routine because Web Crypto omits MD5.</p>
             </div>
           </div>
 
@@ -409,26 +416,26 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
           <div class="guide-card">
             <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
             <div class="guide-content">
-              <p>Type or paste input text (or drop a local file) to derive deterministic cryptographic digests completely inside Web Crypto API memory:</p>
+              <p>Enter or paste any UTF-8 text string (including ASCII, JSON snippets, or Unicode scripts) to compute all five checksums instantaneously without network calls:</p>
               
       <div class="steps-grid">
         
           <div class="step-card">
             <div class="step-number">1</div>
-            <div class="step-title">Input Plaintext String</div>
-            <p class="step-desc">Type or paste your password, configuration string, or message.</p>
+            <div class="step-title">Enter UTF-8 Input Text</div>
+            <p class="step-desc">Type or paste any text string into the input box; empty input shows standard null-string test vectors.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">2</div>
-            <div class="step-title">Select Target Algorithm</div>
-            <p class="step-desc">Choose SHA-256 (recommended for modern security), SHA-512, SHA-384, or MD5.</p>
+            <div class="step-title">Inspect All 5 Digests</div>
+            <p class="step-desc">Compare SHA-256, SHA-512, SHA-384, SHA-1, and MD5 lowercase hexadecimal digests updating live.</p>
           </div>
         
           <div class="step-card">
             <div class="step-number">3</div>
-            <div class="step-title">Copy Hex or Base64 Hash</div>
-            <p class="step-desc">Copy the resulting hexadecimal checksum for verification or database storage.</p>
+            <div class="step-title">Copy Hex Checksum</div>
+            <p class="step-desc">Click the copy button beside the digest format needed for integrity checks or test fixture verification.</p>
           </div>
         
       </div>
@@ -438,66 +445,75 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
 
           <!-- Card 3: Formulas, Mechanics & Worked Example -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> Mathematical Formulas & Technical Mechanics</h2>
+            <h2 class="guide-title"><i data-lucide="cpu"></i> MD5 vs. SHA-1 vs. SHA-256 &amp; Exact Test Vectors</h2>
             <div class="guide-content">
-              <p>One-way SHA-256, SHA-384, SHA-512, and legacy MD5 checksums produce fixed-length hexadecimal fingerprints:</p>
+              <p>Choosing the right hash algorithm depends on whether you need legacy non-security compatibility or strong collision resistance:</p>
               
-                <div class="formula-box">
-                  <strong>Cryptographic Hash Digest Properties</strong><br>
-                  <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">Cryptographic Hash Function H(M) = D:
-1. Deterministic: The same input message M always yields the exact same digest D.
-2. Pre-image Resistance (One-Way): Infeasible to calculate M given D.
-3. Avalanche Effect: Changing a single character in M completely changes the resulting hash D.
-4. Collision Resistance: Infeasible to find two distinct messages M1 != M2 such that H(M1) = H(M2).</pre>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr><th>Algorithm</th><th>Digest Size</th><th>Security &amp; Collision Resistance Status</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>MD5</code></td><td>128-bit (32 hex)</td><td><strong>Broken for security:</strong> fast collision attacks exist; use only for non-adversarial legacy checksums.</td></tr>
+                      <tr><td><code>SHA-1</code></td><td>160-bit (40 hex)</td><td><strong>Deprecated for security:</strong> practical chosen-prefix collisions proven; unsafe for certificates or signatures.</td></tr>
+                      <tr><td><code>SHA-256</code></td><td>256-bit (64 hex)</td><td><strong>Recommended standard (SHA-2):</strong> collision-resistant for integrity verification, Git/container digests, and HMAC.</td></tr>
+                      <tr><td><code>SHA-384</code> / <code>SHA-512</code></td><td>384 / 512-bit (96 / 128 hex)</td><td><strong>High-margin SHA-2:</strong> widely used in TLS 1.3 cipher suites, JWT ES384/ES512, and 64-bit hardware verification.</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               
-              
-                <h3>Worked Example: SHA-256 Checksum</h3>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 16px 20px; margin-top: 10px;">
-                  Input String: <strong>"XESTUS 2026 Secure Token"</strong>
-<ul>
-  <li><strong>SHA-256:</strong> <code>c3ab41... (64 hex characters / 256 bits)</code></li>
-  <li><strong>SHA-512:</strong> <code>8f10b2... (128 hex characters / 512 bits)</code></li>
-  <li><strong>MD5:</strong> <code>e4d909... (32 hex characters / 128 bits)</code></li>
-</ul>
+                <h3 style="margin-top: 16px;">Verified Standard Test Vector (Input: <code>"abc"</code>)</h3>
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius: 8px; padding: 14px 18px; margin-top: 8px; word-break: break-all;">
+                  <ul style="margin: 0; padding-left: 18px; line-height: 1.7;">
+                    <li><strong>SHA-256:</strong> <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code></li>
+                    <li><strong>SHA-384:</strong> <code>cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7</code></li>
+                    <li><strong>SHA-512:</strong> <code>ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f</code></li>
+                    <li><strong>SHA-1:</strong> <code>a9993e364706816aba3e25717850c26c9cd0d89d</code></li>
+                    <li><strong>MD5:</strong> <code>900150983cd24fb0d6963f7d28e17f72</code></li>
+                  </ul>
                 </div>
+
+                <h3 style="margin-top: 16px;">Core Security Properties Explained</h3>
+                <p>A secure cryptographic hash aims to provide three properties: <strong>pre-image resistance</strong> (given a hash digest <code>H(M)</code>, finding any matching input <code>M</code> is computationally infeasible), <strong>second pre-image resistance</strong> (given an existing message <code>M1</code>, finding a different <code>M2</code> with the same digest is infeasible), and <strong>collision resistance</strong> (finding any pair <code>M1 ≠ M2</code> with matching hashes is infeasible). In addition, the <strong>avalanche effect</strong> ensures flipping a single bit changes roughly half the output bits unpredictably.</p>
               
             </div>
           </div>
 
           <!-- Card 4: Practical Real-World Use Cases -->
           <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="sparkles"></i> Practical Real-World Use Cases</h2>
+            <h2 class="guide-title"><i data-lucide="sparkles"></i> Checksum Use Cases &amp; Security Caveats</h2>
             <div class="guide-content">
-              <p>How developers verify download integrity, cache keys, and checksum signatures without uploading payloads:</p>
+              <p>Keep these practical developer pitfalls and cryptographic boundaries in mind when comparing digests:</p>
               
       <div class="use-cases-list">
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Data Integrity Verification</h4>
-              <p>Verify software downloads and file integrity against publisher checksums.</p>
+              <h4>Data Integrity Verification &amp; Cache Keys</h4>
+              <p>Verify string fixtures, webhook canonical strings, Git object payloads, content-addressed cache keys, or deduplication identifiers deterministically. Remember that changing a single character—including invisible trailing spaces or CRLF (<code>\r\n</code>) vs. LF (<code>\n</code>) line endings—triggers the avalanche effect and changes every hex character of the output. Notice that empty input intentionally displays standard empty-string checksums (such as SHA-256 <code>e3b0c442...</code>), and this tool hashes textarea text strings rather than binary files on disk.</p>
             </div>
           </div>
         
           <div class="use-case-item">
             <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
             <div class="use-case-text">
-              <h4>Password Hashing & Storage</h4>
-              <p>Generate secure cryptographic hashes for authentication tokens and credentials.</p>
-            </div>
-          </div>
-        
-          <div class="use-case-item">
-            <div class="use-case-icon"><i data-lucide="check-circle-2"></i></div>
-            <div class="use-case-text">
-              <h4>Blockchain & Git Commit IDs</h4>
-              <p>Understand SHA-based Merkel tree hashes used across distributed ledgers and version control systems.</p>
+              <h4>Why Bare Hashes Must Never Store Passwords</h4>
+              <p>MD5 and SHA-1 are completely unsuitable where collision resistance matters, and even fast unsalted SHA-256 or SHA-512 digests are vulnerable to GPU dictionary cracking and precomputed lookup tables if leaked. Always protect stored user passwords with unique per-user salts and memory-hard adaptive functions such as <code>Argon2id</code>, <code>bcrypt</code>, or <code>scrypt</code>, use constant-time comparison helpers when checking API webhook MACs on your backend, and avoid pasting production secrets on shared computers.</p>
             </div>
           </div>
         
       </div>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead><tr><th>Task</th><th>Avoid</th><th>Recommended Standard</th></tr></thead>
+                  <tbody>
+                    <tr><td>File &amp; Release Integrity Checksums</td><td>Bare MD5 / SHA-1 on untrusted downloads</td><td><code>SHA-256</code> or <code>SHA-512</code></td></tr>
+                    <tr><td>Webhook &amp; Request Integrity Verification</td><td>Raw unsigned hash concatenation</td><td><code>HMAC-SHA256</code> with constant-time compare</td></tr>
+                    <tr><td>User Password Storage in Databases</td><td>MD5, SHA-1, or unsalted SHA-256</td><td>Salted <code>Argon2id</code>, <code>bcrypt</code>, or <code>scrypt</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
     
             </div>
           </div>
@@ -510,32 +526,42 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
       <div class="faq-accordion">
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="true">
-              <span>Can a cryptographic hash like SHA-256 be reversed back to plain text?</span>
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Can a hash like SHA-256 or MD5 be reversed or decrypted back to plain text?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: block;">
-              <p>No. Cryptographic hash functions are mathematically one-way. You cannot 'decrypt' a hash; you can only verify whether a candidate plaintext produces the matching hash.</p>
+              <p>No. Cryptographic hashing is mathematically one-way compression into a fixed-length digest, not reversible encryption. You cannot decrypt a hash back into its original text; verification only checks whether a candidate input produces the identical digest.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Is MD5 still secure for password storage?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How do MD5, SHA-1, and SHA-256 differ in collision resistance and size?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>No. MD5 has known collision vulnerabilities and should only be used for legacy checksums or non-security file integrity checks. For security, use SHA-256, SHA-512, or salted hash algorithms like bcrypt/Argon2.</p>
+              <p>MD5 outputs 128 bits (32 hex chars) and SHA-1 outputs 160 bits (40 hex chars), and both have proven practical collision attacks that make them unsuitable for security-sensitive integrity, TLS certificates, or digital signatures. SHA-256 produces 256 bits (64 hex chars) as part of the SHA-2 family and remains widely trusted for collision-resistant checksums.</p>
             </div>
           </div>
         
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does the Web Crypto API guarantee privacy?</span>
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Should MD5, SHA-1, or bare SHA-256 be used to store passwords?</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="faq-answer" style="display: none;">
-              <p>The Web Crypto API is built directly into your browser engine. Computation executes entirely on your device with zero network calls.</p>
+              <p>No. Even though SHA-256 resists collisions, fast unsalted hashes compute billions of guesses per second on modern GPUs. Authentication systems should store salted passwords using adaptive memory-hard key derivation functions such as Argon2id, bcrypt, or scrypt rather than raw MD5, SHA-1, or SHA-256.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does this tool compute hashes without uploading input?</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer" style="display: none;">
+              <p>This page encodes your textarea input as UTF-8 inside your browser, computes SHA-256, SHA-512, SHA-384, and SHA-1 natively using window.crypto.subtle.digest(), and computes MD5 locally in JavaScript with zero server requests. Still avoid pasting live production secrets on shared or untrusted devices.</p>
             </div>
           </div>
         
@@ -556,48 +582,6 @@ Powered by the native, hardware-accelerated <strong>Web Crypto API</strong> (<co
             <!-- Injected via tools-registry.js -->
           </div>
         </section>
-    
-<section data-xestus-tool-guide="4c2b" class="tool-guide-section" style="max-width: 1050px; margin: 20px auto 40px; padding: 0 20px;" aria-label="Educational Guide & Worked Examples">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
-
-<h2 class="guide-title">Cryptographic Hash Functions (SHA-256 vs SHA-512 vs MD5) &amp; Checksum Integrity</h2>
-<div class="guide-content">
-<p>A cryptographic hash function acts as a deterministic mathematical blender: feed any text string or file inside, and it produces a fixed-length hexadecimal digest (fingerprint). Changing even a single comma or lowercase letter flips roughly 50% of output bits cleanly—a property cryptographers term the <strong>Avalanche Effect</strong>.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0;">
-<li><strong>Why SHA-256 &amp; SHA-512 Remain Industry Standards:</strong> Governed by NIST FIPS 180-4 and accelerated natively via the browser <code>Web Crypto API (crypto.subtle.digest)</code>, SHA-256 outputs a collision-resistant 256-bit digest (<code>64 hex chars</code>) trusted across Git commits, TLS certificates, Linux ISO checksum verification, and webhook HMAC signatures.</li>
-<li><strong>Legacy Algorithms Warning (MD5 &amp; SHA-1):</strong> Never store user login passwords using bare MD5 or SHA-1 hashes! Modern GPUs collide or brute-force weak legacy hashes effortlessly. Production authentication systems must instead use salted adaptive key-stretching algorithms like <code>Argon2id</code> or <code>bcrypt</code>.</li>
-<li><strong>Hashing Is Strictly One-Way:</strong> Unlike Base64 or AES encryption, a valid SHA-256 digest cannot be "decrypted" back to original text.</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section data-xestus-tool-faq="topup" class="tool-guide-section" style="max-width: 1050px; margin: 16px auto 40px; padding: 0 20px;" aria-label="Additional Questions and Best Practices">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 26px;">
-
-<h3 style="margin:0 0 10px; font-size:1.15rem; color:var(--text-primary,#fff);">Practical Checksum Verification &amp; Webhook HMAC Signature Debugging</h3>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-bottom:10px;">
-Whenever downloading open-source installers, firmware images, or large CSV datasets, comparing the file's locally generated <code>SHA-256</code> digest against the publisher's published checksum confirms bit-for-bit integrity against corrupted downloads or man-in-the-middle tampering. Similarly, payment gateways and webhook providers verify payload authenticity using <code>SHA-256</code> hashes computed deterministically over request bodies and shared secret strings.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-Because computation delegates strictly to your browser's hardware-accelerated <code>window.crypto.subtle.digest</code> engine, strings containing API tokens, salts, or private config snippets stay 100% inside your own device memory with zero network traffic.
-</p>
-
-<div data-xestus-tool-faq="final950" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08));">
-
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin:0;">
-<strong>Understanding Salt vs Pepper in Authentication:</strong> Storing identical passwords across two users produces identical bare SHA-256 digests, allowing precomputed rainbow-table attacks if database rows leak. Production backend engineers generate a unique random per-user cryptographic salt alongside iterative key stretching (Argon2id / PBKDF2), reserving fast SHA-256 exclusively for verifying immutable file checksums, Git tree hashes, and signed API integrity digests.
-</p>
-<p style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">
-<strong>Trailing Space Alert:</strong> Double-check pasted strings for hidden trailing spaces or CRLF (\r\n) vs LF (\n) line endings—changing one invisible newline character outputs a completely different hexadecimal digest!
-</p>
-
-<p data-xestus-final17="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:10px;"><strong>Comparing Large Release Binaries &amp; API Payloads Safely:</strong> Developers verifying open-source Docker digests, CI artifacts, or API secret key rotations rely on deterministic local SHA-256 verification without sending sensitive staging payloads across external servers.</p>
-<p data-xestus-last10="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;"><strong>API Security Checklist:</strong> Rotate HMAC webhook verification keys quarterly and compare signatures using constant-time byte equality helpers (such as <code>crypto.timingSafeEqual</code> on Node.js servers) to eliminate subtle timing side-channel leaks in production services.</p>
-<p data-xestus-last6="1" style="line-height:1.75; color:var(--text-secondary,#cbd5e1); margin-top:8px;">Keep generated verification hashes saved inside release changelogs or README checksum blocks so teammates downloading shared installers confirm zero byte corruption across proxies and mobile connections.</p>
-</div>
-</div>
-</section>
 </main>
 
     <!-- Global Footer -->
