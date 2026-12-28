@@ -47,34 +47,100 @@
     
     
     
-    <meta name="robots" content="noindex, follow">
-    <title>Free Online PDF Tools — Compress, Merge, Convert | Private Alternative to iLovePDF | XESTUS</title>
-    <meta name="description" content="100% Free client-side PDF utilities. Compress PDF to 200KB/100KB, merge multiple PDFs, convert images to PDF. Fast, secure, and private in-browser processing with zero file uploads.">
-    <meta name="keywords" content="pdf tools, compress pdf, pdf merge, mylovepdf, ilovepdf alternative, image to pdf, free pdf tools online, private pdf compressor">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>Free Online PDF Tools — Compress, Merge &amp; Image to PDF | XESTUS</title>
+    <meta name="description" content="Free in-browser PDF utilities. Compress PDFs to target KB sizes, merge PDF documents, convert JPG/PNG/WebP images to PDF, and build invoices or QR documents locally.">
+    <meta name="keywords" content="pdf tools, compress pdf online, merge pdf, image to pdf converter, free pdf utilities, browser pdf tools, xestus pdf">
     <link rel="canonical" href="https://xestus.in/tools/pdf/">
     <link rel="icon" type="image/png" href="../../assets/images/xestus-logo.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xestus.in/tools/pdf/">
+    <meta property="og:title" content="Free Online PDF Tools — Compress, Merge &amp; Image to PDF | XESTUS">
+    <meta property="og:description" content="Compress, merge, and convert images to PDF directly in your browser with client-side processing and zero server file uploads.">
+    <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.min.css?v=5.9.0">
-    <link rel="stylesheet" href="../tools.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../tools.min.css?v=4.8.1">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Are my uploaded photos or generated PDFs stored on your servers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. All PDF compiling is performed locally in your browser memory. Nothing is transmitted over the internet."
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Free Online PDF & Document Toolkit",
+      "url": "https://xestus.in/tools/pdf/",
+      "description": "Privacy-focused in-browser PDF utilities for compressing, merging, and converting images to PDF without server uploads.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "XESTUS",
+        "url": "https://xestus.in/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "PDF Compressor", "url": "https://xestus.in/tools/pdf/pdf-compressor/" },
+          { "@type": "ListItem", "position": 2, "name": "PDF Merge & Document Combiner", "url": "https://xestus.in/tools/pdf/pdf-merge/" },
+          { "@type": "ListItem", "position": 3, "name": "Image to PDF Converter", "url": "https://xestus.in/tools/pdf/image-to-pdf/" },
+          { "@type": "ListItem", "position": 4, "name": "Simple Invoice & Bill Generator", "url": "https://xestus.in/tools/office/invoice-generator/" },
+          { "@type": "ListItem", "position": 5, "name": "Image Compressor & Optimizer", "url": "https://xestus.in/tools/image/image-compressor/" },
+          { "@type": "ListItem", "position": 6, "name": "QR Code Generator", "url": "https://xestus.in/tools/office/qr-generator/" }
+        ]
       }
     }
-  ]
-}
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xestus.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://xestus.in/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "PDF & Documents", "item": "https://xestus.in/tools/pdf/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my PDF files or images uploaded to XESTUS servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PDF merging, compression, and image-to-PDF conversion run inside your local browser memory. Your documents are not transmitted to or stored on XESTUS servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which XESTUS PDF tool should I use for exam or job portal forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Image to PDF to combine ID cards or marksheets into one document, PDF Merge to join existing PDFs, and PDF Compressor to reduce large scans to target KB sizes such as under 200 KB or 100 KB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these browser-based PDF tools require an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Initial page load requires internet access to fetch the page assets and open-source client libraries (PDF.js or pdf-lib from Cloudflare cdnjs on tools that use them), after which file processing runs locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can compressed PDFs lose selectable text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PDF Compressor rasterizes pages into JPEG images at your chosen DPI and quality to hit strict KB limits, which turns text into flattened page images. Use PDF Merge when you need to combine PDFs while keeping original vector text intact."
+          }
+        }
+      ]
+    }
     </script>
     
 </head>
@@ -89,18 +155,16 @@
 
             <ul class="nav-links" id="primaryNav">
                 <li class="desktop-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Free Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
-                <li class="desktop-nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
                 <li class="mobile-nav-item"><a href="../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link active">Free Tools</a></li>
                 <li class="mobile-nav-item"><a href="../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../../blog/" class="nav-link">Articles</a></li>
-                <li class="mobile-nav-item"><a href="../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../contact.html" class="nav-link">Contact</a></li>
 
@@ -159,56 +223,44 @@
                 <span class="tool-category-badge"><i data-lucide="file-text" style="width:14px;height:14px;"></i> PDF Utilities</span>
                 <span class="tool-privacy-badge"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% In-Browser • Files Never Stored</span>
             </div>
-            <h1 class="tool-title">PDF &amp; Document Utilities</h1>
+            <h1 class="tool-title">PDF &amp; Document Toolkit</h1>
             <p class="tool-description">
-                High-performance, secure document conversion tools. Create multi-page PDFs from photos and generate official business invoices client-side.
+                Fast, browser-based document utilities for PDF merging, size reduction, image-to-PDF conversion, invoicing, and QR generation. Files stay in local browser memory rather than uploading to XESTUS servers.
             </p>
-        
-        <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="file-text"></i> PDF Document Engineering &amp; Client Privacy</h2>
-          <div class="guide-content">
-            <p>
-              PDF (Portable Document Format) structures rely on complex cross-reference tables, embedded fonts, and Deflate compression streams. Our PDF utility suite manipulates these binary streams locally without upload. Whether merging multiple government forms, optimizing resolution for state job portal submission, or extracting pages, your private documents never leave your browser sandbox.
-            </p>
-          </div>
-        </div>
-    
-      </section>
+        </section>
 
-        
-
-        <section class="tools-catalog-grid" id="pdfToolsGrid">
+        <section class="tools-catalog-grid" id="pdfToolsGrid" aria-label="PDF and Document Tools">
             <!-- PDF Compressor (Govt Form Mode) -->
             <a href="pdf-compressor/" class="tool-card">
                 <div class="tool-card-top">
                     <div class="tool-card-icon"><i data-lucide="file-archive"></i></div>
-                    <span class="tool-card-badge" style="background: rgba(0, 255, 136, 0.15); color: #00ff88; border-color: rgba(0, 255, 136, 0.3);">🎯 Govt Form Mode</span>
+                    <span class="tool-card-badge" style="background: rgba(0, 255, 136, 0.15); color: #00ff88; border-color: rgba(0, 255, 136, 0.3);">Size Targets</span>
                 </div>
-                <h3 class="tool-card-title">Govt Exam PDF Compressor</h3>
-                <p class="tool-card-desc">Compress PDFs to exact sizes (&le;200KB, &le;100KB, &le;300KB) for WBPSC, WBP, SSC, UPSC &amp; AgriStack forms.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <h3 class="tool-card-title">PDF Compressor</h3>
+                <p class="tool-card-desc">Reduce PDF or scanned image file sizes toward 100 KB, 200 KB, or 300 KB presets using client-side JPEG page rasterization.</p>
+                <div class="tool-card-action"><span>Open Compressor</span> <i data-lucide="arrow-right"></i></div>
             </a>
 
             <!-- PDF Merge & Combine -->
             <a href="pdf-merge/" class="tool-card">
                 <div class="tool-card-top">
                     <div class="tool-card-icon"><i data-lucide="file-plus-2"></i></div>
-                    <span class="tool-card-badge" style="background: rgba(0, 191, 255, 0.15); color: #00bfff; border-color: rgba(0, 191, 255, 0.3);">⚡ New</span>
+                    <span class="tool-card-badge" style="background: rgba(0, 191, 255, 0.15); color: #00bfff; border-color: rgba(0, 191, 255, 0.3);">Lossless</span>
                 </div>
                 <h3 class="tool-card-title">PDF Merge &amp; Combine</h3>
-                <p class="tool-card-desc">Merge multiple PDF documents, Aadhaar front &amp; back, and semester marksheets into one file.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <p class="tool-card-desc">Join 2 or more unlocked PDFs into one ordered file in browser memory while keeping original vector text intact.</p>
+                <div class="tool-card-action"><span>Merge PDFs</span> <i data-lucide="arrow-right"></i></div>
             </a>
 
             <!-- Image to PDF -->
             <a href="image-to-pdf/" class="tool-card">
                 <div class="tool-card-top">
                     <div class="tool-card-icon"><i data-lucide="file-text"></i></div>
-                    <span class="tool-card-badge">Popular</span>
+                    <span class="tool-card-badge">Direct PDF</span>
                 </div>
                 <h3 class="tool-card-title">Image to PDF Converter</h3>
-                <p class="tool-card-desc">Convert JPG, PNG, and WebP images into a single printable, high-resolution PDF.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <p class="tool-card-desc">Convert JPG, PNG, WebP, and GIF images into a downloadable A4, US Letter, or Fit-to-Image PDF file.</p>
+                <div class="tool-card-action"><span>Convert Images</span> <i data-lucide="arrow-right"></i></div>
             </a>
 
             <!-- Invoice Generator -->
@@ -218,46 +270,111 @@
                     <span class="tool-card-badge">Business</span>
                 </div>
                 <h3 class="tool-card-title">GST Invoice &amp; Bill Generator</h3>
-                <p class="tool-card-desc">Generate professional PDF invoices with itemized tax breakdown and instant print.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <p class="tool-card-desc">Build itemized client invoices and tax bills locally and export via your browser&apos;s Print / Save as PDF dialog.</p>
+                <div class="tool-card-action"><span>Create Invoice</span> <i data-lucide="arrow-right"></i></div>
             </a>
 
             <!-- Image Compressor -->
             <a href="../image/image-compressor/" class="tool-card">
                 <div class="tool-card-top">
-                    <div class="tool-card-icon"><i data-lucide="file-archive"></i></div>
-                    <span class="tool-card-badge">Optimizer</span>
+                    <div class="tool-card-icon"><i data-lucide="image-down"></i></div>
+                    <span class="tool-card-badge">Pre-Scan Prep</span>
                 </div>
                 <h3 class="tool-card-title">Image Compressor &amp; Optimizer</h3>
-                <p class="tool-card-desc">Reduce document scan file sizes before converting to PDF for fast portal uploads.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <p class="tool-card-desc">Re-encode oversized JPG, PNG, or WebP scans into smaller JPEG images before building multi-page PDFs.</p>
+                <div class="tool-card-action"><span>Compress Images</span> <i data-lucide="arrow-right"></i></div>
             </a>
 
             <!-- QR Generator -->
             <a href="../office/qr-generator/" class="tool-card">
                 <div class="tool-card-top">
                     <div class="tool-card-icon"><i data-lucide="qr-code"></i></div>
-                    <span class="tool-card-badge">Everyday</span>
+                    <span class="tool-card-badge">PNG Export</span>
                 </div>
                 <h3 class="tool-card-title">QR Code Generator</h3>
-                <p class="tool-card-desc">Create custom downloadable QR codes for URLs, WiFi, UPI, and document verification.</p>
-                <div class="tool-card-action"><span>Open Tool</span> <i data-lucide="arrow-right"></i></div>
+                <p class="tool-card-desc">Create downloadable PNG QR codes (256px, 512px, or 1024px) for URLs, plain text, UPI handles, or Wi-Fi.</p>
+                <div class="tool-card-action"><span>Generate QR</span> <i data-lucide="arrow-right"></i></div>
             </a>
         </section>
     
-      <!-- Category Knowledge Hub & FAQs (AdSense & Quality Compliant) -->
-      <section class="tool-guide-section" style="margin-top: 40px;" aria-label="Category Overview and Documentation">
+      <!-- Category Knowledge Hub & FAQs -->
+      <section class="tool-guide-section" style="margin-top: 40px;" aria-label="Comparison, Troubleshooting, and FAQs">
         <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="book-open"></i> Domain Overview & Architecture</h2>
+          <h2 class="guide-title"><i data-lucide="table"></i> Six-Tool Technical Comparison</h2>
           <div class="guide-content">
-            The <strong>XESTUS PDF & Document Hub</strong> provides fast, private document compilation tools for students, job applicants, and professionals. Compile photos of receipts, handwritten notes, and identification cards into clean, organized, multi-page PDFs ready for submission.
+            <p style="margin-bottom: 14px;">All six utilities process user inputs inside your browser without uploading documents to XESTUS servers. External script CDNs (noted below) are loaded over HTTPS on page load.</p>
+            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(148,163,184,0.22); border-radius: 10px;">
+              <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; text-align: left;">
+                <thead>
+                  <tr style="background: rgba(56,189,248,0.08); border-bottom: 1px solid rgba(148,163,184,0.22);">
+                    <th style="padding: 10px 12px;">Tool</th>
+                    <th style="padding: 10px 12px;">Accepted Inputs</th>
+                    <th style="padding: 10px 12px;">Output Format</th>
+                    <th style="padding: 10px 12px;">Selectable PDF Text</th>
+                    <th style="padding: 10px 12px;">Verified Limits &amp; CDN</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.14);">
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="pdf-compressor/" style="color:#38bdf8;">PDF Compressor</a></td>
+                    <td style="padding: 10px 12px;">Single PDF, JPG, PNG, WebP</td>
+                    <td style="padding: 10px 12px;">Compressed <code>.pdf</code> download</td>
+                    <td style="padding: 10px 12px;">No (rasterizes pages to JPEG)</td>
+                    <td style="padding: 10px 12px;">Up to ~50 MB advised; device RAM bound; PDF.js (cdnjs)</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.14);">
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="pdf-merge/" style="color:#38bdf8;">PDF Merge</a></td>
+                    <td style="padding: 10px 12px;">2+ unlocked <code>.pdf</code> files</td>
+                    <td style="padding: 10px 12px;">Combined <code>.pdf</code> download</td>
+                    <td style="padding: 10px 12px;">Yes (preserves vector text)</td>
+                    <td style="padding: 10px 12px;">No hard MB/count cap in code; device RAM bound; pdf-lib (cdnjs)</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.14);">
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="image-to-pdf/" style="color:#38bdf8;">Image to PDF</a></td>
+                    <td style="padding: 10px 12px;">JPG, PNG, WebP, GIF</td>
+                    <td style="padding: 10px 12px;">Multi-page <code>.pdf</code> download</td>
+                    <td style="padding: 10px 12px;">No (image pages; no OCR)</td>
+                    <td style="padding: 10px 12px;">25 MB/file; max 50 files / 100 MB batch; 60s blob URL TTL; pdf-lib (cdnjs)</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.14);">
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="../office/invoice-generator/" style="color:#38bdf8;">Invoice Generator</a></td>
+                    <td style="padding: 10px 12px;">Manual invoice &amp; tax form fields</td>
+                    <td style="padding: 10px 12px;">Print / Save as PDF via browser dialog</td>
+                    <td style="padding: 10px 12px;">Print driver dependent</td>
+                    <td style="padding: 10px 12px;">No server upload; requires browser print dialog support</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.14);">
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="../image/image-compressor/" style="color:#38bdf8;">Image Compressor</a></td>
+                    <td style="padding: 10px 12px;">Single JPG, PNG, WebP</td>
+                    <td style="padding: 10px 12px;"><code>.jpg</code> download</td>
+                    <td style="padding: 10px 12px;">N/A (raster image output)</td>
+                    <td style="padding: 10px 12px;">No hard cap in code; canvas memory bound; no external CDN</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px 12px; font-weight: 600;"><a href="../office/qr-generator/" style="color:#38bdf8;">QR Generator</a></td>
+                    <td style="padding: 10px 12px;">URL, text, UPI, Wi-Fi fields</td>
+                    <td style="padding: 10px 12px;"><code>.png</code> only (256/512/1024px; no SVG)</td>
+                    <td style="padding: 10px 12px;">N/A (raster image output)</td>
+                    <td style="padding: 10px 12px;">Standard QR byte capacity; qrcode-generator (jsDelivr CDN)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top: 12px; font-size: 13.5px; color: var(--text-secondary);">
+              <strong>Not Currently Available Here:</strong> Dedicated tools to <strong>PDF Split</strong>, <strong>PDF Rotate</strong>, or <strong>PDF to JPG</strong> export are not available on XESTUS at this time. For dimension-specific photo crops or CVs, see <a href="../image/image-resizer/" style="color:#38bdf8;">Image Resizer</a>, <a href="../office/resume-builder/" style="color:#38bdf8;">Resume &amp; Bio-Data Maker</a>, our <a href="../../blog/ssc-wbpsc-photo-signature-dpi-kb-guide/" style="color:#38bdf8;">DPI &amp; KB Guide</a>, <a href="../../digital-seva/wb-govt-jobs/" style="color:#38bdf8;">WB Govt Jobs Hub</a>, or the <a href="../" style="color:#38bdf8;">Full Tools Directory</a>.
+            </p>
           </div>
         </div>
-        
+
         <div class="guide-card">
-          <h2 class="guide-title"><i data-lucide="shield-check"></i> Private In-Browser Document Processing</h2>
+          <h2 class="guide-title"><i data-lucide="wrench"></i> Practical Troubleshooting &amp; Trade-Offs</h2>
           <div class="guide-content">
-            Document security is critical when handling ID cards, academic records, and legal papers. XESTUS uses local JavaScript PDF generation engines to assemble documents in memory without storing copies on external cloud servers.
+            <ul style="margin: 6px 0 0 20px; line-height: 1.75;">
+              <li><strong>Password-Protected PDFs:</strong> Browser engines here cannot bypass PDF open or owner encryption automatically. Unlock protected bank statements or e-certificates in your viewer first before using PDF Merge or PDF Compressor.</li>
+              <li><strong>HEIC &amp; iPhone Photos:</strong> Image to PDF and Image Compressor accept JPG, PNG, WebP (plus GIF on Image to PDF). If an iPhone camera saves <code>.heic</code> files, share or export them as JPEG in iOS Photos/Files first.</li>
+              <li><strong>File-Size &amp; Mobile-Memory Limits:</strong> Large multi-megabyte scans can exhaust budget phone tab memory. Keep Image to PDF batches within its <code>25 MB/file</code> and <code>50</code>-file / <code>100 MB</code> limits, and close unused tabs when compressing dozens of high-DPI pages.</li>
+              <li><strong>Compression vs. Text Readability:</strong> PDF Compressor converts each page into a JPEG bitmap—lower DPI or aggressive quality settings reduce file size quickly but remove selectable text and can blur small fonts. Use PDF Merge to combine digital PDFs without rasterization.</li>
+            </ul>
           </div>
         </div>
       
@@ -266,35 +383,47 @@
           <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
           <div class="guide-content">
             <div class="faq-accordion">
-              
                 <div class="faq-item">
-                  <button class="faq-question" aria-expanded="true">
-                    <span>Are my uploaded photos or generated PDFs stored on your servers?</span>
+                  <button type="button" class="faq-question" aria-expanded="true">
+                    <span>Are my PDF files or images uploaded to XESTUS servers?</span>
                     <i data-lucide="chevron-down"></i>
                   </button>
                   <div class="faq-answer" style="display: block;">
-                    <p>No. All PDF compiling is performed locally in your browser memory. Nothing is transmitted over the internet.</p>
+                    <p>No. PDF merging, compression, and image-to-PDF conversion run inside your local browser memory. Your documents are not transmitted to or stored on XESTUS servers.</p>
                   </div>
                 </div>
-              
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>Which XESTUS PDF tool should I use for exam or job portal forms?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>Use Image to PDF to combine ID cards or marksheets into one document, PDF Merge to join existing PDFs, and PDF Compressor to reduce large scans to target KB sizes such as under 200 KB or 100 KB.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>Do these browser-based PDF tools require an internet connection?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>Initial page load requires internet access to fetch the page assets and open-source client libraries (PDF.js or pdf-lib from Cloudflare cdnjs on tools that use them), after which file processing runs locally in your browser.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>Why can compressed PDFs lose selectable text?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-answer" style="display: none;">
+                    <p>The PDF Compressor rasterizes pages into JPEG images at your chosen DPI and quality to hit strict KB limits, which turns text into flattened page images. Use PDF Merge when you need to combine PDFs while keeping original vector text intact.</p>
+                  </div>
+                </div>
             </div>
           </div>
         </div>
       
       </section>
-    
-    
-    <!-- Domain Engineering Standards Card -->
-    <section class="container" style="max-width: 1200px; margin: 40px auto 20px; padding: 0 20px;">
-        <div style="background: var(--bg-glass, rgba(16, 25, 45, 0.65)); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 32px;">
-            <h2 style="color: var(--text-primary, #f8fafc); font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--cyan-bright, #38bdf8);">🛡️</span> Document Engineering & PDF Stream Integrity
-            </h2>
-            <p style="color: var(--text-secondary, #94a3b8); font-size: 14.5px; line-height: 1.8; margin: 0;">
-                Document and PDF workflows leverage in-memory WebAssembly rendering engines, ensuring multi-page cross-reference integrity, zero-server uploads, and strict air-gapped document privacy for sensitive contracts, credentials, and identity dossiers.
-            </p>
-        </div>
-    </section>
 
 </main>
 
@@ -305,6 +434,10 @@
                     <p>© 2026 XESTUS. All Rights Reserved.</p>
                 </div>
                 <div class="footer-legal-links">
+                    <a href="../../about.html" class="legal-link-btn">About Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
+                    <a href="../../contact.html" class="legal-link-btn">Contact Us</a>
+                    <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../privacy-policy.html" class="legal-link-btn">Privacy Policy</a>
                     <span class="legal-sep" aria-hidden="true">•</span>
                     <a href="../../terms.html" class="legal-link-btn">Terms of Service</a>
@@ -317,7 +450,6 @@
                     <a href="../" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← All Tools</a>
                 </div>
             </div>
-            <p style="margin-top: 8px; font-size: 13px;"><a href="../../about.html">About Us</a> • <a href="../../contact.html">Contact Us</a> • <a href="../../privacy-policy.html">Privacy Policy</a> • <a href="../../terms.html">Terms</a> • <a href="../../disclaimer.html">Disclaimer</a></p>
         </div>
     </footer>
 
@@ -362,6 +494,15 @@
                 });
             });
             if (window.lucide) lucide.createIcons();
+
+            document.querySelectorAll(".faq-question").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const ans = btn.nextElementSibling;
+                    const isExpanded = btn.getAttribute("aria-expanded") === "true";
+                    btn.setAttribute("aria-expanded", String(!isExpanded));
+                    if (ans) ans.style.display = isExpanded ? "none" : "block";
+                });
+            });
         });
     </script>
     <script src="../../js/nav-core.min.js?v=4.9.0"></script>

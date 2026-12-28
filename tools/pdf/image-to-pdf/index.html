@@ -95,8 +95,8 @@
     <!-- SEO Metadata -->
     <title>Image to PDF Converter — Convert JPG &amp; PNG to PDF In-Browser | XESTUS</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Combine and convert multiple JPG, PNG, and WebP images into a single printable PDF document locally in your browser. 100% private, zero uploads.">
-    <meta name="keywords" content="image to pdf, convert jpg to pdf, combine photos to pdf, in browser pdf generator">
+    <meta name="description" content="Convert and combine multiple JPG, PNG, WebP, and GIF images into a downloadable PDF directly in your browser using pdf-lib. Preserve aspect ratio with zero server uploads.">
+    <meta name="keywords" content="image to pdf, convert jpg to pdf, png to pdf, combine photos to pdf, browser pdf converter, pdf-lib image to pdf">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://xestus.in/tools/pdf/image-to-pdf/">
     <link rel="manifest" href="../../../manifest.json">
@@ -105,7 +105,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://xestus.in/tools/pdf/image-to-pdf/">
     <meta property="og:title" content="Image to PDF Converter | XESTUS Tools">
-    <meta property="og:description" content="Combine and convert multiple JPG, PNG, and WebP images into a single printable PDF document locally in your browser. 100% private, zero uploads.">
+    <meta property="og:description" content="Convert multiple JPG, PNG, WebP, and GIF images into a real downloadable PDF locally in your browser with zero file uploads.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Fonts & CSS -->
@@ -113,8 +113,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="../../../style.min.css?v=5.9.0">
-    <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.6.0">
+    <link rel="stylesheet" href="../../../tools/tools.min.css?v=4.8.1">
     <script defer src="../../../js/lucide.min.js?v=1.57.0"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
     <!-- Schema.org Multi-Entity JSON-LD -->
     <script type="application/ld+json">
@@ -123,10 +124,10 @@
       "@type": "WebApplication",
       "name": "Image to PDF Document Converter",
       "url": "https://xestus.in/tools/pdf/image-to-pdf/",
-      "description": "Combine and convert multiple JPG, PNG, and WebP images into a single printable PDF document locally in your browser. 100% private, zero uploads.",
+      "description": "Convert multiple JPG, PNG, WebP, and GIF images into a downloadable PDF file directly inside your browser using pdf-lib. Zero server uploads.",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "browserRequirements": "Requires JavaScript and HTML5. Loads pdf-lib 1.17.1 from cdnjs.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -181,39 +182,39 @@
           "name": "Are my uploaded photos sent to any server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Images are read locally using browser FileReader memory and compiled via your browser's native print-to-PDF engine without uploading files to any remote server."
+            "text": "No. Images stay in your browser memory and are compiled into a downloadable PDF using the client-side pdf-lib library without uploading your files to any server."
           }
         },
         {
           "@type": "Question",
-          "name": "Is there a limit on how many images I can convert to PDF?",
+          "name": "What file limits and image formats are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no fixed page limit enforced by XESTUS. You can combine multiple JPG, PNG, WebP, or GIF files into one document, limited only by your device's available RAM."
+            "text": "You can add JPG, PNG, WebP, and GIF images up to 25 MB per file and 50 images (100 MB combined) per batch to keep browser memory stable across desktop and mobile devices."
           }
         },
         {
           "@type": "Question",
-          "name": "Why did nothing happen when I clicked Generate & Download PDF?",
+          "name": "Does the converter preserve aspect ratio and support page sizes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the converter opens a clean print-ready preview window, an active browser popup blocker can stop the dialog. Allow popups for xestus.in in Chrome, Edge, or Safari and click Generate & Download PDF again."
+            "text": "Yes. Each image is scaled proportionally inside your selected A4, US Letter, or Fit-to-Image page without stretching or cropping, with Auto, Portrait, or Landscape orientation and margin controls."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I reduce the exported PDF file size for government or job portals?",
+          "name": "How do I reduce the exported PDF file size for strict upload portals?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Phone camera photos at 12MP–48MP create large multi-megabyte PDFs. Resize or compress the source images first (150–200 DPI / under 300 KB per page via our Image Compressor) or compress the resulting PDF with the XESTUS PDF Compressor before portal upload."
+            "text": "High-resolution 12MP–48MP phone photos create multi-megabyte PDFs. Resize or compress photos beforehand using our Image Compressor or shrink the finished PDF with the XESTUS PDF Compressor."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I fix sideways image rotation or page sequence before saving?",
+          "name": "Does Image to PDF require an internet connection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Rotate sideways smartphone scans upright in your Photos/Gallery app beforehand, and select images in the exact Page 1, Page 2, Page 3 order (for example Aadhaar Front first, then Back) before exporting."
+            "text": "Internet access is required on page load to fetch pdf-lib (v1.17.1) from Cloudflare cdnjs. Once loaded, all image decoding and PDF file generation run locally on your device."
           }
         }
       ]
@@ -233,19 +234,17 @@
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
                 <li class="desktop-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
-                <li class="desktop-nav-item"><a href="../../../tools/" class="nav-link active">Tools</a></li>
                 <li class="desktop-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="desktop-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
                 <li class="mobile-nav-item"><a href="../../../index.html#digital-services" class="nav-link">Digital Help</a></li>
-                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Free Tools</a></li>
+                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link active">Free Tools</a></li>
                 <li class="mobile-nav-item"><a href="../../../compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="../../../blog/" class="nav-link">Articles</a></li>
-                <li class="mobile-nav-item"><a href="../../../tools/" class="nav-link">Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="../../../about.html" class="nav-link">About</a></li>
                 <li class="mobile-nav-item"><a href="../../../contact.html" class="nav-link">Contact</a></li>
 
@@ -325,176 +324,288 @@
             </div>
 
             <h1 class="tool-page-title">Image to PDF Document Converter</h1>
-            <p class="tool-page-subtitle">Convert and combine multiple JPG, PNG, and WebP images into a clean, printable PDF document directly in your browser.</p>
-        </header>
+            <p class="tool-page-subtitle">Convert and combine multiple JPG, PNG, WebP, and GIF images into a real downloadable
+        PDF directly in your browser with aspect-ratio preservation.</p>
+    </header>
 
-        <!-- Tool Body -->
-        <section class="tool-workspace">
-          <div class="tool-action-card">
-            <!-- Dropzone / File Select -->
-            <div id="pdfDropzone" style="border: 2px dashed #ff5588; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; background: rgba(255,85,136,0.03); transition: all 0.2s ease;">
-              <div style="width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: rgba(255,85,136,0.1); display: flex; align-items: center; justify-content: center; color: #ff5588;">
-                <i data-lucide="file-up" style="width: 28px; height: 28px;"></i>
-              </div>
-              <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Click or Drag &amp; Drop Images Here</h3>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Supports JPG, PNG, WebP, GIF • Unlimited files • 100% In-Browser</p>
-              <button type="button" class="btn-primary" style="pointer-events: none;">Select Images</button>
-              <input type="file" id="pdfFileInput" multiple accept="image/*" style="display: none;">
+    <!-- Tool Body -->
+    <section class="tool-workspace">
+      <div class="tool-action-card">
+        <!-- Status / Alert Box -->
+        <div id="pdfStatusAlert" role="alert" aria-live="polite"
+          style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; line-height: 1.5;">
+        </div>
+
+        <!-- Dropzone / File Select -->
+        <div id="pdfDropzone" tabindex="0" role="button" aria-label="Select or drop images to convert to PDF"
+          style="border: 2px dashed #ff5588; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; background: rgba(255,85,136,0.03); transition: all 0.2s ease;">
+          <div
+            style="width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: rgba(255,85,136,0.1); display: flex; align-items: center; justify-content: center; color: #ff5588;">
+            <i data-lucide="file-up" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Click or Drag
+            &amp; Drop Images Here</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Supports JPG, PNG, WebP, GIF
+            &bull; Max 25 MB/file &bull; Up to 50 images (100 MB total) &bull; In-Browser</p>
+          <button type="button" class="btn-primary" style="pointer-events: none;">Select Images</button>
+          <input type="file" id="pdfFileInput" multiple
+            accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" style="display: none;">
+        </div>
+
+        <!-- Image Reorder / Controls -->
+        <div id="pdfControls" style="display: none; margin-top: 20px;">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);"><span
+                id="imgCountText">0</span> Images Selected (<span id="imgTotalSizeText">0 KB</span>)</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-action-sm" id="addMoreImagesBtn"><i data-lucide="plus"></i> Add
+                More</button>
+              <button type="button" class="btn-action-sm" id="pdfClearBtn" style="color: #ff4d4d;"><i
+                  data-lucide="trash-2"></i> Clear All</button>
             </div>
+          </div>
 
-            <!-- Image Reorder / Controls -->
-            <div id="pdfControls" style="display: none; margin-top: 20px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-                <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);"><span id="imgCountText">0</span> Images Selected</span>
-                <div style="display: flex; gap: 8px;">
-                  <button type="button" class="btn-action-sm" id="addMoreImagesBtn"><i data-lucide="plus"></i> Add More</button>
-                  <button type="button" class="btn-action-sm" id="pdfClearBtn" style="color: #ff4d4d;"><i data-lucide="trash-2"></i> Clear All</button>
-                </div>
-              </div>
+          <!-- Thumbnails Grid -->
+          <div id="pdfThumbnailsGrid"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-bottom: 24px; max-height: 320px; overflow-y: auto; padding: 4px;">
+          </div>
 
-              <!-- Thumbnails Grid -->
-              <div id="pdfThumbnailsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-bottom: 24px; max-height: 280px; overflow-y: auto; padding: 4px;"></div>
-
-              <!-- Options -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
-                <div>
-                  <label for="pdfOrientation" style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Page Orientation</label>
-                  <select id="pdfOrientation" class="form-input" style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
-                    <option value="portrait" selected>Portrait (A4)</option>
-                    <option value="landscape">Landscape (A4)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="pdfMargin" style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Page Margins</label>
-                  <select id="pdfMargin" class="form-input" style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
-                    <option value="0" selected>No Margin (Fit Full Page)</option>
-                    <option value="15">Small Margin (15px)</option>
-                    <option value="30">Standard Margin (30px)</option>
-                  </select>
-                </div>
-              </div>
+          <!-- Options -->
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px;">
+            <div>
+              <label for="pdfPageSize"
+                style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Page
+                Size</label>
+              <select id="pdfPageSize" class="form-input"
+                style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
+                <option value="a4" selected>A4 (210 &times; 297 mm)</option>
+                <option value="letter">US Letter (8.5 &times; 11 in)</option>
+                <option value="fit">Fit to Image Size</option>
+              </select>
+            </div>
+            <div>
+              <label for="pdfOrientation"
+                style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Orientation</label>
+              <select id="pdfOrientation" class="form-input"
+                style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
+                <option value="auto" selected>Auto (Match Image)</option>
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+            <div>
+              <label for="pdfMargin"
+                style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Page
+                Margins</label>
+              <select id="pdfMargin" class="form-input"
+                style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
+                <option value="0" selected>No Margin (0 pt)</option>
+                <option value="18">Small Margin (18 pt)</option>
+                <option value="36">Standard Margin (36 pt)</option>
+              </select>
+            </div>
+            <div>
+              <label for="pdfOutputName"
+                style="display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-secondary);">Output
+                Filename</label>
+              <input type="text" id="pdfOutputName" class="form-input" value="xestus_images_to_pdf.pdf"
+                style="width: 100%; padding: 8px 12px; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);">
+            </div>
+          </div>
 
               <!-- Generate Button -->
               <button type="button" id="generatePdfBtn" class="btn-primary" style="width: 100%; padding: 14px; font-size: 1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
                 <i data-lucide="download"></i> Generate &amp; Download PDF
               </button>
+
+              <!-- Download Result Panel -->
+              <div id="pdfResultPanel" style="display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <div id="pdfResultTitle" style="font-weight: 700; color: #34d399; font-size: 0.95rem;">PDF Ready (<span id="pdfResultMeta"></span>)</div>
+                  <div id="pdfResultDesc" style="font-size: 0.82rem; color: var(--text-secondary);">Generated in browser memory. If your download did not start automatically, tap the button.</div>
+                </div>
+                <a id="downloadAgainBtn" href="#" download="xestus_images_to_pdf.pdf" aria-disabled="false" class="btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 0.88rem;">
+                  <i data-lucide="download"></i> Download PDF
+                </a>
+              </div>
+            </div>
+            <div id="pdfProgressText" style="font-size: 0.82rem; color: var(--text-secondary); text-align: center;">
+              Preparing images...</div>
+          </div>
+
+          <!-- Generate Button -->
+          <button type="button" id="generatePdfBtn" class="btn-primary"
+            style="width: 100%; padding: 14px; font-size: 1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i data-lucide="download"></i> Generate &amp; Download PDF
+          </button>
+
+          <!-- Download Result Panel -->
+          <div id="pdfResultPanel"
+            style="display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <div style="font-weight: 700; color: #34d399; font-size: 0.95rem;">PDF Ready (<span
+                  id="pdfResultMeta"></span>)</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Generated in browser memory. If your
+                download did not start automatically, tap the button.</div>
+            </div>
+            <a id="downloadAgainBtn" href="#" download="xestus_images_to_pdf.pdf" class="btn-primary"
+              style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 0.88rem;">
+              <i data-lucide="download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Guide, Formulas & FAQs -->
+    <section class="tool-guide-section" aria-label="Educational Guide and Documentation">
+      <div class="guide-card">
+        <h2 class="guide-title"><i data-lucide="book-open"></i> About Image to PDF Document Converter</h2>
+        <div class="guide-content">
+          The <strong>XESTUS Image to PDF Converter</strong> builds a real downloadable PDF directly inside your browser
+          using the open-source <code>pdf-lib</code> library. Combine JPG, PNG, WebP, and GIF images into one organized
+          multi-page PDF without uploading photos to external servers.
+
+          All image decoding and PDF packaging happen in local browser memory. Page load fetches <code>pdf-lib</code>
+          (v1.17.1) from Cloudflare cdnjs; once loaded, your documents remain private on your device.
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
+        <div class="guide-content">
+          <p>Select up to 50 JPG, PNG, WebP, or GIF scans (max 25 MB each, 100 MB batch), arrange page sequence, set
+            page layout, and download a standard PDF file:</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-title">Select &amp; Order Images</div>
+              <p class="step-desc">Add JPG, PNG, WebP, or GIF files and adjust page order using left/right controls.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-title">Choose Size &amp; Margins</div>
+              <p class="step-desc">Pick A4, US Letter, or Fit-to-Image size, orientation (Auto/Portrait/Landscape), and
+                margin spacing.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-title">Download PDF File</div>
+              <p class="step-desc">Click Generate &amp; Download PDF to assemble and save the PDF binary directly on
+                desktop or mobile.</p>
             </div>
           </div>
-        </section>
+        </div>
+      </div>
 
-        <!-- Educational Guide, Formulas & FAQs -->
-        <section class="tool-guide-section" aria-label="Educational Guide and Documentation">
-          <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="book-open"></i> About Image to PDF Document Converter</h2>
-            <div class="guide-content">
-              The <strong>XESTUS Image to PDF Converter</strong> is a fast, 100% in-browser document compilation engine. It transforms multiple JPG, PNG, WebP, and SVG images into a unified, high-quality, printable PDF document without uploading your photos to third-party servers.
-
-Whether you are consolidating receipts, creating job portfolios, compiling homework assignments, or submitting official government identity proofs, all image rendering and page layout composition occur locally inside your device's memory.
-            </div>
+      <div class="guide-card">
+        <h2 class="guide-title"><i data-lucide="cpu"></i> Page Sizing, Aspect Ratio &amp; File-Size Guidance</h2>
+        <div class="guide-content">
+          <p>Images are embedded at their native proportions inside standard PDF point coordinates
+            (<code>72 pt = 1 inch</code>) without stretching or cropping:</p>
+          <div class="formula-box">
+            <strong>Supported Page Sizes, Margins &amp; Aspect-Ratio Behavior</strong><br>
+            <pre
+              style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">• A4 (595.28 × 841.89 pt / 210 × 297 mm): Standard for Indian &amp; international forms, IDs, and certificates
+• US Letter (612 × 792 pt / 8.5 × 11 in): Standard North American document &amp; office page size
+• Fit to Image Size: Sizes each PDF page directly to the image aspect ratio with zero blank letterbox bars
+• Margin Reference: No Margin (0 pt), Small Margin (18 pt ≈ 6.35 mm), Standard Margin (36 pt ≈ 12.7 mm)
+• Portal File-Size Tip: High-resolution 12MP–48MP phone photos embed cleanly but create multi-megabyte PDFs. Shrink photos beforehand in Image Compressor or compress the final PDF with XESTUS PDF Compressor.</pre>
           </div>
+          <h3>How Local Embedding &amp; Memory Limits Work</h3>
+          <ul style="margin: 8px 0 12px 20px; line-height: 1.75;">
+            <li><strong>Lossless JPEG &amp; PNG Stream Reuse:</strong> Standard <code>.jpg</code> and <code>.png</code>
+              files are read via <code>ArrayBuffer</code> and embedded directly into the PDF with <code>pdf-lib</code>,
+              preserving crisp scan lines and fast encoding speed without double-compressing.</li>
+            <li><strong>WebP &amp; GIF Canvas Conversion:</strong> Because native PDF objects support JPEG and PNG image
+              streams rather than WebP or GIF natively, those formats are decoded in memory via an offscreen HTML5
+              canvas and converted locally before packaging.</li>
+            <li><strong>Batch Guardrails (50 Files / 25 MB Per File / 100 MB Total):</strong> Strict per-file and batch
+              size caps prevent browser tab crashes when generating large multi-page PDFs on budget phones or low-RAM
+              laptops.</li>
+          </ul>
+          <h3>Reordering, Orientation &amp; Troubleshooting</h3>
+          <ul style="margin: 8px 0 0 20px; line-height: 1.75;">
+            <li><strong>Preserving Orientation &amp; Aspect Ratio:</strong> Keep <em>Auto (Match Image)</em> selected
+              when mixing wide passbook scans with upright certificates so landscape photos receive wide pages and
+              portrait scans stay upright cleanly.</li>
+            <li><strong>Fixing Sideways EXIF Phone Photos:</strong> Some smartphone cameras store portrait photos
+              sideways with an EXIF orientation tag. If a raw JPEG appears rotated inside the preview or PDF, rotate and
+              save it upright in your Gallery app before converting.</li>
+            <li><strong>Controlling Exact Page Sequence:</strong> Use the ◀ / ▶ buttons below each thumbnail to place
+              Page 1 (for example ID Front or Covering Letter) before subsequent pages, or click <strong>Add
+                More</strong> to append extra sheets cleanly.</li>
+            <li><strong>Why Export Can Fail:</strong> Corrupted files, empty 0-byte downloads, or unsupported formats
+              (such as <code>.heic</code>, <code>.svg</code>, or renamed documents) are flagged inline cleanly. If
+              <code>pdf-lib</code> fails to load offline or under a strict script blocker, reload once with network
+              access active.
+            </li>
+          </ul>
+        </div>
+      </div>
 
-          <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="list-ordered"></i> Step-by-Step How to Use</h2>
-            <div class="guide-content">
-              <p>Select multiple JPG or PNG scans, reorder pages cleanly, choose A4 portrait/landscape margin rules, and build a single PDF in browser memory:</p>
-              <div class="steps-grid">
-                <div class="step-card">
-                  <div class="step-number">1</div>
-                  <div class="step-title">Select Images</div>
-                  <p class="step-desc">Drag and drop or upload multiple images from your computer or smartphone.</p>
-                </div>
-                <div class="step-card">
-                  <div class="step-number">2</div>
-                  <div class="step-title">Configure Page Layout</div>
-                  <p class="step-desc">Choose Portrait or Landscape orientation and adjust page margin spacing.</p>
-                </div>
-                <div class="step-card">
-                  <div class="step-number">3</div>
-                  <div class="step-title">Generate PDF</div>
-                  <p class="step-desc">Click Generate &amp; Download PDF to compile and save your clean PDF file instantly.</p>
-                </div>
+      <div class="guide-card">
+        <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+        <div class="guide-content">
+          <div class="faq-accordion">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>Are my uploaded photos sent to any server?</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="faq-answer" style="display: block;">
+                <p>No. Images stay in your browser memory and are compiled into a downloadable PDF using the client-side
+                  pdf-lib library without uploading your files to any server.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>What file limits and image formats are supported?</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="faq-answer" style="display: none;">
+                <p>You can add JPG, PNG, WebP, and GIF images up to 25 MB per file and 50 images (100 MB combined) per
+                  batch to keep browser memory stable across desktop and mobile devices.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Does the converter preserve aspect ratio and support page sizes?</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="faq-answer" style="display: none;">
+                <p>Yes. Each image is scaled proportionally inside your selected A4, US Letter, or Fit-to-Image page
+                  without stretching or cropping, with Auto, Portrait, or Landscape orientation and margin controls.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How do I reduce the exported PDF file size for strict upload portals?</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="faq-answer" style="display: none;">
+                <p>High-resolution 12MP–48MP phone photos create multi-megabyte PDFs. Resize or compress photos
+                  beforehand using our <a href="../../image/image-compressor/" style="color:#38bdf8;">Image
+                    Compressor</a> or shrink the finished PDF with the <a href="../pdf-compressor/"
+                    style="color:#38bdf8;">XESTUS PDF Compressor</a>.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Does Image to PDF require an internet connection?</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="faq-answer" style="display: none;">
+                <p>Internet access is required on page load to fetch pdf-lib (v1.17.1) from Cloudflare cdnjs. Once
+                  loaded, all image decoding and PDF file generation run locally on your device.</p>
               </div>
             </div>
           </div>
-
-          <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="cpu"></i> DPI Resolution, Page Size &amp; Portal File-Size Planning</h2>
-            <div class="guide-content">
-              <p>Because each image is embedded into an ISO A4 (<code>210 × 297 mm</code>) CSS <code>@page</code> layout, the final PDF size depends directly on your input photo dimensions and compression:</p>
-              <div class="formula-box">
-                <strong>Recommended Targets for Exam, Bank KYC &amp; Job Portals</strong><br>
-                <pre style="margin: 8px 0 0; color: inherit; font-family: inherit; white-space: pre-wrap;">• Standard KYC / Mark Sheet Scan: ~150–200 DPI (1240 × 1754 px A4 @ ~150–350 KB/page)
-• Print-Quality Archive: ~300 DPI (2480 × 3508 px A4 — larger file size, sharp small print)
-• Portal Upload Limit Tip: If 12MP–48MP phone photos create a 10+ MB PDF, shrink photos first via Image Compressor or run the saved file through our PDF Compressor.</pre>
-              </div>
-              <h3>Device-Specific "Save as PDF" Instructions</h3>
-              <ul style="margin: 8px 0 12px 20px; line-height: 1.75;">
-                <li><strong>Windows / macOS (Chrome or Edge):</strong> After clicking <em>Generate &amp; Download PDF</em>, set <strong>Destination</strong> to <strong>Save as PDF</strong>, choose Paper Size <strong>A4</strong>, and uncheck <em>Headers and footers</em> under More Settings so URLs/dates do not print on your ID sheets.</li>
-                <li><strong>Android Chrome:</strong> In the Print preview dialog, tap the top printer dropdown, pick <strong>Save as PDF</strong>, then tap the circular PDF download button to store the file in <code>Downloads</code>.</li>
-                <li><strong>iPhone / iPad Safari:</strong> Wait for the Print Preview sheet, pinch-out (zoom) on the first page thumbnail or tap Share &rarr; <strong>Print</strong> &rarr; Share icon &rarr; <strong>Save to Files</strong>.</li>
-              </ul>
-              <h3>Rotation, Page Order &amp; Popup Troubleshooting</h3>
-              <ul style="margin: 8px 0 0 20px; line-height: 1.75;">
-                <li><strong>Popup Blocker Fix:</strong> If no print dialog appears, check your address bar for a blocked-popup icon, allow popups for <code>xestus.in</code>, and retry.</li>
-                <li><strong>Rotation &amp; Aspect Ratio:</strong> Rotate sideways phone photos upright in your Gallery app before adding them; use <em>Landscape (A4)</em> for wide horizontal tables or passbook spreads and <em>Portrait (A4)</em> for vertical certificates.</li>
-                <li><strong>Controlling Page Order:</strong> Thumbnails render sequentially in upload order—add Page 1 (e.g., Front ID) before Page 2 (Back ID), or click <strong>Add More</strong> and remove misplaced pages via the corner <strong>&times;</strong> button.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="guide-card">
-            <h2 class="guide-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
-            <div class="guide-content">
-              <div class="faq-accordion">
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="true">
-                    <span>Are my uploaded photos sent to any server?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: block;">
-                    <p>No. Images are read locally using browser FileReader memory and compiled via your browser's native print-to-PDF engine without uploading files to any remote server.</p>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>Is there a limit on how many images I can convert to PDF?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: none;">
-                    <p>There is no fixed page limit enforced by XESTUS. You can combine multiple JPG, PNG, WebP, or GIF files into one document, limited only by your device's available RAM.</p>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>Why did nothing happen when I clicked Generate &amp; Download PDF?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: none;">
-                    <p>Because the converter opens a clean print-ready preview window, an active browser popup blocker can stop the dialog. Allow popups for <code>xestus.in</code> in Chrome, Edge, or Safari and click <strong>Generate &amp; Download PDF</strong> again.</p>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>How do I reduce the exported PDF file size for government or job portals?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: none;">
-                    <p>Phone camera photos at 12MP–48MP create large multi-megabyte PDFs. Resize or compress the source images first (150–200 DPI / under 300 KB per page via our <a href="../../image/image-compressor/" style="color:#38bdf8;">Image Compressor</a>) or compress the resulting PDF with the <a href="../pdf-compressor/" style="color:#38bdf8;">XESTUS PDF Compressor</a> before portal upload.</p>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-question" aria-expanded="false">
-                    <span>Can I fix sideways image rotation or page sequence before saving?</span>
-                    <i data-lucide="chevron-down"></i>
-                  </button>
-                  <div class="faq-answer" style="display: none;">
-                    <p>Yes. Rotate sideways smartphone scans upright in your Photos/Gallery app beforehand, and select images in the exact Page 1, Page 2, Page 3 order (for example Aadhaar Front first, then Back) before exporting.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
         <!-- Related Tools Section -->
         <section class="related-tools-section">
@@ -502,26 +613,35 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
             <h3 class="section-title-sm"><i data-lucide="sparkles"></i> Related Daily Utilities</h3>
             <a href="../../../tools/" class="view-all-link">View All Tools &rarr;</a>
           </div>
-          <div class="related-grid" id="relatedToolsGrid">
-            <!-- Injected via tools-registry.js -->
+          <div class="tools-catalog-grid" id="relatedToolsGrid" style="margin-top: 14px;">
+            <!-- Populated from window.XESTUS_TOOLS_REGISTRY -->
           </div>
         </section>
     
-<section data-xestus-tool-guide="4c1" class="tool-guide-section" style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Document Scanning Tips">
-<div class="guide-card" style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
+<section data-xestus-tool-guide="4c1" class="tool-guide-section"
+      style="max-width: 1050px; margin: 28px auto 40px; padding: 0 20px;" aria-label="Document Scanning Tips">
+      <div class="guide-card"
+        style="background: var(--bg-card, rgba(16,25,45,0.7)); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px;">
 
-<h2 class="guide-title">Practical Checklist for Clean Multi-Page Scan Bundles</h2>
-<div class="guide-content">
-<p>Submitting smartphone document photos without flat lighting or clean cropping often leads to dark borders, tilted edges, and verification rejections on scholarship, banking, and employment portals.</p>
-<ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0 0;">
-<li><strong>Avoid Glare on Laminated Cards:</strong> Shoot beside indirect window light on a contrasting dark surface so printed seals, QR codes, and Aadhaar barcodes stay sharp.</li>
-<li><strong>Combine Front &amp; Back IDs Cleanly:</strong> Keep both sides of PAN, Voter ID, or Ration Card inside one unified two-page Portrait A4 file with <em>Small Margin (15px)</em> so printer margins never clip signatures.</li>
-<li><strong>Compatible Formats Note:</strong> Select standard <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> files; if your iPhone saves <code>.heic</code> photos, convert or export as JPEG in iOS Files/Photos first so every browser renders cleanly.</li>
-</ul>
-</div>
-</div>
-</section>
-</main>
+        <h2 class="guide-title">Practical Checklist for Clean Multi-Page Scan Bundles</h2>
+        <div class="guide-content">
+          <p>Submitting smartphone document photos without flat lighting or clean cropping often leads to dark borders,
+            tilted edges, and verification rejections on scholarship, banking, and employment portals.</p>
+          <ul style="line-height: 1.85; padding-left: 20px; margin: 14px 0 0;">
+            <li><strong>Avoid Glare on Laminated Cards:</strong> Shoot beside indirect window light on a contrasting
+              dark surface so printed seals, QR codes, and Aadhaar barcodes stay sharp.</li>
+            <li><strong>Combine Front &amp; Back IDs Cleanly:</strong> Keep both sides of PAN, Voter ID, or Ration Card
+              inside one unified two-page Portrait A4 PDF with <em>Small Margin (18 pt)</em> so printed edges remain
+              clean.</li>
+            <li><strong>Compatible Formats Note:</strong> Select standard <code>.jpg</code>, <code>.png</code>,
+              <code>.webp</code>, or <code>.gif</code> files; if your iPhone saves <code>.heic</code> photos, export or
+              convert to JPEG in iOS Photos first so browser conversion works cleanly.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
     <!-- Global Footer -->
     <footer class="site-footer">
@@ -571,148 +691,566 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
     <script src="../../../tools/tools-registry.min.js?v=4.1.0"></script>
 
     <script>
-      (function() {
-        const selectedImages = [];
+      (function () {
+      const MAX_FILES = 50;
+      const MAX_FILE_BYTES = 25 * 1024 * 1024;
+      const MAX_TOTAL_BYTES = 100 * 1024 * 1024;
+      const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+      const ALLOWED_EXT_RE = /\.(jpe?g|png|webp|gif)$/i;
+
+      const selectedImages = [];
+      let lastPdfBlobUrl = null;
+      let revokeTimer = null;
+
         const dropzone = document.getElementById('pdfDropzone');
         const fileInput = document.getElementById('pdfFileInput');
         const controls = document.getElementById('pdfControls');
         const thumbsGrid = document.getElementById('pdfThumbnailsGrid');
         const countText = document.getElementById('imgCountText');
+        const totalSizeText = document.getElementById('imgTotalSizeText');
+        const statusAlert = document.getElementById('pdfStatusAlert');
+        const pageSizeSelect = document.getElementById('pdfPageSize');
+        const orientSelect = document.getElementById('pdfOrientation');
+        const marginSelect = document.getElementById('pdfMargin');
+        const outputNameInput = document.getElementById('pdfOutputName');
+        const progressWrap = document.getElementById('pdfProgressWrap');
+        const progressFill = document.getElementById('pdfProgressFill');
+        const progressText = document.getElementById('pdfProgressText');
+        const generateBtn = document.getElementById('generatePdfBtn');
+        const resultPanel = document.getElementById('pdfResultPanel');
+        const resultTitle = document.getElementById('pdfResultTitle');
+        const resultDesc = document.getElementById('pdfResultDesc');
+        const resultMeta = document.getElementById('pdfResultMeta');
+        const downloadAgainBtn = document.getElementById('downloadAgainBtn');
 
-        if (!dropzone || !fileInput) return;
+        const DOWNLOAD_TTL_MS = 60000;
 
-        dropzone.addEventListener('click', () => fileInput.click());
-        const addMoreBtn = document.getElementById('addMoreImagesBtn');
-        if (addMoreBtn) addMoreBtn.addEventListener('click', () => fileInput.click());
+      if (!dropzone || !fileInput) return;
 
-        dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.borderColor = '#00ff88'; });
-        dropzone.addEventListener('dragleave', () => { dropzone.style.borderColor = ''; });
-        dropzone.addEventListener('drop', e => {
-          e.preventDefault();
-          dropzone.style.borderColor = '';
-          if (e.dataTransfer.files.length) handleFiles(Array.from(e.dataTransfer.files));
-        });
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(2) + ' MB';
+      }
 
-        fileInput.addEventListener('change', e => {
-          if (e.target.files.length) handleFiles(Array.from(e.target.files));
-        });
+      function showAlert(msg, kind) {
+        if (!statusAlert) return;
+        const styles = {
+          error: { bg: 'rgba(239,68,68,0.12)', bd: 'rgba(239,68,68,0.4)', fg: '#fca5a5' },
+          warn: { bg: 'rgba(245,158,11,0.12)', bd: 'rgba(245,158,11,0.4)', fg: '#fcd34d' },
+          success: { bg: 'rgba(16,185,129,0.12)', bd: 'rgba(16,185,129,0.4)', fg: '#6ee7b7' }
+        };
+        const s = styles[kind] || styles.warn;
+        statusAlert.style.display = 'block';
+        statusAlert.style.background = s.bg;
+        statusAlert.style.border = '1px solid ' + s.bd;
+        statusAlert.style.color = s.fg;
+        statusAlert.textContent = msg;
+      }
 
-        function handleFiles(files) {
-          files.forEach(file => {
-            if (file.type.startsWith('image/')) {
-              const reader = new FileReader();
-              reader.onload = evt => {
-                selectedImages.push({ name: file.name, dataUrl: evt.target.result });
-                renderThumbs();
-              };
-              reader.readAsDataURL(file);
+      function hideAlert() {
+        if (statusAlert) statusAlert.style.display = 'none';
+      }
+
+        function revokePdfUrl() {
+          if (revokeTimer) {
+            clearTimeout(revokeTimer);
+            revokeTimer = null;
+          }
+          if (lastPdfBlobUrl) {
+            URL.revokeObjectURL(lastPdfBlobUrl);
+            lastPdfBlobUrl = null;
+          }
+        }
+
+        function expireDownloadLink() {
+          revokePdfUrl();
+          if (downloadAgainBtn) {
+            downloadAgainBtn.removeAttribute('href');
+            downloadAgainBtn.setAttribute('aria-disabled', 'true');
+            downloadAgainBtn.style.pointerEvents = 'none';
+            downloadAgainBtn.style.opacity = '0.5';
+            downloadAgainBtn.innerHTML = '<i data-lucide="clock"></i> Link Expired';
+          }
+          if (resultTitle) {
+            resultTitle.style.color = '#fcd34d';
+            resultTitle.innerHTML = 'Download Link Expired';
+          }
+          if (resultDesc) {
+            resultDesc.textContent = 'The temporary 60-second download URL was cleared to free browser memory. Click Generate & Download PDF again to create a fresh file.';
+          }
+          if (resultPanel) {
+            resultPanel.style.background = 'rgba(245,158,11,0.1)';
+            resultPanel.style.borderColor = 'rgba(245,158,11,0.35)';
+          }
+          if (window.lucide) lucide.createIcons();
+        }
+
+        function clearResult() {
+          if (resultPanel) resultPanel.style.display = 'none';
+          revokePdfUrl();
+          if (downloadAgainBtn) {
+            downloadAgainBtn.removeAttribute('href');
+            downloadAgainBtn.setAttribute('aria-disabled', 'true');
+          }
+        }
+
+        if (downloadAgainBtn) {
+          downloadAgainBtn.addEventListener('click', (e) => {
+            if (!lastPdfBlobUrl) {
+              e.preventDefault();
+              expireDownloadLink();
+              showAlert('The temporary PDF download link has expired. Click Generate & Download PDF to generate it again.', 'warn');
             }
           });
         }
 
-        function renderThumbs() {
-          if (selectedImages.length === 0) {
-            dropzone.style.display = 'block';
-            controls.style.display = 'none';
-            return;
+        function updateOrientationAvailability() {
+          if (!pageSizeSelect || !orientSelect) return;
+          const isFit = pageSizeSelect.value === 'fit';
+          orientSelect.disabled = isFit;
+          orientSelect.style.opacity = isFit ? '0.55' : '1';
+        }
+
+        if (pageSizeSelect) {
+          pageSizeSelect.addEventListener('change', updateOrientationAvailability);
+          updateOrientationAvailability();
+        }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      const addMoreBtn = document.getElementById('addMoreImagesBtn');
+      if (addMoreBtn) addMoreBtn.addEventListener('click', () => fileInput.click());
+
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.borderColor = '#00ff88'; });
+      dropzone.addEventListener('dragleave', () => { dropzone.style.borderColor = '#ff5588'; });
+      dropzone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropzone.style.borderColor = '#ff5588';
+        if (e.dataTransfer.files.length) handleFiles(Array.from(e.dataTransfer.files));
+      });
+
+      fileInput.addEventListener('change', e => {
+        if (e.target.files.length) handleFiles(Array.from(e.target.files));
+        fileInput.value = '';
+      });
+
+      function handleFiles(files) {
+        hideAlert();
+        clearResult();
+        const rejected = [];
+        let totalBytes = selectedImages.reduce((sum, item) => sum + item.file.size, 0);
+
+        for (const file of files) {
+          const typeOk = ALLOWED_TYPES.has((file.type || '').toLowerCase()) || (!file.type && ALLOWED_EXT_RE.test(file.name));
+          if (!typeOk) {
+            rejected.push(file.name + ' (unsupported type)');
+            continue;
           }
-          dropzone.style.display = 'none';
-          controls.style.display = 'block';
-          countText.textContent = selectedImages.length;
-          thumbsGrid.innerHTML = '';
-
-          selectedImages.forEach((img, idx) => {
-            const card = document.createElement('div');
-            card.style.cssText = 'position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #444; background: #111; aspect-ratio: 1;';
-            card.innerHTML = `
-              <img src="${img.dataUrl}" alt="Uploaded image page preview" style="width: 100%; height: 100%; object-fit: cover;">
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); font-size: 0.7rem; color: var(--text-primary, #f8fafc); padding: 2px 4px; text-align: center;">Page ${idx + 1}</div>
-              <button type="button" class="btn-icon" data-idx="${idx}" aria-label="Remove page ${idx + 1}" title="Remove page" style="position: absolute; top: 2px; right: 2px; background: rgba(255,0,0,0.8); border: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i data-lucide="x" style="width: 12px; height: 12px;"></i></button>
-            `;
-            thumbsGrid.appendChild(card);
-          });
-
-          if (window.lucide) lucide.createIcons();
-
-          thumbsGrid.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const idx = parseInt(btn.dataset.idx, 10);
-              selectedImages.splice(idx, 1);
-              renderThumbs();
-            });
+          if (file.size === 0) {
+            rejected.push(file.name + ' (empty file)');
+            continue;
+          }
+          if (file.size > MAX_FILE_BYTES) {
+            rejected.push(file.name + ' (exceeds 25 MB)');
+            continue;
+          }
+          if (selectedImages.length >= MAX_FILES) {
+            rejected.push(file.name + ' (50-image batch limit reached)');
+            continue;
+          }
+          if (totalBytes + file.size > MAX_TOTAL_BYTES) {
+            rejected.push(file.name + ' (100 MB batch limit reached)');
+            continue;
+          }
+          totalBytes += file.size;
+          selectedImages.push({
+            file: file,
+            name: file.name,
+            size: file.size,
+            previewUrl: URL.createObjectURL(file)
           });
         }
 
-        const clearBtn = document.getElementById('pdfClearBtn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            selectedImages.length = 0;
+        renderThumbs();
+        if (rejected.length > 0) {
+          showAlert('Skipped ' + rejected.length + ' file(s): ' + rejected.slice(0, 3).join(', ') + (rejected.length > 3 ? '...' : ''), selectedImages.length ? 'warn' : 'error');
+        }
+      }
+
+      function renderThumbs() {
+        if (selectedImages.length === 0) {
+          dropzone.style.display = 'block';
+          controls.style.display = 'none';
+          thumbsGrid.innerHTML = '';
+          return;
+        }
+        dropzone.style.display = 'none';
+        controls.style.display = 'block';
+        countText.textContent = selectedImages.length;
+        if (totalSizeText) {
+          totalSizeText.textContent = formatBytes(selectedImages.reduce((sum, item) => sum + item.size, 0));
+        }
+        thumbsGrid.innerHTML = '';
+
+        selectedImages.forEach((img, idx) => {
+          const card = document.createElement('div');
+          card.style.cssText = 'position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(148,163,184,0.28); background: #0f172a; display: flex; flex-direction: column;';
+
+          const imgWrap = document.createElement('div');
+          imgWrap.style.cssText = 'position: relative; aspect-ratio: 1; background: #020617; overflow: hidden;';
+
+          const elImg = document.createElement('img');
+          elImg.src = img.previewUrl;
+          elImg.alt = img.name;
+          elImg.style.cssText = 'width: 100%; height: 100%; object-fit: contain;';
+
+          const pageTag = document.createElement('span');
+          pageTag.textContent = 'P' + (idx + 1);
+          pageTag.style.cssText = 'position: absolute; top: 4px; left: 4px; background: rgba(2,6,23,0.82); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px;';
+
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.setAttribute('aria-label', 'Remove page ' + (idx + 1));
+          rmBtn.title = 'Remove';
+          rmBtn.textContent = '×';
+          rmBtn.style.cssText = 'position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(220,38,38,0.9); color: #fff; font-weight: 700; font-size: 14px; line-height: 1; cursor: pointer;';
+          rmBtn.addEventListener('click', () => {
+            const removed = selectedImages.splice(idx, 1)[0];
+            if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+            clearResult();
             renderThumbs();
           });
+
+          imgWrap.appendChild(elImg);
+          imgWrap.appendChild(pageTag);
+          imgWrap.appendChild(rmBtn);
+
+          const bar = document.createElement('div');
+          bar.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 6px; background: rgba(15,23,42,0.95); font-size: 11px; color: #cbd5e1;';
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.textContent = '◀';
+          leftBtn.disabled = idx === 0;
+          leftBtn.setAttribute('aria-label', 'Move page ' + (idx + 1) + ' earlier');
+          leftBtn.style.cssText = 'padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(148,163,184,0.3); background: transparent; color: inherit; cursor: pointer; opacity:' + (idx === 0 ? '0.35' : '1') + ';';
+          leftBtn.addEventListener('click', () => {
+            if (idx === 0) return;
+            const tmp = selectedImages[idx - 1];
+            selectedImages[idx - 1] = selectedImages[idx];
+            selectedImages[idx] = tmp;
+            clearResult();
+            renderThumbs();
+          });
+
+          const meta = document.createElement('span');
+          meta.textContent = formatBytes(img.size);
+          meta.style.cssText = 'font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;';
+
+          const rightBtn = document.createElement('button');
+          rightBtn.type = 'button';
+          rightBtn.textContent = '▶';
+          rightBtn.disabled = idx === selectedImages.length - 1;
+          rightBtn.setAttribute('aria-label', 'Move page ' + (idx + 1) + ' later');
+          rightBtn.style.cssText = 'padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(148,163,184,0.3); background: transparent; color: inherit; cursor: pointer; opacity:' + (idx === selectedImages.length - 1 ? '0.35' : '1') + ';';
+          rightBtn.addEventListener('click', () => {
+            if (idx >= selectedImages.length - 1) return;
+            const tmp = selectedImages[idx + 1];
+            selectedImages[idx + 1] = selectedImages[idx];
+            selectedImages[idx] = tmp;
+            clearResult();
+            renderThumbs();
+          });
+
+          bar.appendChild(leftBtn);
+          bar.appendChild(meta);
+          bar.appendChild(rightBtn);
+          card.appendChild(imgWrap);
+          card.appendChild(bar);
+          thumbsGrid.appendChild(card);
+        });
+      }
+
+      const clearBtn = document.getElementById('pdfClearBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          selectedImages.forEach(item => { if (item.previewUrl) URL.revokeObjectURL(item.previewUrl); });
+          selectedImages.length = 0;
+          hideAlert();
+          clearResult();
+          renderThumbs();
+        });
+      }
+
+      function sanitizeFileName(raw) {
+        const clean = (raw || 'xestus_images_to_pdf').trim().replace(/[\\/:*?"<>|]+/g, '_');
+        if (!clean) return 'xestus_images_to_pdf.pdf';
+        return /\.pdf$/i.test(clean) ? clean : clean + '.pdf';
+      }
+
+      async function rasterizeImageToBytes(file) {
+        let bmp = null;
+        try {
+          if (typeof createImageBitmap === 'function') {
+            bmp = await createImageBitmap(file);
+          }
+        } catch (_) {
+          bmp = null;
         }
 
-        const generateBtn = document.getElementById('generatePdfBtn');
-        if (generateBtn) {
-          generateBtn.addEventListener('click', async () => {
-            if (selectedImages.length === 0) return;
-            generateBtn.disabled = true;
-            generateBtn.innerHTML = '<i data-lucide="loader"></i> Compiling PDF...';
-            if (window.lucide) lucide.createIcons();
-
-            try {
-              const printWin = window.open('', '_blank');
-              if (!printWin) {
-                alert('Please allow popups to download your PDF.');
-                generateBtn.disabled = false;
-                generateBtn.innerHTML = '<i data-lucide="download"></i> Generate & Download PDF';
-                return;
-              }
-              const orient = document.getElementById('pdfOrientation').value;
-              const margin = document.getElementById('pdfMargin').value;
-
-              printWin.document.write(`
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Converted_Images_Xestus.pdf</title>
-  <style>
-    @page { size: ${orient === 'portrait' ? 'A4 portrait' : 'A4 landscape'}; margin: ${margin}px; }
-    body { margin: 0; padding: 0; background: #fff; }
-    .page { page-break-after: always; display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; overflow: hidden; }
-    .page:last-child { page-break-after: auto; }
-    img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  </style>
-</head>
-<body>
-  ${selectedImages.map(img => `<div class="page"><img src="${img.dataUrl}" alt="Uploaded image page preview"></div>`).join('')}
-  <script>
-    window.onload = function() {
-      window.print();
-      setTimeout(function() { window.close(); }, 1000);
-    };
-  <\/script>
-</body>
-</html>
-              `);
-              printWin.document.close();
-              generateBtn.disabled = false;
-              generateBtn.innerHTML = '<i data-lucide="download"></i> Generate & Download PDF';
-              if (window.lucide) lucide.createIcons();
-            } catch (err) {
-              console.error(err);
-              generateBtn.disabled = false;
-              generateBtn.innerHTML = '<i data-lucide="download"></i> Generate & Download PDF';
-            }
+        let source = bmp;
+        let srcUrl = null;
+        if (!source) {
+          srcUrl = URL.createObjectURL(file);
+          source = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Could not decode image: ' + file.name));
+            img.src = srcUrl;
           });
         }
-      })();
+
+        const width = source.naturalWidth || source.width;
+        const height = source.naturalHeight || source.height;
+        if (!width || !height) {
+          if (bmp && typeof bmp.close === 'function') bmp.close();
+          if (srcUrl) URL.revokeObjectURL(srcUrl);
+          throw new Error('Invalid zero-dimension image: ' + file.name);
+        }
+
+        const isPng = (file.type || '').toLowerCase() === 'image/png' || /\.png$/i.test(file.name);
+        const mimeOut = isPng ? 'image/png' : 'image/jpeg';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!isPng) {
+          // Composite transparent WebP/GIF pixels onto solid white before JPEG encoding
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(source, 0, 0, width, height);
+        if (bmp && typeof bmp.close === 'function') bmp.close();
+        if (srcUrl) URL.revokeObjectURL(srcUrl);
+
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob(b => b ? resolve(b) : reject(new Error('Canvas encode failed for ' + file.name)), mimeOut, 0.92);
+        });
+        return { bytes: new Uint8Array(await blob.arrayBuffer()), isPng: isPng };
+      }
+
+      async function embedImageIntoPdf(pdfDoc, item) {
+        const mime = (item.file.type || '').toLowerCase();
+        const name = item.name || '';
+        if (mime === 'image/jpeg' || /\.jpe?g$/i.test(name)) {
+          try {
+            const bytes = new Uint8Array(await item.file.arrayBuffer());
+            return await pdfDoc.embedJpg(bytes);
+          } catch (_) {
+            const fallback = await rasterizeImageToBytes(item.file);
+            return fallback.isPng ? pdfDoc.embedPng(fallback.bytes) : pdfDoc.embedJpg(fallback.bytes);
+          }
+        }
+        if (mime === 'image/png' || /\.png$/i.test(name)) {
+          try {
+            const bytes = new Uint8Array(await item.file.arrayBuffer());
+            return await pdfDoc.embedPng(bytes);
+          } catch (_) {
+            const fallback = await rasterizeImageToBytes(item.file);
+            return fallback.isPng ? pdfDoc.embedPng(fallback.bytes) : pdfDoc.embedJpg(fallback.bytes);
+          }
+        }
+        const conv = await rasterizeImageToBytes(item.file);
+        return conv.isPng ? pdfDoc.embedPng(conv.bytes) : pdfDoc.embedJpg(conv.bytes);
+      }
+
+      function getPageDimensions(embeddedImg, sizeMode, orientMode, marginPt) {
+        if (sizeMode === 'fit') {
+          const maxDim = 1440;
+          const minDim = 144;
+          let w = embeddedImg.width;
+          let h = embeddedImg.height;
+          if (Math.max(w, h) > maxDim) {
+            const s = maxDim / Math.max(w, h);
+            w *= s;
+            h *= s;
+          } else if (Math.max(w, h) < minDim) {
+            const s = minDim / Math.max(w, h);
+            w *= s;
+            h *= s;
+          }
+          return [w + marginPt * 2, h + marginPt * 2];
+        }
+
+        const base = sizeMode === 'letter' ? [612, 792] : [595.28, 841.89];
+        let useLandscape = orientMode === 'landscape';
+        if (orientMode === 'auto') {
+          useLandscape = embeddedImg.width > embeddedImg.height;
+        }
+        return useLandscape ? [base[1], base[0]] : [base[0], base[1]];
+      }
+
+      if (generateBtn) {
+        generateBtn.addEventListener('click', async () => {
+          if (selectedImages.length === 0) return;
+          hideAlert();
+          clearResult();
+
+          if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
+            showAlert('PDF generator library (pdf-lib) failed to load from cdnjs. Check your network connection or script blocker and reload.', 'error');
+            return;
+          }
+
+          generateBtn.disabled = true;
+          generateBtn.innerHTML = '<i data-lucide="loader"></i> Generating PDF...';
+          if (progressWrap) progressWrap.style.display = 'block';
+          if (progressFill) progressFill.style.width = '5%';
+          if (window.lucide) lucide.createIcons();
+
+          try {
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const sizeMode = pageSizeSelect ? pageSizeSelect.value : 'a4';
+            const orientMode = orientSelect ? orientSelect.value : 'auto';
+            const marginPt = parseFloat(marginSelect ? marginSelect.value : '0') || 0;
+
+            for (let i = 0; i < selectedImages.length; i++) {
+              const item = selectedImages[i];
+              if (progressText) progressText.textContent = 'Processing image ' + (i + 1) + ' of ' + selectedImages.length + ' (' + item.name + ')...';
+              if (progressFill) progressFill.style.width = Math.round(((i + 0.5) / selectedImages.length) * 85) + '%';
+
+              const embedded = await embedImageIntoPdf(pdfDoc, item);
+              const [pageW, pageH] = getPageDimensions(embedded, sizeMode, orientMode, marginPt);
+              const page = pdfDoc.addPage([pageW, pageH]);
+
+              const availW = Math.max(10, pageW - marginPt * 2);
+              const availH = Math.max(10, pageH - marginPt * 2);
+              const scale = Math.min(availW / embedded.width, availH / embedded.height);
+              const drawW = embedded.width * scale;
+              const drawH = embedded.height * scale;
+              const x = (pageW - drawW) / 2;
+              const y = (pageH - drawH) / 2;
+
+              page.drawImage(embedded, { x: x, y: y, width: drawW, height: drawH });
+            }
+
+            if (progressText) progressText.textContent = 'Packaging PDF file...';
+            if (progressFill) progressFill.style.width = '95%';
+
+              const pdfBytes = await pdfDoc.save();
+              const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+              const outName = sanitizeFileName(outputNameInput ? outputNameInput.value : '');
+              const metaLabel = selectedImages.length + (selectedImages.length === 1 ? ' page • ' : ' pages • ') + formatBytes(pdfBytes.byteLength);
+              lastPdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+              if (downloadAgainBtn) {
+                downloadAgainBtn.href = lastPdfBlobUrl;
+                downloadAgainBtn.download = outName;
+                downloadAgainBtn.setAttribute('aria-disabled', 'false');
+                downloadAgainBtn.style.pointerEvents = 'auto';
+                downloadAgainBtn.style.opacity = '1';
+                downloadAgainBtn.innerHTML = '<i data-lucide="download"></i> Download PDF';
+              }
+              if (resultTitle) {
+                resultTitle.style.color = '#34d399';
+                resultTitle.innerHTML = 'PDF Ready (<span id="pdfResultMeta"></span>)';
+                const freshMeta = document.getElementById('pdfResultMeta');
+                if (freshMeta) freshMeta.textContent = metaLabel;
+              } else if (resultMeta) {
+                resultMeta.textContent = metaLabel;
+              }
+              if (resultDesc) {
+                resultDesc.textContent = 'Generated in browser memory. If your download did not start automatically, tap the button.';
+              }
+              if (resultPanel) {
+                resultPanel.style.background = 'rgba(16,185,129,0.1)';
+                resultPanel.style.borderColor = 'rgba(16,185,129,0.35)';
+                resultPanel.style.display = 'flex';
+              }
+              if (progressFill) progressFill.style.width = '100%';
+              if (progressText) progressText.textContent = 'PDF generated successfully.';
+
+            const a = document.createElement('a');
+            a.href = lastPdfBlobUrl;
+            a.download = outName;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+              const ttl = (typeof window.__xestusPdfUrlTtlMs === 'number' && window.__xestusPdfUrlTtlMs > 0)
+                ? window.__xestusPdfUrlTtlMs
+                : DOWNLOAD_TTL_MS;
+              revokeTimer = setTimeout(expireDownloadLink, ttl);
+
+            showAlert('PDF ready (' + outName + ', ' + formatBytes(pdfBytes.byteLength) + ').', 'success');
+          } catch (err) {
+            console.error(err);
+            showAlert('Could not build PDF: ' + (err && err.message ? err.message : 'Corrupted or unsupported image file.'), 'error');
+          } finally {
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = '<i data-lucide="download"></i> Generate &amp; Download PDF';
+            if (progressWrap && resultPanel && resultPanel.style.display !== 'flex') {
+              progressWrap.style.display = 'none';
+            }
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+    })();
 
       document.addEventListener('DOMContentLoaded', () => {
-        if (window.XestusTools && window.XestusTools.renderRelatedTools) {
-          window.XestusTools.renderRelatedTools('image-to-pdf', 'relatedToolsGrid');
-        }
-        if (window.MyXestus) {
-          window.MyXestus.initToolPage('image-to-pdf', 'Image to PDF Converter');
+        const relGrid = document.getElementById('relatedToolsGrid');
+        const reg = window.XESTUS_TOOLS_REGISTRY;
+        if (relGrid && reg && Array.isArray(reg.tools)) {
+          const selfEntry = reg.tools.find(t => t.slug === 'image-to-pdf');
+          const relSlugs = (selfEntry && Array.isArray(selfEntry.related)) ? selfEntry.related : ['pdf-merge', 'pdf-compressor', 'image-compressor'];
+          const relTools = relSlugs.map(slug => reg.tools.find(t => t.slug === slug)).filter(Boolean);
+          relGrid.innerHTML = '';
+          relTools.forEach(tool => {
+            const href = tool.url ? tool.url.replace(/^\//, '../../../') : '../../../tools/';
+            const card = document.createElement('a');
+            card.href = href;
+            card.className = 'tool-card';
+
+            const top = document.createElement('div');
+            top.className = 'tool-card-top';
+            const iconWrap = document.createElement('div');
+            iconWrap.className = 'tool-card-icon';
+            const iconEl = document.createElement('i');
+            iconEl.setAttribute('data-lucide', tool.icon || 'file-text');
+            iconWrap.appendChild(iconEl);
+            const badge = document.createElement('span');
+            badge.className = 'tool-card-badge';
+            badge.textContent = tool.badge || 'Tool';
+            top.appendChild(iconWrap);
+            top.appendChild(badge);
+
+            const h4 = document.createElement('h4');
+            h4.className = 'tool-card-title';
+            h4.textContent = tool.title;
+
+            const desc = document.createElement('p');
+            desc.className = 'tool-card-desc';
+            desc.textContent = tool.description || '';
+
+            const action = document.createElement('div');
+            action.className = 'tool-card-action';
+            action.innerHTML = '<span>Open Tool</span> <i data-lucide="arrow-right"></i>';
+
+            card.appendChild(top);
+            card.appendChild(h4);
+            card.appendChild(desc);
+            card.appendChild(action);
+            relGrid.appendChild(card);
+          });
         }
         document.querySelectorAll('.faq-question').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -724,6 +1262,7 @@ Whether you are consolidating receipts, creating job portfolios, compiling homew
         });
         if (window.lucide) lucide.createIcons();
       });
-    </script>
+  </script>
 </body>
+
 </html>
