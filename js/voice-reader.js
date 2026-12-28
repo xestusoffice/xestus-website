@@ -48,7 +48,6 @@
     function initCitizenChecklists() {
         const path = (window.location.pathname || "").toLowerCase();
         if (!path.includes("/digital-seva/")) return;
-        if (document.getElementById("xestusCitizenChecklist")) return;
 
         const SCHEME_CHECKLISTS = {
             "lakshmir-bhandar": {
@@ -116,34 +115,44 @@
         let checkedSet = {};
         try { checkedSet = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (_) {}
 
-        const box = document.createElement("section");
-        box.id = "xestusCitizenChecklist";
-        box.setAttribute("aria-label", spec.title);
-        box.style.cssText = "margin:16px 0 22px;padding:16px 18px;border-radius:14px;border:1px solid rgba(16,185,129,0.32);background:rgba(16,185,129,0.06);";
+        let box = document.getElementById("xestusCitizenChecklist");
+        if (box && box.dataset.xchkInit === "1") return;
 
-        box.innerHTML = [
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">',
-            '  <strong style="font-size:15px;color:var(--text-primary,#f8fafc);">✅ ' + spec.title + '</strong>',
-            '  <div style="display:flex;align-items:center;gap:8px;">',
-            '    <span id="xestusChkProgress" style="font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">0 / ' + spec.items.length + ' Ready</span>',
-            '    <button type="button" id="xestusChkPrintBtn" style="padding:4px 10px;border-radius:8px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.1);color:var(--cyan-bright,#38bdf8);font-size:12px;font-weight:700;cursor:pointer;">🖨 Print / Save PDF</button>',
-            '  </div>',
-            '</div>',
-            '<div id="xestusChkList" style="display:grid;grid-template-columns:1fr;gap:8px;">' +
-            spec.items.map((txt, idx) => {
-                const isCh = !!checkedSet[idx];
-                return '<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13.5px;line-height:1.45;color:var(--text-secondary,#cbd5e1);"><input type="checkbox" data-chk-idx="' + idx + '" ' + (isCh ? 'checked' : '') + ' style="margin-top:3px;accent-color:#10b981;width:16px;height:16px;flex-shrink:0;"><span>' + txt + '</span></label>';
-            }).join("") +
-            '</div>'
-        ].join("");
+        if (!box) {
+            box = document.createElement("section");
+            box.id = "xestusCitizenChecklist";
+            box.setAttribute("aria-label", spec.title);
+            box.style.cssText = "margin:16px 0 22px;padding:16px 18px;border-radius:14px;border:1px solid rgba(16,185,129,0.32);background:rgba(16,185,129,0.06);";
 
-        if (voiceBar && voiceBar.parentNode) {
-            voiceBar.parentNode.insertBefore(box, voiceBar.nextSibling);
-        } else if (insertTarget && insertTarget.parentNode) {
-            insertTarget.parentNode.insertBefore(box, insertTarget);
+            box.innerHTML = [
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">',
+                '  <strong style="font-size:15px;color:var(--text-primary,#f8fafc);">✅ ' + spec.title + '</strong>',
+                '  <div style="display:flex;align-items:center;gap:8px;">',
+                '    <span id="xestusChkProgress" style="font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">0 / ' + spec.items.length + ' Ready</span>',
+                '    <button type="button" id="xestusChkPrintBtn" style="padding:4px 10px;border-radius:8px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.1);color:var(--cyan-bright,#38bdf8);font-size:12px;font-weight:700;cursor:pointer;">🖨 Print / Save PDF</button>',
+                '  </div>',
+                '</div>',
+                '<div id="xestusChkList" style="display:grid;grid-template-columns:1fr;gap:8px;">' +
+                spec.items.map((txt, idx) => {
+                    const isCh = !!checkedSet[idx];
+                    return '<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13.5px;line-height:1.45;color:var(--text-secondary,#cbd5e1);"><input type="checkbox" data-chk-idx="' + idx + '" ' + (isCh ? 'checked' : '') + ' style="margin-top:3px;accent-color:#10b981;width:16px;height:16px;flex-shrink:0;"><span>' + txt + '</span></label>';
+                }).join("") +
+                '</div>'
+            ].join("");
+
+            if (voiceBar && voiceBar.parentNode) {
+                voiceBar.parentNode.insertBefore(box, voiceBar.nextSibling);
+            } else if (insertTarget && insertTarget.parentNode) {
+                insertTarget.parentNode.insertBefore(box, insertTarget);
+            } else {
+                containerTarget.insertBefore(box, containerTarget.firstChild);
+            }
         } else {
-            containerTarget.insertBefore(box, containerTarget.firstChild);
+            box.querySelectorAll('input[type="checkbox"][data-chk-idx]').forEach((cb) => {
+                cb.checked = !!checkedSet[cb.getAttribute("data-chk-idx")];
+            });
         }
+        box.dataset.xchkInit = "1";
 
         function refreshBadge() {
             const count = box.querySelectorAll('input[type="checkbox"]:checked').length;
@@ -173,56 +182,67 @@
         initReadingProgressAndFont(isGuidePage);
 
         if (!isGuidePage) return;
-        if (!document.getElementById("xestusVoiceBar")) {
+        let bar = document.getElementById("xestusVoiceBar");
+        if (bar && bar.dataset.xvrInit === "1") return;
+        {
             const hasSpeech = typeof window !== "undefined" && ("speechSynthesis" in window) && typeof SpeechSynthesisUtterance !== "undefined";
             const mainEl = document.querySelector("main") || document.querySelector("article") || document.body;
             const innerContainer = mainEl.querySelector(":scope > div[style*='max-width']") || mainEl;
             const heroEnd = mainEl.querySelector(".article-meta, .meta-pills, h1");
 
-            const bar = document.createElement("div");
-            bar.id = "xestusVoiceBar";
-            bar.setAttribute("aria-label", "Reading Tools and Audio Guide");
-            bar.style.cssText = [
-                "display:flex",
-                "flex-wrap:wrap",
-                "align-items:center",
-                "justify-content:space-between",
-                "gap:10px",
-                "margin:14px 0 18px",
-                "padding:10px 14px",
-                "border-radius:12px",
-                "background:rgba(6, 182, 212, 0.08)",
-                "border:1px solid rgba(6, 182, 212, 0.3)",
-                "font-size:13px",
-                "color:var(--text-primary, #e2e8f0)"
-            ].join(";");
+            if (!bar) {
+                bar = document.createElement("div");
+                bar.id = "xestusVoiceBar";
+                bar.setAttribute("aria-label", "Reading Tools and Audio Guide");
+                bar.style.cssText = [
+                    "display:flex",
+                    "flex-wrap:wrap",
+                    "align-items:center",
+                    "justify-content:space-between",
+                    "gap:10px",
+                    "margin:14px 0 18px",
+                    "padding:10px 14px",
+                    "border-radius:12px",
+                    "background:rgba(6, 182, 212, 0.08)",
+                    "border:1px solid rgba(6, 182, 212, 0.3)",
+                    "font-size:13px",
+                    "color:var(--text-primary, #e2e8f0)"
+                ].join(";");
 
-            bar.innerHTML = [
-                '<div style="display:flex;align-items:center;gap:8px;font-weight:600;">',
-                '  <span style="font-size:16px;" aria-hidden="true">🔊</span>',
-                '  <span id="xvrLabel">Reader Tools (বাংলা / EN Audio &amp; Text Size)</span>',
-                '</div>',
-                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">',
-                '  <button type="button" id="xvrFontDecBtn" aria-label="Decrease Font Size" style="padding:4px 9px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer;">A-</button>',
-                '  <button type="button" id="xvrFontIncBtn" aria-label="Increase Font Size" style="padding:4px 9px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer;">A+</button>',
-                (hasSpeech ? '  <span id="xvrStatus" style="font-size:12px;color:#94a3b8;">Ready</span>' : ''),
-                (hasSpeech ? '  <button type="button" id="xvrPlayBtn" style="padding:6px 12px;border-radius:8px;border:none;background:#06b6d4;color:#04111c;font-weight:700;font-size:12px;cursor:pointer;">▶ শুনুন / Play</button>' : ''),
-                (hasSpeech ? '  <button type="button" id="xvrPauseBtn" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:inherit;font-weight:600;font-size:12px;cursor:pointer;">⏸ Pause</button>' : ''),
-                (hasSpeech ? '  <button type="button" id="xvrStopBtn" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.1);color:#f87171;font-weight:600;font-size:12px;cursor:pointer;">■ Stop</button>' : ''),
-                '</div>'
-            ].join("");
+                bar.innerHTML = [
+                    '<div style="display:flex;align-items:center;gap:8px;font-weight:600;">',
+                    '  <span style="font-size:16px;" aria-hidden="true">🔊</span>',
+                    '  <span id="xvrLabel">Reader Tools (বাংলা / EN Audio &amp; Text Size)</span>',
+                    '</div>',
+                    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">',
+                    '  <button type="button" id="xvrFontDecBtn" aria-label="Decrease Font Size" style="padding:4px 9px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer;">A-</button>',
+                    '  <button type="button" id="xvrFontIncBtn" aria-label="Increase Font Size" style="padding:4px 9px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer;">A+</button>',
+                    (hasSpeech ? '  <span id="xvrStatus" style="font-size:12px;color:#94a3b8;">Ready</span>' : ''),
+                    (hasSpeech ? '  <button type="button" id="xvrPlayBtn" style="padding:6px 12px;border-radius:8px;border:none;background:#06b6d4;color:#04111c;font-weight:700;font-size:12px;cursor:pointer;">▶ শুনুন / Play</button>' : ''),
+                    (hasSpeech ? '  <button type="button" id="xvrPauseBtn" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:inherit;font-weight:600;font-size:12px;cursor:pointer;">⏸ Pause</button>' : ''),
+                    (hasSpeech ? '  <button type="button" id="xvrStopBtn" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.1);color:#f87171;font-weight:600;font-size:12px;cursor:pointer;">■ Stop</button>' : ''),
+                    '</div>'
+                ].join("");
 
-            if (heroEnd && heroEnd.parentNode) {
-                heroEnd.parentNode.insertBefore(bar, heroEnd.nextSibling);
-            } else {
-                innerContainer.insertBefore(bar, innerContainer.firstChild);
+                if (heroEnd && heroEnd.parentNode) {
+                    heroEnd.parentNode.insertBefore(bar, heroEnd.nextSibling);
+                } else {
+                    innerContainer.insertBefore(bar, innerContainer.firstChild);
+                }
             }
+            bar.dataset.xvrInit = "1";
 
             document.getElementById("xvrFontDecBtn")?.addEventListener("click", () => window.__xestusReaderFont?.step(-8));
             document.getElementById("xvrFontIncBtn")?.addEventListener("click", () => window.__xestusReaderFont?.step(8));
 
             initCitizenChecklists();
-            if (!hasSpeech) return;
+            if (!hasSpeech) {
+                const sb = document.getElementById("xvrStatus");
+                const pb = document.getElementById("xvrPlayBtn");
+                if (sb) sb.style.display = "none";
+                if (pb) pb.style.display = "none";
+                return;
+            }
 
         // Collect readable text blocks from the main guide
         const rawBlocks = Array.from(mainEl.querySelectorAll("h1, h2, h3, p, li"))

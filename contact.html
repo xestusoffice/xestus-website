@@ -6,15 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google; connect-src 'self' https://xestus-stats.xestus-office.workers.dev https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://pagead2.googlesyndication.com https://unpkg.com https://cdn.jsdelivr.net;">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google; connect-src 'self' https://xestus-stats.xestus-office.workers.dev https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://pagead2.googlesyndication.com https://unpkg.com https://cdn.jsdelivr.net;">
 
     <!-- Immediate Theme Initialization -->
     <script>
-        (function() {
+        (function () {
             try {
                 var t = localStorage.getItem('xestus_theme') || 'night';
                 document.documentElement.setAttribute('data-theme', t);
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -23,8 +24,8 @@
     <!-- Google Consent Mode v2 & Google Analytics (gtag.js) -->
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        (function(){
+        function gtag() { dataLayer.push(arguments); }
+        (function () {
             var consent = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 };
             try {
                 var stored = JSON.parse(localStorage.getItem('xestus_cookie_consent_v2') || 'null');
@@ -34,11 +35,11 @@
                     consent.ad_personalization = stored.advertising ? 'granted' : 'denied';
                     consent.analytics_storage = stored.analytics ? 'granted' : 'denied';
                 }
-            } catch (e) {}
+            } catch (e) { }
             gtag('consent', 'default', consent);
             gtag('js', new Date());
             gtag('config', 'G-EF3ZRR55YY');
-            function loadGA(){
+            function loadGA() {
                 if (window.__xestusGaLoaded) return;
                 window.__xestusGaLoaded = true;
                 var s = document.createElement('script');
@@ -57,7 +58,7 @@
     <!-- Google AdSense - Official Publisher Code -->
     <!-- Google AdSense - Progressive Non-Blocking Loader -->
     <script>
-        (function() {
+        (function () {
             var adsLoaded = false;
             function loadAdSense() {
                 if (adsLoaded) return;
@@ -67,7 +68,7 @@
                     if (!stored || !stored.advertising) {
                         (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
                     }
-                } catch(e) {}
+                } catch (e) { }
                 var s = document.createElement('script');
                 s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1489572262543869';
                 s.async = true;
@@ -78,7 +79,7 @@
             if (/bot|google|crawler|spider|mediapartners/i.test(navigator.userAgent) && !/lighthouse/i.test(navigator.userAgent)) {
                 loadAdSense();
             } else {
-                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function(ev) {
+                ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) {
                     window.addEventListener(ev, loadAdSense, { once: true, passive: true });
                 });
                 setTimeout(loadAdSense, 3500);
@@ -86,17 +87,18 @@
         })();
     </script>
 
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
 
     <!-- Primary Metadata -->
     <title>Contact XESTUS | Scheme Corrections, Tool Support &amp; Inquiries</title>
     <meta name="google-adsense-account" content="ca-pub-1489572262543869">
-    <meta name="description" content="Get in touch with XESTUS. Report outdated citizen scheme details, broken government links, or bugs in our free in-browser utilities.">
+    <meta name="description"
+        content="Get in touch with XESTUS. Report outdated citizen scheme details, broken government links, or bugs in our free in-browser utilities.">
     <meta name="author" content="Sudip Khatua, XESTUS">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://xestus.in/contact.html">
@@ -106,7 +108,8 @@
     <meta property="og:site_name" content="XESTUS">
     <meta property="og:url" content="https://xestus.in/contact.html">
     <meta property="og:title" content="Contact XESTUS | Feedback &amp; Citizen Guide Corrections">
-    <meta property="og:description" content="Contact XESTUS editorial support via email for scheme updates, corrections, or browser tool feedback.">
+    <meta property="og:description"
+        content="Contact XESTUS editorial support via email for scheme updates, corrections, or browser tool feedback.">
     <meta property="og:image" content="https://xestus.in/assets/images/xestus-logo.png">
 
     <!-- Favicon -->
@@ -116,11 +119,73 @@
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
+    <link rel="preload" as="font" type="font/woff2"
+        href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2"
+        href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2"
+        href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2" crossorigin>
+    <link rel="preload" as="style" href="style.min.css?v=5.9.0">
     <link rel="stylesheet" href="style.min.css?v=5.9.0">
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 400;
+            font-display: optional;
+            src: url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
 
-    <!-- EmailJS SDK -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 500;
+            font-display: optional;
+            src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 600;
+            font-display: optional;
+            src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 700;
+            font-display: optional;
+            src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 800;
+            font-display: optional;
+            src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFQ.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        :where(i[data-lucide]) {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+            vertical-align: -0.125em;
+        }
+
+        .policy-badge-row .badge svg {
+            display: inline-block;
+            vertical-align: -0.125em;
+        }
+    </style>
 
     <!-- Schema.org ContactPage JSON-LD -->
     <script type="application/ld+json">
@@ -146,7 +211,7 @@
       }
     }
     </script>
-  
+
 </head>
 
 <body>
@@ -160,7 +225,8 @@
 
             <ul class="nav-links" id="primaryNav">
                 <!-- Desktop Primary Navigation -->
-                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="desktop-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a>
+                </li>
                 <li class="desktop-nav-item"><a href="tools/" class="nav-link">Free Tools</a></li>
                 <li class="desktop-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="desktop-nav-item"><a href="blog/" class="nav-link">Articles</a></li>
@@ -168,7 +234,8 @@
                 <li class="desktop-nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
 
                 <!-- Mobile Drawer Direct Links -->
-                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a></li>
+                <li class="mobile-nav-item"><a href="index.html#digital-services" class="nav-link">Digital Guides</a>
+                </li>
                 <li class="mobile-nav-item"><a href="tools/" class="nav-link">Free Tools Directory</a></li>
                 <li class="mobile-nav-item"><a href="compiler/" class="nav-link">Code Compiler</a></li>
                 <li class="mobile-nav-item"><a href="blog/" class="nav-link">Articles &amp; Guides</a></li>
@@ -186,7 +253,8 @@
 
                 <!-- Mobile Drawer CTA Button -->
                 <li class="mobile-nav-item" style="margin-top: 10px;">
-                    <a href="contact.html" class="btn-primary mobile-drawer-cta" style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
+                    <a href="contact.html" class="btn-primary mobile-drawer-cta"
+                        style="width:100%; display:flex; justify-content:center; align-items:center; min-height:44px; text-decoration:none;">
                         <span>Contact Us</span>
                     </a>
                 </li>
@@ -194,29 +262,35 @@
 
             <div class="nav-actions">
                 <!-- Theme Switcher Dropdown -->
-                
-        <!-- Desktop PWA Install & Bookmark Action Strip -->
-        <div class="desktop-app-strip" aria-label="Web App and Bookmark Options">
-            <button type="button" class="desktop-app-btn btn-install-pwa" id="desktopPwaBtn" aria-label="Install XESTUS Web App" title="Install XESTUS Web App">
-                <i data-lucide="download" aria-hidden="true"></i>
-                <span data-i18n="pwa.install_app">Install Web App</span>
-            </button>
-            <button type="button" class="desktop-app-btn btn-bookmark-site" id="desktopBookmarkBtn" aria-label="Bookmark XESTUS Website" title="Bookmark XESTUS Website">
-                <i data-lucide="bookmark" aria-hidden="true"></i>
-                <span data-i18n="pwa.bookmark_site">Bookmark Site</span>
-            </button>
-        </div>
 
-        <div class="theme-switcher" id="themeSwitcher">
-                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+                <!-- Desktop PWA Install & Bookmark Action Strip -->
+                <div class="desktop-app-strip" aria-label="Web App and Bookmark Options">
+                    <button type="button" class="desktop-app-btn btn-install-pwa" id="desktopPwaBtn"
+                        aria-label="Install XESTUS Web App" title="Install XESTUS Web App">
+                        <i data-lucide="download" aria-hidden="true"></i>
+                        <span data-i18n="pwa.install_app">Install Web App</span>
+                    </button>
+                    <button type="button" class="desktop-app-btn btn-bookmark-site" id="desktopBookmarkBtn"
+                        aria-label="Bookmark XESTUS Website" title="Bookmark XESTUS Website">
+                        <i data-lucide="bookmark" aria-hidden="true"></i>
+                        <span data-i18n="pwa.bookmark_site">Bookmark Site</span>
+                    </button>
+                </div>
+
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select Theme Mode">
                         <i data-lucide="moon" class="theme-active-icon"></i>
                         <span class="theme-current-label">Night</span>
                         <i data-lucide="chevron-down" class="theme-chevron"></i>
                     </button>
                     <div class="theme-dropdown" id="themeDropdown" role="menu">
-                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i data-lucide="sun"></i><span>Day</span></button>
-                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i data-lucide="moon"></i><span>Night</span></button>
-                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i data-lucide="glasses"></i><span>Eye Protect</span></button>
+                        <button type="button" class="theme-opt" data-theme="day" role="menuitem"><i
+                                data-lucide="sun"></i><span>Day</span></button>
+                        <button type="button" class="theme-opt active" data-theme="night" role="menuitem"><i
+                                data-lucide="moon"></i><span>Night</span></button>
+                        <button type="button" class="theme-opt" data-theme="eye-protect" role="menuitem"><i
+                                data-lucide="glasses"></i><span>Eye Protect</span></button>
                     </div>
                 </div>
 
@@ -224,7 +298,8 @@
                     <span>Contact Us</span>
                 </a>
 
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                    aria-controls="primaryNav">
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
                     <span class="hamburger-bar"></span>
@@ -235,58 +310,87 @@
 
     <!-- Main Content -->
     <main class="policy-page-container" id="main-content">
-        <nav class="tools-breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 24px;">
+        <nav class="tools-breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 12px;">
             <a href="index.html">Home</a>
             <span class="breadcrumb-sep">/</span>
             <span class="breadcrumb-current">Contact Us</span>
         </nav>
 
+        <a href="about.html#live-usage" id="xestusTopLiveStats"
+            style="display:inline-flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 18px;padding:6px 13px;border-radius:999px;border:1px solid rgba(16,185,129,0.32);background:rgba(16,185,129,0.08);color:var(--text-primary,#e2e8f0);font-size:12px;font-weight:600;text-decoration:none;max-width:100%;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-height:30px;box-sizing:border-box;">
+            <span
+                style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;white-space:nowrap;"><span
+                    style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block;flex-shrink:0;"></span><span>Live
+                    Platform Stats</span></span>
+            <span aria-hidden="true">•</span>
+            <span style="white-space:nowrap;">Verified Usage Report ↗</span>
+        </a>
+
         <header class="policy-header">
             <div class="policy-badge-row">
-                <span class="badge badge-accent"><i data-lucide="message-square" style="width:14px;height:14px;"></i> DIRECT SUPPORT &amp; FEEDBACK</span>
+                <span class="badge badge-accent"><i data-lucide="message-square" style="width:14px;height:14px;"></i>
+                    DIRECT SUPPORT &amp; FEEDBACK</span>
                 <span class="digital-tag">EDITORIAL CORRECTIONS DESK</span>
                 <span class="tool-privacy-badge">ZERO CREDENTIAL POLICY</span>
             </div>
             <h1 class="policy-title">Contact XESTUS</h1>
             <p class="hero-description" style="font-size: 16px; margin: 0 0 16px 0;">
-                Need to report an outdated government circular, flag a broken link, request a new client-side calculator, or ask a general question about XESTUS? Connect with founder Sudip Khatua and our editorial desk below.
+                Need to report an outdated government circular, flag a broken link, request a new client-side
+                calculator, or ask a general question about XESTUS? Connect with founder Sudip Khatua and our editorial
+                desk below.
             </p>
         </header>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
-            <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
+            <div class="policy-content-card"
+                style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 191, 255, 0.12); color: var(--cyan-bright); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 191, 255, 0.12); color: var(--cyan-bright); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="mail"></i>
                     </div>
-                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Official Editorial &amp; Support Email</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Best channel for scheme guide corrections, tool bug reports, privacy inquiries, or advertising compliance notices.</p>
+                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Official Editorial &amp;
+                        Support Email</h3>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Best channel for
+                        scheme guide corrections, tool bug reports, privacy inquiries, or advertising compliance
+                        notices.</p>
                 </div>
-                <a href="mailto:xestus.office@gmail.com" class="btn-secondary" style="font-size: 13px; text-align: center;">
+                <a href="mailto:xestus.office@gmail.com" class="btn-secondary"
+                    style="font-size: 13px; text-align: center;">
                     <span>xestus.office@gmail.com</span>
                 </a>
             </div>
 
-            <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="policy-content-card"
+                style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); color: #10b981; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); color: #10b981; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="message-circle"></i>
                     </div>
-                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Quick Help Desk (WhatsApp)</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">For general guidance queries on formatting documents or locating authentic statutory .gov.in websites.</p>
+                    <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Quick Help Desk
+                        (WhatsApp)</h3>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">For general guidance
+                        queries on formatting documents or locating authentic statutory .gov.in websites.</p>
                 </div>
-                <a href="https://wa.me/918145338006" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 13px; text-align: center; background: linear-gradient(135deg, #059669, #10b981);">
+                <a href="https://wa.me/918145338006" target="_blank" rel="noopener noreferrer" class="btn-primary"
+                    style="font-size: 13px; text-align: center; background: linear-gradient(135deg, #059669, #10b981);">
                     <span>Message Help Desk</span>
                 </a>
             </div>
 
-            <div class="policy-content-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="policy-content-card"
+                style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.12); color: #c084fc; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.12); color: #c084fc; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
                         <i data-lucide="map-pin"></i>
                     </div>
                     <h3 style="font-size: 17px; color: var(--text-primary); margin: 0 0 6px 0;">Publisher Location</h3>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Operated independently from West Bengal, India. Serving students, citizens, and developers across India.</p>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px 0;">Operated
+                        independently from West Bengal, India. Serving students, citizens, and developers across India.
+                    </p>
                 </div>
                 <div style="font-size: 13px; color: var(--cyan-bright); font-weight: 600;">
                     <span>Maintained by Sudip Khatua</span>
@@ -296,89 +400,186 @@
 
         <!-- Interactive Contact Form Card -->
         <div class="policy-content-card" style="padding: 36px 32px;">
-            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 8px;"><i data-lucide="send"></i> Send a Message or Correction</h2>
-            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">Share the page URL, bug details, or tool suggestion below. Please never submit sensitive personal IDs like Aadhaar numbers, bank account numbers, or passwords.</p>
+            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 8px;"><i data-lucide="send"></i> Send
+                a Message or Correction</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">Share the page URL, bug
+                details, or tool suggestion below. Please never submit sensitive personal IDs like Aadhaar numbers, bank
+                account numbers, or passwords.</p>
 
             <form id="contactPageForm" class="contact-form" autocomplete="off" onsubmit="event.preventDefault();">
-                <input type="text" name="_gotcha_filter" style="display:none !important;" tabindex="-1" autocomplete="off">
+                <input type="text" name="_gotcha_filter" style="display:none !important;" tabindex="-1"
+                    autocomplete="off">
 
-                <div class="form-row-2col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                <div class="form-row-2col"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
                     <div class="form-group">
-                        <label for="contactName" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your Name *</label>
-                        <input type="text" id="contactName" required placeholder="Enter your name" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
+                        <label for="contactName"
+                            style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your
+                            Name *</label>
+                        <input type="text" id="contactName" required placeholder="Enter your name" class="form-control"
+                            style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
                     </div>
                     <div class="form-group">
-                        <label for="contactEmail" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your Email *</label>
-                        <input type="email" id="contactEmail" required placeholder="you@example.com" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
+                        <label for="contactEmail"
+                            style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Your
+                            Email *</label>
+                        <input type="email" id="contactEmail" required placeholder="you@example.com"
+                            class="form-control"
+                            style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 16px;">
-                    <label for="contactScope" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Message Topic</label>
-                    <select id="contactScope" class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
-                        <option value="Guide Correction or Broken Govt Link">Guide Correction or Broken Official Link</option>
-                        <option value="Utility Tool Bug or Feature Request">Browser Utility Bug or Tool Suggestion</option>
+                    <label for="contactScope"
+                        style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Message
+                        Topic</label>
+                    <select id="contactScope" class="form-control"
+                        style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);">
+                        <option value="Guide Correction or Broken Govt Link">Guide Correction or Broken Official Link
+                        </option>
+                        <option value="Utility Tool Bug or Feature Request">Browser Utility Bug or Tool Suggestion
+                        </option>
                         <option value="Digital Seva Guidance Question">General Digital Seva Question</option>
-                        <option value="Privacy, Data or AdSense Compliance Inquiry">Privacy Policy or Compliance Inquiry</option>
+                        <option value="Privacy, Data or AdSense Compliance Inquiry">Privacy Policy or Compliance Inquiry
+                        </option>
                         <option value="General Feedback">General Feedback &amp; Other</option>
                     </select>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label for="contactMessage" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Details &amp; Reference URL *</label>
-                    <textarea id="contactMessage" rows="4" required placeholder="Mention the XESTUS page link, exact detail needing review, or tool idea..." class="form-control" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"></textarea>
+                    <label for="contactMessage"
+                        style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary);">Details
+                        &amp; Reference URL *</label>
+                    <textarea id="contactMessage" rows="4" required
+                        placeholder="Mention the XESTUS page link, exact detail needing review, or tool idea..."
+                        class="form-control"
+                        style="width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"></textarea>
                 </div>
 
-                <div id="contactFormStatus" style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; font-size: 13.5px;"></div>
+                <div id="contactFormStatus"
+                    style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; font-size: 13.5px;">
+                </div>
 
-                <button type="submit" id="btnContactSubmit" class="btn-primary" style="padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer;">
+                <button type="submit" id="btnContactSubmit" class="btn-primary"
+                    style="padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer;">
                     <span id="btnContactText">Send Message</span>
                 </button>
             </form>
         </div>
 
         <div class="policy-content-card" style="padding: 32px; margin-top: 28px;">
-            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 14px;"><i data-lucide="help-circle"></i> Communication &amp; Fact-Correction Guidelines</h2>
+            <h2 style="font-size: 20px; color: var(--cyan-bright); margin-bottom: 14px;"><i
+                    data-lucide="help-circle"></i> Communication &amp; Fact-Correction Guidelines</h2>
             <div style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.75;">
-                <p>XESTUS strives to keep every calculator mathematically precise and every West Bengal and Central Government citizen guide aligned with authentic circulars. Review these helpful notes before reaching out:</p>
+                <p>XESTUS strives to keep every calculator mathematically precise and every West Bengal and Central
+                    Government citizen guide aligned with authentic circulars. Review these helpful notes before
+                    reaching out:</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">1. Reporting Outdated Recruitment Dates or Scheme Rules</h3>
-                <p>If a department extends an exam deadline, changes a portal domain, or releases a fresh gazette addendum, send us the exact XESTUS page URL along with the official <code>.gov.in</code> circular or notice number. Our verification desk reviews incoming correction notes regularly and updates affected pages promptly.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">1. Reporting Outdated
+                    Recruitment Dates or Scheme Rules</h3>
+                <p>If a department extends an exam deadline, changes a portal domain, or releases a fresh gazette
+                    addendum, send us the exact XESTUS page URL along with the official <code>.gov.in</code> circular or
+                    notice number. Our verification desk reviews incoming correction notes regularly and updates
+                    affected pages promptly.</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">2. Suggesting New Student &amp; Citizen Utilities</h3>
-                <p>Many tools on XESTUS—such as the 20KB–50KB Exam Photo Resizer, Bengali/English Bio-Data Maker, and WB Student Credit Card Calculator—were built directly from student and cyber cafe feedback. If you need a new unit conversion, document formatter, or formula preset, write to <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a>.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">2. Suggesting New Student
+                    &amp; Citizen Utilities</h3>
+                <p>Many tools on XESTUS—such as the 20KB–50KB Exam Photo Resizer, Bengali/English Bio-Data Maker, and WB
+                    Student Credit Card Calculator—were built directly from student and cyber cafe feedback. If you need
+                    a new unit conversion, document formatter, or formula preset, write to <a
+                        href="mailto:xestus.office@gmail.com"
+                        style="color: var(--cyan-bright);">xestus.office@gmail.com</a>.</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">3. Important Citizen Privacy Warning</h3>
-                <p><strong>Never send Aadhaar numbers, Voter IDs, ration card numbers, bank passbook copies, payment receipts, or One-Time Passwords (OTPs) via email or any web form.</strong> As an independent informational portal, XESTUS cannot check personal application status inside government databases—status checks must always be performed by you directly on official statutory portals.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">3. Important Citizen
+                    Privacy Warning</h3>
+                <p><strong>Never send Aadhaar numbers, Voter IDs, ration card numbers, bank passbook copies, payment
+                        receipts, or One-Time Passwords (OTPs) via email or any web form.</strong> As an independent
+                    informational portal, XESTUS cannot check personal application status inside government
+                    databases—status checks must always be performed by you directly on official statutory portals.</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">4. Support Desk Operating Hours</h3>
-                <p>Messages are typically reviewed Monday through Saturday between 10:00 AM and 7:00 PM IST. Bug reports affecting active tools (such as PDF/Image download errors on mobile browsers) and urgent broken government links are prioritized first.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">4. Support Desk Operating
+                    Hours</h3>
+                <p>Messages are typically reviewed Monday through Saturday between 10:00 AM and 7:00 PM IST. Bug reports
+                    affecting active tools (such as PDF/Image download errors on mobile browsers) and urgent broken
+                    government links are prioritized first.</p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">5. Helpful Checklist Before Reporting a Technical Tool Issue</h3>
-                <p>If a client-side tool (such as our Exam Photo Resizer, Image Compressor, PDF Merger, GST Calculator, or Code Compiler) behaves unexpectedly on your device, including these quick details helps us reproduce and fix the problem much faster:</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">5. Helpful Checklist Before
+                    Reporting a Technical Tool Issue</h3>
+                <p>If a client-side tool (such as our Exam Photo Resizer, Image Compressor, PDF Merger, GST Calculator,
+                    or Code Compiler) behaves unexpectedly on your device, including these quick details helps us
+                    reproduce and fix the problem much faster:</p>
                 <ul>
-                    <li><strong>Exact XESTUS Page URL:</strong> Copy the full page path (for example, <code>xestus.in/tools/image/image-resizer/</code> or <code>xestus.in/digital-seva/farmer-id/</code>).</li>
-                    <li><strong>Device &amp; Browser Version:</strong> Mention whether you are on Android Chrome, iOS Safari, Windows Microsoft Edge, or Desktop Chrome.</li>
-                    <li><strong>File Type or Preset Used:</strong> For image or PDF tools, note whether the source image is JPG/PNG/WebP or scanned PDF, and which exam KB preset (such as 20KB–50KB or 100KB) triggered the issue. Never attach personal documents containing Aadhaar, PAN, or private photographs—use a harmless sample file description instead.</li>
-                    <li><strong>Correction Source Link:</strong> When flagging a changed government deadline, recruitment vacancy count, or scheme eligibility rule, please paste the official <code>.gov.in</code> circular link or gazette notification number so our verification desk can audit and publish the correction rapidly.</li>
+                    <li><strong>Exact XESTUS Page URL:</strong> Copy the full page path (for example,
+                        <code>xestus.in/tools/image/image-resizer/</code> or
+                        <code>xestus.in/digital-seva/farmer-id/</code>).
+                    </li>
+                    <li><strong>Device &amp; Browser Version:</strong> Mention whether you are on Android Chrome, iOS
+                        Safari, Windows Microsoft Edge, or Desktop Chrome.</li>
+                    <li><strong>File Type or Preset Used:</strong> For image or PDF tools, note whether the source image
+                        is JPG/PNG/WebP or scanned PDF, and which exam KB preset (such as 20KB–50KB or 100KB) triggered
+                        the issue. Never attach personal documents containing Aadhaar, PAN, or private photographs—use a
+                        harmless sample file description instead.</li>
+                    <li><strong>Correction Source Link:</strong> When flagging a changed government deadline,
+                        recruitment vacancy count, or scheme eligibility rule, please paste the official
+                        <code>.gov.in</code> circular link or gazette notification number so our verification desk can
+                        audit and publish the correction rapidly.
+                    </li>
                 </ul>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">6. Frequently Asked Support Questions</h3>
-                <p><strong>Can XESTUS track my pending Lakshmir Bhandar, Krishak Bandhu, or Farmer ID payment?</strong> No. XESTUS is an independent informational portal and does not have access to government beneficiary databases. Use our step-by-step guide pages to locate the official status-checking portal URL, then verify your status directly on the statutory <code>.gov.in</code> portal using your registered ID or mobile number.</p>
-                <p><strong>Are all tools and guides on XESTUS free?</strong> Yes. Every calculator, document utility, online compiler, and informational guide is free for citizens and students without mandatory registration or hidden charges.</p>
-                <p><strong>How can organizations or educators request an educational correction?</strong> Educators, BSK/cyber cafe operators, and students noticing regional rule clarifications (such as university CGPA conversion formulas or exam photo dimensions) can email <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a> directly for editorial review.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">6. Frequently Asked Support
+                    Questions</h3>
+                <p><strong>Can XESTUS track my pending Lakshmir Bhandar, Krishak Bandhu, or Farmer ID payment?</strong>
+                    No. XESTUS is an independent informational portal and does not have access to government beneficiary
+                    databases. Use our step-by-step guide pages to locate the official status-checking portal URL, then
+                    verify your status directly on the statutory <code>.gov.in</code> portal using your registered ID or
+                    mobile number.</p>
+                <p><strong>Are all tools and guides on XESTUS free?</strong> Yes. Every calculator, document utility,
+                    online compiler, and informational guide is free for citizens and students without mandatory
+                    registration or hidden charges.</p>
+                <p><strong>How can organizations or educators request an educational correction?</strong> Educators,
+                    BSK/cyber cafe operators, and students noticing regional rule clarifications (such as university
+                    CGPA conversion formulas or exam photo dimensions) can email <a
+                        href="mailto:xestus.office@gmail.com"
+                        style="color: var(--cyan-bright);">xestus.office@gmail.com</a> directly for editorial review.
+                </p>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">7. Direct Statutory Helplines (Before Writing to Us)</h3>
-                <p>If your question requires checking personal beneficiary payments, locked portal logins, or fraud reporting inside government systems, contacting the relevant official authority saves time because XESTUS cannot access private citizen records:</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">7. Direct Statutory
+                    Helplines (Before Writing to Us)</h3>
+                <p>If your question requires checking personal beneficiary payments, locked portal logins, or fraud
+                    reporting inside government systems, contacting the relevant official authority saves time because
+                    XESTUS cannot access private citizen records:</p>
                 <ul>
-                    <li><strong>Cyber Crime &amp; Fake Domain Fraud:</strong> Dial <code>1930</code> (National Cyber Crime Helpline) or file an online complaint at <code>cybercrime.gov.in</code>. Report suspicious SMS/WhatsApp phishing headers through the Department of Telecommunications Chakshu portal (<code>sancharsaathi.gov.in</code>).</li>
-                    <li><strong>Aadhaar &amp; Biometric / DBT Mapping Queries:</strong> Contact the UIDAI Toll-Free Helpline <code>1947</code> or check bank-seeding details via the official <code>myaadhaar.uidai.gov.in</code> and NPCI mapper portals.</li>
-                    <li><strong>West Bengal Citizen Portal &amp; Bangla Sahayata Kendra (BSK):</strong> Visit your nearest BSK desk or check statutory <code>bsk.wb.gov.in</code> / <code>edistrict.wb.gov.in</code> support contacts for state certificate delays and district-level verification queries.</li>
-                    <li><strong>Competitive Examination Helpdesks (WBPSC / SSC / RRB):</strong> Always cite your registration number directly on the regional commission helpdesk email printed inside your official Admit Card or Recruitment Notice on <code>psc.wb.gov.in</code>, <code>ssc.gov.in</code>, or <code>rrbapply.gov.in</code>.</li>
+                    <li><strong>Cyber Crime &amp; Fake Domain Fraud:</strong> Dial <code>1930</code> (National Cyber
+                        Crime Helpline) or file an online complaint at <code>cybercrime.gov.in</code>. Report suspicious
+                        SMS/WhatsApp phishing headers through the Department of Telecommunications Chakshu portal
+                        (<code>sancharsaathi.gov.in</code>).</li>
+                    <li><strong>Aadhaar &amp; Biometric / DBT Mapping Queries:</strong> Contact the UIDAI Toll-Free
+                        Helpline <code>1947</code> or check bank-seeding details via the official
+                        <code>myaadhaar.uidai.gov.in</code> and NPCI mapper portals.
+                    </li>
+                    <li><strong>West Bengal Citizen Portal &amp; Bangla Sahayata Kendra (BSK):</strong> Visit your
+                        nearest BSK desk or check statutory <code>bsk.wb.gov.in</code> /
+                        <code>edistrict.wb.gov.in</code> support contacts for state certificate delays and
+                        district-level verification queries.
+                    </li>
+                    <li><strong>Competitive Examination Helpdesks (WBPSC / SSC / RRB):</strong> Always cite your
+                        registration number directly on the regional commission helpdesk email printed inside your
+                        official Admit Card or Recruitment Notice on <code>psc.wb.gov.in</code>,
+                        <code>ssc.gov.in</code>, or <code>rrbapply.gov.in</code>.
+                    </li>
                 </ul>
 
-                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">8. Editorial Rights, Partnerships &amp; Responsible Feedback</h3>
-                <p>If you represent a school, college career-guidance cell, library, or community digital literacy center across West Bengal and wish to link any of our free student utilities (such as the Online Code Compiler, CGPA Percentage Converter, Resume/Bio-Data Builder, or WB Exam Photo Resizer) for educational sessions, you are welcome to share direct links freely without permission fees. For content attribution questions, DMCA or trademark clarification requests, or technical accessibility feedback regarding Bengali/Hindi rendering, write directly to <a href="mailto:xestus.office@gmail.com" style="color: var(--cyan-bright);">xestus.office@gmail.com</a> and we will respond transparently.</p>
+                <h3 style="font-size: 16px; color: var(--text-primary); margin: 20px 0 8px;">8. Editorial Rights,
+                    Partnerships &amp; Responsible Feedback</h3>
+                <p>If you represent a school, college career-guidance cell, library, or community digital literacy
+                    center across West Bengal and wish to link any of our free student utilities (such as the Online
+                    Code Compiler, CGPA Percentage Converter, Resume/Bio-Data Builder, or WB Exam Photo Resizer) for
+                    educational sessions, you are welcome to share direct links freely without permission fees. For
+                    content attribution questions, DMCA or trademark clarification requests, or technical accessibility
+                    feedback regarding Bengali/Hindi rendering, write directly to <a
+                        href="mailto:xestus.office@gmail.com"
+                        style="color: var(--cyan-bright);">xestus.office@gmail.com</a> and we will respond
+                    transparently.</p>
             </div>
         </div>
     </main>
@@ -412,7 +613,9 @@
                     <a href="cookie-policy.html" class="legal-link-btn">Cookie Policy</a>
                 </div>
                 <div class="footer-back-to-top">
-                    <a href="index.html" style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">← Back to Home</a>
+                    <a href="index.html"
+                        style="color: var(--cyan-bright); text-decoration: none; font-size: 13px; font-weight: 600;">←
+                        Back to Home</a>
                 </div>
             </div>
         </div>
@@ -424,10 +627,49 @@
         document.addEventListener("DOMContentLoaded", () => {
             if (window.lucide) lucide.createIcons();
 
-            // EmailJS Init
-            if (typeof emailjs !== "undefined" && typeof emailjs.init === "function") {
-                emailjs.init({ publicKey: "MjRM1_6Bb8yJSG3d0" });
+            // EmailJS Lazy Loader & Init (prevents CDN blocking DOMContentLoaded / UI scripts)
+            let emailJsLoadPromise = null;
+            let emailJsInitialized = false;
+            function initEmailJs() {
+                if (!emailJsInitialized && typeof emailjs !== "undefined" && typeof emailjs.init === "function") {
+                    emailjs.init({ publicKey: "MjRM1_6Bb8yJSG3d0" });
+                    emailJsInitialized = true;
+                }
             }
+            function ensureEmailJsLoaded() {
+                if (typeof emailjs !== "undefined" && typeof emailjs.send === "function") {
+                    initEmailJs();
+                    return Promise.resolve();
+                }
+                if (emailJsLoadPromise) return emailJsLoadPromise;
+                emailJsLoadPromise = new Promise((resolve, reject) => {
+                    const sdkScript = document.createElement("script");
+                    sdkScript.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+                    sdkScript.async = true;
+                    const timeoutId = setTimeout(() => {
+                        emailJsLoadPromise = null;
+                        reject(new Error("EmailJS SDK load timeout"));
+                    }, 15000);
+                    sdkScript.onload = () => {
+                        clearTimeout(timeoutId);
+                        initEmailJs();
+                        if (typeof emailjs !== "undefined" && typeof emailjs.send === "function") {
+                            resolve();
+                        } else {
+                            emailJsLoadPromise = null;
+                            reject(new Error("EmailJS SDK unavailable"));
+                        }
+                    };
+                    sdkScript.onerror = () => {
+                        clearTimeout(timeoutId);
+                        emailJsLoadPromise = null;
+                        reject(new Error("EmailJS SDK failed to load"));
+                    };
+                    document.head.appendChild(sdkScript);
+                });
+                return emailJsLoadPromise;
+            }
+            initEmailJs();
 
             // Theme Switcher
             const themeKey = "xestus_theme";
@@ -439,7 +681,7 @@
 
             function setTheme(theme) {
                 document.documentElement.setAttribute("data-theme", theme);
-                try { localStorage.setItem(themeKey, theme); } catch (_) {}
+                try { localStorage.setItem(themeKey, theme); } catch (_) { }
                 const labels = { "night": "Night", "day": "Day", "eye-protect": "Eye Protect" };
                 const icons = { "night": "moon", "day": "sun", "eye-protect": "glasses" };
                 if (currentLabel) currentLabel.textContent = labels[theme] || "Night";
@@ -475,7 +717,11 @@
             const btnText = document.getElementById("btnContactText");
 
             if (form) {
-                form.addEventListener("submit", function(e) {
+                form.addEventListener("focusin", () => {
+                    ensureEmailJsLoaded().catch(() => { });
+                }, { once: true, passive: true });
+
+                form.addEventListener("submit", function (e) {
                     e.preventDefault();
 
                     const name = document.getElementById("contactName").value.trim();
@@ -495,9 +741,8 @@
                         service: scope
                     };
 
-                    const sendPromise = (typeof emailjs !== "undefined" && typeof emailjs.send === "function")
-                        ? emailjs.send("service_rumjowb", "template_malid0j", templateParams)
-                        : Promise.reject(new Error("EmailJS SDK unavailable"));
+                    const sendPromise = ensureEmailJsLoaded()
+                        .then(() => emailjs.send("service_rumjowb", "template_malid0j", templateParams));
 
                     sendPromise
                         .then(() => {
@@ -527,4 +772,5 @@
     <script src="js/security-shield.min.js?v=4.1.0"></script>
     <script src="js/nav-core.min.js?v=4.9.0"></script>
 </body>
+
 </html>

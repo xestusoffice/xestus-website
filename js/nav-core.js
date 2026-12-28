@@ -500,6 +500,7 @@
             if (heroLive && heroText) {
                 heroText.textContent = fmt(live) + " Live Now • Today: " + fmt(tUsers) + " users (" + fmt(tViews) + " views) • Total: " + fmt(totUsers) + " users";
                 heroLive.style.display = "inline-flex";
+                heroLive.style.visibility = "visible";
             }
 
             // 2. Populate Above-the-Fold Top Live Strip on Subpages (without scrolling!)
@@ -531,17 +532,18 @@
                     } else {
                         mainEl.insertBefore(topBar, mainEl.firstChild);
                     }
+                } else {
+                    topBar.href = aboutHref;
                 }
-                topBar.innerHTML = [
-                    '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;">',
-                    '  <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block;"></span>',
-                    '  <span>' + fmt(live) + ' Live Now</span>',
-                    '</span>',
-                    '<span aria-hidden="true">•</span>',
-                    '<span>Today: <strong>' + fmt(tUsers) + '</strong> users (' + fmt(tViews) + ' views)</span>',
-                    '<span aria-hidden="true">•</span>',
-                    '<span>Total Served: <strong>' + fmt(totUsers) + '</strong> users (' + fmt(totViews) + ' visits)</span>'
-                ].join("");
+                const liveHtml = '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;white-space:nowrap;">' +
+                    '<span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;display:inline-block;flex-shrink:0;"></span>' +
+                    '<span>' + fmt(live) + ' Live Now</span>' +
+                    '</span>';
+                const statsSpans = '<span aria-hidden="true">•</span>' +
+                    '<span style="white-space:nowrap;">Today: <strong>' + fmt(tUsers) + '</strong> users (' + fmt(tViews) + ' views)</span>' +
+                    '<span aria-hidden="true">•</span>' +
+                    '<span style="white-space:nowrap;">Total Served: <strong>' + fmt(totUsers) + '</strong> users (' + fmt(totViews) + ' visits)</span>';
+                topBar.innerHTML = liveHtml + statsSpans;
             }
 
             // 3. Populate subtle footer bar across every page cleanly
