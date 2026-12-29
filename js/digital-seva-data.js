@@ -7280,7 +7280,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                     },
                     "process_steps": {
                             "en": [
-                                    "Visit sbi.co.in/web/careers or bank.sbi/careers.",
+                                    "Visit bank.sbi/careers.",
                                     "Click on 'Join SBI' -> 'Current Openings'.",
                                     "Select 'Recruitment of Junior Associates' or 'Recruitment of Probationary Officers'.",
                                     "Click 'Apply Online' -> 'Click here for New Registration'.",
@@ -7289,7 +7289,7 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                                     "Make online fee payment and save the confirmation PDF along with the fee receipt."
                             ],
                             "bn": [
-                                    "sbi.co.in/web/careers বা bank.sbi/careers ওয়েবসাইটে যান।",
+                                    "bank.sbi/careers ওয়েবসাইটে যান।",
                                     "'Current Openings' থেকে কাঙ্ক্ষিত নিয়োগ বিজ্ঞপ্তি বেছে নিন।",
                                     "'Apply Online' এ গিয়ে নিউ রেজিস্ট্রেশন সম্পন্ন করুন।",
                                     "ব্যক্তিগত বিবরণ, শিক্ষাগত তথ্য ও সার্কেল হিসেবে পশ্চিমবঙ্গ নির্বাচন করুন।",
@@ -7297,19 +7297,19 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                                     "অনলাইন ফি জমা দিয়ে কনফার্মেশন ফর্মটি প্রিন্ট রাখুন।"
                             ],
                             "hi": [
-                                    "sbi.co.in/web/careers पर जाएं, भर्ती लिंक चुनें, फॉर्म भरें और ऑनलाइन आवेदन करें।"
+                                    "bank.sbi/careers पर जाएं, भर्ती लिंक चुनें, फॉर्म भरें और ऑनलाइन आवेदन करें।"
                             ]
                     },
-                    "official_homepage": "https://sbi.co.in/web/careers",
-                    "official_apply_url": "https://sbi.co.in/web/careers/current-openings",
-                    "official_status_url": "https://sbi.co.in/web/careers/current-openings",
+                    "official_homepage": "https://bank.sbi/careers",
+                    "official_apply_url": "https://bank.sbi/careers/current-openings",
+                    "official_status_url": "https://bank.sbi/careers/current-openings",
                     "official_helpline": "022-2282-0427 (SBI Central Recruitment Helpdesk)",
                     "official_email": "crpd@sbi.co.in",
                     "state": "All India",
                     "availability": "Online 24x7 as per Notification",
                     "active_status": true,
                     "verification_status": "officially_verified",
-                    "source_url": "https://sbi.co.in/web/careers",
+                    "source_url": "https://bank.sbi/careers",
                     "last_verified": "07 Nov 2026",
                     "is_popular": true,
                     "intent_tags": [
@@ -7330,9 +7330,9 @@ window.XESTUS_DIGITAL_SEVA_DATA = (function () {
                             "स्टेट बैंक भर्ती"
                     ],
                     "scam_warning": {
-                            "en": "SBI recruitment notices are published exclusively on sbi.co.in/web/careers or bank.sbi/careers. Beware of spoof websites imitating SBI or fake offer letters on social media.",
-                            "bn": "সতর্কবার্তা: এসবিআই নিয়োগ কেবল sbi.co.in/web/careers অফিশিয়াল সাইটেই প্রকাশিত হয়। ভুয়ো ওয়েবসাইট বা সোশ্যাল মিডিয়ার জাল অফার লেটার থেকে সাবধান থাকুন।",
-                            "hi": "एसबीआई भर्ती केवल आधिकारिक sbi.co.in/web/careers पोर्टल पर होती है। किसी भी फर्जी वेबसाइट से बचें।"
+                            "en": "SBI recruitment notices are published exclusively on bank.sbi/careers. Beware of spoof websites imitating SBI or fake offer letters on social media.",
+                            "bn": "সতর্কবার্তা: এসবিআই নিয়োগ কেবল bank.sbi/careers অফিশিয়াল সাইটেই প্রকাশিত হয়। ভুয়ো ওয়েবসাইট বা সোশ্যাল মিডিয়ার জাল অফার লেটার থেকে সাবধান থাকুন।",
+                            "hi": "एसबीआई भर्ती केवल आधिकारिक bank.sbi/careers पोर्टल पर होती है। किसी भी फर्जी वेबसाइट से बचें।"
                     }
             },
             {
